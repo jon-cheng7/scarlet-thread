@@ -1,11 +1,14 @@
-/* Paper and ink: warm off-white, hairlines, scarlet kept for threads and focus */
+/* Stone and charcoal: warm greys, hairlines, scarlet kept for threads and focus.
+   The palette is #474143, #a69e9d, #e7e2da, #ffffff and #e7e8e7; the rest are mixed from it */
 
 :root {
-    --st-paper: #f7f3ec;
-    --st-ink: #22201c;
-    --st-ink-soft: #6b665d;
-    --st-rule: rgba(34, 32, 28, 0.22);
-    --st-faint: rgba(34, 32, 28, 0.08);
+    --st-paper: #e7e2da;
+    --st-surface: #ffffff;
+    --st-ink: #474143;
+    /* #a69e9d is too faint for text on stone, so secondary text is a step darker */
+    --st-ink-soft: #625b5d;
+    --st-rule: #a69e9d;
+    --st-faint: rgba(71, 65, 67, 0.08);
     --st-scarlet: #a3201f;
     --st-tint: 0.2;
     --st-face: 'Newsreader Variable', Georgia, serif;
@@ -14,11 +17,12 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --st-paper: #17181c;
-        --st-ink: #ece6da;
-        --st-ink-soft: #a39d92;
-        --st-rule: rgba(236, 230, 218, 0.22);
-        --st-faint: rgba(236, 230, 218, 0.08);
+        --st-paper: #2b2729;
+        --st-surface: #474143;
+        --st-ink: #e7e2da;
+        --st-ink-soft: #a69e9d;
+        --st-rule: rgba(166, 158, 157, 0.45);
+        --st-faint: rgba(231, 226, 218, 0.07);
         --st-scarlet: #e0524a;
         --st-tint: 0.28;
         color-scheme: dark;
@@ -77,6 +81,7 @@ body {
 
 .st-btn:hover {
     border-color: var(--st-ink-soft);
+    background: var(--st-surface);
 }
 
 .st-btn:focus-visible {
