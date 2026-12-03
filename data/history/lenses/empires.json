@@ -1,0 +1,88 @@
+{
+    "id": "empires",
+    "title": "Empires",
+    "over": "time",
+    "ranges": [
+        {
+            "id": "new-kingdom-of-egypt",
+            "title": "New Kingdom of Egypt",
+            "colour": "#257de0",
+            "from": -1549,
+            "until": -1076,
+            "note": "c. 1550 – 1077 BC; the end is also given as 1070 or 1069 BC",
+            "cite": "https://en.wikipedia.org/wiki/New_Kingdom_of_Egypt"
+        },
+        {
+            "id": "neo-assyrian-empire",
+            "title": "Neo-Assyrian Empire",
+            "colour": "#f47230",
+            "from": -910,
+            "until": -608,
+            "note": "911 – 609 BC, from Adad-nirari II to the fall of Harran",
+            "cite": "https://en.wikipedia.org/wiki/Neo-Assyrian_Empire"
+        },
+        {
+            "id": "neo-babylonian-empire",
+            "title": "Neo-Babylonian Empire",
+            "colour": "#00b894",
+            "from": -625,
+            "until": -538,
+            "note": "626 – 539 BC, from Nabopolassar to Cyrus taking Babylon",
+            "cite": "https://en.wikipedia.org/wiki/Neo-Babylonian_Empire"
+        },
+        {
+            "id": "achaemenid-empire",
+            "title": "Persian (Achaemenid) Empire",
+            "colour": "#f2a600",
+            "from": -549,
+            "until": -329,
+            "note": "550 – 330 BC, from Cyrus the Great to the death of Darius III",
+            "cite": "https://en.wikipedia.org/wiki/Achaemenid_Empire"
+        },
+        {
+            "id": "empire-of-alexander",
+            "title": "Alexander the Great",
+            "colour": "#ee7fac",
+            "from": -335,
+            "until": -322,
+            "note": "King of Macedon 336 – 323 BC",
+            "cite": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+        },
+        {
+            "id": "seleucid-empire",
+            "title": "Seleucid Empire",
+            "colour": "#008a17",
+            "from": -311,
+            "until": -62,
+            "note": "312 – 63 BC, until Pompey annexed it",
+            "cite": "https://en.wikipedia.org/wiki/Seleucid_Empire"
+        },
+        {
+            "id": "ptolemaic-kingdom",
+            "title": "Ptolemaic Kingdom",
+            "colour": "#6a4ce2",
+            "from": -304,
+            "until": -29,
+            "note": "305 – 30 BC, from Ptolemy I to the death of Cleopatra VII",
+            "cite": "https://en.wikipedia.org/wiki/Ptolemaic_Kingdom"
+        },
+        {
+            "id": "roman-republic",
+            "title": "Roman Republic",
+            "colour": "#257de0",
+            "from": -508,
+            "until": -26,
+            "note": "509 – 27 BC, both traditional dates",
+            "cite": "https://en.wikipedia.org/wiki/Roman_Republic"
+        },
+        {
+            "id": "roman-empire",
+            "title": "Roman Empire",
+            "colour": "#257de0",
+            "from": -26,
+            "until": 476,
+            "note": "From Augustus in 27 BC; the West fell in AD 476, the East lasted until 1453",
+            "cite": "https://en.wikipedia.org/wiki/Roman_Empire"
+        }
+    ]
+}

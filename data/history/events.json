@@ -1,0 +1,264 @@
+[
+    {
+        "id": "battle-of-qarqar",
+        "title": "Battle of Qarqar",
+        "when": { "at": -852 },
+        "rank": 2,
+        "note": "853 BC. Shalmaneser III of Assyria against a coalition that included Ahab, king of Israel",
+        "cite": "https://en.wikipedia.org/wiki/Battle_of_Qarqar"
+    },
+    {
+        "id": "mesha-stele",
+        "title": "The Mesha Stele",
+        "when": { "at": -839, "rough": true },
+        "rank": 3,
+        "note": "c. 840 BC. King Mesha of Moab tells of throwing off Israel's rule",
+        "verses": ["2 Kings 3:4-5"],
+        "cite": "https://en.wikipedia.org/wiki/Mesha_Stele"
+    },
+    {
+        "id": "fall-of-samaria",
+        "title": "Fall of Samaria",
+        "when": { "at": -721, "earliest": -723, "latest": -719 },
+        "rank": 1,
+        "note": "Usually 722 BC, after a three-year siege; given as anywhere from 724 to 720 BC. The end of the northern kingdom",
+        "verses": ["2 Kings 17:5-6"],
+        "cite": "https://en.wikipedia.org/wiki/Assyrian_captivity"
+    },
+    {
+        "id": "sennacherib-in-judah",
+        "title": "Sennacherib's campaign in Judah",
+        "when": { "at": -700 },
+        "rank": 2,
+        "note": "701 BC. Assyria invades Judah in Hezekiah's reign",
+        "verses": ["2 Kings 18:13-19:37"],
+        "cite": "https://en.wikipedia.org/wiki/Sennacherib%27s_campaign_in_the_Levant"
+    },
+    {
+        "id": "fall-of-nineveh",
+        "title": "Fall of Nineveh",
+        "when": { "at": -611 },
+        "rank": 2,
+        "note": "612 BC. The Medes and Babylonians take Assyria's capital",
+        "cite": "https://en.wikipedia.org/wiki/Fall_of_Nineveh"
+    },
+    {
+        "id": "fall-of-harran",
+        "title": "Fall of Harran",
+        "when": { "at": -608 },
+        "rank": 3,
+        "note": "609 BC. Assyria's last stand; its empire ends",
+        "cite": "https://en.wikipedia.org/wiki/Fall_of_Harran"
+    },
+    {
+        "id": "battle-of-carchemish",
+        "title": "Battle of Carchemish",
+        "when": { "at": -604, "rough": true },
+        "rank": 2,
+        "note": "Around 605 BC. Nebuchadnezzar defeats Pharaoh Necho II",
+        "verses": ["Jer.46.2"],
+        "cite": "https://en.wikipedia.org/wiki/Battle_of_Carchemish"
+    },
+    {
+        "id": "siege-of-jerusalem-597-bc",
+        "title": "Jerusalem surrenders to Babylon",
+        "when": { "at": -596 },
+        "rank": 2,
+        "note": "597 BC. Jehoiachin is taken to Babylon and Zedekiah made king. Also in the Babylonian Chronicle",
+        "verses": ["2 Kings 24:10-17"],
+        "cite": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(597_BC)"
+    },
+    {
+        "id": "fall-of-jerusalem-587-bc",
+        "title": "Fall of Jerusalem and the Temple destroyed",
+        "when": { "at": -586, "latest": -585 },
+        "rank": 1,
+        "note": "587 BC after a siege from 589; often given as 586 BC",
+        "verses": ["2 Kings 25:1-21"],
+        "cite": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(587_BC)"
+    },
+    {
+        "id": "fall-of-babylon-539-bc",
+        "title": "Fall of Babylon",
+        "when": { "at": -538 },
+        "rank": 1,
+        "note": "539 BC. Cyrus the Great takes Babylon",
+        "verses": ["Dan.5"],
+        "cite": "https://en.wikipedia.org/wiki/Fall_of_Babylon"
+    },
+    {
+        "id": "second-temple-completed",
+        "title": "The Second Temple completed",
+        "when": { "at": -515, "rough": true },
+        "rank": 2,
+        "note": "Around 516 BC",
+        "verses": ["Ezra 6:15"],
+        "cite": "https://en.wikipedia.org/wiki/Second_Temple"
+    },
+    {
+        "id": "battle-of-marathon",
+        "title": "Battle of Marathon",
+        "when": { "at": -489 },
+        "rank": 3,
+        "note": "490 BC. Athens defeats the first Persian invasion of Greece",
+        "cite": "https://en.wikipedia.org/wiki/Battle_of_Marathon"
+    },
+    {
+        "id": "alexander-takes-the-levant",
+        "title": "Alexander takes Tyre and Gaza",
+        "when": { "at": -331 },
+        "rank": 2,
+        "note": "332 BC. The coast falls to Alexander on his way to Egypt",
+        "cite": "https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC)"
+    },
+    {
+        "id": "battle-of-gaugamela",
+        "title": "Battle of Gaugamela",
+        "when": { "at": -330 },
+        "rank": 1,
+        "note": "331 BC. Alexander defeats Darius III; the Persian Empire falls",
+        "cite": "https://en.wikipedia.org/wiki/Battle_of_Gaugamela"
+    },
+    {
+        "id": "death-of-alexander",
+        "title": "Death of Alexander the Great",
+        "when": { "at": -322 },
+        "rank": 2,
+        "note": "323 BC, in Babylon. His generals divide the empire",
+        "cite": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+    },
+    {
+        "id": "battle-of-panium",
+        "title": "Battle of Panium",
+        "when": { "at": -199 },
+        "rank": 3,
+        "note": "200 BC. The Seleucids take Judea from the Ptolemies",
+        "cite": "https://en.wikipedia.org/wiki/Battle_of_Panium"
+    },
+    {
+        "id": "temple-desecrated",
+        "title": "Antiochus IV desecrates the Temple",
+        "when": { "at": -166 },
+        "rank": 2,
+        "note": "167 BC. An altar to Zeus is set up in the Temple",
+        "cite": "https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes"
+    },
+    {
+        "id": "maccabean-revolt",
+        "title": "The Maccabean Revolt",
+        "when": { "at": -166, "until": -159 },
+        "rank": 1,
+        "note": "The main fighting, 167 – 160 BC",
+        "cite": "https://en.wikipedia.org/wiki/Maccabean_Revolt"
+    },
+    {
+        "id": "temple-rededicated",
+        "title": "The Temple rededicated",
+        "when": { "at": -163 },
+        "rank": 2,
+        "note": "164 BC, remembered at Hanukkah",
+        "cite": "https://en.wikipedia.org/wiki/Hanukkah"
+    },
+    {
+        "id": "pompey-takes-jerusalem",
+        "title": "Pompey takes Jerusalem",
+        "when": { "at": -62 },
+        "rank": 1,
+        "note": "63 BC. Judea comes under Rome",
+        "cite": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(63_BC)"
+    },
+    {
+        "id": "assassination-of-julius-caesar",
+        "title": "Julius Caesar assassinated",
+        "when": { "at": -43, "day": "03-15" },
+        "rank": 2,
+        "note": "The Ides of March, 44 BC",
+        "cite": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar"
+    },
+    {
+        "id": "augustus-emperor",
+        "title": "Augustus, first Roman emperor",
+        "when": { "at": -26, "until": 14 },
+        "rank": 1,
+        "note": "27 BC to his death in AD 14",
+        "verses": ["Luke 2:1"],
+        "cite": "https://en.wikipedia.org/wiki/Augustus"
+    },
+    {
+        "id": "herods-temple",
+        "title": "Herod rebuilds the Temple",
+        "when": { "at": -17, "rough": true },
+        "rank": 2,
+        "note": "Begun around 18 BC",
+        "verses": ["John 2:20"],
+        "cite": "https://en.wikipedia.org/wiki/Second_Temple"
+    },
+    {
+        "id": "death-of-herod",
+        "title": "Death of Herod the Great",
+        "when": { "at": -3, "latest": 0 },
+        "rank": 2,
+        "note": "Usually 4 BC; some argue for 1 BC",
+        "verses": ["Matt.2.19"],
+        "cite": "https://en.wikipedia.org/wiki/Herod_the_Great"
+    },
+    {
+        "id": "tiberius-emperor",
+        "title": "Tiberius, emperor",
+        "when": { "at": 14, "until": 37 },
+        "rank": 2,
+        "note": "AD 14 – 37",
+        "verses": ["Luke 3:1"],
+        "cite": "https://en.wikipedia.org/wiki/Tiberius"
+    },
+    {
+        "id": "pilate-governor",
+        "title": "Pontius Pilate, governor of Judaea",
+        "when": { "at": 26, "until": 36, "rough": true },
+        "rank": 1,
+        "note": "AD 26/27 – 36/37",
+        "verses": ["Luke 3:1"],
+        "cite": "https://en.wikipedia.org/wiki/Pontius_Pilate"
+    },
+    {
+        "id": "great-fire-of-rome",
+        "title": "The Great Fire of Rome",
+        "when": { "at": 64, "day": "07-18" },
+        "rank": 2,
+        "note": "Began the night of 18–19 July, AD 64",
+        "cite": "https://en.wikipedia.org/wiki/Great_Fire_of_Rome"
+    },
+    {
+        "id": "first-jewish-roman-war",
+        "title": "The First Jewish–Roman War",
+        "when": { "at": 66, "until": 73, "latest": 74 },
+        "rank": 1,
+        "note": "AD 66 – 73 or 74",
+        "cite": "https://en.wikipedia.org/wiki/First_Jewish%E2%80%93Roman_War"
+    },
+    {
+        "id": "destruction-of-the-second-temple",
+        "title": "Jerusalem and the Second Temple destroyed",
+        "when": { "at": 70 },
+        "rank": 1,
+        "note": "AD 70. Titus takes the city",
+        "verses": ["Luke 21:5-6"],
+        "cite": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(70_CE)"
+    },
+    {
+        "id": "fall-of-masada",
+        "title": "Fall of Masada",
+        "when": { "at": 73, "earliest": 72, "latest": 74 },
+        "rank": 3,
+        "note": "Besieged AD 72 – 73",
+        "cite": "https://en.wikipedia.org/wiki/Siege_of_Masada"
+    },
+    {
+        "id": "bar-kokhba-revolt",
+        "title": "The Bar Kokhba Revolt",
+        "when": { "at": 132, "until": 136 },
+        "rank": 2,
+        "note": "AD 132 – 136, the last great Jewish revolt against Rome",
+        "cite": "https://en.wikipedia.org/wiki/Bar_Kokhba_revolt"
+    }
+]

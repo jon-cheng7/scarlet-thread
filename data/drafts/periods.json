@@ -1,0 +1,137 @@
+{
+    "id": "periods",
+    "title": "Periods",
+    "over": "time",
+    "ranges": [
+        {
+            "id": "creation-to-the-flood",
+            "title": "Creation to the Flood",
+            "colour": "#8a7f6a",
+            "from": -4003,
+            "until": -2347,
+            "note": "Creation (4004 BC) to the Flood (2348 BC)"
+        },
+        {
+            "id": "flood-to-abraham",
+            "title": "The Flood to Abraham",
+            "colour": "#5f7a80",
+            "from": -2347,
+            "until": -1920,
+            "note": "The Flood (2348 BC) to Abraham entering Canaan (1921 BC)"
+        },
+        {
+            "id": "patriarchs",
+            "title": "Patriarchs",
+            "colour": "#a3824a",
+            "from": -1920,
+            "until": -1705,
+            "note": "Abraham entering Canaan (1921 BC) to Jacob's family going down to Egypt (1706 BC)"
+        },
+        {
+            "id": "israel-in-egypt",
+            "title": "Israel in Egypt",
+            "colour": "#a0684e",
+            "from": -1705,
+            "until": -1490,
+            "note": "Jacob's family in Egypt (1706 BC) to the Exodus (1491 BC)"
+        },
+        {
+            "id": "wilderness",
+            "title": "Wilderness",
+            "colour": "#7a8a5a",
+            "from": -1490,
+            "until": -1450,
+            "note": "The Exodus (1491 BC) to crossing the Jordan (1451 BC)"
+        },
+        {
+            "id": "conquest",
+            "title": "Conquest",
+            "colour": "#5f6f8f",
+            "from": -1450,
+            "until": -1423,
+            "note": "Crossing the Jordan (1451 BC) to the death of Joshua (1424 BC)"
+        },
+        {
+            "id": "judges",
+            "title": "Judges",
+            "colour": "#8f8a6a",
+            "from": -1423,
+            "until": -1094,
+            "note": "The death of Joshua (1424 BC) to Saul made king (1095 BC)"
+        },
+        {
+            "id": "the-united-kingdom",
+            "title": "United Kingdom",
+            "colour": "#b0904f",
+            "from": -1094,
+            "until": -974,
+            "note": "Saul (1095 BC), David and Solomon, to Solomon's death (975 BC)"
+        },
+        {
+            "id": "divided-kingdom",
+            "title": "Divided Kingdom",
+            "colour": "#8a6a7f",
+            "from": -974,
+            "until": -605,
+            "note": "Solomon's death (975 BC) to the first deportation to Babylon (606 BC)",
+            "parts": [
+                {
+                    "id": "israel-and-judah",
+                    "title": "Israel and Judah",
+                    "colour": "#9a7a8f",
+                    "from": -974,
+                    "until": -720,
+                    "note": "Two kingdoms, until Samaria falls at the end of Hoshea's reign (721 BC)"
+                },
+                {
+                    "id": "judah-alone",
+                    "title": "Judah alone",
+                    "colour": "#7a5a6f",
+                    "from": -720,
+                    "until": -605,
+                    "note": "Judah alone (721 BC) to the first deportation (606 BC)"
+                }
+            ]
+        },
+        {
+            "id": "exile",
+            "title": "Exile",
+            "colour": "#6a7f6a",
+            "from": -605,
+            "until": -535,
+            "note": "The first deportation (606 BC) to Cyrus's decree and the return (536 BC)"
+        },
+        {
+            "id": "return",
+            "title": "Return",
+            "colour": "#946b5a",
+            "from": -535,
+            "until": -439,
+            "note": "The return (536 BC) through Ezra, Nehemiah and Malachi (440 BC)"
+        },
+        {
+            "id": "between-the-testaments",
+            "title": "Between the Testaments",
+            "colour": "#8a8580",
+            "from": -439,
+            "until": -4,
+            "note": "Malachi (440 BC) to the birth of John the Baptist (5 BC)"
+        },
+        {
+            "id": "life-of-christ",
+            "title": "Life of Christ",
+            "colour": "#5a6a8a",
+            "from": -4,
+            "until": 30,
+            "note": "The birth of John the Baptist (5 BC) and of Jesus (4 BC) to the cross, resurrection and ascension (AD 30)"
+        },
+        {
+            "id": "early-church",
+            "title": "Early Church",
+            "colour": "#7a6f5a",
+            "from": 30,
+            "until": 60,
+            "note": "Pentecost (AD 30) to Paul's journey to Rome (AD 56–60)"
+        }
+    ]
+}

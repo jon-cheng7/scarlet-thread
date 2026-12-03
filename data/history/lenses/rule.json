@@ -1,0 +1,97 @@
+{
+    "id": "rule-of-judea",
+    "title": "Who ruled Judea",
+    "over": "time",
+    "ranges": [
+        {
+            "id": "babylonian-rule",
+            "title": "Babylon",
+            "colour": "#00b894",
+            "from": -586,
+            "until": -538,
+            "note": "From the fall of Jerusalem in 587 BC to the fall of Babylon in 539 BC",
+            "cite": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(587_BC)"
+        },
+        {
+            "id": "persian-rule",
+            "title": "Persia",
+            "colour": "#f2a600",
+            "from": -538,
+            "until": -331,
+            "note": "From Cyrus taking Babylon in 539 BC to Alexander in the Levant in 332 BC",
+            "cite": "https://en.wikipedia.org/wiki/Fall_of_Babylon"
+        },
+        {
+            "id": "macedonian-rule",
+            "title": "Alexander and his successors",
+            "colour": "#ee7fac",
+            "from": -331,
+            "until": -300,
+            "note": "From 332 BC, then fought over by his generals until 301 BC",
+            "cite": "https://en.wikipedia.org/wiki/Wars_of_the_Diadochi"
+        },
+        {
+            "id": "ptolemaic-rule",
+            "title": "The Ptolemies",
+            "colour": "#6a4ce2",
+            "from": -300,
+            "until": -199,
+            "note": "Ptolemy I took Coele-Syria after the Battle of Ipsus in 301 BC; lost at Panium in 200 BC",
+            "cite": "https://en.wikipedia.org/wiki/Coele-Syria"
+        },
+        {
+            "id": "seleucid-rule",
+            "title": "The Seleucids",
+            "colour": "#008a17",
+            "from": -199,
+            "until": -140,
+            "note": "From the Battle of Panium in 200 BC to Hasmonean rule, c. 141 BC",
+            "cite": "https://en.wikipedia.org/wiki/Battle_of_Panium"
+        },
+        {
+            "id": "hasmonean-rule",
+            "title": "The Hasmoneans",
+            "colour": "#f47230",
+            "from": -140,
+            "until": -62,
+            "note": "Jewish rule from c. 141 BC until Pompey took Jerusalem in 63 BC",
+            "cite": "https://en.wikipedia.org/wiki/Hasmonean_dynasty"
+        },
+        {
+            "id": "rome-over-the-hasmoneans",
+            "title": "Rome, through the Hasmoneans",
+            "colour": "#257de0",
+            "from": -62,
+            "until": -36,
+            "note": "A client kingdom of Rome from 63 BC until Herod took Jerusalem in 37 BC",
+            "cite": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(63_BC)"
+        },
+        {
+            "id": "herods-rule",
+            "title": "Herod the Great",
+            "colour": "#00b894",
+            "from": -36,
+            "until": -3,
+            "note": "Client king of Rome, 37 – 4 BC; some date his reign 36 – 1 BC",
+            "cite": "https://en.wikipedia.org/wiki/Herod_the_Great"
+        },
+        {
+            "id": "archelaus-rule",
+            "title": "Archelaus",
+            "colour": "#00b894",
+            "from": -3,
+            "until": 6,
+            "note": "Herod's son, ethnarch of Judea, Samaria and Idumea, c. 4 BC – AD 6",
+            "cite": "https://en.wikipedia.org/wiki/Herod_Archelaus"
+        },
+        {
+            "id": "roman-judaea",
+            "title": "Roman province of Judaea",
+            "colour": "#257de0",
+            "from": 6,
+            "until": 135,
+            "note": "Ruled by Roman governors from AD 6 to 135",
+            "cite": "https://en.wikipedia.org/wiki/Judaea_(Roman_province)"
+        }
+    ]
+}
