@@ -1,0 +1,559 @@
+// Builds public/data/ from the downloads in data/raw/ and the hand-written files in data/mine/ and data/history/.
+// Fails loudly on anything hand-written that doesn't line up; dataset glitches are counted and skipped
+
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import type {
+    Book,
+    Event,
+    Lens,
+    LensRange,
+    MineEvent,
+    MinePerson,
+    MineThread,
+    Override,
+    Person,
+    Place,
+    Span,
+    Thread,
+    Source,
+    ThreadKind,
+    Verse,
+    When,
+    Year,
+} from '../src/shared/data.ts';
+import { bookFinder, parseRef } from '../src/shared/refs.ts';
+
+const out = 'public/data';
+
+type Row<F> = { id: string; fields: F };
+type Links = string[] | undefined;
+
+type TBook = {
+    osisName: string;
+    bookName: string;
+    shortName: string;
+    bookOrder: number;
+    testament: string;
+    bookDiv: string;
+};
+type TEvent = {
+    title: string;
+    eventID: number;
+    startDate: string;
+    duration?: string;
+    verses?: Links;
+    participants?: Links;
+    locations?: Links;
+    partOf?: Links;
+    rangeFlag?: boolean;
+    notes?: string;
+};
+type TPerson = {
+    personID: number;
+    name: string;
+    displayTitle?: string;
+    birthYear?: string;
+    deathYear?: string;
+    minYear?: number;
+    maxYear?: number;
+    verseCount?: number;
+    verses?: Links;
+    father?: Links;
+    mother?: Links;
+    partners?: Links;
+};
+type TPlace = {
+    placeID: number;
+    kjvName?: string;
+    displayTitle?: string;
+    latitude?: string;
+    longitude?: string;
+    featureType?: string;
+    canonicalPlace?: Links;
+    verseCount?: number;
+};
+type TVerse = { osisRef: string; verseID: string };
+
+const readJson = async <T>(path: string): Promise<T> =>
+    JSON.parse(await readFile(path, 'utf8')) as T;
+
+/** a hand-written list, or empty when the file isn't there yet */
+const readOwn = async <T>(path: string): Promise<T[]> =>
+    readJson<T[]>(path).catch((e: NodeJS.ErrnoException) => {
+        if (e.code === 'ENOENT') return [];
+        throw e;
+    });
+
+const problems: string[] = [];
+const fail = (msg: string): void => void problems.push(msg);
+const skipped = new Map<string, number>();
+const skip = (what: string): void =>
+    void skipped.set(what, (skipped.get(what) ?? 0) + 1);
+
+const theo = 'data/raw/theographic';
+const [tBooks, tEvents, tPeople, tPlaces, tVerses, bsb] = await Promise.all([
+    readJson<Row<TBook>[]>(`${theo}/books.json`),
+    readJson<Row<TEvent>[]>(`${theo}/events.json`),
+    readJson<Row<TPerson>[]>(`${theo}/people.json`),
+    readJson<Row<TPlace>[]>(`${theo}/places.json`),
+    readJson<Row<TVerse>[]>(`${theo}/verses.json`),
+    readFile('data/raw/bsb.txt', 'utf8'),
+]);
+
+// the text: 'Genesis 1:1<tab>In the beginning…', after a few lines of heading
+const text = new Map<string, string[][]>();
+for (const line of bsb.split(/\r?\n/)) {
+    const m = /^(.+) (\d+):(\d+)\t(.*)$/.exec(line);
+    if (!m) continue;
+    const [, name = '', ch, v, words = ''] = m;
+    const chapters = text.get(name) ?? [];
+    text.set(name, chapters);
+    const verses = (chapters[Number(ch) - 1] ??= []);
+    if (verses.length !== Number(v) - 1)
+        fail(`BSB: ${name} ${ch}:${v} is out of order`);
+    verses.push(words.trim());
+}
+
+const textNames = [...text.keys()];
+const books: Book[] = tBooks
+    .map((r) => r.fields)
+    .sort((a, b) => a.bookOrder - b.bookOrder)
+    .map((b): Book => {
+        // the BSB names books as Theographic does, bar the odd one like 'Psalm'
+        const named = textNames[b.bookOrder - 1] ?? '';
+        const chapters = text.get(named) ?? [];
+        if (!chapters.length) fail(`BSB: no text for ${b.bookName}`);
+        return {
+            osis: b.osisName,
+            name: b.bookName,
+            short: b.shortName,
+            order: b.bookOrder,
+            testament: b.testament.startsWith('Old') ? 'old' : 'new',
+            division: b.bookDiv,
+            chapters: chapters.map((c) => c.length),
+            aliases: named && named !== b.bookName ? [named] : [],
+        };
+    });
+const findBook = bookFinder(books);
+
+// every verse in reading order, to tell when two verses follow on
+const order = new Map<Verse, number>();
+for (const b of books)
+    b.chapters.forEach((count, c) => {
+        for (let v = 1; v <= count; v++)
+            order.set(b.order * 1_000_000 + (c + 1) * 1_000 + v, order.size);
+    });
+
+const verseByRow = new Map<string, Verse>();
+for (const r of tVerses) {
+    const v = Number(r.fields.verseID);
+    if (!order.has(v))
+        fail(`Theographic verse ${r.fields.osisRef} isn't in the BSB`);
+    verseByRow.set(r.id, v);
+}
+if (verseByRow.size !== order.size)
+    fail(`Theographic has ${verseByRow.size} verses, the BSB ${order.size}`);
+
+/** verses gathered into runs that follow on in reading order */
+const runs = (verses: Verse[]): Span[] => {
+    const sorted = [...new Set(verses)].sort((a, b) => a - b);
+    const spans: Span[] = [];
+    for (const v of sorted) {
+        const prev = spans.at(-1);
+        if (prev && order.get(v) === (order.get(prev[1]) ?? -2) + 1)
+            prev[1] = v;
+        else spans.push([v, v]);
+    }
+    return spans;
+};
+
+const rowVerses = (links: Links): Span[] =>
+    runs(
+        (links ?? []).flatMap((id) => {
+            const v = verseByRow.get(id);
+            if (v === undefined) skip('links to missing verses');
+            return v === undefined ? [] : [v];
+        }),
+    );
+
+const refVerses = (refs: string[] | undefined, where: string): Span[] =>
+    (refs ?? []).flatMap((ref) => {
+        const span = parseRef(ref, findBook);
+        if (!span) fail(`${where}: can't read the verse ref '${ref}'`);
+        return span ? [span] : [];
+    });
+
+// our own ids: kept in data/ids.json once given, so they never shift when the dataset changes
+type Kind = 'people' | 'places' | 'events';
+const idsPath = 'data/ids.json';
+type Ids = Record<Kind, Record<string, string>>;
+const ids = await readJson<Ids>(idsPath).catch((): Ids => ({
+    people: {},
+    places: {},
+    events: {},
+}));
+const taken = new Set(Object.values(ids).flatMap((m) => Object.values(m)));
+
+const slug = (s: string): string =>
+    s
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .toLowerCase()
+        .replace(/['’]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+
+/** our id for a dataset row: the one it already has, else the first free of the choices */
+const claim = (kind: Kind, row: string, choices: string[]): string => {
+    const had = ids[kind][row];
+    if (had) return had;
+    const id =
+        choices.map(slug).find((c) => c && !taken.has(c)) ??
+        `${kind}-${row.toLowerCase()}`;
+    taken.add(id);
+    ids[kind][row] = id;
+    return id;
+};
+
+const counts = <T>(items: T[], key: (t: T) => string): Map<string, number> => {
+    const m = new Map<string, number>();
+    for (const t of items) m.set(key(t), (m.get(key(t)) ?? 0) + 1);
+    return m;
+};
+
+// people first and the most mentioned first, so the best known get the plainest ids
+const peopleRows = [...tPeople].sort(
+    (a, b) => (b.fields.verseCount ?? 0) - (a.fields.verseCount ?? 0),
+);
+const nameCount = counts(peopleRows, (r) => r.fields.name);
+for (const { id, fields: p } of peopleRows)
+    claim('people', id, [
+        nameCount.get(p.name) === 1 ? p.name : '',
+        // a display title that's just the name again doesn't tell them apart
+        p.displayTitle && slug(p.displayTitle) !== slug(p.name)
+            ? p.displayTitle
+            : '',
+        `${p.name}-${p.personID}`,
+    ]);
+
+const placeName = (p: TPlace): string =>
+    p.kjvName ?? p.displayTitle ?? `place ${p.placeID}`;
+// unlike people, the most mentioned place of a name gets it plain: 'egypt', 'jerusalem'
+const placeRows = [...tPlaces].sort(
+    (a, b) => (b.fields.verseCount ?? 0) - (a.fields.verseCount ?? 0),
+);
+for (const { id, fields: p } of placeRows)
+    claim('places', id, [
+        placeName(p),
+        p.displayTitle && slug(p.displayTitle) !== slug(placeName(p))
+            ? p.displayTitle
+            : '',
+        `${placeName(p)}-${p.placeID}`,
+    ]);
+
+for (const { id, fields: e } of tEvents)
+    claim('events', id, [e.title, `${e.title}-${e.eventID}`]);
+
+/** our id for a link to another row, or nothing when the row is gone */
+const link = (kind: Kind, links: Links): string[] =>
+    (links ?? []).flatMap((row) => {
+        const id = ids[kind][row];
+        if (!id) skip(`links to missing ${kind}`);
+        return id ? [id] : [];
+    });
+
+const one = (kind: Kind, links: Links): string | undefined =>
+    link(kind, links)[0];
+
+/** years from a duration like '40Y', '7Y6M' or '3M10D' */
+const years = (duration: string | undefined): number => {
+    let total = 0;
+    for (const [, n, unit] of (duration ?? '').matchAll(
+        /(\d+(?:\.\d+)?)([YMWD])/g,
+    ))
+        total +=
+            Number(n) /
+            { Y: 1, M: 12, W: 52, D: 365 }[unit as 'Y' | 'M' | 'W' | 'D'];
+    return total;
+};
+
+/** a year field, which Theographic keeps as a string */
+const yearOf = (s: string | undefined): Year | undefined =>
+    s === undefined || s === '' ? undefined : parseInt(s, 10);
+
+const events: Event[] = tEvents.map(({ id, fields: e }): Event => {
+    const at = parseInt(e.startDate, 10);
+    const length = Math.round(years(e.duration));
+    const when: When = { at };
+    if (length >= 1) when.until = at + length;
+    if (e.rangeFlag) when.rough = true;
+    if (e.startDate.length > 6) when.day = e.startDate.slice(5);
+    const verses = rowVerses(e.verses);
+    const partOf = one('events', e.partOf);
+    return {
+        id: ids.events[id]!,
+        source: 'theographic',
+        title: e.title,
+        when,
+        verses,
+        people: link('people', e.participants),
+        places: link('places', e.locations),
+        partOf,
+        // a first guess, put right with overrides: big stories up front, their parts close in
+        rank: partOf
+            ? 3
+            : verses.reduce(
+                    (n, [a, b]) => n + 1 + (order.get(b)! - order.get(a)!),
+                    0,
+                ) >= 30
+              ? 1
+              : 2,
+        note: e.notes,
+    };
+});
+
+/** the verses that name each person, kept apart since only a card needs them */
+const mentions: Record<string, Span[]> = {};
+
+const people: Person[] = tPeople.map(({ id: row, fields: p }): Person => {
+    const id = ids.people[row]!;
+    const born = yearOf(p.birthYear);
+    const died = yearOf(p.deathYear);
+    const named = p.verseCount ?? 0;
+    mentions[id] = rowVerses(p.verses);
+    return {
+        id,
+        source: 'theographic',
+        name: p.displayTitle ?? p.name,
+        born: born === undefined ? undefined : { at: born },
+        died: died === undefined ? undefined : { at: died },
+        seen:
+            p.minYear !== undefined && p.maxYear !== undefined
+                ? [p.minYear, p.maxYear]
+                : undefined,
+        father: one('people', p.father),
+        mother: one('people', p.mother),
+        partners: link('people', p.partners),
+        rank: named >= 100 ? 1 : named >= 20 ? 2 : 3,
+    };
+});
+
+const coord = (s: string | undefined): number | undefined => {
+    const n = s ? Number(s) : NaN;
+    return Number.isFinite(n) ? n : undefined;
+};
+
+const places: Place[] = tPlaces.map(({ id, fields: p }): Place => ({
+    id: ids.places[id]!,
+    source: 'theographic',
+    name: p.displayTitle ?? placeName(p),
+    lat: coord(p.latitude),
+    lon: coord(p.longitude),
+    kind: p.featureType,
+    canonical: one('places', p.canonicalPlace),
+}));
+
+// the hand-written sources: the owner's own entries, and well-attested history
+const dirs: Record<Exclude<Source, 'theographic'>, string> = {
+    mine: 'data/mine',
+    history: 'data/history',
+};
+const [mineEvents, historyEvents, minePeople, mineThreads, overrides] =
+    await Promise.all([
+        readOwn<MineEvent>('data/mine/events.json'),
+        readOwn<MineEvent>('data/history/events.json'),
+        readOwn<MinePerson>('data/mine/people.json'),
+        readOwn<MineThread>('data/mine/threads.json'),
+        readOwn<Override>('data/mine/overrides.json'),
+    ]);
+
+const ownIds = new Set<string>();
+const own = (id: unknown, where: string): void => {
+    if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id))
+        fail(
+            `${where}: the id '${String(id)}' should be lowercase words joined by '-'`,
+        );
+    else if (taken.has(id) || ownIds.has(id))
+        fail(`${where}: the id '${id}' is already used`);
+    else ownIds.add(id);
+};
+
+for (const [source, list] of [
+    ['mine', mineEvents],
+    ['history', historyEvents],
+] as const)
+    for (const e of list) {
+        const where = `${dirs[source]}/events.json '${e.id}'`;
+        own(e.id, where);
+        if (typeof e.when?.at !== 'number')
+            fail(`${where}: needs a year in when.at`);
+        events.push({
+            ...e,
+            source,
+            verses: refVerses(e.verses, where),
+            people: e.people ?? [],
+            places: e.places ?? [],
+            rank: e.rank ?? 2,
+        });
+    }
+
+for (const { verses, ...p } of minePeople) {
+    const where = `data/mine/people.json '${p.id}'`;
+    own(p.id, where);
+    mentions[p.id] = refVerses(verses, where);
+    people.push({
+        ...p,
+        source: 'mine',
+        partners: p.partners ?? [],
+        rank: p.rank ?? 2,
+    });
+}
+
+const byId = new Map<string, Event | Person | Place>();
+for (const item of [...events, ...people, ...places]) byId.set(item.id, item);
+
+for (const e of events) {
+    if (e.source === 'theographic') continue;
+    const where = `${dirs[e.source]}/events.json '${e.id}'`;
+    for (const id of [
+        ...e.people,
+        ...e.places,
+        ...(e.partOf ? [e.partOf] : []),
+    ])
+        if (!byId.has(id)) fail(`${where}: nothing has the id '${id}'`);
+}
+for (const p of people) {
+    if (p.source !== 'mine') continue;
+    for (const id of [p.father, p.mother, ...p.partners])
+        if (id && !byId.has(id))
+            fail(`data/mine/people.json '${p.id}': nothing has the id '${id}'`);
+}
+
+// only the 'mine' set is built in for now; other sets are alternate chronologies, for later
+let overridden = 0;
+for (const o of overrides) {
+    const where = `data/mine/overrides.json '${o.target}'`;
+    if (o.set !== 'mine') continue;
+    const target = byId.get(o.target);
+    if (!target || target.source !== 'theographic' || !('rank' in target)) {
+        fail(`${where}: no dataset event or person has that id`);
+        continue;
+    }
+    const was: Record<string, unknown> = { ...target.was };
+    for (const [key, value] of Object.entries(o.changes)) {
+        // a person's verses live in the mentions, not on the person
+        if (key === 'verses' && !('when' in target)) {
+            if (!(key in was)) was[key] = mentions[target.id];
+            mentions[target.id] = refVerses(value as string[], where);
+            continue;
+        }
+        if (!(key in was)) was[key] = (target as Record<string, unknown>)[key];
+        (target as Record<string, unknown>)[key] =
+            key === 'verses' ? refVerses(value as string[], where) : value;
+    }
+    target.was = was;
+    overridden++;
+}
+
+const kinds: ThreadKind[] = [
+    'type',
+    'fulfilment',
+    'quotation',
+    'echo',
+    'contrast',
+    'other',
+];
+const threads: Thread[] = mineThreads.map((t): Thread => {
+    const where = `data/mine/threads.json '${t.id}'`;
+    own(t.id, where);
+    if (!kinds.includes(t.kind))
+        fail(`${where}: the kind should be one of ${kinds.join(', ')}`);
+    for (const end of [t.from, t.to])
+        if (!byId.has(end) && !parseRef(end, findBook))
+            fail(`${where}: '${end}' is neither an id nor a verse ref`);
+    return { ...t, source: 'mine' };
+});
+
+const lenses: Lens<number>[] = [];
+const lensFiles = async (
+    source: keyof typeof dirs,
+): Promise<[keyof typeof dirs, string][]> =>
+    (await readdir(`${dirs[source]}/lenses`).catch(() => []))
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => [source, `${dirs[source]}/lenses/${f}`]);
+for (const [source, where] of [
+    ...(await lensFiles('history')),
+    ...(await lensFiles('mine')),
+]) {
+    const lens = await readJson<Omit<Lens, 'source'>>(where);
+    own(lens.id, where);
+    const build = (r: LensRange): LensRange<number> => {
+        own(r.id, `${where} '${r.id}'`);
+        const at = (end: Year | string, pick: 0 | 1): number => {
+            if (lens.over === 'time') {
+                if (typeof end !== 'number')
+                    fail(`${where} '${r.id}': a time lens needs years`);
+                return Number(end);
+            }
+            const span =
+                typeof end === 'string' ? parseRef(end, findBook) : undefined;
+            if (!span)
+                fail(`${where} '${r.id}': can't read the verse ref '${end}'`);
+            return span?.[pick] ?? 0;
+        };
+        return {
+            ...r,
+            from: at(r.from, 0),
+            until: at(r.until, 1),
+            parts: r.parts?.map(build),
+        };
+    };
+    lenses.push({ ...lens, source, ranges: lens.ranges.map(build) });
+}
+
+if (problems.length) {
+    console.error(problems.join('\n'));
+    console.error(
+        `\n${problems.length} problem${problems.length === 1 ? '' : 's'}, nothing written`,
+    );
+    process.exit(1);
+}
+
+/** where a thing first shows on the timeline, for sorting */
+const start = (p: Person): number => p.born?.at ?? p.seen?.[0] ?? Infinity;
+events.sort(
+    (a, b) =>
+        a.when.at - b.when.at ||
+        (a.when.day ?? '').localeCompare(b.when.day ?? '') ||
+        (a.verses[0]?.[0] ?? 0) - (b.verses[0]?.[0] ?? 0),
+);
+people.sort((a, b) => start(a) - start(b));
+
+await rm(out, { recursive: true, force: true });
+await mkdir(`${out}/text`, { recursive: true });
+const write = (name: string, data: unknown): Promise<void> =>
+    writeFile(`${out}/${name}`, JSON.stringify(data));
+
+await Promise.all([
+    write('books.json', books),
+    write('events.json', events),
+    write('people.json', people),
+    write('mentions.json', mentions),
+    write('places.json', places),
+    write('threads.json', threads),
+    write('lenses.json', lenses),
+    ...books.map((b) =>
+        write(`text/${b.osis}.json`, text.get(b.aliases[0] ?? b.name)),
+    ),
+    writeFile(idsPath, JSON.stringify(ids, null, 4) + '\n'),
+]);
+
+const ranks = (items: { rank: number }[]): string =>
+    [1, 2, 3].map((r) => items.filter((i) => i.rank === r).length).join(' / ');
+console.log(`books ${books.length}, verses ${order.size}`);
+console.log(`events ${events.length} (ranks ${ranks(events)})`);
+console.log(`people ${people.length} (ranks ${ranks(people)})`);
+console.log(
+    `places ${places.length}, threads ${threads.length}, lenses ${lenses.length}, overrides ${overridden}`,
+);
+for (const [what, n] of skipped) console.log(`skipped ${n} ${what}`);
