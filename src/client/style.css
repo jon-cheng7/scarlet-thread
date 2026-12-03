@@ -1,0 +1,98 @@
+/* Paper and ink: warm off-white, hairlines, scarlet kept for threads and focus */
+
+:root {
+    --st-paper: #f7f3ec;
+    --st-ink: #22201c;
+    --st-ink-soft: #6b665d;
+    --st-rule: rgba(34, 32, 28, 0.22);
+    --st-faint: rgba(34, 32, 28, 0.08);
+    --st-scarlet: #a3201f;
+    --st-tint: 0.2;
+    --st-face: 'Newsreader Variable', Georgia, serif;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --st-paper: #17181c;
+        --st-ink: #ece6da;
+        --st-ink-soft: #a39d92;
+        --st-rule: rgba(236, 230, 218, 0.22);
+        --st-faint: rgba(236, 230, 218, 0.08);
+        --st-scarlet: #e0524a;
+        --st-tint: 0.28;
+        color-scheme: dark;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: var(--st-paper);
+    color: var(--st-ink);
+    font-family: var(--st-face);
+}
+
+.st-app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.st-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 14px 16px 6px;
+    border-bottom: 1px solid var(--st-rule);
+}
+
+.st-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.st-zoom {
+    display: flex;
+    gap: 4px;
+}
+
+.st-btn {
+    min-width: 36px;
+    padding: 4px 10px;
+    border: 1px solid var(--st-rule);
+    border-radius: 3px;
+    background: none;
+    color: var(--st-ink);
+    font: 500 15px var(--st-face);
+    cursor: pointer;
+}
+
+.st-btn:hover {
+    border-color: var(--st-ink-soft);
+}
+
+.st-btn:focus-visible {
+    outline: 2px solid var(--st-scarlet);
+    outline-offset: 1px;
+}
+
+.st-timeline {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+}
+
+.st-timeline.st-dragging {
+    cursor: grabbing;
+}
