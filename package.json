@@ -1,0 +1,25 @@
+{
+    "name": "scarlet-thread",
+    "private": true,
+    "version": "0.1.0",
+    "type": "module",
+    "engines": {
+        "node": ">=22.18"
+    },
+    "scripts": {
+        "dev": "vite",
+        "fetch": "node scripts/fetch.ts",
+        "data": "node scripts/fetch.ts && node scripts/build-data.ts",
+        "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.scripts.json",
+        "build": "pnpm check && pnpm data && vite build",
+        "preview": "vite preview",
+        "format": "prettier --write ."
+    },
+    "devDependencies": {
+        "@fontsource-variable/newsreader": "^5.3.0",
+        "@types/node": "^26.6.6",
+        "prettier": "^3.9.10",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.0"
+    }
+}

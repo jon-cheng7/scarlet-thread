@@ -1,0 +1,5 @@
+node_modules
+dist
+public/data
+data/raw
+pnpm-lock.yaml
