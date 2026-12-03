@@ -1,68 +1,100 @@
-// Moving around: the wheel and pinches zoom about the pointer, dragging pans, and the keys do both
+// Moving around: dragging pans both ways, the mouse wheel and pinches zoom about the pointer,
+// a trackpad's two-finger scroll pans, and the keys do both. A click picks an event
 
 import type { Timeline } from './timeline.ts';
 import type { Mover } from './view.ts';
 
 /** how much one wheel notch zooms */
 const wheelZoom = 0.0018;
+/** how far a press can wander and still count as a click */
+const slop = 5;
+
+/** a mouse wheel steps in whole lines; a trackpad scrolls in fine or sideways amounts */
+const fromTrackpad = (e: WheelEvent): boolean =>
+    e.deltaMode === 0 && (e.deltaX !== 0 || !Number.isInteger(e.deltaY));
 
 export const steer = (
     canvas: HTMLCanvasElement,
     timeline: Timeline,
     mover: Mover,
 ): void => {
-    const yearAt = (clientX: number): number =>
-        timeline.scale().year(clientX - canvas.getBoundingClientRect().left);
+    const local = (e: MouseEvent): [number, number] => {
+        const box = canvas.getBoundingClientRect();
+        return [e.clientX - box.left, e.clientY - box.top];
+    };
+    const yearAt = (x: number): number => timeline.scale().year(x);
 
     canvas.addEventListener(
         'wheel',
         (e) => {
             e.preventDefault();
-            // lines and pages from a mouse wheel, pixels from a trackpad
             const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
-            const sideways = e.shiftKey ? e.deltaY : e.deltaX;
-            if (Math.abs(sideways) > Math.abs(e.deltaY) || e.shiftKey) {
-                mover.pan((sideways * unit) / timeline.scale().perYear, false);
-                return;
-            }
-            // a trackpad pinch comes as a wheel with ctrl held, in small steps
-            const speed = e.ctrlKey ? wheelZoom * 6 : wheelZoom;
-            mover.zoom(
-                Math.exp(e.deltaY * unit * speed),
-                yearAt(e.clientX),
-            );
+            const [x] = local(e);
+            if (e.ctrlKey) {
+                // a trackpad pinch comes as a wheel with ctrl held, in small steps
+                mover.zoom(
+                    Math.exp(e.deltaY * unit * wheelZoom * 6),
+                    yearAt(x),
+                );
+            } else if (e.shiftKey) {
+                mover.pan((e.deltaY * unit) / timeline.scale().perYear, false);
+            } else if (fromTrackpad(e)) {
+                mover.pan((e.deltaX * unit) / timeline.scale().perYear, false);
+                timeline.lift(-e.deltaY * unit);
+            } else mover.zoom(Math.exp(e.deltaY * unit * wheelZoom), yearAt(x));
         },
         { passive: false },
     );
 
     // one pointer drags; two pinch
-    const pointers = new Map<number, number>();
+    const pointers = new Map<number, [number, number]>();
     let pinch = 0;
+    let pressed: [number, number] | undefined;
+    let moved = false;
 
     canvas.addEventListener('pointerdown', (e) => {
         canvas.setPointerCapture(e.pointerId);
-        pointers.set(e.pointerId, e.clientX);
-        canvas.classList.add('st-dragging');
+        pointers.set(e.pointerId, [e.clientX, e.clientY]);
+        pressed = [e.clientX, e.clientY];
+        moved = false;
         if (pointers.size === 2) {
-            const [a = 0, b = 0] = pointers.values();
-            pinch = Math.abs(a - b);
+            const [a, b] = [...pointers.values()];
+            pinch = Math.abs(a![0] - b![0]);
         }
     });
 
     canvas.addEventListener('pointermove', (e) => {
         const before = pointers.get(e.pointerId);
-        if (before === undefined) return;
-        pointers.set(e.pointerId, e.clientX);
-        const perYear = timeline.scale().perYear;
-        if (pointers.size === 1) {
-            mover.pan((before - e.clientX) / perYear, false);
+        if (!before) {
+            timeline.hover(timeline.hit(...local(e)));
+            canvas.style.cursor = timeline.hit(...local(e)) ? 'pointer' : '';
             return;
         }
-        const [a = 0, b = 0] = pointers.values();
-        const apart = Math.abs(a - b);
+        if (
+            pressed &&
+            Math.hypot(e.clientX - pressed[0], e.clientY - pressed[1]) > slop
+        ) {
+            moved = true;
+            canvas.classList.add('st-dragging');
+        }
+        if (!moved) return;
+        pointers.set(e.pointerId, [e.clientX, e.clientY]);
+        const perYear = timeline.scale().perYear;
+        if (pointers.size === 1) {
+            mover.pan((before[0] - e.clientX) / perYear, false);
+            timeline.lift(e.clientY - before[1]);
+            return;
+        }
+        const [a, b] = [...pointers.values()];
+        const apart = Math.abs(a![0] - b![0]);
         if (pinch > 0 && apart > 0) {
-            mover.pan((before - e.clientX) / perYear / 2, false);
-            mover.zoom(pinch / apart, yearAt((a + b) / 2), false);
+            mover.pan((before[0] - e.clientX) / perYear / 2, false);
+            const box = canvas.getBoundingClientRect();
+            mover.zoom(
+                pinch / apart,
+                yearAt((a![0] + b![0]) / 2 - box.left),
+                false,
+            );
         }
         pinch = apart;
     });
@@ -70,26 +102,41 @@ export const steer = (
     const lift = (e: PointerEvent): void => {
         pointers.delete(e.pointerId);
         pinch = 0;
-        if (!pointers.size) canvas.classList.remove('st-dragging');
+        if (pointers.size) return;
+        canvas.classList.remove('st-dragging');
+        // a press that didn't wander is a click: pick what's under it, or let go
+        if (!moved && e.type === 'pointerup')
+            timeline.focus(timeline.hit(...local(e)));
+        pressed = undefined;
     };
     canvas.addEventListener('pointerup', lift);
     canvas.addEventListener('pointercancel', lift);
+    canvas.addEventListener('pointerleave', () => timeline.hover(undefined));
 
-    canvas.addEventListener('dblclick', (e) =>
-        mover.zoom(e.shiftKey ? 2.5 : 0.4, yearAt(e.clientX)),
-    );
+    canvas.addEventListener('dblclick', (e) => {
+        if (timeline.hit(...local(e))) return;
+        mover.zoom(e.shiftKey ? 2.5 : 0.4, yearAt(local(e)[0]));
+    });
 
     window.addEventListener('keydown', (e) => {
-        if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey)
+        if (
+            e.target instanceof HTMLInputElement ||
+            e.target instanceof HTMLSelectElement ||
+            e.metaKey ||
+            e.ctrlKey
+        )
             return;
         const { from, until } = mover.now();
         const centre = (from + until) / 2;
         const span = until - from;
         if (e.key === 'ArrowLeft') mover.pan(-span * 0.25);
         else if (e.key === 'ArrowRight') mover.pan(span * 0.25);
+        else if (e.key === 'ArrowUp') timeline.lift(120);
+        else if (e.key === 'ArrowDown') timeline.lift(-120);
         else if (e.key === '+' || e.key === '=') mover.zoom(1 / 1.6, centre);
         else if (e.key === '-' || e.key === '_') mover.zoom(1.6, centre);
         else if (e.key === '0' || e.key === 'Home') mover.fit();
+        else if (e.key === 'Escape') timeline.focus(undefined);
         else return;
         e.preventDefault();
     });

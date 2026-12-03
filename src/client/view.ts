@@ -23,14 +23,17 @@ export type Mover = {
     zoom: (factor: number, at: Year, glide?: boolean) => void;
     pan: (years: number, glide?: boolean) => void;
     fit: () => void;
+    /** change what there is to see, when datasets come and go */
+    reworld: (w: View) => void;
 };
 
 /** a view that eases towards its goal and calls draw each frame it moves */
 export const mover = (
-    world: View,
+    everything: View,
     start: View,
     draw: (v: View) => void,
 ): Mover => {
+    let world = everything;
     let now = start;
     let goal = start;
     let frame = 0;
@@ -99,6 +102,10 @@ export const mover = (
             go({ from: base.from + years, until: base.until + years }, glide);
         },
         fit: () => go(world),
+        reworld: (w) => {
+            world = w;
+            go(now, false);
+        },
     };
 };
 

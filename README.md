@@ -19,10 +19,14 @@ pnpm build    # typecheck, build the data, then the site into dist/
 
 ## Getting around
 
+The timeline runs along the middle of the screen. Events grow from it on curved stems, above and below, and their labels move aside to keep clear of each other. The years run along the bottom.
+
+- **Choose what shows:** **Above** and **Below** each pick a dataset (History, Bible, My entries, or none).
 - **Zoom:** the mouse wheel or a trackpad pinch, about the pointer; `+` and `-`; double-click to zoom in (shift to zoom out).
-- **Pan:** drag, scroll sideways (or shift and the wheel), or the arrow keys.
+- **Pan:** drag in any direction, scroll with a trackpad, shift and the wheel, or the arrow keys (up and down move between the slots).
+- **Pick an event:** click it to show its dates and its range on the line; `Escape` lets go.
 - **See it all:** `0`, `Home`, or **All**.
-- The address keeps the span on screen, so a link opens the same view.
+- The address keeps the span on screen and the choices, so a link opens the same view.
 
 ## Data
 

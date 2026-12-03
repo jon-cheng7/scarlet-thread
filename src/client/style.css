@@ -8,10 +8,9 @@
     /* #a69e9d is too faint for text on stone, so secondary text is a step darker */
     --st-ink-soft: #625b5d;
     --st-rule: #a69e9d;
-    --st-faint: rgba(71, 65, 67, 0.08);
     --st-scarlet: #a3201f;
-    --st-tint: 0.2;
     --st-face: 'Newsreader Variable', Georgia, serif;
+    --st-sans: 'Inter Variable', system-ui, sans-serif;
     color-scheme: light;
 }
 
@@ -22,9 +21,7 @@
         --st-ink: #e7e2da;
         --st-ink-soft: #a69e9d;
         --st-rule: rgba(166, 158, 157, 0.45);
-        --st-faint: rgba(231, 226, 218, 0.07);
         --st-scarlet: #e0524a;
-        --st-tint: 0.28;
         color-scheme: dark;
     }
 }
@@ -39,7 +36,7 @@ body {
     height: 100%;
     background: var(--st-paper);
     color: var(--st-ink);
-    font-family: var(--st-face);
+    font-family: var(--st-sans);
 }
 
 .st-app {
@@ -58,9 +55,45 @@ body {
 
 .st-title {
     margin: 0;
+    font-family: var(--st-face);
     font-size: 22px;
     font-weight: 500;
     letter-spacing: 0.01em;
+}
+
+.st-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0 auto 0 32px;
+}
+
+.st-pick {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.st-pick-label {
+    color: var(--st-ink-soft);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.st-select {
+    padding: 3px 6px;
+    border: 1px solid var(--st-rule);
+    border-radius: 3px;
+    background: var(--st-paper);
+    color: var(--st-ink);
+    font: 400 13px var(--st-sans);
+}
+
+.st-select:focus-visible {
+    outline: 2px solid var(--st-scarlet);
+    outline-offset: 1px;
 }
 
 .st-zoom {
@@ -75,7 +108,7 @@ body {
     border-radius: 3px;
     background: none;
     color: var(--st-ink);
-    font: 500 15px var(--st-face);
+    font: 500 13px var(--st-sans);
     cursor: pointer;
 }
 
