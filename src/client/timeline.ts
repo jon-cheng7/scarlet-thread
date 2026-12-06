@@ -31,8 +31,8 @@ const crowdReach = 120;
 /** how long the zoom must rest before labels spread out for a closer view, in ms */
 const rest = 150;
 const margin = 48;
-/** the years along the bottom */
-const ruler = 28;
+/** how far below the line the years sit */
+const yearDrop = 15;
 /** room kept left of a stem, from the stem to its text, and after the text */
 const before = 6;
 const textGap = 10;
@@ -266,7 +266,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             Math.max(
                 2,
                 Math.floor(
-                    ((height - ruler) / 2 - stemBase - margin / 2) / rowGap,
+                    (height / 2 - stemBase - margin / 2) / rowGap,
                 ) + 1,
             ),
         );
@@ -537,10 +537,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         return moving;
     };
 
-    const middle = (): number => (height - ruler) / 2 + offset;
+    const middle = (): number => height / 2 + offset;
 
     const clampOffset = (): void => {
-        const half = (height - ruler) / 2;
+        const half = height / 2;
         const out = (d: number): number => (d ? d + rowGap + margin - half : 0);
         const up = Math.max(0, ...both().map((s) => out(s.up)));
         const down = Math.max(0, ...both().map((s) => out(s.down)));
@@ -586,18 +586,22 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.stroke();
     };
 
-    /** the years, along the bottom */
+    /** the years, just under the line, beneath its notches. Drawn last, each on a veil
+     * that turns the stems passing under it translucent */
     const years = (): void => {
-        ctx.fillStyle = ink.paper;
-        ctx.fillRect(0, height - ruler, width, ruler);
+        const y = Math.round(middle()) + yearDrop;
+        const veil = alpha(ink.paper, 0.75);
         ctx.font = `450 11px ${sans}`;
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'center';
         for (const t of ticks(view, width, 110)) {
             const x = scale.x(t.year);
             if (x < -60 || x > width + 60) continue;
+            const w = measure(t.label, ctx.font);
+            ctx.fillStyle = veil;
+            ctx.fillRect(x - w / 2 - 3, y - 7, w + 6, 14);
             ctx.fillStyle = t.major ? ink.ink : ink.soft;
-            ctx.fillText(t.label, x, height - ruler / 2);
+            ctx.fillText(t.label, x, y);
         }
         ctx.textAlign = 'left';
     };

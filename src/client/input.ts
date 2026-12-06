@@ -1,5 +1,5 @@
-// Moving around: dragging pans both ways, the mouse wheel and pinches zoom about the pointer,
-// a trackpad's two-finger scroll pans, and the keys do both. A click picks an event or opens a crowd
+// Moving around: dragging pans both ways, scrolling of any kind only ever zooms, about the middle,
+// pinches zoom about the fingers, and the keys do both. A click picks an event or opens a crowd
 
 import type { Dated as Event } from '../shared/data.ts';
 import type { Target, Timeline } from './timeline.ts';
@@ -9,10 +9,6 @@ import type { Mover } from './view.ts';
 const wheelZoom = 0.0018;
 /** how far a press can wander and still count as a click */
 const slop = 5;
-
-/** a mouse wheel steps in whole lines; a trackpad scrolls in fine or sideways amounts */
-const fromTrackpad = (e: WheelEvent): boolean =>
-    e.deltaMode === 0 && (e.deltaX !== 0 || !Number.isInteger(e.deltaY));
 
 /** what the editor hears of clicks: an event picked or let go, or a year clicked on */
 export type Hooks = {
@@ -52,19 +48,11 @@ export const steer = (
         (e) => {
             e.preventDefault();
             const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
-            const [x] = local(e);
-            if (e.ctrlKey) {
-                // a trackpad pinch comes as a wheel with ctrl held, in small steps
-                mover.zoom(
-                    Math.exp(e.deltaY * unit * wheelZoom * 6),
-                    yearAt(x),
-                );
-            } else if (e.shiftKey) {
-                mover.pan((e.deltaY * unit) / timeline.scale().perYear, false);
-            } else if (fromTrackpad(e)) {
-                mover.pan((e.deltaX * unit) / timeline.scale().perYear, false);
-                timeline.lift(-e.deltaY * unit);
-            } else mover.zoom(Math.exp(e.deltaY * unit * wheelZoom), yearAt(x));
+            // about the middle, wherever the pointer is, so scrolling never moves sideways
+            const centre = yearAt(canvas.clientWidth / 2);
+            // a trackpad pinch comes as a wheel with ctrl held, in small steps
+            const speed = e.ctrlKey ? wheelZoom * 6 : wheelZoom;
+            mover.zoom(Math.exp(e.deltaY * unit * speed), centre);
         },
         { passive: false },
     );
