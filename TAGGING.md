@@ -82,14 +82,13 @@ So the scale reads one honest step at a time: it fits what can be checked; there
 
 ### Covenantal
 
-- `covenantal/adamic`: Adamic Covenant (classification disputed)
 - `covenantal/noahic`: Noahic Covenant
 - `covenantal/abrahamic`: Abrahamic Covenant
 - `covenantal/mosaic`: Mosaic Covenant
 - `covenantal/davidic`: Davidic Covenant
 - `covenantal/new-covenant`: New Covenant
 
-These six for now. Differences between traditions come later as children, not new top-level tags.
+These five for now. Differences between traditions come later as children, not new top-level tags.
 
 ### Biblical-Historical
 
