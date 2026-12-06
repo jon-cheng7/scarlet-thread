@@ -1,1 +1,29 @@
-[]
+[
+    {
+        "id": "abraham-and-the-abrahamic-covenant",
+        "title": "Abraham and the Abrahamic Covenant",
+        "when": {
+            "at": -1999,
+            "earliest": -2199,
+            "latest": -1799,
+            "rough": true
+        },
+        "verses": ["Gen 11:27-25:11"],
+        "rank": 1,
+        "tags": ["covenantal/abrahamic", "biblical-historical/patriarchal"],
+        "historicity": "plausible",
+        "basis": "Conventional early second-millennium setting. All four frameworks share an approximate plotting date, although Abraham’s actual lifetime cannot be established historically.",
+        "significance": "God calls Abraham and promises land, descendants and blessing for all nations through him.",
+        "people": [
+            "abraham",
+            "sarah",
+            "lot",
+            "hagar",
+            "ishmael-son-of-hagar",
+            "isaac",
+            "terah"
+        ],
+        "places": ["ur-of-the-chaldees", "haran", "canaan-272", "egypt"],
+        "cite": "https://academic.oup.com/book/10720/chapter/158790336"
+    }
+]
