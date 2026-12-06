@@ -502,10 +502,13 @@ for (const [source, where] of [
                 fail(`${where} '${r.id}': can't read the verse ref '${end}'`);
             return span?.[pick] ?? 0;
         };
+        // a section may have no passages or years yet, but never just one end
+        if ((r.from === undefined) !== (r.until === undefined))
+            fail(`${where} '${r.id}': needs both ends, or neither`);
         return {
             ...r,
-            from: at(r.from, 0),
-            until: at(r.until, 1),
+            from: r.from === undefined ? undefined : at(r.from, 0),
+            until: r.until === undefined ? undefined : at(r.until, 1),
             parts: r.parts?.map(build),
         };
     };

@@ -1,18 +1,21 @@
-// Starts the site: loads the fonts and the built data, then lays out the timeline,
-// with a dataset in each slot, chosen in the header
+// Starts the site: loads the fonts and the built data, then lays out one of two views, chosen
+// in the header: the timeline, with a dataset in each slot, or the books under a lens's sections
 
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/newsreader/opsz.css';
 import './style.css';
-import type { Event, Source } from '../shared/data.ts';
+import type { Book, Event, Lens, Source } from '../shared/data.ts';
+import { canon } from './canon.ts';
 import { button, el } from './dom.ts';
 import { steer } from './input.ts';
 import { load } from './load.ts';
 import { timeline, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
-const [events] = await Promise.all([
+const [events, books, lenses] = await Promise.all([
     load<Event[]>('events.json'),
+    load<Book[]>('books.json'),
+    load<Lens<number>[]>('lenses.json'),
     // the canvas can't wait for a font the way text does, so they're loaded first
     document.fonts.load('17px "Newsreader Variable"'),
     document.fonts.load('13px "Inter Variable"'),
@@ -33,10 +36,19 @@ const eventsOf = (id: string): Event[] => {
     return source ? events.filter((e) => e.source === source) : [];
 };
 
+const views = [
+    { id: 'timeline', title: 'Timeline' },
+    { id: 'books', title: 'Books' },
+];
+/** the lenses the books view can show: those over the text */
+const textLenses = lenses.filter((l) => l.over === 'text');
+
 const params = new URLSearchParams(location.search);
 const chosen = {
+    view: params.get('view') ?? 'timeline',
     above: params.get('above') ?? 'mine',
     below: params.get('below') ?? '',
+    lens: params.get('lens') ?? textLenses[0]?.id ?? '',
 };
 
 const worldOf = (): View =>
@@ -55,21 +67,21 @@ const remember = (): void => {
     history.replaceState(null, '', url);
 };
 
-/** a labelled dropdown; an empty value means none */
+/** a labelled dropdown; with `none`, an empty value means none */
 const picker = (
     label: string,
     options: { id: string; title: string }[],
     value: string,
     onPick: (id: string) => void,
+    none = true,
 ): HTMLLabelElement => {
+    const all = none ? [{ id: '', title: '—' }, ...options] : options;
     const select = el(
         'select',
         'st-select',
-        el('option', '', '—'),
-        ...options.map((o) => el('option', '', o.title)),
+        ...all.map((o) => el('option', '', o.title)),
     );
-    select.options[0]!.value = '';
-    options.forEach((o, i) => (select.options[i + 1]!.value = o.id));
+    all.forEach((o, i) => (select.options[i]!.value = o.id));
     select.value = value;
     select.addEventListener('change', () => onPick(select.value));
     return el('label', 'st-pick', el('span', 'st-pick-label', label), select);
@@ -86,28 +98,68 @@ const pickSlot = (side: Side) => (id: string) => {
     rebuildWorld();
 };
 
+let shelf = canon(
+    books,
+    textLenses.find((l) => l.id === chosen.lens),
+);
+
+const picks = el('div', 'st-picks');
+const zoom = el(
+    'nav',
+    'st-zoom',
+    button('−', () => move.zoom(1.6, centre())),
+    button('+', () => move.zoom(1 / 1.6, centre())),
+    button('All', () => move.fit()),
+);
+
+/** show the chosen view, with the header pickers that go with it */
+const lay = (): void => {
+    const onTimeline = chosen.view !== 'books';
+    picks.replaceChildren(
+        picker('View', views, chosen.view, pickView, false),
+        ...(onTimeline
+            ? [
+                  picker('Above', datasets, chosen.above, pickSlot('above')),
+                  picker('Below', datasets, chosen.below, pickSlot('below')),
+              ]
+            : [picker('Lens', textLenses, chosen.lens, pickLens)]),
+    );
+    canvas.hidden = !onTimeline;
+    zoom.hidden = !onTimeline;
+    shelf.hidden = onTimeline;
+};
+
+const pickView = (id: string): void => {
+    chosen.view = id;
+    remember();
+    lay();
+};
+
+const pickLens = (id: string): void => {
+    chosen.lens = id;
+    remember();
+    const next = canon(
+        books,
+        textLenses.find((l) => l.id === id),
+    );
+    shelf.replaceWith(next);
+    shelf = next;
+    lay();
+};
+
 const app = document.getElementById('st-app')!;
 app.append(
     el(
         'header',
         'st-head',
         el('h1', 'st-title', 'Scarlet Thread'),
-        el(
-            'div',
-            'st-picks',
-            picker('Above', datasets, chosen.above, pickSlot('above')),
-            picker('Below', datasets, chosen.below, pickSlot('below')),
-        ),
-        el(
-            'nav',
-            'st-zoom',
-            button('−', () => move.zoom(1.6, centre())),
-            button('+', () => move.zoom(1 / 1.6, centre())),
-            button('All', () => move.fit()),
-        ),
+        picks,
+        zoom,
     ),
     canvas,
+    shelf,
 );
+lay();
 
 steer(canvas, view, move);
 

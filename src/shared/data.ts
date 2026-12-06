@@ -122,9 +122,10 @@ export type Lens<At = Year | string> = {
 export type LensRange<At = Year | string> = {
     id: string;
     title: string;
-    colour: string;
-    from: At;
-    until: At;
+    colour?: string;
+    /** none for a section with no passages or years yet, like one still to come */
+    from?: At;
+    until?: At;
     parts?: LensRange<At>[];
     note?: string;
     /** a page to check it against */

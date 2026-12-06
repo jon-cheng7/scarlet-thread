@@ -1,0 +1,41 @@
+{
+    "id": "redemptive",
+    "title": "Redemptive",
+    "over": "text",
+    "ranges": [
+        {
+            "id": "creation",
+            "title": "Creation",
+            "from": "Gen.1",
+            "until": "Gen.2"
+        },
+        {
+            "id": "crisis",
+            "title": "Crisis",
+            "from": "Gen.3",
+            "until": "Gen.8"
+        },
+        {
+            "id": "covenants-and-cycles",
+            "title": "Covenants and Cycles",
+            "from": "Gen.9",
+            "until": "Mal",
+            "note": "In time it runs on through the years between the testaments, until Christ."
+        },
+        { "id": "christ", "title": "Christ", "from": "Matt", "until": "John" },
+        {
+            "id": "church",
+            "title": "Church",
+            "from": "Acts",
+            "until": "Rev.4",
+            "note": "Runs on to the present."
+        },
+        {
+            "id": "consummation",
+            "title": "Consummation",
+            "from": "Rev.5",
+            "until": "Rev.22",
+            "note": "Still to come, though Revelation 5–18 still has the church in view too."
+        }
+    ]
+}

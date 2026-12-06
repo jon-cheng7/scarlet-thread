@@ -29,6 +29,10 @@ The timeline runs along the middle of the screen. Events grow from it on curved 
 - **See it all:** `0`, `Home`, or **All**.
 - The address keeps the span on screen and the choices, so a link opens the same view.
 
+## The books
+
+**View** in the header switches between the timeline and the books: all 66 books in order, gathered under the sections of a lens over the text, with each chapter as a small cell. A book split between sections, like Genesis, shows its chapters in each. **Lens** picks which lens; for now there's one, **Redemptive** (`data/mine/lenses/redemptive.json`): Creation, Crisis, Covenants and Cycles, Christ, Church and Consummation. Chapters no section covers yet gather under "Not yet placed". The pieces: `src/client/canon.ts`.
+
 ## Editing, at `/dev`
 
 With `pnpm dev` running, `/dev` opens the editor for my own entries. It exists only on the dev server: the public build has neither the page nor its save endpoint.
@@ -51,7 +55,7 @@ The pieces: `dev.html` and `src/client/dev.ts` for the page, and the save endpoi
   - `people.json`: people the dataset lacks.
   - `threads.json`: connections between any two things.
   - `overrides.json`: changes to dataset entries, such as a re-dated event. The original is kept.
-  - `lenses/`: groupings over time or over the text, one file each.
+  - `lenses/`: groupings over time or over the text, one file each. A section may leave out both ends while it has no passages or years yet.
 - **`data/drafts/history/`** holds well-attested history from outside the Bible, set aside for now: events (`events.json`) and two lenses, the great empires and who ruled Judea. They take the same shape as own entries, and each has a `cite` link to check it against.
 - **`data/drafts/`** holds drafts that aren't built yet. Moving a file into `data/mine/` puts it in.
 
