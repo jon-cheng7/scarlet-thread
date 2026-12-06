@@ -94,8 +94,8 @@ export type Event = Was & {
     /** 1 shows zoomed out, 3 only up close */
     rank: number;
     note?: string;
-    /** a page to check it against */
-    cite?: string;
+    /** pages to check it against, or one */
+    cite?: string | string[];
 };
 
 /** an event with its date settled for one chronology, ready to draw */

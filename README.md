@@ -2,7 +2,7 @@
 
 A visual way through the Bible: when things happened, who was there, and how it all connects. Made for leading fellowship and for personal study.
 
-The timeline comes first. For now it shows only what I place by hand in `data/mine/`, dated as I study the passages myself. The Bible dataset and the history set are built but kept off the timeline until then.
+The timeline comes first. For now it shows only what I place by hand in `data/mine/`, dated as I study the passages myself. The Bible dataset is only supplementary (books, people and places to link to); its events stay off the timeline. The history set is kept aside the same way. Everything shown is something I have seen and can defend.
 
 ## Running it
 

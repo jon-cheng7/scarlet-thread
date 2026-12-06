@@ -25,5 +25,27 @@
         ],
         "places": ["ur-of-the-chaldees", "haran", "canaan-272", "egypt"],
         "cite": "https://academic.oup.com/book/10720/chapter/158790336"
+    },
+    {
+        "id": "birth-of-isaac",
+        "title": "Birth of Isaac",
+        "when": {
+            "at": -1974,
+            "earliest": -2174,
+            "latest": -1774,
+            "rough": true
+        },
+        "verses": ["Gen 21:1-7"],
+        "rank": 1,
+        "tags": ["covenantal/abrahamic", "biblical-historical/patriarchal"],
+        "historicity": "plausible",
+        "basis": "Born 25 years after Abraham’s departure from Haran according to Gen 12:4 and Gen 21:5. Derived from our provisional Abrahamic chronology.",
+        "significance": "God fulfils his promise of a son to Abraham and Sarah, through whom the covenant continues.",
+        "people": ["isaac", "abraham", "sarah"],
+        "places": ["canaan-272"],
+        "cite": [
+            "https://academic.oup.com/book/10720/chapter/158790336",
+            "https://www.biblegateway.com/passage/?search=Genesis+12:4,Genesis+21:5&version=NIV"
+        ]
     }
 ]

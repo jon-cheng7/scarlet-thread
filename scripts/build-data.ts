@@ -373,13 +373,20 @@ const [mineEvents, historyEvents, minePeople, mineThreads, overrides] =
 const chronologies = await readOwn<Chronology>('data/mine/chronologies.json');
 const tagViews = await readOwn<TagView>('data/mine/tags.json');
 
+/** sources kept off the timeline for now, while the owner places dates by hand */
+const shelved = new Set<Source>(['theographic']);
+// while dataset events are shelved, own entries may take their ids: 'birth-of-isaac'
+const free = new Set(
+    shelved.has('theographic') ? Object.values(ids.events) : [],
+);
+
 const ownIds = new Set<string>();
 const own = (id: unknown, where: string): void => {
     if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id))
         fail(
             `${where}: the id '${String(id)}' should be lowercase words joined by '-'`,
         );
-    else if (taken.has(id) || ownIds.has(id))
+    else if ((taken.has(id) && !free.has(id)) || ownIds.has(id))
         fail(`${where}: the id '${id}' is already used`);
     else ownIds.add(id);
 };
@@ -582,8 +589,6 @@ events.sort(
 );
 people.sort((a, b) => start(a) - start(b));
 
-/** sources kept off the timeline for now, while the owner places dates by hand */
-const shelved = new Set<Source>(['theographic']);
 const placed = events.filter((e) => !shelved.has(e.source));
 
 await rm(out, { recursive: true, force: true });
