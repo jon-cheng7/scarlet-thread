@@ -1,4 +1,4 @@
-// Builds public/data/ from the downloads in data/raw/ and the hand-written files in data/mine/ and data/history/.
+// Builds public/data/ from the downloads in data/raw/ and the hand-written files in data/mine/ (and data/history/, set aside for now).
 // Fails loudly on anything hand-written that doesn't line up; dataset glitches are counted and skipped
 
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -354,6 +354,7 @@ const places: Place[] = tPlaces.map(({ id, fields: p }): Place => ({
 }));
 
 // the hand-written sources: the owner's own entries, and well-attested history
+// (set aside in data/drafts/history for now, so nothing is read from data/history)
 const dirs: Record<Exclude<Source, 'theographic'>, string> = {
     mine: 'data/mine',
     history: 'data/history',
@@ -529,6 +530,10 @@ events.sort(
 );
 people.sort((a, b) => start(a) - start(b));
 
+/** sources kept off the timeline for now, while the owner places dates by hand */
+const shelved = new Set<Source>(['theographic']);
+const placed = events.filter((e) => !shelved.has(e.source));
+
 await rm(out, { recursive: true, force: true });
 await mkdir(`${out}/text`, { recursive: true });
 const write = (name: string, data: unknown): Promise<void> =>
@@ -536,7 +541,7 @@ const write = (name: string, data: unknown): Promise<void> =>
 
 await Promise.all([
     write('books.json', books),
-    write('events.json', events),
+    write('events.json', placed),
     write('people.json', people),
     write('mentions.json', mentions),
     write('places.json', places),
@@ -551,7 +556,9 @@ await Promise.all([
 const ranks = (items: { rank: number }[]): string =>
     [1, 2, 3].map((r) => items.filter((i) => i.rank === r).length).join(' / ');
 console.log(`books ${books.length}, verses ${order.size}`);
-console.log(`events ${events.length} (ranks ${ranks(events)})`);
+console.log(
+    `events ${placed.length} (ranks ${ranks(placed)}; ${events.length - placed.length} shelved)`,
+);
 console.log(`people ${people.length} (ranks ${ranks(people)})`);
 console.log(
     `places ${places.length}, threads ${threads.length}, lenses ${lenses.length}, overrides ${overridden}`,

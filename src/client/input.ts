@@ -1,7 +1,8 @@
 // Moving around: dragging pans both ways, the mouse wheel and pinches zoom about the pointer,
-// a trackpad's two-finger scroll pans, and the keys do both. A click picks an event
+// a trackpad's two-finger scroll pans, and the keys do both. A click picks an event or opens a crowd
 
-import type { Timeline } from './timeline.ts';
+import type { Event } from '../shared/data.ts';
+import type { Target, Timeline } from './timeline.ts';
 import type { Mover } from './view.ts';
 
 /** how much one wheel notch zooms */
@@ -13,16 +14,38 @@ const slop = 5;
 const fromTrackpad = (e: WheelEvent): boolean =>
     e.deltaMode === 0 && (e.deltaX !== 0 || !Number.isInteger(e.deltaY));
 
+/** what the editor hears of clicks: an event picked or let go, or a year clicked on */
+export type Hooks = {
+    pick?: (e: Event | undefined) => void;
+    empty?: (year: number) => void;
+};
+
 export const steer = (
     canvas: HTMLCanvasElement,
     timeline: Timeline,
     mover: Mover,
+    hooks: Hooks = {},
 ): void => {
     const local = (e: MouseEvent): [number, number] => {
         const box = canvas.getBoundingClientRect();
         return [e.clientX - box.left, e.clientY - box.top];
     };
     const yearAt = (x: number): number => timeline.scale().year(x);
+    const eventOf = (t: Target | undefined): Event | undefined =>
+        t && 'e' in t ? t.e : undefined;
+
+    /** pick an event, or zoom in on a crowd until it comes apart */
+    const choose = (t: Target | undefined, x: number): void => {
+        if (!t || 'e' in t) {
+            timeline.focus(eventOf(t));
+            hooks.pick?.(eventOf(t));
+            if (!t) hooks.empty?.(yearAt(x));
+            return;
+        }
+        const { from, until } = t.years;
+        const room = Math.max((until - from) * 0.4, 2);
+        mover.go({ from: from - room, until: until + room });
+    };
 
     canvas.addEventListener(
         'wheel',
@@ -66,8 +89,9 @@ export const steer = (
     canvas.addEventListener('pointermove', (e) => {
         const before = pointers.get(e.pointerId);
         if (!before) {
-            timeline.hover(timeline.hit(...local(e)));
-            canvas.style.cursor = timeline.hit(...local(e)) ? 'pointer' : '';
+            const t = timeline.hit(...local(e));
+            timeline.hover(eventOf(t));
+            canvas.style.cursor = t ? 'pointer' : '';
             return;
         }
         if (
@@ -106,7 +130,7 @@ export const steer = (
         canvas.classList.remove('st-dragging');
         // a press that didn't wander is a click: pick what's under it, or let go
         if (!moved && e.type === 'pointerup')
-            timeline.focus(timeline.hit(...local(e)));
+            choose(timeline.hit(...local(e)), local(e)[0]);
         pressed = undefined;
     };
     canvas.addEventListener('pointerup', lift);
@@ -122,6 +146,7 @@ export const steer = (
         if (
             e.target instanceof HTMLInputElement ||
             e.target instanceof HTMLSelectElement ||
+            e.target instanceof HTMLTextAreaElement ||
             e.metaKey ||
             e.ctrlKey
         )

@@ -7,14 +7,9 @@ import './style.css';
 import type { Event, Source } from '../shared/data.ts';
 import { button, el } from './dom.ts';
 import { steer } from './input.ts';
+import { load } from './load.ts';
 import { timeline, type Side } from './timeline.ts';
-import { fromUrl, mover, type View } from './view.ts';
-
-const load = async <T>(name: string): Promise<T> => {
-    const res = await fetch(`/data/${name}`);
-    if (!res.ok) throw new Error(`${name}: ${res.status}`);
-    return (await res.json()) as T;
-};
+import { fromUrl, mover, spanOf, type View } from './view.ts';
 
 const [events] = await Promise.all([
     load<Event[]>('events.json'),
@@ -40,23 +35,12 @@ const eventsOf = (id: string): Event[] => {
 
 const params = new URLSearchParams(location.search);
 const chosen = {
-    above: params.get('above') ?? 'history',
+    above: params.get('above') ?? 'mine',
     below: params.get('below') ?? '',
 };
 
-/** everything in the chosen datasets, with a little room either side */
-const worldOf = (): View => {
-    const shown = [...eventsOf(chosen.above), ...eventsOf(chosen.below)];
-    const years = shown.flatMap((e) => [
-        e.when.earliest ?? e.when.at,
-        e.when.latest ?? e.when.until ?? e.when.at,
-    ]);
-    if (!years.length) return { from: -1000, until: 100 };
-    const from = Math.min(...years);
-    const until = Math.max(...years);
-    const room = (until - from) * 0.04;
-    return { from: from - room, until: until + room };
-};
+const worldOf = (): View =>
+    spanOf([...eventsOf(chosen.above), ...eventsOf(chosen.below)]);
 
 const canvas = el('canvas', 'st-timeline');
 const view = timeline(canvas);

@@ -2,7 +2,7 @@
 
 A visual way through the Bible: when things happened, who was there, and how it all connects. Made for leading fellowship and for personal study.
 
-The timeline comes first. For now it shows only well-attested history (empires, who ruled Judea, and key events) to try the timeline on dates historians agree on; the Bible data joins next.
+The timeline comes first. For now it shows only what I place by hand in `data/mine/`, dated as I study the passages myself. The Bible dataset and the history set are built but kept off the timeline until then.
 
 ## Running it
 
@@ -19,14 +19,27 @@ pnpm build    # typecheck, build the data, then the site into dist/
 
 ## Getting around
 
-The timeline runs along the middle of the screen. Events grow from it on curved stems, above and below, and their labels move aside to keep clear of each other. The years run along the bottom.
+The timeline runs along the middle of the screen. Events grow from it on curved stems, above and below, and their labels may move forward in time, never back, to keep clear of each other. Stems never cross: overlapping labels step outwards to the left like a staircase, and events at the same point share one stem. Only as many rows as fit on screen get labels; events packed too close to label become one "14 more", and every event leaves a small notch on the line. The years run along the bottom.
 
-- **Choose what shows:** **Above** and **Below** each pick a dataset (History, Bible, My entries, or none).
+- **Choose what shows:** **Above** and **Below** each pick a dataset (My entries, or none, for now). With only one chosen, it spreads over both sides of the line.
 - **Zoom:** the mouse wheel or a trackpad pinch, about the pointer; `+` and `-`; double-click to zoom in (shift to zoom out).
 - **Pan:** drag in any direction, scroll with a trackpad, shift and the wheel, or the arrow keys (up and down move between the slots).
 - **Pick an event:** click it to show its dates and its range on the line; `Escape` lets go.
+- **Open a crowd:** click a "14 more" to zoom in until its events have room for labels.
 - **See it all:** `0`, `Home`, or **All**.
 - The address keeps the span on screen and the choices, so a link opens the same view.
+
+## Editing, at `/dev`
+
+With `pnpm dev` running, `/dev` opens the editor for my own entries. It exists only on the dev server: the public build has neither the page nor its save endpoint.
+
+- **The timeline** runs across the top. Click an empty spot to start an entry at that year, or click an entry to edit it.
+- **My entries** lists everything in `data/mine/events.json`, by year.
+- **The form** takes a title, the year (BC or AD, and whether it's rough), how long it lasted, the earliest and latest it could be, its importance, the passages it cites and a note. The id comes from the title and is fixed once saved.
+- **Passages** shows the text of every reference as it's typed, to read while placing the date.
+- **Saving** writes `data/mine/events.json` and rebuilds the data. If the build finds a problem, such as an id already taken, the file goes back as it was and the problem shows under the form.
+
+The pieces: `dev.html` and `src/client/dev.ts` for the page, and the save endpoint in `vite.config.ts`.
 
 ## Data
 
@@ -39,7 +52,7 @@ The timeline runs along the middle of the screen. Events grow from it on curved 
   - `threads.json`: connections between any two things.
   - `overrides.json`: changes to dataset entries, such as a re-dated event. The original is kept.
   - `lenses/`: groupings over time or over the text, one file each.
-- **`data/history/`** holds well-attested history from outside the Bible: events (`events.json`) and two lenses, the great empires and who ruled Judea. They take the same shape as own entries, and each has a `cite` link to check it against.
+- **`data/drafts/history/`** holds well-attested history from outside the Bible, set aside for now: events (`events.json`) and two lenses, the great empires and who ruled Judea. They take the same shape as own entries, and each has a `cite` link to check it against.
 - **`data/drafts/`** holds drafts that aren't built yet. Moving a file into `data/mine/` puts it in.
 
 Verse refs can be written as `Gen.22.1-19`, `John 3:16`, `2 Kings 18` or `Obad 2`.
@@ -77,4 +90,4 @@ The build refuses to write anything while `data/mine/` has a problem, and says w
 
 - Theographic Bible Metadata by Robert Rouse and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The data built from it is shared under the same licence.
 - The Berean Standard Bible, dedicated to the public domain.
-- History dates checked against Wikipedia; each entry links its page.
+- History dates (set aside for now) checked against Wikipedia; each entry links its page.

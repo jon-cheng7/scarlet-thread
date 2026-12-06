@@ -134,3 +134,190 @@ body {
 .st-timeline.st-dragging {
     cursor: grabbing;
 }
+
+/* the editor at /dev: the timeline on top, then the list, the form and the passages */
+
+.st-editing {
+    margin-right: auto;
+    margin-left: 12px;
+}
+
+a.st-btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.st-dev {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(200px, 40%) 1fr;
+}
+
+.st-dev .st-timeline {
+    height: 100%;
+}
+
+.st-dev-panes {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 260px 380px 1fr;
+    border-top: 1px solid var(--st-rule);
+}
+
+.st-pane {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 18px;
+    border-right: 1px solid var(--st-rule);
+}
+
+.st-pane:last-child {
+    border-right: 0;
+}
+
+.st-pane-title {
+    margin: 0 0 12px;
+    font: 500 18px var(--st-face);
+}
+
+.st-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.st-list-item {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    padding: 5px 6px;
+    border: 0;
+    border-radius: 3px;
+    background: none;
+    color: var(--st-ink);
+    font: 400 13px var(--st-sans);
+    text-align: left;
+    cursor: pointer;
+}
+
+.st-list-item:hover,
+.st-list-item.st-on {
+    background: var(--st-surface);
+}
+
+.st-list-item.st-on {
+    font-weight: 600;
+}
+
+.st-list-year {
+    flex: none;
+    width: 64px;
+    color: var(--st-ink-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+.st-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.st-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.st-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+}
+
+.st-input {
+    padding: 5px 7px;
+    border: 1px solid var(--st-rule);
+    border-radius: 3px;
+    background: var(--st-paper);
+    color: var(--st-ink);
+    font: 400 13px var(--st-sans);
+}
+
+textarea.st-input {
+    resize: vertical;
+}
+
+.st-input:focus-visible {
+    outline: 2px solid var(--st-scarlet);
+    outline-offset: 1px;
+}
+
+.st-input:read-only {
+    color: var(--st-ink-soft);
+}
+
+.st-year-box {
+    display: flex;
+    gap: 6px;
+}
+
+.st-year {
+    width: 90px;
+}
+
+.st-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 6px;
+    font: 400 13px var(--st-sans);
+}
+
+.st-hint {
+    color: var(--st-ink-soft);
+    font: 400 12px var(--st-sans);
+}
+
+.st-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.st-status {
+    margin: 0;
+    color: var(--st-ink-soft);
+    font: 400 12px var(--st-sans);
+    white-space: pre-wrap;
+}
+
+.st-status.st-bad {
+    color: var(--st-scarlet);
+}
+
+.st-passage {
+    margin: 0 0 24px;
+}
+
+.st-passage-ref {
+    margin: 0 0 6px;
+    font: 500 17px var(--st-face);
+}
+
+.st-passage-text {
+    max-width: 38em;
+    margin: 0;
+    font: 400 16px/1.65 var(--st-face);
+}
+
+.st-verse-no {
+    margin-right: 2px;
+    color: var(--st-ink-soft);
+    font: 500 10px var(--st-sans);
+}
+
+.st-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}

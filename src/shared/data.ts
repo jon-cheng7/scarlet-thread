@@ -132,9 +132,14 @@ export type LensRange<At = Year | string> = {
 };
 
 /** an own event as written by hand: verses as refs, rank optional */
-export type MineEvent = Omit<Event, 'source' | 'verses' | 'rank' | 'was'> & {
+export type MineEvent = Omit<
+    Event,
+    'source' | 'verses' | 'rank' | 'was' | 'people' | 'places'
+> & {
     verses?: string[];
     rank?: number;
+    people?: string[];
+    places?: string[];
 };
 
 export type MinePerson = Omit<

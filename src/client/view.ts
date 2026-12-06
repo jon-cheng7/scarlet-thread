@@ -1,7 +1,7 @@
 // The view: the span of years on screen. It glides towards where it's asked to go,
 // and settles into the URL so a reload or a link opens the same span
 
-import type { Year } from '../shared/data.ts';
+import type { Event, Year } from '../shared/data.ts';
 
 export type View = { from: Year; until: Year };
 
@@ -107,6 +107,20 @@ export const mover = (
             go(now, false);
         },
     };
+};
+
+/** everything some events cover, with a little room either side */
+export const spanOf = (events: Event[]): View => {
+    const years = events.flatMap((e) => [
+        e.when.earliest ?? e.when.at,
+        e.when.latest ?? e.when.until ?? e.when.at,
+    ]);
+    // nothing placed yet: about Ussher's creation to the early church
+    if (!years.length) return { from: -4100, until: 150 };
+    const from = Math.min(...years);
+    const until = Math.max(...years);
+    const room = Math.max((until - from) * 0.04, 50);
+    return { from: from - room, until: until + room };
 };
 
 /** the view in the URL, if it holds a sensible one */

@@ -1,5 +1,6 @@
 // The timeline on one canvas: a single line across the middle, with two slots of events
-// sprouting from it on curved stems, one above and one below. Labels ease to new places as the zoom changes
+// sprouting from it on curved stems, one above and one below. What fits gets a label,
+// crowds too close to label become one "14 more", and every event leaves a notch on the line
 
 import type { Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
@@ -11,16 +12,24 @@ const serif = '"Newsreader Variable", Georgia, serif';
 const sans = '"Inter Variable", system-ui, sans-serif';
 const dateFont = `400 12px ${sans}`;
 const pickedFont = `500 17px ${serif}`;
+const crowdFont = `500 12px ${sans}`;
 /** how far the first row of labels stands off the line */
 const stemBase = 36;
 /** the height of the curve where a stem swings sideways */
 const swing = 22;
 const rowGap = 24;
 const maxRows = 40;
-/** how far a label may stray sideways from its year, in pixels */
+/** how far a label may stray forward from its year, in pixels. Never back: its text starts at or after its year */
 const maxShift = 80;
 /** what a pixel of straying costs, against a pixel further out */
 const shiftCost = 0.5;
+/** how much nearer the line a new spot must be before a label leaves its old one */
+const stay = rowGap;
+/** unlabelled events closer than this, in pixels, crowd together, up to a crowd's reach */
+const crowdGap = 16;
+const crowdReach = 120;
+/** how long the zoom must rest before labels spread out for a closer view, in ms */
+const rest = 150;
 const margin = 48;
 /** the years along the bottom */
 const ruler = 28;
@@ -69,6 +78,24 @@ export const dateText = (e: Event): string => {
 const dotYear = (e: Event): number =>
     e.when.until !== undefined ? e.when.at : e.when.at + 0.5;
 
+/** where a year falls in a list sorted by year: the first item at it, or past it */
+const seek = <T>(
+    list: T[],
+    year: (t: T) => number,
+    at: number,
+    past: boolean,
+): number => {
+    let lo = 0;
+    let hi = list.length;
+    while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        const y = year(list[mid]!);
+        if (y < at || (past && y === at)) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+};
+
 /** taken stretches of one row, sorted and never touching */
 type Taken = [number, number][];
 
@@ -89,8 +116,27 @@ const clear = (row: Taken | undefined, a: number, b: number): boolean => {
     return !next || next[0] >= b;
 };
 
-/** a label's row and how far it strays sideways from its year */
-type Spot = { row: number; shift: number };
+const take = (rows: Taken[], i: number, a: number, b: number): void => {
+    const row = (rows[i] ??= []);
+    row.splice(firstAfter(row, a), 0, [a, b]);
+};
+
+/** a label's side, row, and how far it strays sideways from its year */
+type Spot = { dir: number; row: number; shift: number };
+
+/** something with a label: one event, or a crowd of them too close to label each */
+type Mark = {
+    key: string;
+    year: number;
+    title: string;
+    font: string;
+    e?: Event;
+    /** the years a crowd covers */
+    crowd?: View;
+};
+
+/** what a click can land on: an event, or a crowd to zoom into */
+export type Target = { e: Event } | { years: View };
 
 export type Side = 'above' | 'below';
 
@@ -102,26 +148,48 @@ export type Timeline = {
     fill: (side: Side, events: Event[]) => void;
     /** move everything up or down, in pixels */
     lift: (dy: number) => void;
-    /** the event under a point on the canvas */
-    hit: (x: number, y: number) => Event | undefined;
+    hit: (x: number, y: number) => Target | undefined;
     focus: (e: Event | undefined) => void;
     hover: (e: Event | undefined) => void;
 };
 
 /** where a label is drawn now: distance out, sideways stray and fade, easing towards `to` */
 type Shown = {
+    m: Mark;
+    /** -1 above the line, 1 below */
+    dir: number;
     d: number;
     s: number;
     a: number;
     to: { d: number; s: number; a: number };
 };
-type Slot = { events: Event[]; level: number; shown: Map<Event, Shown> };
-type Hit = { e: Event; x0: number; y0: number; x1: number; y1: number };
+type Slot = {
+    /** sorted by year */
+    events: Event[];
+    /** the slot's own side: -1 above, 1 below. Alone, it spreads to both */
+    home: number;
+    /** the zoom step it was last laid out for */
+    level: number;
+    shown: Map<string, Shown>;
+    /** the shown labels sorted by year, so only those in sight are touched */
+    order: Shown[];
+    /** the furthest a label reaches right of its year, and out from the line each way */
+    widest: number;
+    up: number;
+    down: number;
+};
+type Item = { n: Shown; x: number; tx: number; y: number; w: number };
+type Hit = { t: Target; x0: number; y0: number; x1: number; y1: number };
 
-const emptySlot = (events: Event[] = []): Slot => ({
-    events,
+const emptySlot = (home: number, events: Event[] = []): Slot => ({
+    events: [...events].sort((a, b) => dotYear(a) - dotYear(b)),
+    home,
     level: NaN,
     shown: new Map(),
+    order: [],
+    widest: 0,
+    up: 0,
+    down: 0,
 });
 
 export const timeline = (canvas: HTMLCanvasElement): Timeline => {
@@ -138,11 +206,20 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     let frame = 0;
     let last = 0;
     let easing = false;
+    let timer = 0;
+    /** the zoom has rested, so waiting slots lay out on the next draw */
+    let due = false;
 
     const slots: Record<Side, Slot> = {
-        above: emptySlot(),
-        below: emptySlot(),
+        above: emptySlot(-1),
+        below: emptySlot(1),
     };
+    const both = (): Slot[] => [slots.above, slots.below];
+    /** the sides a slot lays out on: its own, or both when the other is empty */
+    const sidesOf = (s: Slot): number[] =>
+        both().some((o) => o !== s && o.events.length)
+            ? [s.home]
+            : [s.home, -s.home];
 
     const widths = new Map<string, number>();
     const measure = (text: string, font: string): number => {
@@ -156,123 +233,314 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         return w;
     };
 
-    const eventFont = (e: Event): string =>
-        `${e.rank === 1 ? 600 : 400} 13px ${sans}`;
+    const bold = (m: Mark): boolean => m.e?.rank === 1;
+
+    /** an event's label, on a stem from its own year or from the point it shares */
+    const markOf = (e: Event, year = dotYear(e)): Mark => ({
+        key: e.id,
+        year,
+        title: e.title,
+        font: `${e.rank === 1 ? 600 : 400} 13px ${sans}`,
+        e,
+    });
+
+    const crowdOf = (events: Event[]): Mark => {
+        const from = dotYear(events[0]!);
+        const until = dotYear(events[events.length - 1]!);
+        return {
+            key: `crowd ${events[0]!.id}`,
+            year: (from + until) / 2,
+            title: `${events.length} more`,
+            font: crowdFont,
+            crowd: { from, until },
+        };
+    };
+
+    /** as many rows as fit between the line and the edge of the screen */
+    const budget = (): number =>
+        Math.min(
+            maxRows,
+            Math.max(
+                2,
+                Math.floor(
+                    ((height - ruler) / 2 - stemBase - margin / 2) / rowGap,
+                ) + 1,
+            ),
+        );
 
     /** each label's spot: the row nearest the line, straying as little as it can, clear of
-     * every other label and of the stems rising past. Most important first */
-    const place = (events: Event[], perYear: number): Map<Event, Spot> => {
-        const order = [...events].sort(
-            (a, b) => a.rank - b.rank || dotYear(a) - dotYear(b),
+     * every other label and of the stems rising past, with no two stems crossing.
+     * Most important first, then right to left, so overlapping labels step outwards
+     * leftwards like a staircase. Events at one point share a stem; what's left over
+     * gathers into crowds */
+    const layout = (
+        s: Slot,
+        perYear: number,
+    ): Map<string, { m: Mark; spot: Spot }> => {
+        const sides = sidesOf(s);
+        const taken = new Map<number, Taken[]>(sides.map((d) => [d, []]));
+        /** each side's stems as [dot, column], sorted by dot */
+        const stems = new Map<number, [number, number][]>(
+            sides.map((d) => [d, []]),
         );
-        const rows: Taken[] = [];
-        const spots = new Map<Event, Spot>();
-        for (const e of order) {
-            const x = dotYear(e) * perYear;
-            const right = textGap + measure(e.title, eventFont(e)) + after;
-            let best: { row: number; at: number; cost: number } | undefined;
+        const most = budget();
+        const placed = new Map<string, { m: Mark; spot: Spot }>();
+        type Found = { row: number; at: number; cost: number };
+
+        /** a stem from x to column t keeps the stems on its side in order, so none cross */
+        const inOrder = (dir: number, x: number, t: number): boolean => {
+            const list = stems.get(dir)!;
+            const i = seek(list, (p) => p[0], x, false);
+            const prev = list[i - 1];
+            const next = list[i];
+            return (!prev || prev[1] + 4 <= t) && (!next || t + 4 <= next[1]);
+        };
+
+        /** labels stacked from row r up one stem at column t, the stem clear below them */
+        const fits = (
+            rows: Taken[],
+            r: number,
+            t: number,
+            rights: number[],
+        ): boolean => {
+            if (r + rights.length > most) return false;
+            for (let i = 0; i < r; i++)
+                if (!clear(rows[i], t - 2, t + 2)) return false;
+            return rights.every((right, j) =>
+                clear(rows[r + j], t - before, t + right),
+            );
+        };
+
+        /** the cheapest spot on one side, if any beats the cost to beat */
+        const search = (
+            dir: number,
+            x: number,
+            rights: number[],
+            beat: number,
+        ): Found | undefined => {
+            const rows = taken.get(dir)!;
+            const widest = Math.max(...rights);
+            let best: Found | undefined;
             for (
                 let r = 0;
-                r < maxRows && (!best || r * rowGap < best.cost);
+                r + rights.length <= most && r * rowGap < (best?.cost ?? beat);
                 r++
             ) {
                 // straight up, or butted against a label or stem nearby
                 const tries = [x];
-                for (let i = 0; i <= r; i++) {
+                for (let i = 0; i < r + rights.length; i++) {
                     const row = rows[i];
                     if (!row) continue;
                     for (
                         let j = firstAfter(row, x - maxShift - before);
-                        j < row.length && row[j]![0] < x + maxShift + right;
+                        j < row.length && row[j]![0] < x + maxShift + widest;
                         j++
                     ) {
                         const [a, b] = row[j]!;
-                        if (i === r) tries.push(b + before, a - right);
-                        else tries.push(b + 3, a - 3);
+                        if (i < r) tries.push(b + 3, a - 3);
+                        else tries.push(b + before, a - rights[i - r]!);
                     }
                 }
-                const near = tries
-                    .filter((t) => Math.abs(t - x) <= maxShift)
-                    .sort((a, b) => Math.abs(a - x) - Math.abs(b - x));
-                const at = near.find((t) => {
-                    if (!clear(rows[r], t - before, t + right)) return false;
-                    for (let i = 0; i < r; i++)
-                        if (!clear(rows[i], t - 2, t + 2)) return false;
-                    return true;
-                });
+                const at = tries
+                    .filter((t) => t >= x && t - x <= maxShift)
+                    .sort((a, b) => a - b)
+                    .find(
+                        (t) => fits(rows, r, t, rights) && inOrder(dir, x, t),
+                    );
                 if (at === undefined) continue;
                 const cost = r * rowGap + Math.abs(at - x) * shiftCost;
-                if (!best || cost < best.cost) best = { row: r, at, cost };
+                if (cost < (best?.cost ?? beat)) best = { row: r, at, cost };
             }
-            if (!best) continue;
-            const take = (i: number, a: number, b: number): void => {
-                const row = (rows[i] ??= []);
-                row.splice(firstAfter(row, a), 0, [a, b]);
-            };
-            take(best.row, best.at - before, best.at + right);
+            return best;
+        };
+
+        /** place labels up one stem, innermost first; false if they don't fit */
+        const put = (marks: Mark[]): boolean => {
+            const x = marks[0]!.year * perYear;
+            const rights = marks.map(
+                (m) => textGap + measure(m.title, m.font) + after,
+            );
+            let best: (Found & { dir: number }) | undefined;
+            for (const dir of sides) {
+                const found = search(dir, x, rights, best?.cost ?? Infinity);
+                if (found) best = { dir, ...found };
+            }
+
+            // a stem keeps its old spot unless a new one is clearly nearer the line
+            for (const dir of sides) {
+                const old = s.shown.get(`${dir} ${marks[0]!.key}`);
+                if (!old?.to.a) continue;
+                const row = Math.round((old.to.d - stemBase) / rowGap);
+                const at = x + old.to.s;
+                const cost = row * rowGap + Math.abs(old.to.s) * shiftCost;
+                if (
+                    old.to.s >= 0 &&
+                    cost <= (best?.cost ?? Infinity) + stay &&
+                    fits(taken.get(dir)!, row, at, rights) &&
+                    inOrder(dir, x, at)
+                )
+                    best = { dir, row, at, cost };
+            }
+
+            if (!best) return false;
+            const { dir, row, at } = best;
+            const rows = taken.get(dir)!;
+            rights.forEach((right, j) =>
+                take(rows, row + j, at - before, at + right),
+            );
             // the stem's path through the rows it rises past
-            for (let i = 0; i < best.row; i++)
-                take(i, best.at - 2, best.at + 2);
-            spots.set(e, { row: best.row, shift: best.at - x });
+            for (let i = 0; i < row; i++) take(rows, i, at - 2, at + 2);
+            const list = stems.get(dir)!;
+            list.splice(
+                seek(list, (p) => p[0], x, false),
+                0,
+                [x, at],
+            );
+            marks.forEach((m, j) =>
+                placed.set(`${dir} ${m.key}`, {
+                    m,
+                    spot: { dir, row: row + j, shift: at - x },
+                }),
+            );
+            return true;
+        };
+
+        // events at one point, to the pixel, share a stem: the picked and most important nearest the line
+        const bunches: Event[][] = [];
+        for (const e of s.events) {
+            const bunch = bunches[bunches.length - 1];
+            if (bunch && (dotYear(e) - dotYear(bunch[0]!)) * perYear < 2)
+                bunch.push(e);
+            else bunches.push([e]);
         }
-        return spots;
+        const first = (es: Event[]): Event =>
+            es.find((e) => e === focused) ??
+            es.reduce((a, b) => (b.rank < a.rank ? b : a));
+        for (const bunch of bunches)
+            bunch.sort(
+                (a, b) =>
+                    Number(b === focused) - Number(a === focused) ||
+                    a.rank - b.rank,
+            );
+        bunches.sort(
+            (a, b) =>
+                Number(first(b) === focused) - Number(first(a) === focused) ||
+                first(a).rank - first(b).rank ||
+                dotYear(b[0]!) - dotYear(a[0]!),
+        );
+
+        const left: Event[] = [];
+        for (const bunch of bunches) {
+            const year = dotYear(bunch[0]!);
+            // as many of the bunch as fit, most important first
+            let k = bunch.length;
+            while (k && !put(bunch.slice(0, k).map((e) => markOf(e, year))))
+                k--;
+            left.push(...bunch.slice(k));
+        }
+        left.sort((a, b) => dotYear(a) - dotYear(b));
+
+        let crowd: Event[] = [];
+        const close = (): void => {
+            if (crowd.length > 1) put([crowdOf(crowd)]);
+            crowd = [];
+        };
+        for (const e of left) {
+            const x = dotYear(e) * perYear;
+            const head = crowd[0];
+            const prev = crowd[crowd.length - 1];
+            if (
+                head &&
+                prev &&
+                (x - dotYear(prev) * perYear > crowdGap ||
+                    x - dotYear(head) * perYear > crowdReach)
+            )
+                close();
+            crowd.push(e);
+        }
+        close();
+        return placed;
     };
 
-    /** lay a slot out afresh when the zoom crosses a step. Between steps the years only
-     * spread, so labels laid out at the step's start stay clear of each other */
-    const relayout = (s: Slot): void => {
-        if (!s.events.length || !width) return;
-        const level = Math.floor(Math.log2(scale.perYear) * 4);
-        if (level === s.level) return;
+    /** lay a slot out for a zoom step. Within a step the years only spread,
+     * so labels laid out at the step's start stay clear of each other */
+    const relayout = (s: Slot, level: number): void => {
         s.level = level;
-        const spots = place(s.events, 2 ** (level / 4));
-        for (const [e, n] of s.shown) if (!spots.has(e)) n.to.a = 0;
-        for (const [e, p] of spots) {
-            const to = { d: stemBase + p.row * rowGap, s: p.shift, a: 1 };
-            const n = s.shown.get(e);
-            if (n) n.to = to;
-            else s.shown.set(e, { d: to.d, s: to.s, a: 0, to });
+        const placed = layout(s, 2 ** (level / 4));
+        for (const [key, n] of s.shown)
+            if (!placed.has(key)) n.to = { ...n.to, a: 0 };
+        for (const [key, { m, spot }] of placed) {
+            const to = { d: stemBase + spot.row * rowGap, s: spot.shift, a: 1 };
+            const n = s.shown.get(key);
+            if (n) {
+                n.m = m;
+                n.to = to;
+            } else
+                s.shown.set(key, {
+                    m,
+                    dir: spot.dir,
+                    d: to.d,
+                    s: to.s,
+                    a: 0,
+                    to,
+                });
         }
+        s.widest = 0;
+        s.up = 0;
+        s.down = 0;
+        for (const n of s.shown.values()) {
+            s.widest = Math.max(
+                s.widest,
+                textGap + measure(n.m.title, n.m.font) + maxShift,
+            );
+            if (!n.to.a) continue;
+            if (n.dir < 0) s.up = Math.max(s.up, n.to.d);
+            else s.down = Math.max(s.down, n.to.d);
+        }
+        for (const [key, n] of s.shown) {
+            // only what's in sight eases; the rest goes straight to its spot
+            const x = scale.x(n.m.year);
+            if (x < -s.widest || x > width + maxShift) {
+                n.d = n.to.d;
+                n.s = n.to.s;
+                n.a = n.to.a;
+            }
+            if (!n.a && !n.to.a) s.shown.delete(key);
+        }
+        s.order = [...s.shown.values()].sort((p, q) => p.m.year - q.m.year);
     };
 
-    /** move every label a step towards its spot; true while any still moves */
-    const ease = (dt: number): boolean => {
+    /** move the labels in sight a step towards their spots; true while any still moves */
+    const ease = (s: Slot, from: number, end: number, dt: number): boolean => {
         const k = 1 - Math.exp(-dt / 140);
         let moving = false;
-        for (const s of Object.values(slots))
-            for (const [e, n] of s.shown) {
-                if (
-                    Math.abs(n.to.d - n.d) < 0.3 &&
-                    Math.abs(n.to.s - n.s) < 0.3 &&
-                    Math.abs(n.to.a - n.a) < 0.02
-                ) {
-                    n.d = n.to.d;
-                    n.s = n.to.s;
-                    n.a = n.to.a;
-                    if (!n.a) s.shown.delete(e);
-                    continue;
-                }
-                n.d += (n.to.d - n.d) * k;
-                n.s += (n.to.s - n.s) * k;
-                n.a += (n.to.a - n.a) * k;
-                moving = true;
+        for (let i = from; i < end; i++) {
+            const n = s.order[i]!;
+            if (
+                Math.abs(n.to.d - n.d) < 0.3 &&
+                Math.abs(n.to.s - n.s) < 0.3 &&
+                Math.abs(n.to.a - n.a) < 0.02
+            ) {
+                n.d = n.to.d;
+                n.s = n.to.s;
+                n.a = n.to.a;
+                continue;
             }
+            n.d += (n.to.d - n.d) * k;
+            n.s += (n.to.s - n.s) * k;
+            n.a += (n.to.a - n.a) * k;
+            moving = true;
+        }
         return moving;
     };
 
     const middle = (): number => (height - ruler) / 2 + offset;
 
-    /** how far a slot reaches from the line, for keeping it in reach when lifting */
-    const reach = (s: Slot): number => {
-        let d = 0;
-        for (const n of s.shown.values()) if (n.to.a) d = Math.max(d, n.to.d);
-        return d ? d + rowGap : 0;
-    };
-
     const clampOffset = (): void => {
         const half = (height - ruler) / 2;
-        const up = Math.max(0, reach(slots.above) + margin - half);
-        const down = Math.max(0, reach(slots.below) + margin - half);
+        const out = (d: number): number => (d ? d + rowGap + margin - half : 0);
+        const up = Math.max(0, ...both().map((s) => out(s.up)));
+        const down = Math.max(0, ...both().map((s) => out(s.down)));
         offset = Math.min(Math.max(offset, -down), up);
     };
 
@@ -283,6 +551,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // the row budget follows the height
+        for (const s of both()) s.level = NaN;
     };
 
     const line = (): void => {
@@ -294,15 +564,15 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.lineTo(width, y);
         ctx.stroke();
         ctx.lineWidth = 1;
+        ctx.beginPath();
         for (const t of ticks(view, width, 110)) {
             if (!t.major) continue;
             const x = Math.round(scale.x(t.year)) + 0.5;
             if (x < 0 || x > width) continue;
-            ctx.beginPath();
             ctx.moveTo(x, y - 4);
             ctx.lineTo(x, y + 4);
-            ctx.stroke();
         }
+        ctx.stroke();
     };
 
     /** the years, along the bottom */
@@ -345,97 +615,188 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (w.until !== undefined) bar(scale.x(w.at), scale.x(w.until), colour);
     };
 
-    const slot = (side: Side): void => {
-        const s = slots[side];
-        if (!s.shown.size) return;
-        const dir = side === 'above' ? -1 : 1;
-        const y0 = middle();
-        const shift = view.from * scale.perYear;
+    /** up from the line, swinging across to the label's column, then a hook into the text */
+    const stemPath = (it: Item, y0: number): void => {
+        const dir = it.n.dir;
+        const mid = y0 + (dir * swing) / 2;
+        ctx.moveTo(it.x, y0);
+        ctx.bezierCurveTo(it.x, mid, it.tx, mid, it.tx, y0 + dir * swing);
+        ctx.lineTo(it.tx, it.y - dir * 6);
+        ctx.quadraticCurveTo(it.tx, it.y, it.tx + 6, it.y);
+    };
 
-        // quiet ones first, so a picked or hovered event draws over the rest
-        const weight = (e: Event): number =>
-            e === focused ? 2 : e === hovered ? 1 : 0;
-        const order = [...s.shown].sort(([a], [b]) => weight(a) - weight(b));
+    const dotPath = (x: number, y0: number): void => {
+        ctx.moveTo(x + 3, y0);
+        ctx.arc(x, y0, 3, 0, Math.PI * 2);
+    };
 
-        for (const [e, n] of order) {
-            const x = dotYear(e) * scale.perYear - shift;
-            const tx = x + n.s;
-            const font = eventFont(e);
-            const labelWidth = measure(e.title, font);
-            if (
-                Math.max(x, tx + textGap + labelWidth) < -10 ||
-                Math.min(x, tx) > width + 10
-            )
-                continue;
-            const y = y0 + dir * n.d;
-            if (Math.min(y, y0) > height || Math.max(y, y0) < 0) continue;
-            const strong = e === focused;
-            const lit = strong || e === hovered;
-            ctx.globalAlpha = n.a;
+    const hollow = (m: Mark): boolean => !m.e || !!m.e.when.rough;
 
-            // up from the line, swinging across to the label's column, then a hook into the text
-            ctx.strokeStyle = strong
-                ? ink.scarlet
-                : lit
-                  ? ink.ink
-                  : e.rank === 1
-                    ? ink.soft
-                    : ink.rule;
-            ctx.lineWidth = strong ? 1.5 : 1;
-            const mid = y0 + (dir * swing) / 2;
-            ctx.beginPath();
-            ctx.moveTo(x, y0);
-            ctx.bezierCurveTo(x, mid, tx, mid, tx, y0 + dir * swing);
-            ctx.lineTo(tx, y - dir * 6);
-            ctx.quadraticCurveTo(tx, y, tx + 6, y);
+    const hitOf = (it: Item): void => {
+        const m = it.n.m;
+        hits.push({
+            t: m.e ? { e: m.e } : { years: m.crowd! },
+            x0: it.tx - 4,
+            y0: it.y - 11,
+            x1: it.tx + textGap + it.w + 4,
+            y1: it.y + 11,
+        });
+    };
+
+    /** one label on its own: fading, hovered or picked */
+    const drawOne = (it: Item, y0: number): void => {
+        const { n, x, tx, y } = it;
+        const e = n.m.e;
+        const strong = !!e && e === focused;
+        const lit = strong || (!!e && e === hovered);
+        ctx.globalAlpha = n.a;
+        ctx.strokeStyle = strong
+            ? ink.scarlet
+            : lit
+              ? ink.ink
+              : bold(n.m)
+                ? ink.soft
+                : ink.rule;
+        ctx.lineWidth = strong ? 1.5 : 1;
+        ctx.beginPath();
+        stemPath(it, y0);
+        ctx.stroke();
+
+        const colour = strong
+            ? ink.scarlet
+            : lit || bold(n.m)
+              ? ink.ink
+              : ink.soft;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        dotPath(x, y0);
+        if (hollow(n.m)) {
+            ctx.fillStyle = ink.paper;
+            ctx.strokeStyle = colour;
+            ctx.fill();
             ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(x, y0, 3, 0, Math.PI * 2);
-            ctx.fillStyle = strong
-                ? ink.scarlet
-                : lit || e.rank === 1
-                  ? ink.ink
-                  : ink.soft;
-            if (e.when.rough) {
-                ctx.strokeStyle = ctx.fillStyle;
-                ctx.fillStyle = ink.paper;
-                ctx.fill();
-                ctx.stroke();
-            } else ctx.fill();
-
-            ctx.textBaseline = 'middle';
-            if (strong) {
-                // a backing so the title and dates read over their neighbours
-                ctx.fillStyle = ink.paper;
-                ctx.fillRect(
-                    tx + textGap - 4,
-                    y - 12,
-                    Math.max(
-                        measure(e.title, pickedFont),
-                        measure(dateText(e), dateFont),
-                    ) + 8,
-                    40,
-                );
-            }
-            ctx.font = strong ? pickedFont : font;
-            ctx.fillStyle = strong ? ink.scarlet : ink.ink;
-            ctx.fillText(e.title, tx + textGap, y);
-            if (strong) {
-                ctx.font = dateFont;
-                ctx.fillStyle = ink.soft;
-                ctx.fillText(dateText(e), tx + textGap, y + 18);
-            }
-            ctx.globalAlpha = 1;
-            if (n.a > 0.5)
-                hits.push({
-                    e,
-                    x0: tx - 4,
-                    y0: y - 11,
-                    x1: tx + textGap + labelWidth + 4,
-                    y1: y + 11,
-                });
+        } else {
+            ctx.fillStyle = colour;
+            ctx.fill();
         }
+
+        ctx.textBaseline = 'middle';
+        if (strong) {
+            // a backing so the title and dates read over their neighbours
+            ctx.fillStyle = ink.paper;
+            ctx.fillRect(
+                tx + textGap - 4,
+                y - 12,
+                Math.max(
+                    measure(n.m.title, pickedFont),
+                    measure(dateText(e), dateFont),
+                ) + 8,
+                40,
+            );
+        }
+        ctx.font = strong ? pickedFont : n.m.font;
+        ctx.fillStyle = strong ? ink.scarlet : e ? ink.ink : ink.soft;
+        ctx.fillText(n.m.title, tx + textGap, y);
+        if (strong) {
+            ctx.font = dateFont;
+            ctx.fillStyle = ink.soft;
+            ctx.fillText(dateText(e), tx + textGap, y + 18);
+        }
+        ctx.globalAlpha = 1;
+        if (n.a > 0.5) hitOf(it);
+    };
+
+    /** draw a slot; true while its labels are still moving */
+    const slot = (side: Side, dt: number): boolean => {
+        const s = slots[side];
+        if (!s.events.length) return false;
+        const y0 = middle();
+        // alone, a slot's notches cross the line, since its labels go both ways
+        const [top, bottom] =
+            sidesOf(s).length > 1 ? [-3, 3] : s.home < 0 ? [-5, 0] : [0, 5];
+        const ly = Math.round(y0) + 0.5;
+
+        // a notch for every event in sight, labelled or not
+        ctx.strokeStyle = ink.rule;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        const stop = seek(s.events, dotYear, scale.year(width + 2), true);
+        for (
+            let i = seek(s.events, dotYear, scale.year(-2), false);
+            i < stop;
+            i++
+        ) {
+            const x = Math.round(scale.x(dotYear(s.events[i]!))) + 0.5;
+            ctx.moveTo(x, ly + top);
+            ctx.lineTo(x, ly + bottom);
+        }
+        ctx.stroke();
+
+        const year = (n: Shown): number => n.m.year;
+        const from = seek(s.order, year, scale.year(-s.widest), false);
+        const end = seek(s.order, year, scale.year(width + maxShift), true);
+        const moving = ease(s, from, end, dt);
+
+        // settled, unlit labels are drawn together; the rest one by one, on top
+        const quiet: Item[] = [];
+        const loud: Item[] = [];
+        for (let i = from; i < end; i++) {
+            const n = s.order[i]!;
+            if (!n.a) continue;
+            const x = scale.x(n.m.year);
+            const y = y0 + n.dir * n.d;
+            if (Math.min(y, y0) > height || Math.max(y, y0) < 0) continue;
+            const it = {
+                n,
+                x,
+                tx: x + n.s,
+                y,
+                w: measure(n.m.title, n.m.font),
+            };
+            const e = n.m.e;
+            if (n.a < 0.99 || (e && (e === focused || e === hovered)))
+                loud.push(it);
+            else quiet.push(it);
+        }
+
+        ctx.lineWidth = 1;
+        for (const strong of [false, true]) {
+            ctx.strokeStyle = strong ? ink.soft : ink.rule;
+            ctx.beginPath();
+            for (const it of quiet)
+                if (bold(it.n.m) === strong) stemPath(it, y0);
+            ctx.stroke();
+        }
+        for (const strong of [false, true]) {
+            ctx.fillStyle = strong ? ink.ink : ink.soft;
+            ctx.beginPath();
+            for (const it of quiet)
+                if (!hollow(it.n.m) && bold(it.n.m) === strong)
+                    dotPath(it.x, y0);
+            ctx.fill();
+        }
+        ctx.fillStyle = ink.paper;
+        ctx.strokeStyle = ink.soft;
+        ctx.beginPath();
+        for (const it of quiet) if (hollow(it.n.m)) dotPath(it.x, y0);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textBaseline = 'middle';
+        for (const font of new Set(quiet.map((it) => it.n.m.font))) {
+            ctx.font = font;
+            ctx.fillStyle = font === crowdFont ? ink.soft : ink.ink;
+            for (const it of quiet)
+                if (it.n.m.font === font)
+                    ctx.fillText(it.n.m.title, it.tx + textGap, it.y);
+        }
+        for (const it of quiet) hitOf(it);
+
+        const weight = (it: Item): number =>
+            it.n.m.e === focused ? 2 : it.n.m.e === hovered ? 1 : 0;
+        loud.sort((a, b) => weight(a) - weight(b));
+        for (const it of loud) drawOne(it, y0);
+        return moving;
     };
 
     const draw = (v: View): void => {
@@ -445,9 +806,26 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const dt = easing ? Math.min(now - last, 64) : 16;
         last = now;
         hits = [];
-        relayout(slots.above);
-        relayout(slots.below);
-        easing = ease(dt);
+
+        if (width) {
+            const level = Math.floor(Math.log2(scale.perYear) * 4);
+            let waiting = false;
+            for (const s of both()) {
+                if (!s.events.length || level === s.level) continue;
+                // squeezed labels would overlap, so they move at once; spreading ones wait
+                if (due || Number.isNaN(s.level) || level < s.level)
+                    relayout(s, level);
+                else waiting = true;
+            }
+            due = false;
+            if (waiting) {
+                clearTimeout(timer);
+                timer = window.setTimeout(() => {
+                    due = true;
+                    draw(view);
+                }, rest);
+            }
+        }
         clampOffset();
 
         ctx.fillStyle = ink.paper;
@@ -455,8 +833,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         line();
         if (hovered && hovered !== focused) range(hovered, false);
         if (focused) range(focused, true);
-        slot('above');
-        slot('below');
+        const above = slot('above', dt);
+        const below = slot('below', dt);
+        easing = above || below;
+        if (!slots.above.events.length && !slots.below.events.length) {
+            ctx.font = `400 13px ${sans}`;
+            ctx.fillStyle = ink.soft;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Nothing placed yet', width / 2, middle() - 28);
+            ctx.textAlign = 'left';
+        }
         years();
 
         if (easing && !frame)
@@ -483,7 +870,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         draw,
         scale: () => scale,
         fill: (side, events) => {
-            slots[side] = emptySlot(events);
+            slots[side] = emptySlot(side === 'above' ? -1 : 1, events);
+            // the other slot spreads or draws back
+            for (const s of both()) s.level = NaN;
             if (
                 focused &&
                 !events.includes(focused) &&
@@ -503,12 +892,21 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             for (let i = hits.length - 1; i >= 0; i--) {
                 const h = hits[i]!;
                 if (x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1)
-                    return h.e;
+                    return h.t;
             }
             return undefined;
         },
         focus: (e) => {
             focused = e;
+            // a picked event without a label gets one
+            for (const s of both())
+                if (
+                    e &&
+                    !Number.isNaN(s.level) &&
+                    s.events.includes(e) &&
+                    ![-1, 1].some((d) => s.shown.get(`${d} ${e.id}`)?.to.a)
+                )
+                    relayout(s, s.level);
             draw(view);
         },
         hover: (e) => {
