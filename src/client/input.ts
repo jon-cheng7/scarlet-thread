@@ -1,7 +1,7 @@
 // Moving around: dragging pans both ways, the mouse wheel and pinches zoom about the pointer,
 // a trackpad's two-finger scroll pans, and the keys do both. A click picks an event or opens a crowd
 
-import type { Event } from '../shared/data.ts';
+import type { Dated as Event } from '../shared/data.ts';
 import type { Target, Timeline } from './timeline.ts';
 import type { Mover } from './view.ts';
 

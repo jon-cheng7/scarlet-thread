@@ -4,18 +4,27 @@
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/newsreader/opsz.css';
 import './style.css';
-import type { Book, Event, Lens, Source } from '../shared/data.ts';
+import type {
+    Book,
+    Chronology,
+    Dated,
+    Event,
+    Lens,
+    Source,
+} from '../shared/data.ts';
 import { canon } from './canon.ts';
+import { under } from './chronology.ts';
 import { button, el } from './dom.ts';
 import { steer } from './input.ts';
 import { load } from './load.ts';
 import { timeline, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
-const [events, books, lenses] = await Promise.all([
+const [events, books, lenses, chronologies] = await Promise.all([
     load<Event[]>('events.json'),
     load<Book[]>('books.json'),
     load<Lens<number>[]>('lenses.json'),
+    load<Chronology[]>('chronologies.json'),
     // the canvas can't wait for a font the way text does, so they're loaded first
     document.fonts.load('17px "Newsreader Variable"'),
     document.fonts.load('13px "Inter Variable"'),
@@ -31,9 +40,15 @@ const datasets: Dataset[] = (
     ] satisfies Dataset[]
 ).filter((d) => events.some((e) => e.source === d.source));
 
-const eventsOf = (id: string): Event[] => {
+/** a dataset's events, dated under the chosen chronology */
+const eventsOf = (id: string): Dated[] => {
     const source = datasets.find((d) => d.id === id)?.source;
-    return source ? events.filter((e) => e.source === source) : [];
+    return source
+        ? under(
+              events.filter((e) => e.source === source),
+              chosen.chronology,
+          )
+        : [];
 };
 
 const views = [
@@ -49,6 +64,8 @@ const chosen = {
     above: params.get('above') ?? 'mine',
     below: params.get('below') ?? '',
     lens: params.get('lens') ?? textLenses[0]?.id ?? '',
+    // the first chronology is the default
+    chronology: params.get('chronology') ?? chronologies[0]?.id ?? '',
 };
 
 const worldOf = (): View =>
@@ -121,12 +138,31 @@ const lay = (): void => {
             ? [
                   picker('Above', datasets, chosen.above, pickSlot('above')),
                   picker('Below', datasets, chosen.below, pickSlot('below')),
+                  ...(chronologies.length > 1
+                      ? [
+                            picker(
+                                'Dating',
+                                chronologies,
+                                chosen.chronology,
+                                pickDating,
+                                false,
+                            ),
+                        ]
+                      : []),
               ]
             : [picker('Lens', textLenses, chosen.lens, pickLens)]),
     );
     canvas.hidden = !onTimeline;
     zoom.hidden = !onTimeline;
     shelf.hidden = onTimeline;
+};
+
+const pickDating = (id: string): void => {
+    chosen.chronology = id;
+    remember();
+    show('above');
+    show('below');
+    rebuildWorld();
 };
 
 const pickView = (id: string): void => {

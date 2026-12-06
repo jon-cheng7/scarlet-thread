@@ -1,0 +1,45 @@
+[
+    {
+        "id": "covenantal",
+        "title": "Covenantal",
+        "tags": [
+            {
+                "id": "adamic",
+                "title": "Adamic Covenant",
+                "note": "Classification disputed"
+            },
+            { "id": "noahic", "title": "Noahic Covenant" },
+            { "id": "abrahamic", "title": "Abrahamic Covenant" },
+            { "id": "mosaic", "title": "Mosaic Covenant" },
+            { "id": "davidic", "title": "Davidic Covenant" },
+            { "id": "new-covenant", "title": "New Covenant" }
+        ]
+    },
+    {
+        "id": "biblical-historical",
+        "title": "Biblical-Historical",
+        "note": "Narrative classifications; they do not imply independent historical corroboration.",
+        "tags": [
+            { "id": "primeval", "title": "Primeval History" },
+            { "id": "patriarchal", "title": "Patriarchal Period" },
+            { "id": "egyptian-sojourn", "title": "Egyptian Sojourn" },
+            { "id": "exodus-and-wilderness", "title": "Exodus & Wilderness" },
+            {
+                "id": "conquest-and-settlement",
+                "title": "Conquest & Settlement"
+            },
+            { "id": "judges", "title": "Judges" },
+            { "id": "united-monarchy", "title": "United Monarchy" },
+            { "id": "divided-monarchy", "title": "Divided Monarchy" },
+            { "id": "exile", "title": "Exile" },
+            { "id": "restoration", "title": "Restoration" },
+            { "id": "intertestamental", "title": "Intertestamental Period" },
+            {
+                "id": "life-and-ministry-of-christ",
+                "title": "Life & Ministry of Christ"
+            },
+            { "id": "apostolic", "title": "Apostolic Period" },
+            { "id": "post-apostolic", "title": "Post-Apostolic Church" }
+        ]
+    }
+]

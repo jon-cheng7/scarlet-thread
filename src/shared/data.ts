@@ -20,6 +20,8 @@ export type When = {
     latest?: Year;
     /** approximate, with no bounds given */
     rough?: boolean;
+    /** scholars disagree on it: shown as disputed, never as known */
+    disputed?: boolean;
     /** month and day, 'MM-DD', where the text fixes one */
     day?: string;
 };
@@ -40,11 +42,50 @@ export type Book = {
 /** what a dataset entry said before an override changed it */
 type Was = { was?: Record<string, unknown> };
 
+/** a way of dating things, like a sceptical scholarly view or a young-earth one */
+export type Chronology = { id: string; title: string; note?: string };
+
+/** whether it happened, apart from when: see TAGGING.md */
+export type Historicity =
+    | 'established'
+    | 'probable'
+    | 'plausible'
+    | 'disputed'
+    | 'undetermined'
+    | 'na';
+
+export const historicities: Record<Historicity, string> = {
+    established: 'Established',
+    probable: 'Probable',
+    plausible: 'Plausible',
+    disputed: 'Disputed',
+    undetermined: 'Undetermined',
+    na: 'N/A',
+};
+
+/** a view whose places are typed on entries as tags: 'covenantal/abrahamic' */
+export type TagView = {
+    id: string;
+    title: string;
+    note?: string;
+    tags: { id: string; title: string; note?: string }[];
+};
+
 export type Event = Was & {
     id: string;
     source: Source;
     title: string;
-    when: When;
+    /** tags as view and place: 'covenantal/abrahamic' */
+    tags?: string[];
+    historicity?: Historicity;
+    /** why the date is what it is */
+    basis?: string;
+    /** what it means in the story of redemption */
+    significance?: string;
+    /** the date under the default chronology, and under any other that gives none */
+    when?: When;
+    /** dates under other chronologies, by chronology id */
+    dates?: Record<string, When>;
     verses: Span[];
     people: string[];
     places: string[];
@@ -56,6 +97,9 @@ export type Event = Was & {
     /** a page to check it against */
     cite?: string;
 };
+
+/** an event with its date settled for one chronology, ready to draw */
+export type Dated = Event & { when: When };
 
 export type Person = Was & {
     id: string;

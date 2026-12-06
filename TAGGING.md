@@ -1,0 +1,190 @@
+# Tagging and naming
+
+How entries are named, dated, rated and classified. The sections marked open are not decided.
+
+The tagged views and their places live in `data/mine/tags.json`; a section of the redemptive lens can be tagged too, as an override. `/dev` has a box for each.
+
+## Names
+
+- **Ids** are lowercase words joined by hyphens, made from the title: `abraham-and-the-abrahamic-covenant`. An id is fixed once saved and never reused.
+- **Tags** are paths: `view/period`, with a child where a period divides: `archaeological/bronze-age/middle`. Lowercase, hyphenated, no event-specific tags.
+- **Labels** are what people read: `redemptive/covenants-and-cycles` shows as Covenants & Cycles.
+- **Spelling** is British: colour, honour. The last redemptive section is **Consummation**, never Culmination.
+- **Years** count astronomically: `0` is 1 BC, `-1999` is 2000 BC. Shown as BC and AD.
+- **Passages** are written as `Gen.12-25`, `John 3:16`, `2 Kings 18` or `Obad 2`.
+
+## Chronologies
+
+Each event has one date per framework, shown one framework at a time. `when` holds the default's date; `dates` holds any other framework's date by its id, only where it differs.
+
+| Id | Label | Notes |
+| --- | --- | --- |
+| `historical-critical` | Historical-Critical | The default. Some religious concessions; disputed dates marked; uncertainty never shown as known |
+| `young-earth` | Young Earth | |
+| `old-earth` | Old Earth | |
+| `evolutionary-creation` | Evolutionary Creation | |
+
+- **Plotting date** (`at`): the single year an event is drawn at. Marked `rough` when it is "c.".
+- **Proposed setting** (`earliest` to `latest`): the span it could fall in. Abraham: plotted c. 2000 BC, setting 2200–1800 BC.
+- **Disputed date** (`disputed: true`, per date): the date itself is seriously contested. Drawn with a dashed stem and a hollow dot. This is about *when*, not *whether*: see historicity.
+- **Dating basis**: a line on why the date is what it is, such as "Conventional reconstruction and shared working date for visualisation, not an established historical date or universal scholarly consensus."
+
+## Historicity
+
+Whether it happened, rated once per event, apart from its dating.
+
+| Rating | Meaning |
+| --- | --- |
+| Established | Strong independent historical or archaeological evidence |
+| Probable | Substantial evidence, although some uncertainty remains |
+| Plausible | Consistent with the historical setting but not independently established |
+| Disputed | Significant disagreement over whether it happened at all |
+| Undetermined | Too little known to say even whether it fits its setting |
+| N/A | Historicity doesn't apply: parables, visions, events still to come |
+
+This is not a secular site. The ratings present a faithful, non-heretical reading of the Bible. An event goes below Plausible only where there is serious debate over whether it happened at all (Job as poetry, the flood), not merely because it lacks outside evidence.
+
+Choosing a rating, in order:
+
+1. **N/A** if the question doesn't apply: a parable, a vision, something still to come.
+2. **Disputed** if whether it happened at all is seriously argued over: the flood, Babel, Job.
+3. **Undetermined** if nobody seriously disputes it, but there is no known setting to check it against. Rare, and mostly Genesis 4–11: Cain and Abel, the line of Seth, Enoch being taken.
+4. Otherwise **Plausible**, **Probable** or **Established**, by how much outside evidence there is. From Abraham on, nearly everything is at least Plausible.
+
+So the scale reads one honest step at a time: it fits what can be checked; there's nothing to check it against; it is seriously argued over; or the question doesn't apply.
+
+## Views and what places them
+
+| View | Placed by | Moves with dating? | Tags typed on entries |
+| --- | --- | --- | --- |
+| Redemptive | The passages the event cites | No | Only to override, such as a church-age event in Rev 4–18 |
+| Covenantal | Tags | No | Yes |
+| Biblical-Historical | Tags, one main period per event | Its drawn span does | Yes |
+| Archaeological | The date, against fixed conventional spans | The event does | No |
+| Geopolitical | The date, against the spans of the powers | The event does | No |
+
+- **Biblical-Historical** follows the order of the story, which a change of framework stretches but almost never reorders. A period is drawn from its first tagged event to its last under the chosen framework, so it has no years of its own.
+- **Archaeological** means *when it happened*: Abraham at c. 2000 BC falls in the Bronze Age. What the text's details reflect (camels, Philistines) belongs to the Literary view, not here. The spans keep their conventional dates under every framework.
+
+## Vocabulary
+
+### Redemptive
+
+- `redemptive/creation`: Creation (Gen 1–2)
+- `redemptive/crisis`: Crisis (Gen 3–8)
+- `redemptive/covenants-and-cycles`: Covenants & Cycles (Gen 9 – Malachi, and on to Christ)
+- `redemptive/christ`: Christ (Matthew – John)
+- `redemptive/church`: Church (Acts – Rev 4, and on to the present)
+- `redemptive/consummation`: Consummation (Rev 5–22, still to come)
+
+### Covenantal
+
+- `covenantal/adamic`: Adamic Covenant (classification disputed)
+- `covenantal/noahic`: Noahic Covenant
+- `covenantal/abrahamic`: Abrahamic Covenant
+- `covenantal/mosaic`: Mosaic Covenant
+- `covenantal/davidic`: Davidic Covenant
+- `covenantal/new-covenant`: New Covenant
+
+These six for now. Differences between traditions come later as children, not new top-level tags.
+
+### Biblical-Historical
+
+- `biblical-historical/primeval`: Primeval History
+- `biblical-historical/patriarchal`: Patriarchal Period
+- `biblical-historical/egyptian-sojourn`: Egyptian Sojourn
+- `biblical-historical/exodus-and-wilderness`: Exodus & Wilderness
+- `biblical-historical/conquest-and-settlement`: Conquest & Settlement
+- `biblical-historical/judges`: Judges
+- `biblical-historical/united-monarchy`: United Monarchy
+- `biblical-historical/divided-monarchy`: Divided Monarchy
+- `biblical-historical/exile`: Exile
+- `biblical-historical/restoration`: Restoration
+- `biblical-historical/intertestamental`: Intertestamental Period
+- `biblical-historical/life-and-ministry-of-christ`: Life & Ministry of Christ
+- `biblical-historical/apostolic`: Apostolic Period
+- `biblical-historical/post-apostolic`: Post-Apostolic Church
+
+These are narrative classifications; they do not imply independent historical corroboration. Church history after the post-apostolic period comes later.
+
+### Archaeological
+
+- `archaeological/stone-age`: Stone Age
+  - `archaeological/stone-age/paleolithic`: Paleolithic
+  - `archaeological/stone-age/mesolithic`: Mesolithic
+  - `archaeological/stone-age/epipaleolithic`: Epipaleolithic
+  - `archaeological/stone-age/neolithic`: Neolithic
+- `archaeological/chalcolithic`: Chalcolithic Age
+- `archaeological/bronze-age`: Bronze Age
+  - `archaeological/bronze-age/early`: Early Bronze Age
+  - `archaeological/bronze-age/middle`: Middle Bronze Age
+  - `archaeological/bronze-age/late`: Late Bronze Age
+- `archaeological/iron-age`: Iron Age
+  - `archaeological/iron-age/i`: Iron Age I
+  - `archaeological/iron-age/ii`: Iron Age II
+  - `archaeological/iron-age/iii`: Iron Age III (where applicable)
+- `archaeological/classical-antiquity`: Classical Antiquity
+  - `archaeological/classical-antiquity/persian`: Persian Period
+  - `archaeological/classical-antiquity/hellenistic`: Hellenistic Period
+  - `archaeological/classical-antiquity/roman`: Roman Period
+- `archaeological/late-antiquity`: Late Antiquity
+
+Period boundaries and terms vary by region. Mesolithic and Epipaleolithic are region-dependent terms, not necessarily equivalent. Classical Antiquity is kept as a familiar label, though Persian is not strictly classical. The hierarchy is a practical grouping.
+
+### Geopolitical
+
+Not tags but a list of **powers**, one file of their own (`data/mine/powers.json`), dated by conventional history, the same under every framework.
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `title` | `ptolemaic-kingdom`, Ptolemaic Kingdom |
+| `kind` | `polity` (a state you could be ruled by) or `dynasty` (a ruling family) |
+| `from`, `until` | Its span, in years. `rough` where the ends are "c." |
+| `of` | For a dynasty: the polity it ruled |
+| `after` | The power it took over from, if any |
+| `culture` | A plain label for grouping and colour: Egyptian, Mesopotamian, Hellenistic. Can be more than one |
+
+- **Polities** are the bands on the timeline; **dynasties** show inside them when zoomed in.
+- **Civilisations** are not entries, only the `culture` label.
+- **Political periods** are not entries either. Egypt's Old, Middle and New Kingdoms are polities in their own right, each `after` the last. Eras like the Hellenistic period are already archaeological spans.
+- **Events** are placed by their date; nothing is typed on them.
+
+The Ptolemaic Kingdom: a polity, 305–30 BC, `after` Alexander's empire, cultures Egyptian and Hellenistic; the Ptolemaic dynasty is `of` it.
+
+## Classification policy
+
+- Reuse existing tags; never create event-specific ones.
+- Use the most specific tag; parents are inherited.
+- Allow several tags where they genuinely apply, including transitions.
+- Leave a view unclassified when it is irrelevant or unsupported.
+- Keep dates, places, people, evidence and uncertainty in their own fields, not tags.
+- Add tags deliberately, when existing ones miss a recurring distinction. Prefer a child of an existing tag to a new top-level one.
+- Keep aliases for synonyms instead of duplicate tags.
+- Redemptive and Covenantal are fairly stable; Biblical-Historical and Archaeological may gain subdivisions.
+
+## Fields, not tags
+
+People, places, historicity, dating basis, theological significance, sources, and later composition date, key verse and discussion questions. Prophecy, fulfilment and types are threads between two passages, not tags.
+
+## Open
+
+- **Intermediate Bronze Age** (also EB IV, c. 2500–2000 BC in the southern Levant): add as `archaeological/bronze-age/intermediate`? Half of Abraham's setting falls in it. Check against a source first.
+- **Stone Age order**: list Epipaleolithic and Mesolithic as regional alternatives after Paleolithic.
+- **Iron Age III** overlaps the Babylonian and Persian centuries: drop it, or bound it at 586–539 BC.
+- **Genre**: handled separately, later.
+
+## Example
+
+Abraham and the Abrahamic Covenant, Genesis 12–25:
+
+```yaml
+tags:
+  - covenantal/abrahamic
+  - biblical-historical/patriarchal
+when: c. 2000 BC under every framework
+setting: 2200–1800 BC
+historicity: Plausible
+significance: The election of Abraham and the promise of blessing to all nations.
+```
+
+Covenants & Cycles comes from Gen 12–25; the Bronze Age comes from c. 2000 BC.

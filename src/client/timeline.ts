@@ -2,9 +2,9 @@
 // sprouting from it on curved stems, one above and one below. What fits gets a label,
 // crowds too close to label become one "14 more", and every event leaves a notch on the line
 
-import type { Event } from '../shared/data.ts';
+import { historicities, type Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
-import { ticks, yearLabel } from './ticks.ts';
+import { deepFrom, place, ticks, yearLabel } from './ticks.ts';
 import type { View } from './view.ts';
 
 /** serif for the picked event's title, sans for everything else */
@@ -64,19 +64,22 @@ const alpha = (hex: string, a: number): string => {
     return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 };
 
-/** when an event happened, as a line of text: 'c. 516 BC', '167 BC – 160 BC', 'AD 66 – 73, maybe 74' */
+/** when an event happened, and how sure: 'c. 516 BC', '167 BC – 160 BC; date disputed · Probable' */
 export const dateText = (e: Event): string => {
     const w = e.when;
     let text = (w.rough ? 'c. ' : '') + yearLabel(w.at);
     if (w.until !== undefined) text += ` – ${yearLabel(w.until)}`;
     if (w.earliest !== undefined || w.latest !== undefined)
         text += `; between ${yearLabel(w.earliest ?? w.at)} and ${yearLabel(w.latest ?? w.until ?? w.at)}`;
+    if (w.disputed) text += '; date disputed';
+    if (e.historicity && e.historicity !== 'na')
+        text += ` · ${historicities[e.historicity]}`;
     return text;
 };
 
 /** where an event's dot sits: the middle of its year, or the start of something that lasted */
 const dotYear = (e: Event): number =>
-    e.when.until !== undefined ? e.when.at : e.when.at + 0.5;
+    place(e.when.until !== undefined ? e.when.at : e.when.at + 0.5);
 
 /** where a year falls in a list sorted by year: the first item at it, or past it */
 const seek = <T>(
@@ -559,10 +562,18 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const y = Math.round(middle()) + 0.5;
         ctx.strokeStyle = ink.soft;
         ctx.lineWidth = 1.5;
+        // solid where time runs to scale, dotted where deep time is squeezed
+        const deep = Math.min(Math.max(scale.x(deepFrom), 0), width);
         ctx.beginPath();
-        ctx.moveTo(0, y);
+        ctx.moveTo(deep, y);
         ctx.lineTo(width, y);
         ctx.stroke();
+        ctx.setLineDash([1.5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(deep, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (const t of ticks(view, width, 110)) {
@@ -606,13 +617,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.stroke();
             ctx.lineCap = 'butt';
         };
+        const x = (year: number): number => scale.x(place(year));
         if (w.earliest !== undefined || w.latest !== undefined)
             bar(
-                scale.x(w.earliest ?? w.at),
-                scale.x((w.latest ?? w.until ?? w.at) + 1),
+                x(w.earliest ?? w.at),
+                x((w.latest ?? w.until ?? w.at) + 1),
                 alpha(colour, 0.3),
             );
-        if (w.until !== undefined) bar(scale.x(w.at), scale.x(w.until), colour);
+        if (w.until !== undefined) bar(x(w.at), x(w.until), colour);
     };
 
     /** up from the line, swinging across to the label's column, then a hook into the text */
@@ -630,7 +642,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.arc(x, y0, 3, 0, Math.PI * 2);
     };
 
-    const hollow = (m: Mark): boolean => !m.e || !!m.e.when.rough;
+    const hollow = (m: Mark): boolean =>
+        !m.e || !!m.e.when.rough || !!m.e.when.disputed;
+    /** a disputed date's stem is dashed */
+    const disputed = (m: Mark): boolean => !!m.e?.when.disputed;
 
     const hitOf = (it: Item): void => {
         const m = it.n.m;
@@ -658,9 +673,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 ? ink.soft
                 : ink.rule;
         ctx.lineWidth = strong ? 1.5 : 1;
+        if (disputed(n.m)) ctx.setLineDash([3, 3]);
         ctx.beginPath();
         stemPath(it, y0);
         ctx.stroke();
+        ctx.setLineDash([]);
 
         const colour = strong
             ? ink.scarlet
@@ -760,13 +777,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
 
         ctx.lineWidth = 1;
-        for (const strong of [false, true]) {
-            ctx.strokeStyle = strong ? ink.soft : ink.rule;
-            ctx.beginPath();
-            for (const it of quiet)
-                if (bold(it.n.m) === strong) stemPath(it, y0);
-            ctx.stroke();
-        }
+        for (const strong of [false, true])
+            for (const dashed of [false, true]) {
+                ctx.strokeStyle = strong ? ink.soft : ink.rule;
+                ctx.setLineDash(dashed ? [3, 3] : []);
+                ctx.beginPath();
+                for (const it of quiet)
+                    if (bold(it.n.m) === strong && disputed(it.n.m) === dashed)
+                        stemPath(it, y0);
+                ctx.stroke();
+            }
+        ctx.setLineDash([]);
         for (const strong of [false, true]) {
             ctx.fillStyle = strong ? ink.ink : ink.soft;
             ctx.beginPath();

@@ -4,6 +4,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import type {
     Book,
+    Chronology,
     Event,
     Lens,
     LensRange,
@@ -14,6 +15,7 @@ import type {
     Person,
     Place,
     Span,
+    TagView,
     Thread,
     Source,
     ThreadKind,
@@ -21,6 +23,7 @@ import type {
     When,
     Year,
 } from '../src/shared/data.ts';
+import { historicities } from '../src/shared/data.ts';
 import { bookFinder, parseRef } from '../src/shared/refs.ts';
 
 const out = 'public/data';
@@ -367,6 +370,8 @@ const [mineEvents, historyEvents, minePeople, mineThreads, overrides] =
         readOwn<MineThread>('data/mine/threads.json'),
         readOwn<Override>('data/mine/overrides.json'),
     ]);
+const chronologies = await readOwn<Chronology>('data/mine/chronologies.json');
+const tagViews = await readOwn<TagView>('data/mine/tags.json');
 
 const ownIds = new Set<string>();
 const own = (id: unknown, where: string): void => {
@@ -379,6 +384,10 @@ const own = (id: unknown, where: string): void => {
     else ownIds.add(id);
 };
 
+// the first chronology is the default, whose dates sit in each event's `when`
+for (const c of chronologies)
+    own(c.id, `data/mine/chronologies.json '${c.id}'`);
+
 for (const [source, list] of [
     ['mine', mineEvents],
     ['history', historyEvents],
@@ -386,8 +395,22 @@ for (const [source, list] of [
     for (const e of list) {
         const where = `${dirs[source]}/events.json '${e.id}'`;
         own(e.id, where);
-        if (typeof e.when?.at !== 'number')
-            fail(`${where}: needs a year in when.at`);
+        const dated = (w: When | undefined, label: string): void => {
+            if (w && typeof w.at !== 'number')
+                fail(`${where}: ${label} needs a year in at`);
+        };
+        dated(e.when, 'when');
+        for (const [c, w] of Object.entries(e.dates ?? {})) {
+            if (!chronologies.some((x) => x.id === c))
+                fail(
+                    `${where}: no chronology '${c}' in data/mine/chronologies.json`,
+                );
+            dated(w, `dates.${c}`);
+        }
+        if (!e.when && !Object.keys(e.dates ?? {}).length)
+            fail(
+                `${where}: needs a date, in when or under a chronology in dates`,
+            );
         events.push({
             ...e,
             source,
@@ -515,6 +538,29 @@ for (const [source, where] of [
     lenses.push({ ...lens, source, ranges: lens.ranges.map(build) });
 }
 
+// a tag names a tagged view and a place in it, or overrides a section of a lens over the text
+const tagged = new Set(
+    tagViews.flatMap((v) => v.tags.map((t) => `${v.id}/${t.id}`)),
+);
+for (const l of lenses)
+    if (l.over === 'text')
+        for (const r of l.ranges) tagged.add(`${l.id}/${r.id}`);
+for (const e of events) {
+    if (e.source === 'theographic') continue;
+    const where = `${dirs[e.source]}/events.json '${e.id}'`;
+    for (const t of e.tags ?? [])
+        if (!tagged.has(t))
+            fail(
+                t.startsWith('archaeological/')
+                    ? `${where}: '${t}' comes from the date, so it isn't typed`
+                    : `${where}: no tag '${t}' in data/mine/tags.json`,
+            );
+    if (e.historicity !== undefined && !(e.historicity in historicities))
+        fail(
+            `${where}: historicity should be one of ${Object.keys(historicities).join(', ')}`,
+        );
+}
+
 if (problems.length) {
     console.error(problems.join('\n'));
     console.error(
@@ -523,12 +569,15 @@ if (problems.length) {
     process.exit(1);
 }
 
+/** an event's default date, or failing that its first under any chronology */
+const firstDate = (e: Event): When | undefined =>
+    e.when ?? Object.values(e.dates ?? {})[0];
 /** where a thing first shows on the timeline, for sorting */
 const start = (p: Person): number => p.born?.at ?? p.seen?.[0] ?? Infinity;
 events.sort(
     (a, b) =>
-        a.when.at - b.when.at ||
-        (a.when.day ?? '').localeCompare(b.when.day ?? '') ||
+        (firstDate(a)?.at ?? 0) - (firstDate(b)?.at ?? 0) ||
+        (firstDate(a)?.day ?? '').localeCompare(firstDate(b)?.day ?? '') ||
         (a.verses[0]?.[0] ?? 0) - (b.verses[0]?.[0] ?? 0),
 );
 people.sort((a, b) => start(a) - start(b));
@@ -550,6 +599,8 @@ await Promise.all([
     write('places.json', places),
     write('threads.json', threads),
     write('lenses.json', lenses),
+    write('chronologies.json', chronologies),
+    write('tags.json', tagViews),
     ...books.map((b) =>
         write(`text/${b.osis}.json`, text.get(b.aliases[0] ?? b.name)),
     ),

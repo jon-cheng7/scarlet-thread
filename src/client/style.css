@@ -236,6 +236,12 @@ a.st-btn {
     gap: 4px;
 }
 
+.st-tags {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 14px;
+}
+
 .st-row {
     display: flex;
     flex-wrap: wrap;
