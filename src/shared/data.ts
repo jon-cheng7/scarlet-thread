@@ -49,6 +49,8 @@ export type Answer = {
     note?: string;
     /** the year it puts the question at, for dates counted from it */
     year?: When;
+    /** the entry time begins with under this answer; nothing is drawn before it */
+    start?: string;
 };
 
 /** a question dates hang on, toggled on its own; the first answer is the Historical-Critical one */

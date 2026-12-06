@@ -151,6 +151,8 @@ export type Timeline = {
     fill: (side: Side, events: Event[]) => void;
     /** move everything up or down, in pixels */
     lift: (dy: number) => void;
+    /** where time begins, in places on the axis: nothing is drawn before it */
+    begin: (at: number | undefined) => void;
     hit: (x: number, y: number) => Target | undefined;
     focus: (e: Event | undefined) => void;
     hover: (e: Event | undefined) => void;
@@ -265,9 +267,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             maxRows,
             Math.max(
                 2,
-                Math.floor(
-                    (height / 2 - stemBase - margin / 2) / rowGap,
-                ) + 1,
+                Math.floor((height / 2 - stemBase - margin / 2) / rowGap) + 1,
             ),
         );
 
@@ -538,6 +538,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     };
 
     const middle = (): number => height / 2 + offset;
+    /** where time begins, if it does: the line and years start there */
+    let start: number | undefined;
+    const startX = (): number =>
+        start === undefined ? 0 : Math.min(Math.max(scale.x(start), 0), width);
 
     const clampOffset = (): void => {
         const half = height / 2;
@@ -563,14 +567,15 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.strokeStyle = ink.soft;
         ctx.lineWidth = 1.5;
         // solid where time runs to scale, dotted where deep time is squeezed
-        const deep = Math.min(Math.max(scale.x(deepFrom), 0), width);
+        const first = startX();
+        const deep = Math.min(Math.max(scale.x(deepFrom), first), width);
         ctx.beginPath();
         ctx.moveTo(deep, y);
         ctx.lineTo(width, y);
         ctx.stroke();
         ctx.setLineDash([1.5, 4]);
         ctx.beginPath();
-        ctx.moveTo(0, y);
+        ctx.moveTo(first, y);
         ctx.lineTo(deep, y);
         ctx.stroke();
         ctx.setLineDash([]);
@@ -579,7 +584,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         for (const t of ticks(view, width, 110)) {
             if (!t.major) continue;
             const x = Math.round(scale.x(t.year)) + 0.5;
-            if (x < 0 || x > width) continue;
+            if (x < startX() || x > width) continue;
             ctx.moveTo(x, y - 4);
             ctx.lineTo(x, y + 4);
         }
@@ -596,7 +601,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.textAlign = 'center';
         for (const t of ticks(view, width, 110)) {
             const x = scale.x(t.year);
-            if (x < -60 || x > width + 60) continue;
+            if (x < (start === undefined ? -60 : startX()) || x > width + 60)
+                continue;
             const w = measure(t.label, ctx.font);
             ctx.fillStyle = veil;
             ctx.fillRect(x - w / 2 - 3, y - 7, w + 6, 14);
@@ -910,6 +916,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         },
         lift: (dy) => {
             offset += dy;
+            draw(view);
+        },
+        begin: (at) => {
+            start = at;
             draw(view);
         },
         hit: (x, y) => {

@@ -20,6 +20,15 @@ export const specOf = (e: Dateable, choice: Choice): DateSpec | undefined => {
     return e.when;
 };
 
+/** the entry time begins with under a choice, if an answer picked says so: creation, for a young earth */
+export const startOf = (
+    questions: Question[],
+    choice: Choice,
+): string | undefined =>
+    questions
+        .map((q) => q.answers.find((a) => a.id === choice[q.id])?.start)
+        .find((s) => s !== undefined);
+
 /** anything with dates written the way an entry writes them */
 type Dateable = Pick<Event, 'id' | 'when' | 'dates'>;
 

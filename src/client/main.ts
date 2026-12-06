@@ -13,11 +13,12 @@ import type {
     Question,
     Source,
 } from '../shared/data.ts';
-import { defaults, under } from '../shared/dating.ts';
+import { defaults, startOf, under } from '../shared/dating.ts';
 import { canon } from './canon.ts';
 import { button, el } from './dom.ts';
 import { steer } from './input.ts';
 import { load } from './load.ts';
+import { place } from './ticks.ts';
 import { timeline, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
@@ -112,7 +113,18 @@ const picker = (
 
 const show = (side: Side): void => view.fill(side, eventsOf(chosen[side]));
 
-const rebuildWorld = (): void => move.reworld(worldOf());
+/** where time begins under the chosen answers, if one says: creation, for a young earth */
+const beginning = (): number | undefined => {
+    const id = startOf(questions, answers);
+    const e = id && under(events, questions, answers).find((x) => x.id === id);
+    return e ? place(e.when.at) : undefined;
+};
+
+const rebuildWorld = (): void => {
+    const start = beginning();
+    view.begin(start);
+    move.reworld(worldOf(), start !== undefined);
+};
 
 const pickSlot = (side: Side) => (id: string) => {
     chosen[side] = id;
@@ -204,6 +216,7 @@ app.append(
 lay();
 
 steer(canvas, view, move);
+rebuildWorld();
 
 show('above');
 show('below');

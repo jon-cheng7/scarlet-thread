@@ -24,8 +24,8 @@ export type Mover = {
     zoom: (factor: number, at: Year, glide?: boolean) => void;
     pan: (years: number, glide?: boolean) => void;
     fit: () => void;
-    /** change what there is to see, when datasets come and go */
-    reworld: (w: View) => void;
+    /** change what there is to see, when datasets come and go; with `hard`, never look before its start */
+    reworld: (w: View, hard?: boolean) => void;
 };
 
 /** a view that eases towards its goal and calls draw each frame it moves */
@@ -35,6 +35,8 @@ export const mover = (
     draw: (v: View) => void,
 ): Mover => {
     let world = everything;
+    /** the view may not start before the world does */
+    let hard = false;
     let now = start;
     let goal = start;
     let frame = 0;
@@ -42,7 +44,8 @@ export const mover = (
 
     const clamp = (v: View): View => {
         const width = Math.min(Math.max(span(v), narrowest), span(world) * 1.1);
-        const centre = Math.min(Math.max(middle(v), world.from), world.until);
+        let centre = Math.min(Math.max(middle(v), world.from), world.until);
+        if (hard) centre = Math.max(centre, world.from + width / 2);
         return around(centre, width);
     };
 
@@ -103,8 +106,9 @@ export const mover = (
             go({ from: base.from + years, until: base.until + years }, glide);
         },
         fit: () => go(world),
-        reworld: (w) => {
+        reworld: (w, firm = false) => {
             world = w;
+            hard = firm;
             go(now, false);
         },
     };

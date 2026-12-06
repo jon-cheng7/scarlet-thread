@@ -28,7 +28,7 @@ import {
     verse,
     verseOf,
 } from '../shared/refs.ts';
-import { defaults, under } from '../shared/dating.ts';
+import { defaults, startOf, under } from '../shared/dating.ts';
 import { button, el } from './dom.ts';
 import { steer } from './input.ts';
 import { load } from './load.ts';
@@ -167,8 +167,13 @@ const show = (id: string): void => {
 
 /** the timeline after the entries or the chronology change */
 const redraw = (): void => {
-    view.fill('above', drawn());
-    move.reworld(spanOf(drawn()));
+    const shown = drawn();
+    // time may begin with an entry, as it does with creation for a young earth
+    const id = startOf(questions, choiceOf(dating));
+    const first = id ? shown.find((e) => e.id === id) : undefined;
+    view.fill('above', shown);
+    view.begin(first && place(first.when.at));
+    move.reworld(spanOf(shown), !!first);
 };
 
 // the form
@@ -815,5 +820,5 @@ steer(canvas, view, move, {
 });
 
 fill(undefined);
-view.fill('above', drawn());
+redraw();
 move.go(move.now(), false);

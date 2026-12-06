@@ -26,6 +26,7 @@ Dates hang on a few separate questions, each toggled on its own (`data/mine/dati
 - **A date is a year, or counted from something**: `{ "at": -1999 }`, or `{ "from": "birth-of-isaac", "before": 25 }`. `from` is another entry or a question with years, such as `exodus`. A counted date moves with what it counts from.
 - **Count wherever the Bible counts.** The patriarchs hang from the Exodus: Israel into Egypt 430 years before it (215 if short), Jacob born 130 years before that, Isaac 60 before Jacob, Abraham reaching Canaan 25 before Isaac.
 - **`when`** is the date under the defaults. **`dates`** holds a date for another answer, keyed `question/answer` (`"sojourn/short"`), only where that answer moves it in a way counting can't.
+- **Where time begins**: an answer can name the entry time starts with (`"start": "creation"` on Young Earth). Under it the line, the years and the view all stop there: nothing before creation.
 - **Plotting date** (`at`): the single year an event is drawn at. Marked `rough` when it is "c.".
 - **Proposed setting** (`earliest` to `latest`): the span it could fall in. A counted date carries the range of what it counts from.
 - **Disputed date** (`disputed: true`): the date itself is seriously contested. Drawn with a dashed stem and a hollow dot. Any date that hangs on a question is marked disputed by itself. This is about *when*, not *whether*: see historicity.

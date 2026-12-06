@@ -401,9 +401,14 @@ for (const q of questions) {
         fail(`${where}: needs a lowercase id and at least one answer`);
     if (new Set(q.answers.map((a) => a.id)).size !== q.answers.length)
         fail(`${where}: two answers share an id`);
-    for (const a of q.answers)
+    for (const a of q.answers) {
         if (a.year && typeof a.year.at !== 'number')
             fail(`${where} '${a.id}': its year needs a year in at`);
+        if (a.start && !mineEvents.some((e) => e.id === a.start))
+            fail(
+                `${where} '${a.id}': no entry '${a.start}' to start time with`,
+            );
+    }
 }
 
 for (const [source, list] of [

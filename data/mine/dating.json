@@ -4,9 +4,19 @@
         "title": "Origins",
         "note": "How old the world is, and how to read Genesis 1–11.",
         "answers": [
-            { "id": "evolutionary-creation", "title": "Evolutionary Creation" },
-            { "id": "old-earth", "title": "Old Earth" },
-            { "id": "young-earth", "title": "Young Earth" }
+            {
+                "id": "evolutionary-creation",
+                "title": "Evolutionary Creation"
+            },
+            {
+                "id": "old-earth",
+                "title": "Old Earth"
+            },
+            {
+                "id": "young-earth",
+                "title": "Young Earth",
+                "start": "creation"
+            }
         ]
     },
     {
@@ -28,7 +38,9 @@
                 "id": "early",
                 "title": "Early, 1446 BC",
                 "note": "480 years before Solomon began the temple, c. 966 BC (1 Kgs 6:1).",
-                "year": { "at": -1445 }
+                "year": {
+                    "at": -1445
+                }
             }
         ]
     },
