@@ -1,18 +1,43 @@
 [
     {
+        "id": "creation",
+        "title": "Creation",
+        "when": {
+            "at": -13787000000,
+            "earliest": -13807000000,
+            "latest": -13767000000,
+            "rough": true
+        },
+        "dates": {
+            "origins/young-earth": {
+                "from": "abraham-and-the-abrahamic-covenant",
+                "before": 2023
+            }
+        },
+        "verses": ["Gen 1:1-2:3"],
+        "rank": 1,
+        "tags": ["biblical-historical/primeval"],
+        "historicity": "na",
+        "basis": "Evolutionary Creation and Old Earth: the age of the universe from the Planck satellite’s measurements of the cosmic microwave background, 13.787 ± 0.020 billion years. Young Earth: the Masoretic genealogies of Gen 5 and 11 put Abraham’s birth 1,948 years after creation, with Terah 70 at his birth (Gen 11:26), and Abraham reached Canaan at 75 (Gen 12:4). Ussher, reading Terah as 130, has 2,008 years and 4004 BC.",
+        "significance": "God creates all things by his word, calls them very good, and makes humanity in his image (Gen 1:26–31).",
+        "cite": [
+            "https://arxiv.org/abs/1807.06209",
+            "https://www.esv.org/Genesis+5;Genesis+11:10-32/",
+            "Ussher, Annals of the World (1650)"
+        ]
+    },
+    {
         "id": "abraham-and-the-abrahamic-covenant",
         "title": "Abraham and the Abrahamic Covenant",
         "when": {
-            "at": -1999,
-            "earliest": -2199,
-            "latest": -1799,
-            "rough": true
+            "from": "birth-of-isaac",
+            "before": 25
         },
         "verses": ["Gen 11:27-25:11"],
         "rank": 1,
         "tags": ["covenantal/abrahamic", "biblical-historical/patriarchal"],
         "historicity": "plausible",
-        "basis": "Conventional early second-millennium setting. All four frameworks share an approximate plotting date, although Abraham’s actual lifetime cannot be established historically.",
+        "basis": "Dated by his arrival in Canaan, 25 years before Isaac was born: he left Haran at 75 and was 100 at Isaac’s birth (Gen 12:4; 21:5). His actual lifetime cannot be established historically.",
         "significance": "God calls Abraham and promises land, descendants and blessing for all nations through him.",
         "people": [
             "abraham",
@@ -30,16 +55,14 @@
         "id": "birth-of-isaac",
         "title": "Birth of Isaac",
         "when": {
-            "at": -1974,
-            "earliest": -2174,
-            "latest": -1774,
-            "rough": true
+            "from": "birth-of-jacob-and-esau",
+            "before": 60
         },
         "verses": ["Gen 21:1-7"],
         "rank": 1,
         "tags": ["covenantal/abrahamic", "biblical-historical/patriarchal"],
         "historicity": "plausible",
-        "basis": "Born 25 years after Abraham’s departure from Haran according to Gen 12:4 and Gen 21:5. Derived from our provisional Abrahamic chronology.",
+        "basis": "60 years before Jacob and Esau were born (Gen 25:26).",
         "significance": "God fulfils his promise of a son to Abraham and Sarah, through whom the covenant continues.",
         "people": ["isaac", "abraham", "sarah"],
         "places": ["canaan-272"],
@@ -47,5 +70,53 @@
             "https://academic.oup.com/book/10720/chapter/158790336",
             "https://www.biblegateway.com/passage/?search=Genesis+12:4,Genesis+21:5&version=NIV"
         ]
+    },
+    {
+        "id": "birth-of-jacob-and-esau",
+        "title": "Birth of Jacob and Esau",
+        "when": {
+            "from": "israel-settles-in-egypt",
+            "before": 130
+        },
+        "verses": ["Gen 25:19-26"],
+        "rank": 1,
+        "tags": ["covenantal/abrahamic", "biblical-historical/patriarchal"],
+        "historicity": "plausible",
+        "basis": "130 years before Jacob stood before Pharaoh (Gen 47:9).",
+        "significance": "Through Jacob, God continues the Abrahamic Covenant and establishes the lineage of Israel.",
+        "people": ["isaac", "rebekah", "israel", "esau"],
+        "places": ["canaan-272"],
+        "cite": "https://www.esv.org/Genesis+25:26/"
+    },
+    {
+        "id": "israel-settles-in-egypt",
+        "title": "Israel settles in Egypt",
+        "when": {
+            "from": "exodus",
+            "before": 430
+        },
+        "verses": ["Gen 46:1-47:12"],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic",
+            "biblical-historical/patriarchal",
+            "biblical-historical/egyptian-sojourn"
+        ],
+        "historicity": "plausible",
+        "basis": "430 years before the Exodus (Exod 12:40), or 215 where the sojourn is short.",
+        "significance": "God preserves the family of Israel through famine, beginning its sojourn in Egypt.",
+        "people": ["israel", "joseph-son-of-jacob", "pharaoh-of-joseph"],
+        "places": ["canaan-272", "egypt", "goshen"],
+        "cite": [
+            "https://biblearchaeology.org/research-articles/associates-for-biblical-research-statement-on-ancient-near-eastern-and-biblical-chronologies/",
+            "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0235414",
+            "https://www.esv.org/Genesis+47:9/"
+        ],
+        "dates": {
+            "sojourn/short": {
+                "from": "exodus",
+                "before": 215
+            }
+        }
     }
 ]

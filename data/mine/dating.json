@@ -1,0 +1,51 @@
+[
+    {
+        "id": "origins",
+        "title": "Origins",
+        "note": "How old the world is, and how to read Genesis 1–11.",
+        "answers": [
+            { "id": "evolutionary-creation", "title": "Evolutionary Creation" },
+            { "id": "old-earth", "title": "Old Earth" },
+            { "id": "young-earth", "title": "Young Earth" }
+        ]
+    },
+    {
+        "id": "exodus",
+        "title": "Exodus",
+        "answers": [
+            {
+                "id": "late",
+                "title": "Late, c. 1260 BC",
+                "note": "In the reign of Ramesses II: Israel builds Rameses (Exod 1:11), and is in Canaan by the Merneptah Stele, c. 1208 BC.",
+                "year": {
+                    "at": -1259,
+                    "rough": true,
+                    "earliest": -1289,
+                    "latest": -1249
+                }
+            },
+            {
+                "id": "early",
+                "title": "Early, 1446 BC",
+                "note": "480 years before Solomon began the temple, c. 966 BC (1 Kgs 6:1).",
+                "year": { "at": -1445 }
+            }
+        ]
+    },
+    {
+        "id": "sojourn",
+        "title": "Sojourn",
+        "answers": [
+            {
+                "id": "long",
+                "title": "430 years in Egypt",
+                "note": "Exod 12:40 in the Hebrew text."
+            },
+            {
+                "id": "short",
+                "title": "215 years in Egypt",
+                "note": "Exod 12:40 in the Greek and Samaritan texts count the 430 years from Abraham reaching Canaan, as Gal 3:17 is often read."
+            }
+        ]
+    }
+]

@@ -6,25 +6,26 @@ import '@fontsource-variable/newsreader/opsz.css';
 import './style.css';
 import type {
     Book,
-    Chronology,
+    Choice,
     Dated,
     Event,
     Lens,
+    Question,
     Source,
 } from '../shared/data.ts';
+import { defaults, under } from '../shared/dating.ts';
 import { canon } from './canon.ts';
-import { under } from './chronology.ts';
 import { button, el } from './dom.ts';
 import { steer } from './input.ts';
 import { load } from './load.ts';
 import { timeline, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
-const [events, books, lenses, chronologies] = await Promise.all([
+const [events, books, lenses, questions] = await Promise.all([
     load<Event[]>('events.json'),
     load<Book[]>('books.json'),
     load<Lens<number>[]>('lenses.json'),
-    load<Chronology[]>('chronologies.json'),
+    load<Question[]>('dating.json'),
     // the canvas can't wait for a font the way text does, so they're loaded first
     document.fonts.load('17px "Newsreader Variable"'),
     document.fonts.load('13px "Inter Variable"'),
@@ -40,13 +41,14 @@ const datasets: Dataset[] = (
     ] satisfies Dataset[]
 ).filter((d) => events.some((e) => e.source === d.source));
 
-/** a dataset's events, dated under the chosen chronology */
+/** a dataset's events, dated under the chosen answers */
 const eventsOf = (id: string): Dated[] => {
     const source = datasets.find((d) => d.id === id)?.source;
     return source
         ? under(
               events.filter((e) => e.source === source),
-              chosen.chronology,
+              questions,
+              answers,
           )
         : [];
 };
@@ -64,9 +66,13 @@ const chosen = {
     above: params.get('above') ?? 'mine',
     below: params.get('below') ?? '',
     lens: params.get('lens') ?? textLenses[0]?.id ?? '',
-    // the first chronology is the default
-    chronology: params.get('chronology') ?? chronologies[0]?.id ?? '',
 };
+/** the answer to each dating question; the Historical-Critical ones unless the address says */
+const answers: Choice = defaults(questions);
+for (const q of questions) {
+    const a = params.get(q.id);
+    if (a && q.answers.some((x) => x.id === a)) answers[q.id] = a;
+}
 
 const worldOf = (): View =>
     spanOf([...eventsOf(chosen.above), ...eventsOf(chosen.below)]);
@@ -79,7 +85,7 @@ const centre = (): number => (move.now().from + move.now().until) / 2;
 const remember = (): void => {
     const url = new URL(location.href);
     // an empty slot stays in the address as empty, so a reload keeps it empty
-    for (const [key, value] of Object.entries(chosen))
+    for (const [key, value] of Object.entries({ ...chosen, ...answers }))
         url.searchParams.set(key, value);
     history.replaceState(null, '', url);
 };
@@ -138,17 +144,15 @@ const lay = (): void => {
             ? [
                   picker('Above', datasets, chosen.above, pickSlot('above')),
                   picker('Below', datasets, chosen.below, pickSlot('below')),
-                  ...(chronologies.length > 1
-                      ? [
-                            picker(
-                                'Dating',
-                                chronologies,
-                                chosen.chronology,
-                                pickDating,
-                                false,
-                            ),
-                        ]
-                      : []),
+                  ...questions.map((q) =>
+                      picker(
+                          q.title,
+                          q.answers,
+                          answers[q.id] ?? '',
+                          pickAnswer(q.id),
+                          false,
+                      ),
+                  ),
               ]
             : [picker('Lens', textLenses, chosen.lens, pickLens)]),
     );
@@ -157,13 +161,15 @@ const lay = (): void => {
     shelf.hidden = onTimeline;
 };
 
-const pickDating = (id: string): void => {
-    chosen.chronology = id;
-    remember();
-    show('above');
-    show('below');
-    rebuildWorld();
-};
+const pickAnswer =
+    (question: string) =>
+    (id: string): void => {
+        answers[question] = id;
+        remember();
+        show('above');
+        show('below');
+        rebuildWorld();
+    };
 
 const pickView = (id: string): void => {
     chosen.view = id;

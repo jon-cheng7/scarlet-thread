@@ -7,12 +7,14 @@ import './style.css';
 import {
     historicities,
     type Book,
-    type Chronology,
+    type Choice,
+    type DateSpec,
     type Dated,
     type Event,
     type Historicity,
     type Lens,
     type MineEvent,
+    type Question,
     type Span,
     type TagView,
     type When,
@@ -26,7 +28,7 @@ import {
     verse,
     verseOf,
 } from '../shared/refs.ts';
-import { under } from './chronology.ts';
+import { defaults, under } from '../shared/dating.ts';
 import { button, el } from './dom.ts';
 import { steer } from './input.ts';
 import { load } from './load.ts';
@@ -51,10 +53,10 @@ const ranks: [number, string][] = [
 const mine = async (): Promise<Event[]> =>
     (await load<Event[]>('events.json')).filter((e) => e.source === 'mine');
 
-const [books, chronologies, tagViews, lenses, entriesAtStart, builtAtStart] =
+const [books, questions, tagViews, lenses, entriesAtStart, builtAtStart] =
     await Promise.all([
         load<Book[]>('books.json'),
-        load<Chronology[]>('chronologies.json'),
+        load<Question[]>('dating.json'),
         load<TagView[]>('tags.json'),
         load<Lens<number>[]>('lenses.json'),
         fetch(api, { cache: 'no-store' }).then(
@@ -70,21 +72,32 @@ let built = builtAtStart;
 const find = bookFinder(books);
 const byOrder = new Map(books.map((b) => [b.order, b]));
 
-/** the default chronology, whose dates sit in an entry's `when` */
-const fallback = chronologies[0]?.id ?? '';
-/** the chronology the form and the timeline show */
-let dating = fallback;
-const drawn = (): Dated[] => under(built, dating);
+/** the answer whose date the form edits: '' for the default, else 'exodus/early' */
+let dating = '';
+/** the Historical-Critical answers, bar the one being edited */
+const choiceOf = (answer: string): Choice => {
+    const c = defaults(questions);
+    const [q, a] = answer.split('/');
+    if (q && a) c[q] = a;
+    return c;
+};
+const drawn = (): Dated[] => under(built, questions, choiceOf(dating));
 
-/** an entry's date under a chronology, or failing that its default, or any it has */
-const dateOf = (e: MineEvent, c = dating): When | undefined =>
-    (c === fallback ? undefined : e.dates?.[c]) ??
-    e.when ??
-    Object.values(e.dates ?? {})[0];
+/** each entry's date, worked out under an answer */
+const settled = (list: MineEvent[], answer: string): Map<string, When> =>
+    new Map(
+        under(list, questions, choiceOf(answer)).map((e) => [e.id, e.when]),
+    );
 
-const byYear = (a: MineEvent, b: MineEvent): number =>
-    (dateOf(a, fallback)?.at ?? 0) - (dateOf(b, fallback)?.at ?? 0) ||
-    a.title.localeCompare(b.title);
+/** entries by their default dates */
+const byYear = (list: MineEvent[]): MineEvent[] => {
+    const years = settled(list, '');
+    return [...list].sort(
+        (a, b) =>
+            (years.get(a.id)?.at ?? 0) - (years.get(b.id)?.at ?? 0) ||
+            a.title.localeCompare(b.title),
+    );
+};
 
 const slug = (s: string): string =>
     s
@@ -170,12 +183,54 @@ const disputed = input('checkbox', '');
 const datingPick = el(
     'select',
     'st-select',
-    ...chronologies.map((c) => {
-        const option = el('option', '', c.title);
-        option.value = c.id;
-        return option;
-    }),
+    el('option', '', 'Historical-Critical (the default)'),
+    ...questions.flatMap((q) =>
+        q.answers.slice(1).map((a) => {
+            const option = el('option', '', `${q.title}: ${a.title}`);
+            option.value = `${q.id}/${a.id}`;
+            return option;
+        }),
+    ),
 );
+datingPick.options[0]!.value = '';
+
+/** a year, or counted from a question's year or another entry */
+const mode = el(
+    'select',
+    'st-select',
+    el('option', '', 'A year'),
+    el('option', '', 'Counted from'),
+);
+mode.options[0]!.value = 'year';
+mode.options[1]!.value = 'counted';
+const fromPick = el('select', 'st-select');
+const count = input('number', 'st-input st-year');
+count.min = '0';
+const direction = el(
+    'select',
+    'st-select',
+    el('option', '', 'before'),
+    el('option', '', 'after'),
+);
+
+/** what a date can count from: the questions with years, then the other entries */
+const anchors = (): void => {
+    const keep = fromPick.value;
+    const option = (value: string, label: string): HTMLOptionElement => {
+        const node = el('option', '', label);
+        node.value = value;
+        return node;
+    };
+    fromPick.replaceChildren(
+        ...questions
+            .filter((q) => q.answers.some((a) => a.year))
+            .map((q) => option(q.id, `The ${q.title} (as answered)`)),
+        ...byYear(entries)
+            .filter((e) => e.id !== current?.id)
+            .map((e) => option(e.id, e.title)),
+    );
+    fromPick.value = keep;
+};
 const rank = el(
     'select',
     'st-select',
@@ -253,8 +308,8 @@ const remove = button('Delete', () => void drop());
 let current: MineEvent | undefined;
 /** the id was typed by hand, so the title no longer sets it */
 let idTyped = false;
-/** the entry's dates by chronology while it's being edited */
-let working: Record<string, When | undefined> = {};
+/** the entry's dates by answer while it's being edited, '' for the default */
+let working: Record<string, DateSpec | undefined> = {};
 
 const say = (text: string, bad = false): void => {
     status.textContent = text;
@@ -268,7 +323,8 @@ const fill = (e: MineEvent | undefined): void => {
     title.value = e?.title ?? '';
     id.value = e?.id ?? '';
     id.readOnly = !!e;
-    working = { ...e?.dates, [fallback]: e?.when };
+    working = { ...e?.dates, '': e?.when };
+    anchors();
     loadDate();
     rank.value = String(e?.rank ?? 2);
     verses.value = e?.verses?.join('\n') ?? '';
@@ -285,9 +341,21 @@ const fill = (e: MineEvent | undefined): void => {
     void passages();
 };
 
-/** put the date under the chosen chronology into the form */
+/** show the year fields or the counting ones */
+const showMode = (): void => {
+    const counted = mode.value === 'counted';
+    for (const node of yearOnly) node.hidden = counted;
+    countRow.hidden = !counted;
+};
+
+/** put the date under the chosen answer into the form */
 const loadDate = (): void => {
     const w = working[dating];
+    mode.value = w?.from ? 'counted' : 'year';
+    fromPick.value = w?.from ?? fromPick.options[0]?.value ?? '';
+    count.value = String(w?.before ?? w?.after ?? '');
+    direction.value = w?.after !== undefined ? 'after' : 'before';
+    showMode();
     at.set(w?.at);
     until.set(w?.until);
     earliest.set(w?.earliest);
@@ -296,8 +364,21 @@ const loadDate = (): void => {
     disputed.checked = !!w?.disputed;
 };
 
-/** the form's date for the chosen chronology: none if the year is blank, or what's wrong */
-const readDate = (): When | undefined | string => {
+/** the form's date for the chosen answer: none if it's left blank, or what's wrong */
+const readDate = (): DateSpec | undefined | string => {
+    if (mode.value === 'counted') {
+        if (!count.value) return undefined;
+        const n = Number(count.value);
+        if (!Number.isInteger(n) || n < 0)
+            return 'Count a whole number of years.';
+        if (!fromPick.value) return 'Pick what it counts from.';
+        return {
+            from: fromPick.value,
+            [direction.value === 'after' ? 'after' : 'before']: n,
+            rough: rough.checked || undefined,
+            disputed: disputed.checked || undefined,
+        };
+    }
     const year = at.get();
     const end = until.get();
     const low = earliest.get();
@@ -314,7 +395,7 @@ const readDate = (): When | undefined | string => {
         return "The latest it could be can't come before it ends.";
     // a day, if the file has one, stays as it was
     return {
-        ...working[dating],
+        day: working[dating]?.day,
         at: year,
         until: end,
         earliest: low,
@@ -324,7 +405,7 @@ const readDate = (): When | undefined | string => {
     };
 };
 
-/** keep the form's date, then show another chronology's, on the timeline too */
+/** keep the form's date, then show another answer's, on the timeline too */
 const switchDating = (c: string): void => {
     const w = readDate();
     if (typeof w === 'string') {
@@ -346,10 +427,10 @@ const read = (): MineEvent | string => {
     const w = readDate();
     if (typeof w === 'string') return w;
     working[dating] = w;
-    const when = working[fallback];
+    const when = working[''];
     const dates = Object.fromEntries(
         Object.entries(working).filter(
-            (pair): pair is [string, When] => pair[0] !== fallback && !!pair[1],
+            (pair): pair is [string, DateSpec] => pair[0] !== '' && !!pair[1],
         ),
     );
     const refs = verses.value
@@ -363,7 +444,7 @@ const read = (): MineEvent | string => {
     if (!current && entries.some((e) => e.id === key))
         return `The id '${key}' is already used.`;
     if (!when && !Object.keys(dates).length)
-        return 'Give it a year under at least one chronology.';
+        return 'Give it a date under at least one answer.';
     if (unread) return `Can't read the reference '${unread}'.`;
     const importance = Number(rank.value);
     const tags = [
@@ -394,7 +475,7 @@ const put = async (next: MineEvent[], done: string): Promise<boolean> => {
     const res = await fetch(api, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify([...next].sort(byYear)),
+        body: JSON.stringify(byYear(next)),
     });
     const saved = (await res.json()) as Saved;
     if (!saved.ok) {
@@ -441,6 +522,32 @@ title.addEventListener('input', () => {
 });
 id.addEventListener('input', () => (idTyped = true));
 
+const yearField = field('Year', at.node);
+const untilField = field(
+    'Lasted until',
+    until.node,
+    hint('Leave blank for a moment in time.'),
+);
+const rangeRow = el(
+    'div',
+    'st-row',
+    field('As early as', earliest.node),
+    field('As late as', latest.node),
+);
+const rangeHint = hint(
+    'Fill these in only when the date could fall anywhere between two years.',
+);
+/** the fields only a year has */
+const yearOnly = [yearField, untilField, rangeRow, rangeHint];
+const countRow = el(
+    'div',
+    'st-row',
+    field('Years', count),
+    field('', direction),
+    field('From', fromPick),
+);
+mode.addEventListener('change', showMode);
+
 const form = el(
     'form',
     'st-form',
@@ -454,30 +561,27 @@ const form = el(
         'Dates under',
         datingPick,
         hint(
-            'Each chronology keeps its own dates. Leave the year blank where it gives none.',
+            'An answer keeps its own date only where it moves this one. Leave it blank otherwise.',
+        ),
+    ),
+    field(
+        'Date',
+        mode,
+        hint(
+            'Counted from the Exodus or another entry, it moves with them. A date counted from a question is marked disputed.',
         ),
     ),
     el(
         'div',
         'st-row',
-        field('Year', at.node),
+        yearField,
         el('label', 'st-check', rough, 'Roughly'),
         el('label', 'st-check', disputed, 'Disputed'),
     ),
-    field(
-        'Lasted until',
-        until.node,
-        hint('Leave blank for a moment in time.'),
-    ),
-    el(
-        'div',
-        'st-row',
-        field('As early as', earliest.node),
-        field('As late as', latest.node),
-    ),
-    hint(
-        'Fill these in only when the date could fall anywhere between two years.',
-    ),
+    countRow,
+    untilField,
+    rangeRow,
+    rangeHint,
     field('Dating basis', basis, hint('Why the date is what it is.')),
     field(
         'Historicity',
@@ -516,8 +620,9 @@ form.addEventListener('submit', (e) => {
 // the list
 const listNode = el('ul', 'st-list');
 const list = (): void => {
-    const items = [...entries].sort(byYear).map((e) => {
-        const when = dateOf(e);
+    const years = settled(entries, dating);
+    const items = byYear(entries).map((e) => {
+        const when = years.get(e.id);
         const item = el(
             'button',
             'st-list-item',
@@ -701,6 +806,8 @@ steer(canvas, view, move, {
         // an empty spot starts a new entry there, or moves the one being started
         if (current) fill(undefined);
         const y = Math.floor(unplace(year));
+        mode.value = 'year';
+        showMode();
         at.set(y);
         say(`Year set to ${yearLabel(y)} from the timeline.`);
         title.focus();

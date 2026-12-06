@@ -22,7 +22,7 @@ pnpm build    # typecheck, build the data, then the site into dist/
 The timeline runs along the middle of the screen. Events grow from it on curved stems, above and below, and their labels may move forward in time, never back, to keep clear of each other. Stems never cross: overlapping labels step outwards to the left like a staircase, and events at the same point share one stem. Only as many rows as fit on screen get labels; events packed too close to label become one "14 more", and every event leaves a small notch on the line. The years run along the bottom.
 
 - **Choose what shows:** **Above** and **Below** each pick a dataset (My entries, or none, for now). With only one chosen, it spreads over both sides of the line.
-- **Dating:** picks the chronology the dates follow, one at a time: Historical-Critical (the default), Young Earth, Old Earth or Evolutionary Creation. Events with no date under a chronology take the default's date, and a disputed date has a dashed stem and a hollow dot.
+- **Dating:** a toggle for each question the dates hang on: **Origins**, **Exodus** (late or early) and **Sojourn** (430 or 215 years in Egypt). They start on the Historical-Critical answers. Dates counted from the Exodus move with it, and anything that hangs on a question has a dashed stem and a hollow dot.
 - **Deep time:** before 10,000 BC the line turns dotted and the years compress, each tenfold step back taking the same width, so creation under any chronology fits on one screen.
 - **Zoom:** the mouse wheel or a trackpad pinch, about the pointer; `+` and `-`; double-click to zoom in (shift to zoom out).
 - **Pan:** drag in any direction, scroll with a trackpad, shift and the wheel, or the arrow keys (up and down move between the slots).
@@ -42,7 +42,7 @@ With `pnpm dev` running, `/dev` opens the editor for my own entries. It exists o
 - **The timeline** runs across the top. Click an empty spot to start an entry at that year, or click an entry to edit it.
 - **My entries** lists everything in `data/mine/events.json`, by year.
 - **The form** takes a title, the year (BC or AD, and whether it's rough), how long it lasted, the earliest and latest it could be, whether the date is disputed and why it's what it is, its historicity, its importance, the passages it cites, its tags, its significance and a note. The id comes from the title and is fixed once saved.
-- **Dates under** switches which chronology the date fields and the timeline follow. A date left blank under another chronology falls back to the default's.
+- **Dates under** picks which answer's date the form edits, and the timeline follows. **Date** is either a year, or counted so many years before or after the Exodus or another entry; a counted date moves with what it counts from.
 - **Passages** shows the text of every reference as it's typed, to read while placing the date.
 - **Saving** writes `data/mine/events.json` and rebuilds the data. If the build finds a problem, such as an id already taken, the file goes back as it was and the problem shows under the form.
 
@@ -54,8 +54,8 @@ The pieces: `dev.html` and `src/client/dev.ts` for the page, and the save endpoi
 - **The Berean Standard Bible** gives the text.
 - **`data/ids.json`** holds our own id for every dataset entry (`abraham`, `exodus-from-egypt`). An id is given once and never changes, so own entries can rely on it.
 - **`data/mine/`** holds own entries, written by hand:
-  - `events.json`: points on the timeline. `when` is the date under the default chronology, and `dates` holds any others by chronology id. Either may mark itself `"disputed": true`.
-  - `chronologies.json`: the ways of dating, the default first.
+  - `events.json`: points on the timeline. `when` is the date under the default answers, either a year or counted from another entry or the Exodus; `dates` holds a date for another answer, keyed like `sojourn/short`, only where needed. Either may mark itself `"disputed": true`.
+  - `dating.json`: the questions dates hang on and their answers, the Historical-Critical one first. `src/shared/dating.ts` works the dates out; the build checks that every mix of answers dates every entry.
   - `tags.json`: the views typed on entries as tags, and the places in each. The build refuses a tag that isn't here, or an archaeological one, which comes from the date.
   - `people.json`: people the dataset lacks.
   - `threads.json`: connections between any two things.

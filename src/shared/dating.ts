@@ -1,0 +1,94 @@
+// Settling dates for one choice of answers: each event takes the date written for its answer,
+// or its default, and a date counted from a question's year or another entry is worked out
+
+import type { Choice, DateSpec, Event, Question, When } from './data.ts';
+
+/** the Historical-Critical answers: the first of each question */
+export const defaults = (questions: Question[]): Choice =>
+    Object.fromEntries(
+        questions.flatMap((q) =>
+            q.answers[0] ? [[q.id, q.answers[0].id]] : [],
+        ),
+    );
+
+/** the date an entry writes for a choice: the first of its answers picked, else its default */
+export const specOf = (e: Dateable, choice: Choice): DateSpec | undefined => {
+    for (const [key, spec] of Object.entries(e.dates ?? {})) {
+        const [q, a] = key.split('/');
+        if (q !== undefined && choice[q] === a) return spec;
+    }
+    return e.when;
+};
+
+/** anything with dates written the way an entry writes them */
+type Dateable = Pick<Event, 'id' | 'when' | 'dates'>;
+
+/** what went wrong settling a date: a missing anchor, or a loop */
+export type Unsettled = { id: string; why: string };
+
+/** every event settled to a date under a choice. Those with none, or counted from
+ * something that isn't there, are left off, and said so in `unsettled` if given */
+export const under = <E extends Dateable>(
+    events: E[],
+    questions: Question[],
+    choice: Choice,
+    unsettled?: Unsettled[],
+): (E & { when: When })[] => {
+    const byId = new Map(events.map((e) => [e.id, e]));
+    const settled = new Map<string, When | undefined>();
+    const working = new Set<string>();
+
+    const settle = (e: E): When | undefined => {
+        if (settled.has(e.id)) return settled.get(e.id);
+        if (working.has(e.id)) {
+            unsettled?.push({ id: e.id, why: 'its date counts from itself' });
+            return undefined;
+        }
+        working.add(e.id);
+        const when = solve(e, specOf(e, choice));
+        working.delete(e.id);
+        settled.set(e.id, when);
+        return when;
+    };
+
+    const solve = (e: E, spec: DateSpec | undefined): When | undefined => {
+        if (!spec) return undefined;
+        const { from, before, after, ...rest } = spec;
+        if (rest.at !== undefined) return { ...rest, at: rest.at };
+        if (from === undefined) {
+            unsettled?.push({ id: e.id, why: 'a date needs a year or a from' });
+            return undefined;
+        }
+        const question = questions.find((q) => q.id === from);
+        const anchor = byId.get(from);
+        const base = question
+            ? question.answers.find((a) => a.id === choice[from])?.year
+            : anchor && settle(anchor);
+        if (!base) {
+            unsettled?.push({
+                id: e.id,
+                why: question
+                    ? `the answer picked for '${from}' gives no year`
+                    : `nothing dated has the id '${from}'`,
+            });
+            return undefined;
+        }
+        const shift = (after ?? 0) - (before ?? 0);
+        const moved = (y: number | undefined): number | undefined =>
+            y === undefined ? undefined : y + shift;
+        return {
+            ...rest,
+            at: base.at + shift,
+            earliest: rest.earliest ?? moved(base.earliest),
+            latest: rest.latest ?? moved(base.latest),
+            rough: rest.rough || base.rough || undefined,
+            // a date that hangs on a question is as disputed as the question
+            disputed: rest.disputed || base.disputed || !!question || undefined,
+        };
+    };
+
+    return events.flatMap((e) => {
+        const when = settle(e);
+        return when ? [{ ...e, when }] : [];
+    });
+};

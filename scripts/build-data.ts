@@ -4,7 +4,8 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import type {
     Book,
-    Chronology,
+    Choice,
+    DateSpec,
     Event,
     Lens,
     LensRange,
@@ -14,6 +15,7 @@ import type {
     Override,
     Person,
     Place,
+    Question,
     Span,
     TagView,
     Thread,
@@ -24,6 +26,7 @@ import type {
     Year,
 } from '../src/shared/data.ts';
 import { historicities } from '../src/shared/data.ts';
+import { defaults, under, type Unsettled } from '../src/shared/dating.ts';
 import { bookFinder, parseRef } from '../src/shared/refs.ts';
 
 const out = 'public/data';
@@ -370,7 +373,7 @@ const [mineEvents, historyEvents, minePeople, mineThreads, overrides] =
         readOwn<MineThread>('data/mine/threads.json'),
         readOwn<Override>('data/mine/overrides.json'),
     ]);
-const chronologies = await readOwn<Chronology>('data/mine/chronologies.json');
+const questions = await readOwn<Question>('data/mine/dating.json');
 const tagViews = await readOwn<TagView>('data/mine/tags.json');
 
 /** sources kept off the timeline for now, while the owner places dates by hand */
@@ -391,9 +394,17 @@ const own = (id: unknown, where: string): void => {
     else ownIds.add(id);
 };
 
-// the first chronology is the default, whose dates sit in each event's `when`
-for (const c of chronologies)
-    own(c.id, `data/mine/chronologies.json '${c.id}'`);
+// each question's first answer is the default, whose dates sit in each event's `when`
+for (const q of questions) {
+    const where = `data/mine/dating.json '${q.id}'`;
+    if (!/^[a-z0-9-]+$/.test(q.id) || !q.answers.length)
+        fail(`${where}: needs a lowercase id and at least one answer`);
+    if (new Set(q.answers.map((a) => a.id)).size !== q.answers.length)
+        fail(`${where}: two answers share an id`);
+    for (const a of q.answers)
+        if (a.year && typeof a.year.at !== 'number')
+            fail(`${where} '${a.id}': its year needs a year in at`);
+}
 
 for (const [source, list] of [
     ['mine', mineEvents],
@@ -402,22 +413,30 @@ for (const [source, list] of [
     for (const e of list) {
         const where = `${dirs[source]}/events.json '${e.id}'`;
         own(e.id, where);
-        const dated = (w: When | undefined, label: string): void => {
-            if (w && typeof w.at !== 'number')
-                fail(`${where}: ${label} needs a year in at`);
+        if (questions.some((q) => q.id === e.id))
+            fail(`${where}: a dating question has the same id`);
+        const dated = (w: DateSpec | undefined, label: string): void => {
+            if (!w) return;
+            if ((typeof w.at === 'number') === (typeof w.from === 'string'))
+                fail(
+                    `${where}: ${label} needs a year in at, or a from, not both`,
+                );
         };
         dated(e.when, 'when');
-        for (const [c, w] of Object.entries(e.dates ?? {})) {
-            if (!chronologies.some((x) => x.id === c))
+        for (const [key, w] of Object.entries(e.dates ?? {})) {
+            const [q, a] = key.split('/');
+            if (
+                !questions
+                    .find((x) => x.id === q)
+                    ?.answers.some((x) => x.id === a)
+            )
                 fail(
-                    `${where}: no chronology '${c}' in data/mine/chronologies.json`,
+                    `${where}: no question and answer '${key}' in data/mine/dating.json`,
                 );
-            dated(w, `dates.${c}`);
+            dated(w, `dates.${key}`);
         }
         if (!e.when && !Object.keys(e.dates ?? {}).length)
-            fail(
-                `${where}: needs a date, in when or under a chronology in dates`,
-            );
+            fail(`${where}: needs a date, in when or under an answer in dates`);
         events.push({
             ...e,
             source,
@@ -518,8 +537,14 @@ for (const [source, where] of [
 ]) {
     const lens = await readJson<Omit<Lens, 'source'>>(where);
     own(lens.id, where);
+    // a section's id need only be its lens's own: tags write it 'redemptive/creation'
+    const sections = new Set<string>();
     const build = (r: LensRange): LensRange<number> => {
-        own(r.id, `${where} '${r.id}'`);
+        if (!/^[a-z0-9-]+$/.test(r.id) || sections.has(r.id))
+            fail(
+                `${where} '${r.id}': needs a lowercase id no other section has`,
+            );
+        sections.add(r.id);
         const at = (end: Year | string, pick: 0 | 1): number => {
             if (lens.over === 'time') {
                 if (typeof end !== 'number')
@@ -568,6 +593,22 @@ for (const e of events) {
         );
 }
 
+// every mix of answers must settle every date that's counted from something
+const mixes = questions.reduce<Choice[]>(
+    (all, q) =>
+        all.flatMap((c) => q.answers.map((a) => ({ ...c, [q.id]: a.id }))),
+    [{}],
+);
+const ownEvents = events.filter((e) => e.source !== 'theographic');
+for (const mix of mixes) {
+    const unsettled: Unsettled[] = [];
+    under(ownEvents, questions, mix, unsettled);
+    for (const u of unsettled)
+        fail(
+            `events.json '${u.id}': ${u.why}, under ${Object.values(mix).join(', ')}`,
+        );
+}
+
 if (problems.length) {
     console.error(problems.join('\n'));
     console.error(
@@ -576,9 +617,19 @@ if (problems.length) {
     process.exit(1);
 }
 
-/** an event's default date, or failing that its first under any chronology */
-const firstDate = (e: Event): When | undefined =>
-    e.when ?? Object.values(e.dates ?? {})[0];
+// sorted by their dates under the default answers
+const settled = new Map(
+    under(ownEvents, questions, defaults(questions)).map((e) => [e.id, e.when]),
+);
+/** an event's default date, or failing that its first that's a year */
+const firstDate = (e: Event): When | undefined => {
+    const found = settled.get(e.id);
+    if (found) return found;
+    const spec = [e.when, ...Object.values(e.dates ?? {})].find(
+        (w) => w?.at !== undefined,
+    );
+    return spec?.at === undefined ? undefined : { ...spec, at: spec.at };
+};
 /** where a thing first shows on the timeline, for sorting */
 const start = (p: Person): number => p.born?.at ?? p.seen?.[0] ?? Infinity;
 events.sort(
@@ -604,7 +655,7 @@ await Promise.all([
     write('places.json', places),
     write('threads.json', threads),
     write('lenses.json', lenses),
-    write('chronologies.json', chronologies),
+    write('dating.json', questions),
     write('tags.json', tagViews),
     ...books.map((b) =>
         write(`text/${b.osis}.json`, text.get(b.aliases[0] ?? b.name)),

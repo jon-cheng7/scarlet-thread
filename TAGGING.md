@@ -13,20 +13,22 @@ The tagged views and their places live in `data/mine/tags.json`; a section of th
 - **Years** count astronomically: `0` is 1 BC, `-1999` is 2000 BC. Shown as BC and AD.
 - **Passages** are written as `Gen.12-25`, `John 3:16`, `2 Kings 18` or `Obad 2`.
 
-## Chronologies
+## Dating
 
-Each event has one date per framework, shown one framework at a time. `when` holds the default's date; `dates` holds any other framework's date by its id, only where it differs.
+Dates hang on a few separate questions, each toggled on its own (`data/mine/dating.json`). The first answer to each is the default, and together the defaults are **Historical-Critical**: the view most widely held by critical scholars, with some religious concessions; disputed dates marked; uncertainty never shown as known.
 
-| Id | Label | Notes |
+| Question | Historical-Critical | Other answers |
 | --- | --- | --- |
-| `historical-critical` | Historical-Critical | The default. Some religious concessions; disputed dates marked; uncertainty never shown as known |
-| `young-earth` | Young Earth | |
-| `old-earth` | Old Earth | |
-| `evolutionary-creation` | Evolutionary Creation | |
+| Origins (`origins`) | Evolutionary Creation | Old Earth, Young Earth |
+| Exodus (`exodus`) | Late, c. 1260 BC (1290–1250 BC) | Early, 1446 BC (1 Kgs 6:1) |
+| Sojourn (`sojourn`) | 430 years in Egypt (Exod 12:40, Hebrew) | 215 years in Egypt (Greek and Samaritan texts; Gal 3:17) |
 
+- **A date is a year, or counted from something**: `{ "at": -1999 }`, or `{ "from": "birth-of-isaac", "before": 25 }`. `from` is another entry or a question with years, such as `exodus`. A counted date moves with what it counts from.
+- **Count wherever the Bible counts.** The patriarchs hang from the Exodus: Israel into Egypt 430 years before it (215 if short), Jacob born 130 years before that, Isaac 60 before Jacob, Abraham reaching Canaan 25 before Isaac.
+- **`when`** is the date under the defaults. **`dates`** holds a date for another answer, keyed `question/answer` (`"sojourn/short"`), only where that answer moves it in a way counting can't.
 - **Plotting date** (`at`): the single year an event is drawn at. Marked `rough` when it is "c.".
-- **Proposed setting** (`earliest` to `latest`): the span it could fall in. Abraham: plotted c. 2000 BC, setting 2200–1800 BC.
-- **Disputed date** (`disputed: true`, per date): the date itself is seriously contested. Drawn with a dashed stem and a hollow dot. This is about *when*, not *whether*: see historicity.
+- **Proposed setting** (`earliest` to `latest`): the span it could fall in. A counted date carries the range of what it counts from.
+- **Disputed date** (`disputed: true`): the date itself is seriously contested. Drawn with a dashed stem and a hollow dot. Any date that hangs on a question is marked disputed by itself. This is about *when*, not *whether*: see historicity.
 - **Dating basis**: a line on why the date is what it is, such as "Conventional reconstruction and shared working date for visualisation, not an established historical date or universal scholarly consensus."
 
 ## Historicity

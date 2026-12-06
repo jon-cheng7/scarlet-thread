@@ -42,8 +42,34 @@ export type Book = {
 /** what a dataset entry said before an override changed it */
 type Was = { was?: Record<string, unknown> };
 
-/** a way of dating things, like a sceptical scholarly view or a young-earth one */
-export type Chronology = { id: string; title: string; note?: string };
+/** one answer to a dating question: an early Exodus, a short sojourn */
+export type Answer = {
+    id: string;
+    title: string;
+    note?: string;
+    /** the year it puts the question at, for dates counted from it */
+    year?: When;
+};
+
+/** a question dates hang on, toggled on its own; the first answer is the Historical-Critical one */
+export type Question = {
+    id: string;
+    title: string;
+    note?: string;
+    answers: Answer[];
+};
+
+/** the answer picked for each question, by question id */
+export type Choice = Record<string, string>;
+
+/** a date as written: a year, or counted from a question's year or another entry */
+export type DateSpec = Omit<When, 'at'> & {
+    at?: Year;
+    /** a question id, or an entry id */
+    from?: string;
+    before?: number;
+    after?: number;
+};
 
 /** whether it happened, apart from when: see TAGGING.md */
 export type Historicity =
@@ -82,10 +108,10 @@ export type Event = Was & {
     basis?: string;
     /** what it means in the story of redemption */
     significance?: string;
-    /** the date under the default chronology, and under any other that gives none */
-    when?: When;
-    /** dates under other chronologies, by chronology id */
-    dates?: Record<string, When>;
+    /** the date under the default answers, and under any that give none */
+    when?: DateSpec;
+    /** dates under other answers, by question and answer: 'sojourn/short' */
+    dates?: Record<string, DateSpec>;
     verses: Span[];
     people: string[];
     places: string[];
@@ -98,7 +124,7 @@ export type Event = Was & {
     cite?: string | string[];
 };
 
-/** an event with its date settled for one chronology, ready to draw */
+/** an event with its date settled for one choice of answers, ready to draw */
 export type Dated = Event & { when: When };
 
 export type Person = Was & {
