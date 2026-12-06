@@ -12,21 +12,24 @@ import type {
     Lens,
     Question,
     Source,
+    TagView,
 } from '../shared/data.ts';
 import { defaults, startOf, under } from '../shared/dating.ts';
 import { canon } from './canon.ts';
 import { button, el } from './dom.ts';
 import { steer } from './input.ts';
 import { load } from './load.ts';
+import { panel } from './panel.ts';
 import { place } from './ticks.ts';
 import { timeline, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
-const [events, books, lenses, questions] = await Promise.all([
+const [events, books, lenses, questions, tagViews] = await Promise.all([
     load<Event[]>('events.json'),
     load<Book[]>('books.json'),
     load<Lens<number>[]>('lenses.json'),
     load<Question[]>('dating.json'),
+    load<TagView[]>('tags.json'),
     // the canvas can't wait for a font the way text does, so they're loaded first
     document.fonts.load('17px "Newsreader Variable"'),
     document.fonts.load('13px "Inter Variable"'),
@@ -111,7 +114,29 @@ const picker = (
     return el('label', 'st-pick', el('span', 'st-pick-label', label), select);
 };
 
-const show = (side: Side): void => view.fill(side, eventsOf(chosen[side]));
+/** the picked event's id, kept so the panel follows it when the answers change its date */
+let picked: string | undefined;
+const card = panel(books, tagViews, lenses, () => {
+    view.focus(undefined);
+    pick(undefined);
+});
+const pick = (e: Dated | undefined): void => {
+    picked = e?.id;
+    card.show(e);
+};
+
+/** what each slot shows now: the very objects the timeline holds, so a pick can be found again */
+const shown: Record<Side, Dated[]> = { above: [], below: [] };
+
+const show = (side: Side): void => {
+    shown[side] = eventsOf(chosen[side]);
+    view.fill(side, shown[side]);
+    const e = picked
+        ? [...shown.above, ...shown.below].find((x) => x.id === picked)
+        : undefined;
+    if (e) view.focus(e);
+    pick(e);
+};
 
 /** where time begins under the chosen answers, if one says: creation, for a young earth */
 const beginning = (): number | undefined => {
@@ -168,7 +193,7 @@ const lay = (): void => {
               ]
             : [picker('Lens', textLenses, chosen.lens, pickLens)]),
     );
-    canvas.hidden = !onTimeline;
+    stage.hidden = !onTimeline;
     zoom.hidden = !onTimeline;
     shelf.hidden = onTimeline;
 };
@@ -201,6 +226,7 @@ const pickLens = (id: string): void => {
     lay();
 };
 
+const stage = el('div', 'st-stage', canvas, card.node);
 const app = document.getElementById('st-app')!;
 app.append(
     el(
@@ -210,12 +236,12 @@ app.append(
         picks,
         zoom,
     ),
-    canvas,
+    stage,
     shelf,
 );
 lay();
 
-steer(canvas, view, move);
+steer(canvas, view, move, { pick });
 rebuildWorld();
 
 show('above');

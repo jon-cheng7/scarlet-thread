@@ -149,8 +149,10 @@ export const steer = (
         else if (e.key === '+' || e.key === '=') mover.zoom(1 / 1.6, centre);
         else if (e.key === '-' || e.key === '_') mover.zoom(1.6, centre);
         else if (e.key === '0' || e.key === 'Home') mover.fit();
-        else if (e.key === 'Escape') timeline.focus(undefined);
-        else return;
+        else if (e.key === 'Escape') {
+            timeline.focus(undefined);
+            hooks.pick?.(undefined);
+        } else return;
         e.preventDefault();
     });
 };

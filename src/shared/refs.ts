@@ -8,6 +8,22 @@ export const bookOf = (v: Verse): number => Math.floor(v / 1_000_000);
 export const chapterOf = (v: Verse): number => Math.floor(v / 1_000) % 1_000;
 export const verseOf = (v: Verse): number => v % 1_000;
 
+/** a run as people write it: 'Genesis 12:1–9' */
+export const spanLabel = (
+    [first, last]: Span,
+    byOrder: Map<number, Book>,
+): string => {
+    const a = byOrder.get(bookOf(first));
+    const b = byOrder.get(bookOf(last));
+    const start = `${a?.name} ${chapterOf(first)}:${verseOf(first)}`;
+    if (first === last) return start;
+    if (a !== b)
+        return `${start} – ${b?.name} ${chapterOf(last)}:${verseOf(last)}`;
+    if (chapterOf(first) === chapterOf(last))
+        return `${start}–${verseOf(last)}`;
+    return `${start}–${chapterOf(last)}:${verseOf(last)}`;
+};
+
 const squash = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** finds a book by any of its names, or by the start of its full name when only one fits */

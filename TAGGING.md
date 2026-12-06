@@ -19,7 +19,7 @@ Dates hang on a few separate questions, each toggled on its own (`data/mine/dati
 
 | Question | Historical-Critical | Other answers |
 | --- | --- | --- |
-| Origins (`origins`) | Evolutionary Creation | Old Earth, Young Earth |
+| Origins (`origins`) | Historical-Critical: Genesis 1–11 as theology, not dated history; Adam and Eve not placed | Evolutionary Creation, Old Earth, Young Earth |
 | Exodus (`exodus`) | Late, c. 1260 BC (1290–1250 BC) | Early, 1446 BC (1 Kgs 6:1) |
 | Sojourn (`sojourn`) | 430 years in Egypt (Exod 12:40, Hebrew) | 215 years in Egypt (Greek and Samaritan texts; Gal 3:17) |
 

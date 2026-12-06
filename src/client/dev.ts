@@ -25,6 +25,7 @@ import {
     bookOf,
     chapterOf,
     parseRef,
+    spanLabel,
     verse,
     verseOf,
 } from '../shared/refs.ts';
@@ -686,19 +687,6 @@ const versesOf = async ([first, last]: Span): Promise<
     return out;
 };
 
-/** a run as people write it: 'Genesis 12:1–9' */
-const refLabel = ([first, last]: Span): string => {
-    const a = byOrder.get(bookOf(first));
-    const b = byOrder.get(bookOf(last));
-    const start = `${a?.name} ${chapterOf(first)}:${verseOf(first)}`;
-    if (first === last) return start;
-    if (a !== b)
-        return `${start} – ${b?.name} ${chapterOf(last)}:${verseOf(last)}`;
-    if (chapterOf(first) === chapterOf(last))
-        return `${start}–${verseOf(last)}`;
-    return `${start}–${chapterOf(last)}:${verseOf(last)}`;
-};
-
 const reading = el('div', 'st-passages');
 /** newer readings win over slower older ones */
 let ticket = 0;
@@ -736,7 +724,7 @@ const passages = async (): Promise<void> => {
             return el(
                 'section',
                 'st-passage',
-                el('h3', 'st-passage-ref', refLabel(span)),
+                el('h3', 'st-passage-ref', spanLabel(span, byOrder)),
                 text,
                 ...(lines.length === mostVerses
                     ? [hint(`The first ${mostVerses} verses.`)]
