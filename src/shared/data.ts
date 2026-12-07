@@ -126,8 +126,10 @@ export type Event = Was & {
     cite?: string | string[];
 };
 
-/** an event with its date settled for one choice of answers, ready to draw */
-export type Dated = Event & { when: When };
+/** an event with its date settled for one choice of answers, ready to draw. One with no date
+ * under them sits in a stretch of undated story: `when.at` is the year the stretch comes before,
+ * and `back` how far before it, in places on the axis */
+export type Dated = Event & { when: When; back?: number };
 
 export type Person = Was & {
     id: string;

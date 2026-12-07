@@ -489,8 +489,11 @@ let overridden = 0;
 for (const o of overrides) {
     const where = `data/mine/overrides.json '${o.target}'`;
     if (o.set !== 'mine') continue;
-    const target = byId.get(o.target);
-    if (!target || target.source !== 'theographic' || !('rank' in target)) {
+    // an own entry may share a shelved dataset event's id, so look among the dataset's own
+    const target = [...events, ...people].find(
+        (x) => x.id === o.target && x.source === 'theographic',
+    );
+    if (!target) {
         fail(`${where}: no dataset event or person has that id`);
         continue;
     }

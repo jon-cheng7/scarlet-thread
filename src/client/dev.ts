@@ -32,6 +32,7 @@ import {
 import { defaults, startOf, under } from '../shared/dating.ts';
 import { button, el } from './dom.ts';
 import { steer } from './input.ts';
+import { spot, story } from './story.ts';
 import { load } from './load.ts';
 import { place, unplace, yearLabel } from './ticks.ts';
 import { timeline } from './timeline.ts';
@@ -82,7 +83,11 @@ const choiceOf = (answer: string): Choice => {
     if (q && a) c[q] = a;
     return c;
 };
-const drawn = (): Dated[] => under(built, questions, choiceOf(dating));
+/** the entries on the timeline: dated under the answer being edited, and the rest in story */
+const drawn = (): Dated[] => {
+    const dated = under(built, questions, choiceOf(dating));
+    return [...dated, ...story(built, dated)];
+};
 
 /** each entry's date, worked out under an answer */
 const settled = (list: MineEvent[], answer: string): Map<string, When> =>
@@ -162,7 +167,7 @@ const show = (id: string): void => {
     view.focus(e);
     const { from, until } = move.now();
     const half = (until - from) / 2;
-    const at = place(e.when.at);
+    const at = spot(e);
     move.go({ from: at - half, until: at + half });
 };
 
@@ -378,7 +383,17 @@ const readDate = (): DateSpec | undefined | string => {
         if (!Number.isInteger(n) || n < 0)
             return 'Count a whole number of years.';
         if (!fromPick.value) return 'Pick what it counts from.';
+        // bounds and a day written in the file stay as they were
+        const was = working[dating];
         return {
+            ...(was?.from
+                ? {
+                      until: was.until,
+                      earliest: was.earliest,
+                      latest: was.latest,
+                  }
+                : {}),
+            day: was?.day,
             from: fromPick.value,
             [direction.value === 'after' ? 'after' : 'before']: n,
             rough: rough.checked || undefined,

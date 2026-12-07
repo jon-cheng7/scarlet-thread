@@ -450,6 +450,10 @@ textarea.st-input {
     font: 400 13px/1.55 var(--st-sans);
 }
 
+.st-panel:focus {
+    outline: none;
+}
+
 .st-panel-head {
     display: flex;
     align-items: start;

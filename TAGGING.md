@@ -19,7 +19,7 @@ Dates hang on a few separate questions, each toggled on its own (`data/mine/dati
 
 | Question | Historical-Critical | Other answers |
 | --- | --- | --- |
-| Origins (`origins`) | Historical-Critical: Genesis 1–11 as theology, not dated history; Adam and Eve not placed | Evolutionary Creation, Old Earth, Young Earth |
+| Origins (`origins`) | Evolutionary Creation | Old Earth, Young Earth |
 | Exodus (`exodus`) | Late, c. 1260 BC (1290–1250 BC) | Early, 1446 BC (1 Kgs 6:1) |
 | Sojourn (`sojourn`) | 430 years in Egypt (Exod 12:40, Hebrew) | 215 years in Egypt (Greek and Samaritan texts; Gal 3:17) |
 
@@ -27,6 +27,7 @@ Dates hang on a few separate questions, each toggled on its own (`data/mine/dati
 - **Count wherever the Bible counts.** The patriarchs hang from the Exodus: Israel into Egypt 430 years before it (215 if short), Jacob born 130 years before that, Isaac 60 before Jacob, Abraham reaching Canaan 25 before Isaac.
 - **`when`** is the date under the defaults. **`dates`** holds a date for another answer, keyed `question/answer` (`"sojourn/short"`), only where that answer moves it in a way counting can't.
 - **Where time begins**: an answer can name the entry time starts with (`"start": "creation"` on Young Earth). Under it the line, the years and the view all stop there: nothing before creation.
+- **Undated under an answer**: leave that answer without a date (no `when`, or no key for it in `dates`). The entry then sits in a dotted stretch of undated story, in text order, just before the next dated entry the text reaches. Adam under Evolutionary Creation is the case in mind.
 - **Plotting date** (`at`): the single year an event is drawn at. Marked `rough` when it is "c.".
 - **Proposed setting** (`earliest` to `latest`): the span it could fall in. A counted date carries the range of what it counts from.
 - **Disputed date** (`disputed: true`): the date itself is seriously contested. Drawn with a dashed stem and a hollow dot. Any date that hangs on a question is marked disputed by itself. This is about *when*, not *whether*: see historicity.

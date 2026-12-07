@@ -1,5 +1,6 @@
 // The axis: where a year sits on it, which round years get a tick, and how a year reads.
-// Before deepFrom, time is compressed, so billions of years fit without squashing the rest
+// Before deepFrom, time is compressed, so billions of years fit without squashing the rest,
+// and stretches of undated story open up just before the years they lead into
 
 import type { Year } from '../shared/data.ts';
 import type { View } from './view.ts';
@@ -20,17 +21,53 @@ export const deepFrom = -10_000;
 /** the room one tenfold step takes, in years' worth of axis */
 const tenfold = 420;
 
-/** where a year sits on the axis: itself, or squeezed when it's deep time */
-export const place = (year: Year): number =>
+/** a year on the axis before any stories make room: itself, or squeezed when it's deep time */
+const squeeze = (year: Year): number =>
     year >= deepFrom
         ? year
         : deepFrom - tenfold * Math.log10(1 + (deepFrom - year) / 1000);
 
-/** the year at a point on the axis */
-export const unplace = (at: number): Year =>
+const unsqueeze = (at: number): Year =>
     at >= deepFrom
         ? at
         : deepFrom - 1000 * (10 ** ((deepFrom - at) / tenfold) - 1);
+
+/** a stretch of undated story: it sits just before a year, this many places wide */
+export type Story = { before: Year; width: number };
+/** the stretches now open, earliest first */
+let stories: Story[] = [];
+
+/** open the stretches of undated story; everything before each one moves back to make room */
+export const tell = (s: Story[]): void => {
+    stories = [...s].sort((a, b) => a.before - b.before);
+};
+
+/** where a year sits on the axis */
+export const place = (year: Year): number =>
+    stories.reduce(
+        (at, s) => (year < s.before ? at - s.width : at),
+        squeeze(year),
+    );
+
+/** the year at a point on the axis; inside a story, the year it comes before */
+export const unplace = (at: number): Year => {
+    let shift = 0;
+    for (let i = stories.length - 1; i >= 0; i--) {
+        const s = stories[i]!;
+        const end = squeeze(s.before) - shift;
+        if (at >= end) return unsqueeze(at + shift);
+        if (at >= end - s.width) return s.before;
+        shift += s.width;
+    }
+    return unsqueeze(at + shift);
+};
+
+/** the stretches of story, from and until, in places */
+export const stretches = (): { from: number; until: number }[] =>
+    stories.map((s) => {
+        const until = place(s.before);
+        return { from: until - s.width, until };
+    });
 
 /** the deep-time years worth a tick, counted BC */
 const deepTicks = [20_000, 50_000, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10];
@@ -42,10 +79,17 @@ const steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
 /** round BC and AD years across the view, far enough apart for their labels. The view is in
  * places on the axis, not years, and `year` in each tick is its place */
 export const ticks = (view: View, width: number, gap = 96): Tick[] => {
-    const out = plain(view, width, gap).filter((t) => t.year >= deepFrom);
-    if (view.from >= deepFrom) return out;
+    const years = {
+        from: Math.max(unplace(view.from), deepFrom),
+        until: Math.max(unplace(view.until), deepFrom),
+    };
+    const perYear = width / (view.until - view.from);
+    const out = plain(years, perYear, gap)
+        .filter((t) => t.year >= deepFrom)
+        .map((t) => ({ ...t, year: place(t.year) }));
+    if (view.from >= place(deepFrom)) return out;
     const perPlace = width / (view.until - view.from);
-    let last = deepFrom;
+    let last = place(deepFrom);
     for (const bc of deepTicks) {
         const at = place(1 - bc);
         if (at < view.from) break;
@@ -56,8 +100,7 @@ export const ticks = (view: View, width: number, gap = 96): Tick[] => {
     return out;
 };
 
-const plain = (view: View, width: number, gap: number): Tick[] => {
-    const perYear = width / (view.until - view.from);
+const plain = (view: View, perYear: number, gap: number): Tick[] => {
     const step = steps.find((s) => s * perYear >= gap) ?? 1000;
     const major = step * (step === 25 || step === 250 ? 4 : 5);
     const out: Tick[] = [];

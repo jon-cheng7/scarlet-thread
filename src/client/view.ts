@@ -2,6 +2,7 @@
 // and settles into the URL so a reload or a link opens the same span
 
 import type { Dated, Year } from '../shared/data.ts';
+import { spot } from './story.ts';
 import { place } from './ticks.ts';
 
 export type View = { from: Year; until: Year };
@@ -116,10 +117,14 @@ export const mover = (
 
 /** everything some events cover, with a little room either side, in places on the axis */
 export const spanOf = (events: Dated[]): View => {
-    const years = events.flatMap((e) => [
-        place(e.when.earliest ?? e.when.at),
-        place(e.when.latest ?? e.when.until ?? e.when.at),
-    ]);
+    const years = events.flatMap((e) =>
+        e.back !== undefined
+            ? [spot(e)]
+            : [
+                  place(e.when.earliest ?? e.when.at),
+                  place(e.when.latest ?? e.when.until ?? e.when.at),
+              ],
+    );
     // nothing placed yet: about Ussher's creation to the early church
     if (!years.length) return { from: -4100, until: 150 };
     const from = Math.min(...years);

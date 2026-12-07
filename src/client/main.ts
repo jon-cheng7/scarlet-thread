@@ -20,6 +20,7 @@ import { button, el } from './dom.ts';
 import { steer } from './input.ts';
 import { load } from './load.ts';
 import { panel } from './panel.ts';
+import { spot, story } from './story.ts';
 import { place } from './ticks.ts';
 import { timeline, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
@@ -45,16 +46,28 @@ const datasets: Dataset[] = (
     ] satisfies Dataset[]
 ).filter((d) => events.some((e) => e.source === d.source));
 
-/** a dataset's events, dated under the chosen answers */
-const eventsOf = (id: string): Dated[] => {
+/** a dataset's events, as written */
+const entriesOf = (id: string): Event[] => {
     const source = datasets.find((d) => d.id === id)?.source;
-    return source
-        ? under(
-              events.filter((e) => e.source === source),
-              questions,
-              answers,
-          )
-        : [];
+    return source ? events.filter((e) => e.source === source) : [];
+};
+
+/** what each slot shows under the chosen answers: its dated events, and the undated ones set
+ * out in stretches of story, which this opens on the axis */
+const slotted = (): Record<Side, Dated[]> => {
+    const all = new Map(
+        [...entriesOf(chosen.above), ...entriesOf(chosen.below)].map((e) => [
+            e.id,
+            e,
+        ]),
+    );
+    const dated = under([...all.values()], questions, answers);
+    const told = [...dated, ...story([...all.values()], dated)];
+    const of = (side: Side): Dated[] => {
+        const ids = new Set(entriesOf(chosen[side]).map((e) => e.id));
+        return told.filter((e) => ids.has(e.id));
+    };
+    return { above: of('above'), below: of('below') };
 };
 
 const views = [
@@ -78,8 +91,10 @@ for (const q of questions) {
     if (a && q.answers.some((x) => x.id === a)) answers[q.id] = a;
 }
 
-const worldOf = (): View =>
-    spanOf([...eventsOf(chosen.above), ...eventsOf(chosen.below)]);
+const worldOf = (): View => {
+    const { above, below } = slotted();
+    return spanOf([...above, ...below]);
+};
 
 const canvas = el('canvas', 'st-timeline');
 const view = timeline(canvas);
@@ -124,12 +139,21 @@ const pick = (e: Dated | undefined): void => {
     picked = e?.id;
     card.show(e);
 };
+/** a click's pick: one the panel would cover glides into the open part of the timeline */
+const choose = (e: Dated | undefined): void => {
+    pick(e);
+    if (!e) return;
+    const open = card.node.offsetLeft;
+    const x = view.scale().x(spot(e));
+    if (open > 200 && x > open - 24)
+        move.pan((x - open / 2) / view.scale().perYear);
+};
 
 /** what each slot shows now: the very objects the timeline holds, so a pick can be found again */
 const shown: Record<Side, Dated[]> = { above: [], below: [] };
 
 const show = (side: Side): void => {
-    shown[side] = eventsOf(chosen[side]);
+    shown[side] = slotted()[side];
     view.fill(side, shown[side]);
     const e = picked
         ? [...shown.above, ...shown.below].find((x) => x.id === picked)
@@ -151,12 +175,16 @@ const rebuildWorld = (): void => {
     move.reworld(worldOf(), start !== undefined);
 };
 
-const pickSlot = (side: Side) => (id: string) => {
-    chosen[side] = id;
-    show(side);
-    remember();
-    rebuildWorld();
-};
+const pickSlot =
+    (side: Side): ((id: string) => void) =>
+    (id: string): void => {
+        chosen[side] = id;
+        // the other side too: its undated entries may fall in new stretches
+        show('above');
+        show('below');
+        remember();
+        rebuildWorld();
+    };
 
 let shelf = canon(
     books,
@@ -199,7 +227,7 @@ const lay = (): void => {
 };
 
 const pickAnswer =
-    (question: string) =>
+    (question: string): ((id: string) => void) =>
     (id: string): void => {
         answers[question] = id;
         remember();
@@ -241,7 +269,7 @@ app.append(
 );
 lay();
 
-steer(canvas, view, move, { pick });
+steer(canvas, view, move, { pick: choose });
 rebuildWorld();
 
 show('above');

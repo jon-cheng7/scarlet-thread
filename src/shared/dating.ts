@@ -73,6 +73,8 @@ export const under = <E extends Dateable>(
         const base = question
             ? question.answers.find((a) => a.id === choice[from])?.year
             : anchor && settle(anchor);
+        // counted from an entry with no date under these answers: none either, and it joins the story
+        if (!base && anchor && !question) return undefined;
         if (!base) {
             unsettled?.push({
                 id: e.id,

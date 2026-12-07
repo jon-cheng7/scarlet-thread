@@ -1,4 +1,4 @@
-// Moving around: dragging pans both ways, scrolling of any kind only ever zooms, about the middle,
+// Moving around: dragging pans both ways, scrolling of any kind only ever zooms, about the pointer,
 // pinches zoom about the fingers, and the keys do both. A click picks an event or opens a crowd
 
 import type { Dated as Event } from '../shared/data.ts';
@@ -48,8 +48,8 @@ export const steer = (
         (e) => {
             e.preventDefault();
             const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
-            // about the middle, wherever the pointer is, so scrolling never moves sideways
-            const centre = yearAt(canvas.clientWidth / 2);
+            // the year under the pointer stays put
+            const centre = yearAt(local(e)[0]);
             // a trackpad pinch comes as a wheel with ctrl held, in small steps
             const speed = e.ctrlKey ? wheelZoom * 6 : wheelZoom;
             mover.zoom(Math.exp(e.deltaY * unit * speed), centre);
@@ -137,6 +137,13 @@ export const steer = (
             e.target instanceof HTMLTextAreaElement ||
             e.metaKey ||
             e.ctrlKey
+        )
+            return;
+        // arrows inside a panel scroll it
+        if (
+            e.key.startsWith('Arrow') &&
+            e.target instanceof Element &&
+            e.target.closest('.st-panel')
         )
             return;
         const { from, until } = mover.now();

@@ -49,6 +49,8 @@ export const panel = (
     const textLenses = lenses.filter((l) => l.over === 'text');
     const node = el('aside', 'st-panel');
     node.hidden = true;
+    // takes focus when clicked, so the keys scroll it
+    node.tabIndex = -1;
 
     /** each view's place for the event: from its tags, or from its first passage */
     const places = (e: Dated): [string, string][] => {
@@ -78,7 +80,8 @@ export const panel = (
     };
 
     const source = (cite: string): HTMLElement => {
-        if (!/^https?:\/\//.test(cite)) return el('li', '', cite);
+        if (!/^https?:\/\//.test(cite) || !URL.canParse(cite))
+            return el('li', '', cite);
         const link = el('a', 'st-panel-link', new URL(cite).hostname);
         link.href = cite;
         link.target = '_blank';

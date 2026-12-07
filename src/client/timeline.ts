@@ -4,7 +4,8 @@
 
 import { historicities, type Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
-import { deepFrom, place, ticks, yearLabel } from './ticks.ts';
+import { spot } from './story.ts';
+import { deepFrom, place, stretches, ticks, yearLabel } from './ticks.ts';
 import type { View } from './view.ts';
 
 /** serif for the picked event's title, sans for everything else */
@@ -67,19 +68,23 @@ const alpha = (hex: string, a: number): string => {
 /** when an event happened, and how sure: 'c. 516 BC', '167 BC – 160 BC; date disputed · Probable' */
 export const dateText = (e: Event): string => {
     const w = e.when;
+    const rated =
+        e.historicity && e.historicity !== 'na'
+            ? ` · ${historicities[e.historicity]}`
+            : '';
+    if (e.back !== undefined)
+        return `Undated under these answers, in the order of the text${rated}`;
     let text = (w.rough ? 'c. ' : '') + yearLabel(w.at);
     if (w.until !== undefined) text += ` – ${yearLabel(w.until)}`;
     if (w.earliest !== undefined || w.latest !== undefined)
         text += `; between ${yearLabel(w.earliest ?? w.at)} and ${yearLabel(w.latest ?? w.until ?? w.at)}`;
     if (w.disputed) text += '; date disputed';
-    if (e.historicity && e.historicity !== 'na')
-        text += ` · ${historicities[e.historicity]}`;
-    return text;
+    return text + rated;
 };
 
-/** where an event's dot sits: the middle of its year, or the start of something that lasted */
-const dotYear = (e: Event): number =>
-    place(e.when.until !== undefined ? e.when.at : e.when.at + 0.5);
+/** where an event's dot sits: the middle of its year, the start of something that lasted,
+ * or its turn in a stretch of undated story */
+const dotYear = spot;
 
 /** where a year falls in a list sorted by year: the first item at it, or past it */
 const seek = <T>(
@@ -568,7 +573,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.lineWidth = 1.5;
         // solid where time runs to scale, dotted where deep time is squeezed
         const first = startX();
-        const deep = Math.min(Math.max(scale.x(deepFrom), first), width);
+        const deep = Math.min(Math.max(scale.x(place(deepFrom)), first), width);
         ctx.beginPath();
         ctx.moveTo(deep, y);
         ctx.lineTo(width, y);
@@ -577,6 +582,16 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.beginPath();
         ctx.moveTo(first, y);
         ctx.lineTo(deep, y);
+        // and dotted through each stretch of undated story
+        for (const { from, until } of stretches()) {
+            const a = Math.max(scale.x(from), first);
+            const b = Math.min(scale.x(until), width);
+            if (b <= a) continue;
+            ctx.fillStyle = ink.paper;
+            ctx.fillRect(a, y - 2, b - a, 4);
+            ctx.moveTo(a, y);
+            ctx.lineTo(b, y);
+        }
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.lineWidth = 1;
@@ -609,11 +624,24 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.fillStyle = t.major ? ink.ink : ink.soft;
             ctx.fillText(t.label, x, y);
         }
+        // a stretch of story has no years, only a word for what it is
+        ctx.fillStyle = ink.soft;
+        for (const { from, until } of stretches()) {
+            const x = (scale.x(from) + scale.x(until)) / 2;
+            if (
+                (until - from) * scale.perYear < 90 ||
+                x < startX() ||
+                x > width
+            )
+                continue;
+            ctx.fillText('undated', x, y);
+        }
         ctx.textAlign = 'left';
     };
 
     /** a picked event's span and uncertainty, laid over the line */
     const range = (e: Event, strong: boolean): void => {
+        if (e.back !== undefined) return;
         const w = e.when;
         const y = Math.round(middle()) + 0.5;
         const colour = strong ? ink.scarlet : ink.ink;
@@ -653,9 +681,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     };
 
     const hollow = (m: Mark): boolean =>
-        !m.e || !!m.e.when.rough || !!m.e.when.disputed;
-    /** a disputed date's stem is dashed */
-    const disputed = (m: Mark): boolean => !!m.e?.when.disputed;
+        !m.e ||
+        !!m.e.when.rough ||
+        !!m.e.when.disputed ||
+        m.e.back !== undefined;
+    /** a disputed or undated entry's stem is dashed */
+    const disputed = (m: Mark): boolean =>
+        !!m.e?.when.disputed || m.e?.back !== undefined;
 
     const hitOf = (it: Item): void => {
         const m = it.n.m;

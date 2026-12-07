@@ -27,6 +27,35 @@
         ]
     },
     {
+        "id": "adam-and-eve-in-eden",
+        "title": "Adam and Eve in Eden",
+        "dates": {
+            "origins/old-earth": {
+                "at": -97999,
+                "earliest": -127999,
+                "latest": -52999,
+                "rough": true
+            },
+            "origins/young-earth": {
+                "from": "creation",
+                "after": 0
+            }
+        },
+        "verses": ["Gen 2:4-25"],
+        "rank": 1,
+        "tags": ["biblical-historical/primeval"],
+        "historicity": "disputed",
+        "basis": "These dates are positions, not findings. No evidence outside Genesis identifies Adam and Eve, and each date follows from how a tradition reads Genesis alongside science.\n\nEvolutionary Creation: humanity descends from a population, never from a single pair. Most evolutionary creationists read Adam and Eve as a picture of humanity rather than two historical people, so they are not dated, and sit here in the order of the story. Some hold a historical couple chosen to represent humanity, or a recent pair whose descendants came to include everyone; they give no agreed date.\n\nOld Earth: Adam and Eve are specially created as the only ancestors of humanity, at the rise of modern human creativity in the archaeological record. Reasons to Believe dates them between about 55,000 and 130,000 years ago; c. 100,000 is the round figure.\n\nYoung Earth: Adam is made on day six (Gen 1:26–31). The Masoretic genealogies of Gen 5 and 11 count 1,948 years from his creation to Abraham’s birth.",
+        "significance": "God forms the man from the dust, breathes life into him, sets him in the garden with one command, and makes the woman from his side: the first marriage (Gen 2:7, 2:15–17, 2:21–24).",
+        "people": ["adam", "eve"],
+        "places": ["eden"],
+        "cite": [
+            "Fazale Rana with Hugh Ross, Who Was Adam? (2nd ed., 2015), p. 252",
+            "https://doi.org/10.3390/rel14060748",
+            "https://www.esv.org/Genesis+5;Genesis+11:10-32/"
+        ]
+    },
+    {
         "id": "abraham-and-the-abrahamic-covenant",
         "title": "Abraham and the Abrahamic Covenant",
         "when": {
@@ -118,5 +147,39 @@
                 "before": 215
             }
         }
+    },
+    {
+        "id": "the-exodus-from-egypt",
+        "title": "The Exodus from Egypt",
+        "when": {
+            "from": "exodus",
+            "after": 0
+        },
+        "verses": ["Exod 12:31-15:21"],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic",
+            "biblical-historical/exodus-and-wilderness"
+        ],
+        "historicity": "plausible",
+        "basis": "The date is the Exodus question's own answer. Late: Israel builds the store city of Rameses (Exod 1:11), usually identified with Pi-Ramesses, built by Ramesses II (1279–1213 BC), and the Merneptah Stele (c. 1208 BC) already names Israel as a people in Canaan. Early: 1 Kings 6:1 puts the Exodus 480 years before Solomon began the temple.\n\nThe text dates the departure to the fifteenth day of the first month, the day after the Passover (Num 33:3), at the end of the 430 years (Exod 12:40-41).",
+        "significance": "God brings Israel out of slavery through the sea, keeping his promise to Abraham, and the exodus becomes the pattern of redemption for the rest of Scripture.",
+        "people": ["moses", "aaron", "miriam-2087", "pharaoh-of-the-exodus"],
+        "places": [
+            "egypt",
+            "rameses",
+            "succoth",
+            "etham",
+            "pi-hahiroth",
+            "migdol",
+            "baal-zephon",
+            "red-sea"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/The_Exodus",
+            "https://en.wikipedia.org/wiki/Pi-Ramesses",
+            "https://en.wikipedia.org/wiki/Merneptah_Stele",
+            "https://www.esv.org/Numbers+33:3/"
+        ]
     }
 ]
