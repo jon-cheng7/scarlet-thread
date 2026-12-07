@@ -146,7 +146,8 @@
                 "from": "exodus",
                 "before": 215
             }
-        }
+        },
+        "partOf": "israels-sojourn-and-oppression-in-egypt"
     },
     {
         "id": "the-exodus-from-egypt",
@@ -180,7 +181,8 @@
             "https://en.wikipedia.org/wiki/Pi-Ramesses",
             "https://en.wikipedia.org/wiki/Merneptah_Stele",
             "https://www.esv.org/Numbers+33:3/"
-        ]
+        ],
+        "partOf": "from-egypt-to-canaan"
     },
     {
         "id": "the-ten-commandments",
@@ -191,7 +193,7 @@
         },
         "verses": ["Exod 19:1-20:21"],
         "rank": 2,
-        "partOf": "forty-years-in-the-wilderness",
+        "partOf": "from-egypt-to-canaan",
         "tags": [
             "covenantal/mosaic",
             "biblical-historical/exodus-and-wilderness"
@@ -207,15 +209,15 @@
         ]
     },
     {
-        "id": "forty-years-in-the-wilderness",
-        "title": "Forty years in the wilderness",
+        "id": "from-egypt-to-canaan",
+        "title": "From Egypt to Canaan",
         "when": {
             "from": "the-exodus-from-egypt",
             "after": 0,
             "lasting": 40
         },
         "verses": [
-            "Exod 13:17-24:18",
+            "Exod 12:31-24:18",
             "Exod 32:1-34:35",
             "Exod 40:1-38",
             "Num 10:11-14:45",
@@ -261,6 +263,61 @@
             "https://tips.translation.bible/story/translation-commentary-on-deuteronomy-214/",
             "https://www.thegospelcoalition.org/commentary/numbers/",
             "https://biblehub.com/commentaries/cambridge/deuteronomy/2.htm"
+        ]
+    },
+    {
+        "id": "israels-sojourn-and-oppression-in-egypt",
+        "title": "Israel's Sojourn and Oppression in Egypt",
+        "when": {
+            "from": "israel-settles-in-egypt",
+            "after": 0,
+            "lasting": 430
+        },
+        "dates": {
+            "sojourn/short": {
+                "from": "israel-settles-in-egypt",
+                "after": 0,
+                "lasting": 215
+            }
+        },
+        "verses": ["Gen 46:1-47:12", "Exod 1:1-12:30"],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic",
+            "biblical-historical/egyptian-sojourn"
+        ],
+        "historicity": "plausible",
+        "basis": "The collection runs from Jacob's arrival in Egypt to the Exodus. Two principal interpretations of Exodus 12:40 produce different dates.\n\nThe long-sojourn view counts 430 years in Egypt, following the Masoretic Text. The short-sojourn view follows the Septuagint and Samaritan Pentateuch traditions, which include both Canaan and Egypt in the 430 years, leaving approximately 215 years in Egypt. Paul J. Ray Jr. examines the textual evidence in his 1986 study. Douglas Petrovich (2019) also surveys scholars supporting both interpretations, although he argues for the long sojourn.\n\nUnder the default late Exodus date of c. 1260 BC, subtracting 430 years places Jacob's arrival around 1690 BC. Subtracting 215 years places it around 1475 BC.\n\nThe late Exodus range of 1290–1250 BC produces corresponding arrival ranges of c. 1720–1680 BC and c. 1505–1465 BC. Under the early Exodus date of 1446 BC, the corresponding arrival dates are c. 1876 BC and c. 1661 BC.\n\nImportantly, these figures date the entire Egyptian sojourn, not necessarily the duration of harsh forced labour. Exodus 1:6–14 places the oppression after Joseph and his generation die and a new king arises. It does not state how many years passed between the family's arrival and the beginning of oppression.\n\nPaul R. Williamson, in Exodus: An Introduction and Commentary (2025), notes that the identity of this new king and his dynasty cannot be established with confidence. Identifying him as Seti I is one proposal, not an established fact.\n\nThe 400 years in Genesis 15:13 also require care. Scholars differ over how this figure relates to the 430 years and when the period of affliction begins. It should not be used to assign a precise starting date to the forced labour.",
+        "significance": "God preserves and multiplies Abraham's descendants in Egypt, hears their cries and delivers them from oppression, bringing them towards the land promised to their fathers.",
+        "people": [
+            "israel",
+            "joseph-son-of-jacob",
+            "pharaoh-of-joseph",
+            "pharaoh-2330",
+            "pharaoh-of-the-exodus",
+            "moses",
+            "aaron",
+            "miriam-2087",
+            "amram-242",
+            "jochebed",
+            "shiphrah",
+            "puah-2372",
+            "zipporah",
+            "daughter-of-pharaoh-988"
+        ],
+        "places": [
+            "egypt",
+            "goshen",
+            "pithom",
+            "rameses",
+            "midian-796",
+            "mount-sinai"
+        ],
+        "cite": [
+            "https://biblicalelearning.org/wp-content/uploads/2022/01/Ray-DurationEgypt-AUSS.htm",
+            "https://www.ivpress.com/Media/Default/Downloads/Excerpts-and-Samples/A1400-excerpt.pdf",
+            "https://www.deanbibleministries.org/file-downloads/download-file?path=Resources%252FMiscellaneous%252F2019-Petrovich-DeterminingThePreciseLengthOfIsraeliteSojournInEgypt.pdf",
+            "https://link.springer.com/chapter/10.1007/978-3-031-13260-5_3"
         ]
     }
 ]

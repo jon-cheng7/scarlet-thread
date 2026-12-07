@@ -33,9 +33,11 @@ const crowdReach = 120;
 /** how long the zoom must rest before labels spread out for a closer view, in ms */
 const rest = 150;
 const margin = 48;
-/** how wide a collection must be on screen before it opens into its parts, in pixels */
-const opens = 200;
+/** how much of the screen's width a collection must take before it opens into its parts */
+const opens = 1 / 4;
 const headFont = `600 10px ${sans}`;
+/** room a sticky collection title keeps from the screen's edges */
+const edge = 16;
 /** how far below the line the years sit */
 const yearDrop = 15;
 /** room kept left of a stem, from the stem to its text, and after the text */
@@ -520,7 +522,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             [...s.parts].flatMap(([id, parts]) => {
                 const whole = s.events.find((e) => e.id === id)!;
                 const r = reach(whole, parts);
-                return (r.until - r.from) * perYear >= opens ? [id] : [];
+                return (r.until - r.from) * perYear >= width * opens
+                    ? [id]
+                    : [];
             }),
         );
         const placed = layout(s, perYear);
@@ -728,6 +732,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.moveTo(x + 3, y0);
         ctx.arc(x, y0, 3, 0, Math.PI * 2);
     };
+    /** the ring round a shut collection's dot */
+    const ringPath = (x: number, y0: number): void => {
+        ctx.moveTo(x + 6, y0);
+        ctx.arc(x, y0, 6, 0, Math.PI * 2);
+    };
+    /** a collection, which shows as a mark only while it's shut */
+    const ringed = (m: Mark): boolean =>
+        !!m.e && both().some((s) => s.parts.has(m.e!.id));
 
     const hollow = (m: Mark): boolean =>
         !m.e ||
@@ -787,6 +799,12 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.fillStyle = colour;
             ctx.fill();
         }
+        if (ringed(n.m)) {
+            ctx.strokeStyle = colour;
+            ctx.beginPath();
+            ringPath(x, y0);
+            ctx.stroke();
+        }
 
         ctx.textBaseline = 'middle';
         if (strong) {
@@ -814,14 +832,33 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (n.a > 0.5) hitOf(it);
     };
 
-    /** each open collection: a band along the line over its reach, and its title at the left,
-     * kept in sight while the band is. Lit when it or one of its parts is picked */
-    const brackets = (s: Slot, y0: number): void => {
+    /** each open collection: a band along the line over its reach, or, drawn last like the years,
+     * its title at the left, kept in sight while the band is. Lit when it or a part is picked */
+    const brackets = (s: Slot, y0: number, titles: boolean): void => {
         const ly = Math.round(y0) + 0.5;
         const alone = sidesOf(s).length > 1;
         const [top, bottom] = alone ? [-3, 3] : s.home < 0 ? [-6, 0] : [0, 6];
         // above the line, or below the years when the slot keeps below it
         const ty = s.home > 0 && !alone ? ly + 28 : ly - 13;
+        /** the band along the line, and its ends */
+        const band = (
+            a: number,
+            b: number,
+            r: View,
+            colour: string,
+            lit: boolean,
+        ): void => {
+            ctx.fillStyle = alpha(colour, lit ? 0.18 : 0.08);
+            ctx.fillRect(a, ly + top, b - a, bottom - top);
+            ctx.strokeStyle = alpha(colour, lit ? 0.7 : 0.35);
+            ctx.beginPath();
+            for (const x of [scale.x(r.from), scale.x(r.until)])
+                if (x >= a && x <= b) {
+                    ctx.moveTo(Math.round(x) + 0.5, ly + top - 2);
+                    ctx.lineTo(Math.round(x) + 0.5, ly + bottom + 2);
+                }
+            ctx.stroke();
+        };
         ctx.font = headFont;
         ctx.textBaseline = 'middle';
         for (const id of s.open) {
@@ -836,19 +873,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 hovered === whole ||
                 hovered?.partOf === id;
             const colour = lit ? ink.scarlet : ink.ink;
-            ctx.fillStyle = alpha(colour, lit ? 0.18 : 0.08);
-            ctx.fillRect(a, ly + top, b - a, bottom - top);
-            ctx.strokeStyle = alpha(colour, lit ? 0.7 : 0.35);
-            ctx.beginPath();
-            for (const x of [scale.x(r.from), scale.x(r.until)])
-                if (x >= a && x <= b) {
-                    ctx.moveTo(Math.round(x) + 0.5, ly + top - 2);
-                    ctx.lineTo(Math.round(x) + 0.5, ly + bottom + 2);
-                }
-            ctx.stroke();
+            if (!titles) {
+                band(a, b, r, colour, lit);
+                continue;
+            }
             const title = whole.title.toUpperCase();
             const w = measure(title, headFont);
-            const x = Math.min(Math.max(a + 4, 4), b - w - 4);
+            const x = Math.min(
+                Math.max(a + 4, edge),
+                b - w - 4,
+                width - edge - w,
+            );
             if (x < a) continue;
             ctx.fillStyle = alpha(ink.paper, 0.75);
             ctx.fillRect(x - 3, ty - 7, w + 6, 14);
@@ -889,7 +924,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.lineTo(x, ly + bottom);
         }
         ctx.stroke();
-        brackets(s, y0);
+        brackets(s, y0, false);
 
         const year = (n: Shown): number => n.m.year;
         const from = seek(s.order, year, scale.year(-s.widest), false);
@@ -944,6 +979,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         for (const it of quiet) if (hollow(it.n.m)) dotPath(it.x, y0);
         ctx.fill();
         ctx.stroke();
+        for (const strong of [false, true]) {
+            ctx.strokeStyle = strong ? ink.ink : ink.soft;
+            ctx.beginPath();
+            for (const it of quiet)
+                if (ringed(it.n.m) && bold(it.n.m) === strong)
+                    ringPath(it.x, y0);
+            ctx.stroke();
+        }
 
         ctx.textBaseline = 'middle';
         for (const font of new Set(quiet.map((it) => it.n.m.font))) {
@@ -1008,6 +1051,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.textAlign = 'left';
         }
         years();
+        for (const s of both())
+            if (s.events.length) brackets(s, middle(), true);
 
         if (easing && !frame)
             frame = requestAnimationFrame(() => {
