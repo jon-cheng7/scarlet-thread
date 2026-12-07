@@ -798,7 +798,7 @@ document.getElementById('st-app')!.append(
             el(
                 'section',
                 'st-pane',
-                el('h2', 'st-pane-title', 'My entries'),
+                el('h2', 'st-pane-title', 'Entries'),
                 button('New entry', () => fill(undefined)),
                 listNode,
             ),

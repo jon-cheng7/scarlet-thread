@@ -41,8 +41,8 @@ type Dataset = { id: string; title: string; source: Source };
 const datasets: Dataset[] = (
     [
         { id: 'history', title: 'History', source: 'history' },
-        { id: 'bible', title: 'Bible', source: 'theographic' },
-        { id: 'mine', title: 'My entries', source: 'mine' },
+        { id: 'bible', title: 'Bible dataset', source: 'theographic' },
+        { id: 'mine', title: 'The Bible', source: 'mine' },
     ] satisfies Dataset[]
 ).filter((d) => events.some((e) => e.source === d.source));
 
@@ -76,6 +76,8 @@ const views = [
 ];
 /** the lenses the books view can show: those over the text */
 const textLenses = lenses.filter((l) => l.over === 'text');
+/** the lenses with milestones to fly on the timeline */
+const flagLenses = lenses.filter((l) => l.flags?.length);
 
 const params = new URLSearchParams(location.search);
 const chosen = {
@@ -83,6 +85,8 @@ const chosen = {
     above: params.get('above') ?? 'mine',
     below: params.get('below') ?? '',
     lens: params.get('lens') ?? textLenses[0]?.id ?? '',
+    /** the lens whose milestones fly on the timeline */
+    flags: params.get('flags') ?? flagLenses[0]?.id ?? '',
 };
 /** the answer to each dating question; the Historical-Critical ones unless the address says */
 const answers: Choice = defaults(questions);
@@ -252,9 +256,22 @@ const step = (way: Way): boolean => {
 /** what each slot shows now: the very objects the timeline holds, so a pick can be found again */
 const shown: Record<Side, Dated[]> = { above: [], below: [] };
 
+/** fly the chosen lens's milestones, each at its entry if it's shown */
+const plant = (): void => {
+    const all = [...shown.above, ...shown.below];
+    const lens = flagLenses.find((l) => l.id === chosen.flags);
+    view.flag(
+        (lens?.flags ?? []).flatMap((f) => {
+            const e = all.find((x) => x.id === f.at);
+            return e ? [{ title: f.title, e }] : [];
+        }),
+    );
+};
+
 const show = (side: Side): void => {
     shown[side] = slotted()[side];
     view.fill(side, shown[side]);
+    plant();
     const e = picked
         ? [...shown.above, ...shown.below].find((x) => x.id === picked)
         : undefined;
@@ -307,6 +324,7 @@ const lay = (): void => {
             ? [
                   picker('Above', datasets, chosen.above, pickSlot('above')),
                   picker('Below', datasets, chosen.below, pickSlot('below')),
+                  picker('Lens', flagLenses, chosen.flags, pickFlags),
                   ...questions.map((q) =>
                       picker(
                           q.title,
@@ -333,6 +351,12 @@ const pickAnswer =
         show('below');
         rebuildWorld();
     };
+
+const pickFlags = (id: string): void => {
+    chosen.flags = id;
+    remember();
+    plant();
+};
 
 const pickView = (id: string): void => {
     chosen.view = id;

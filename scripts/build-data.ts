@@ -581,6 +581,17 @@ for (const [source, where] of [
             parts: r.parts?.map(build),
         };
     };
+    // each flag flies from an own entry, and has an id of its own in the lens
+    const flagIds = new Set<string>();
+    for (const f of lens.flags ?? []) {
+        if (!/^[a-z0-9-]+$/.test(f.id) || flagIds.has(f.id))
+            fail(
+                `${where} flag '${f.id}': needs a lowercase id no other flag has`,
+            );
+        flagIds.add(f.id);
+        if (!events.some((e) => e.id === f.at && e.source !== 'theographic'))
+            fail(`${where} flag '${f.id}': no own entry '${f.at}' to fly from`);
+    }
     lenses.push({ ...lens, source, ranges: lens.ranges.map(build) });
 }
 

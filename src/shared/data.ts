@@ -203,6 +203,16 @@ export type Lens<At = Year | string> = {
     /** set by the build, from the folder the lens is in */
     source: Source;
     ranges: LensRange<At>[];
+    /** the lens's milestones on the timeline: the very biggest turns, each flying from an entry */
+    flags?: Flag[];
+};
+
+/** a milestone flown on the timeline, at an entry's place, so it moves with its date */
+export type Flag = {
+    id: string;
+    title: string;
+    /** the entry it flies from */
+    at: string;
 };
 
 /** years for a time lens; verse refs when hand-written, verse numbers once built, for a text lens */

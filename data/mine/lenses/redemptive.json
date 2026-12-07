@@ -2,6 +2,25 @@
     "id": "redemptive",
     "title": "Redemptive",
     "over": "text",
+    "flags": [
+        { "id": "creation", "title": "Creation", "at": "creation" },
+        { "id": "crisis", "title": "Crisis", "at": "adam-and-eve" },
+        {
+            "id": "abrahamic-covenant",
+            "title": "Abrahamic Covenant",
+            "at": "abrahams-covenant"
+        },
+        {
+            "id": "mosaic-covenant",
+            "title": "Mosaic Covenant",
+            "at": "the-ten-commandments"
+        },
+        {
+            "id": "israel-becomes-a-nation",
+            "title": "Israel Becomes a Nation",
+            "at": "the-conquest-of-canaan"
+        }
+    ],
     "ranges": [
         {
             "id": "creation",

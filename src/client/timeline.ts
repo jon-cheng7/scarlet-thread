@@ -53,6 +53,20 @@ const margin = 48;
 /** how much of the screen's width a collection must take before it opens into its parts */
 const opens = 1 / 4;
 const headFont = `500 11px ${sans}`;
+/** a lens's milestones: their titles, the room they keep from the screen's edge, the rows'
+ * spacing and how many each side keeps, and how faint they are */
+const flagFont = `italic 500 15px ${serif}`;
+const flagInset = 20;
+const flagRow = 22;
+const flagRows = 3;
+const flagFade = 0.32;
+/** how faint the poles are, how far out their first row is, and how much of a milestone a
+ * label or title over it hides */
+const poleFade = 0.16;
+const flagNear = 132;
+const flagHidden = 0.7;
+/** room a collection title keeps from the ends of its band */
+const headGap = 12;
 /** room a sticky collection title keeps from the screen's edges */
 const edge = 16;
 /** how far below the line the years sit */
@@ -234,6 +248,8 @@ export type Timeline = {
     opened: (e: Event) => boolean;
     focus: (e: Event | undefined) => void;
     hover: (e: Event | undefined) => void;
+    /** the chosen lens's milestones, each at its entry; none to take them down */
+    flag: (flags: { title: string; e: Event }[]) => void;
 };
 
 /** where a label is drawn now: distance out, sideways stray and fade, easing towards `to` */
@@ -334,6 +350,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     let leftFrom = 1;
     let hovered: Event | undefined;
     let hits: Hit[] = [];
+    /** where the milestones are drawn before they're slipped under */
+    const back = document.createElement('canvas');
+    let flags: { title: string; e: Event }[] = [];
     let cards: Card[] = [];
     let frame = 0;
     let last = 0;
@@ -778,6 +797,94 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.textAlign = 'left';
     };
 
+    /** the lens's milestones: dashed poles up from the line, each flying its title a little way
+     * above it. Faint, the lowest of all, and not for clicking. Each takes the row nearest the line
+     * where it overlaps none before it, from the left */
+    const milestones = (c: CanvasRenderingContext2D): void => {
+        const y0 = Math.round(middle());
+        c.font = flagFont;
+        c.textBaseline = 'middle';
+        /** what each row holds so far, as [from, to] on screen, nearest the line first */
+        const rows: [number, number][][] = Array.from(
+            { length: flagRows },
+            () => [],
+        );
+        const laid = flags
+            .map((f) => ({ ...f, x: Math.round(scale.x(spot(f.e))) + 0.5 }))
+            .sort((a, b) => a.x - b.x);
+        for (const f of laid) {
+            const w = measure(f.title, flagFont) + 16;
+            const [a, b] = [f.x, f.x + w + 8];
+            const free = rows.findIndex((r) =>
+                r.every(([c, d]) => b < c || a > d),
+            );
+            const tier = free < 0 ? 0 : free;
+            rows[tier]!.push([a, b]);
+            const y = Math.max(flagInset, y0 - flagNear - tier * flagRow);
+            if (f.x < -w || f.x > width + w) continue;
+
+            c.globalAlpha = poleFade;
+            c.strokeStyle = ink.soft;
+            c.lineWidth = 1;
+            c.setLineDash([3, 4]);
+            c.beginPath();
+            // the pole's far end, where a small pennant flies
+            const far = y - 7;
+            const mid = (far + y) / 2;
+            c.moveTo(f.x, y0);
+            c.lineTo(f.x, far);
+            c.stroke();
+            c.setLineDash([]);
+            c.globalAlpha = flagFade;
+            c.fillStyle = ink.soft;
+            c.beginPath();
+            c.moveTo(f.x, far);
+            c.lineTo(f.x + 9, mid);
+            c.lineTo(f.x, y);
+            c.closePath();
+            c.fill();
+            c.fillText(f.title, f.x + 14, mid);
+        }
+        c.globalAlpha = 1;
+    };
+
+    /** the milestones, laid under everything already drawn: drawn apart, then faded further
+     * wherever a label, card or title sits, then slipped beneath. Veils already drawn, like the
+     * years', show them through only faintly */
+    const under = (): void => {
+        if (!flags.length) return;
+        const dpr = canvas.width / (width || 1);
+        if (back.width !== canvas.width || back.height !== canvas.height) {
+            back.width = canvas.width;
+            back.height = canvas.height;
+        }
+        const b = back.getContext('2d')!;
+        b.setTransform(dpr, 0, 0, dpr, 0, 0);
+        b.clearRect(0, 0, width, height);
+        milestones(b);
+        b.globalCompositeOperation = 'destination-out';
+        b.globalAlpha = flagHidden;
+        b.fillStyle = '#000';
+        for (const h of hits) {
+            b.beginPath();
+            b.roundRect(
+                h.x0 - 3,
+                h.y0 - 2,
+                h.x1 - h.x0 + 6,
+                h.y1 - h.y0 + 4,
+                6,
+            );
+            b.fill();
+        }
+        b.globalCompositeOperation = 'source-over';
+        b.globalAlpha = 1;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.drawImage(back, 0, 0);
+        ctx.restore();
+    };
+
     /** a picked event's span and uncertainty, laid over the line */
     const range = (e: Event, strong: boolean): void => {
         if (e.back !== undefined) return;
@@ -1118,8 +1225,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             const title = whole.title.toUpperCase();
             const w = measure(title, headFont);
             const x = Math.min(
-                Math.max(a + 4, edge),
-                b - w - 4,
+                Math.max(a + headGap, edge),
+                b - w - headGap,
                 width - edge - w,
             );
             if (x < a) continue;
@@ -1277,8 +1384,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
         clampOffset();
 
-        ctx.fillStyle = ink.paper;
-        ctx.fillRect(0, 0, width, height);
+        // everything is drawn on clear glass, the milestones slipped beneath, then the paper
+        ctx.clearRect(0, 0, width, height);
         line();
         if (hovered && hovered !== focused) range(hovered, false);
         if (focused) range(focused, true);
@@ -1297,6 +1404,12 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         for (const s of both())
             if (s.events.length) brackets(s, middle(), true);
         for (const c of cards) card(c);
+        under();
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = ink.paper;
+        ctx.fillRect(0, 0, width, height);
+        ctx.restore();
 
         if ((easing || busy()) && !frame)
             frame = requestAnimationFrame(() => {
@@ -1382,6 +1495,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                     ![-1, 1].some((d) => s.shown.get(`${d} ${e.id}`)?.to.a)
                 )
                     relayout(s, s.level);
+            draw(view);
+        },
+        flag: (list) => {
+            flags = list;
             draw(view);
         },
         hover: (e) => {

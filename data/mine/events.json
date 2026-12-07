@@ -337,7 +337,7 @@
             "lasting": 7,
             "rough": true
         },
-        "verses": ["Josh 1:1-12:24"],
+        "verses": ["Josh 1:1-21:45"],
         "rank": 1,
         "tags": [
             "covenantal/abrahamic",
@@ -372,6 +372,54 @@
         "cite": [
             "https://www.mohrsiebeck.com/en/article/the-south-north-divide-in-the-conquest-narrative-joshua-1-12-101628hebai-2023-0026/",
             "https://cris.haifa.ac.il/en/publications/early-israels-origins-settlement-and-ethnogenesis/",
+            "https://www.journals.uchicago.edu/doi/abs/10.2307/1357179"
+        ]
+    },
+    {
+        "id": "israels-inheritance",
+        "title": "Israel's Inheritance",
+        "partOf": "the-conquest-of-canaan",
+        "when": {
+            "from": "the-exodus-from-egypt",
+            "after": 47,
+            "rough": true
+        },
+        "verses": ["Josh 13:1-21:45"],
+        "rank": 2,
+        "tags": [
+            "covenantal/abrahamic",
+            "biblical-historical/conquest-and-settlement"
+        ],
+        "historicity": "plausible",
+        "description": "Joshua divides the land among the tribes of Israel by lot, giving each its own inheritance, though Canaanites still hold parts of it.",
+        "basis": "Joshua gives no date for the distribution of the land. The firmest reference is Caleb's: he is eighty-five, and forty-five years have passed since Moses sent him from Kadesh-Barnea to explore Canaan (Josh 14:7, 10).\n\nThe spies were sent in the second year after the Exodus, and Israel entered Canaan about forty years after it, so Caleb's request falls about forty-seven years after the Exodus, roughly seven years after the entry. Under the default late Exodus date of c. 1260 BC, that is c. 1213 BC; under the early Exodus date of 1446 BC, c. 1399 BC.\n\nThese are approximate plotting dates anchored to Caleb's statement, not dates for the whole process. Scripture does not say how long the allotments took.\n\nThe tribal boundaries and town lists preserve geographical traditions, but no independent evidence confirms that Joshua carried out a comprehensive national allotment as narrated, and scholars see literary development and schematic features in the account ([Weinfeld (1993)](https://publishing.cdlib.org/ucpressebooks/public/book/the-promise-of-the-land-the-inheritance-of-the-land-of-canaan-by-the-israelites.html); [Johnson (2022)](https://orca.cardiff.ac.uk/id/eprint/153571/)). The Merneptah Stele attests a people called Israel in Canaan by about 1207 BC ([Hasel (1994)](https://www.journals.uchicago.edu/doi/abs/10.2307/1357179)), but it confirms neither the distribution nor its date.",
+        "significance": "God apportions the promised land to Abraham's descendants as an inheritance, bringing a major part of the Abrahamic promise towards fulfilment. Each tribe receives its place in the land, establishing the territorial and communal foundations of Israel's life under God's covenant.",
+        "note": "Not settled: the exact date and length of the allotment; whether it was one ceremony or a longer process told as one account; and how much of the listed territory Israel held at the time.",
+        "people": [
+            "joshua-1727",
+            "eleazar-1062",
+            "caleb-537",
+            "mahlah",
+            "noah-daughter-of-zelophehad",
+            "hoglah",
+            "milcah-daughter-of-zelophehad",
+            "tirzah"
+        ],
+        "places": [
+            "canaan-272",
+            "gilgal",
+            "shiloh",
+            "hebron",
+            "shechem",
+            "kedesh",
+            "bezer-247",
+            "ramoth-gilead",
+            "golan"
+        ],
+        "cite": [
+            "https://publishing.cdlib.org/ucpressebooks/public/book/the-promise-of-the-land-the-inheritance-of-the-land-of-canaan-by-the-israelites.html",
+            "https://orca.cardiff.ac.uk/id/eprint/153571/",
+            "https://www.thegospelcoalition.org/commentary/joshua/",
             "https://www.journals.uchicago.edu/doi/abs/10.2307/1357179"
         ]
     }

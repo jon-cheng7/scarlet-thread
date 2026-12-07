@@ -21,13 +21,14 @@ pnpm build    # typecheck, build the data, then the site into dist/
 
 The timeline runs along the middle of the screen. Events grow from it on curved stems, above and below, and their labels may move forward in time, never back, to keep clear of each other. Stems never cross: overlapping labels step outwards to the left like a staircase, and events at the same point share one stem. Only as many rows as fit on screen get labels; events packed too close to label become one "14 more", and every event leaves a small notch on the line. The years sit along the line, just beneath it.
 
-- **Choose what shows:** **Above** and **Below** each pick a dataset (My entries, or none, for now). With only one chosen, it spreads over both sides of the line.
+- **Choose what shows:** **Above** and **Below** each pick a dataset (The Bible, or none, for now). With only one chosen, it spreads over both sides of the line.
 - **Dating:** a toggle for each question the dates hang on: **Origins** (Evolutionary Creation, Old Earth or Young Earth), **Exodus** (late or early) and **Sojourn** (430 or 215 years in Egypt). They start on the Historical-Critical answers. Under Young Earth the timeline starts at creation, with nothing before it. Dates counted from the Exodus move with it, and anything that hangs on a question has a dashed stem and a hollow dot.
 - **Undated story:** an entry with no date under the chosen answers, like Adam under Evolutionary Creation, isn't left off. It sits on a dotted stretch marked "undated", in the order of the text, just before the first dated entry the text comes to after it, or just before the year in its `near`: Adam sits near 100,000 BC. It has no stem: its label hovers off the line with a hollow dot at its head, and its date reads simply "Undated". The pieces: `src/client/story.ts`.
 - **Collections:** an entry others name in `partOf` is a collection, like From Egypt to Canaan. Zoomed out it's one event, its dot ringed; once it takes a quarter of the screen's width it opens into its parts, held in a band along the line with its title at the left. Its panel lists its parts under Events, and a part's panel names its collection under Part of. Double-click a collection to zoom in until it opens. It runs from its first part to its last unless it has a date of its own.
 - **Deep time:** before 10,000 BC the line turns dotted and the years compress, each tenfold step back taking the same width, so creation under any chronology fits on one screen.
 - **Zoom:** scrolling, with a mouse wheel or a trackpad, about the pointer, and never sideways; a pinch zooms about the fingers; `+` and `-`; double-click empty space to zoom in (shift to zoom out). There are no zoom buttons; a first visit shows a one-time hint instead.
 - **Pan:** drag in any direction, or the arrow keys (up and down move between the slots). Every move eases in and out on a spring: a drag follows the hand closely and carries on a little when let go, and the arrows and zooms glide.
+- **Milestones:** **Lens** in the header flies a lens's milestones over the timeline: the very biggest turns, each a faint dashed pole up from the line, with a pennant and its title a little way out. They're the lowest of all: anything over them, a label, a card, a title, the years, leaves them showing only faintly through, and they aren't for clicking. Each flies from an entry, so it moves with that entry's date, and they stack into rows above the line so they don't crowd. For now only **Redemptive** has them: Creation, Crisis (at Adam and Eve), the Abrahamic and Mosaic covenants (at Abraham and the Ten Commandments), and Israel becoming a nation (at the Conquest of Canaan). Pick "—" to take them down.
 - **Step through events:** with an event picked, the arrow keys move the pick instead. Left and right go to the previous or next event in its row, in time: a shut collection counts as one and is passed over whole, while an open one is followed by its parts. Down goes into a collection, zooming in to open it if it's shut; up goes back out to the collection, zooming out until it shuts, to the view you went in from when the arrows took you in. Anything off screen glides into view. Let go (`Escape`) and the arrows pan again.
 - **Pick an event:** click it and it opens up on the timeline into a card with its date, shows its range on the line, and opens its panel on the right. In order: its title; its date, naming the answers it hangs on ('c. 1220–1213 BC · late Exodus'); what it is, in plain words; the collection it's part of; its historicity, colour-coded, and what that means; the big picture (for now, where it sits in each view); why it's dated as it is, folded after a few lines, with cited works linked where the text names them; its passages; and its sources. It slides in and out, and fades its contents when another event is picked. On a phone it's a sheet from the bottom: drag its grip up to grow it, down to close it. `Escape`, the ×, or a click on empty space lets go. The pieces: `src/client/panel.ts`.
 - **Open a crowd:** click a "14 more" to zoom in until its events have room for labels.
@@ -43,7 +44,7 @@ The timeline runs along the middle of the screen. Events grow from it on curved 
 With `pnpm dev` running, `/dev` opens the editor for my own entries. It exists only on the dev server: the public build has neither the page nor its save endpoint.
 
 - **The timeline** runs across the top. Click an empty spot to start an entry at that year, or click an entry to edit it.
-- **My entries** lists everything in `data/mine/events.json`, by year.
+- **Entries** lists everything in `data/mine/events.json`, by year.
 - **The form** takes a title, the year (BC or AD, and whether it's rough), how long it lasted, the earliest and latest it could be, whether the date is disputed and why it's what it is, its historicity, its importance, the passages it cites, its tags, its significance and a note. The id comes from the title and is fixed once saved.
 - **Dates under** picks which answer's date the form edits, and the timeline follows. **Date** is either a year, or counted so many years before or after the Exodus or another entry; a counted date moves with what it counts from.
 - **Passages** shows the text of every reference as it's typed, to read while placing the date.
@@ -63,11 +64,13 @@ The pieces: `dev.html` and `src/client/dev.ts` for the page, and the save endpoi
   - `people.json`: people the dataset lacks.
   - `threads.json`: connections between any two things.
   - `overrides.json`: changes to dataset entries, such as a re-dated event. The original is kept.
-  - `lenses/`: groupings over time or over the text, one file each. A section may leave out both ends while it has no passages or years yet.
+  - `lenses/`: groupings over time or over the text, one file each. A section may leave out both ends while it has no passages or years yet. `flags` lists the lens's milestones for the timeline, each with an `id`, a `title`, and the entry it flies from in `at`.
 - **`data/drafts/history/`** holds well-attested history from outside the Bible, set aside for now: events (`events.json`) and two lenses, the great empires and who ruled Judea. They take the same shape as own entries, and each has a `cite` link to check it against.
 - **`data/drafts/`** holds drafts that aren't built yet. Moving a file into `data/mine/` puts it in.
 
 `TAGGING.md` sets out how entries are named, dated, rated for historicity and tagged for each view.
+
+`TO-ADD.md` lists events still to add, with their drafts in `data/drafts/events/`.
 
 `STYLE.md` is the style guide: colour, type, space, shape, depth and motion. `UX.md` is the UI and UX guide: gestures over buttons, states, motion, responsive layout, accessibility, and a polish checklist.
 
