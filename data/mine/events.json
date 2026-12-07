@@ -780,5 +780,40 @@
             "https://www.bsw.org/biblica/index-by-authors/a-new-historical-reconstruction-of-the-fall-of-samaria/490/",
             "https://www.sciencedirect.com/science/article/pii/S0305440323001036"
         ]
+    },
+    {
+        "id": "fall-of-samaria",
+        "title": "Fall of Samaria",
+        "when": {
+            "at": -721,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "branch": "northern-israel",
+        "verses": ["2 Kgs 17:1-23", "2 Kgs 18:9-12"],
+        "rank": 1,
+        "tags": ["covenantal/mosaic", "biblical-historical/divided-monarchy"],
+        "historicity": "established",
+        "evidence": "Several independent sources support the fall of Samaria and the end of the northern kingdom. The Babylonian Chronicle records Samaria's defeat in the reign of Shalmaneser V. Sargon II's royal inscriptions claim victory over Samaria on their own account, and describe removing its people, taking Israelite soldiers into the Assyrian army and resettling the region.\n\nAssyrian administrative records and archaeology also show Samaria taken into the Assyrian provincial system, and the movements of people that followed ([Frahm and Radner (2018)](https://epub.ub.uni-muenchen.de/58861/1/Radner_Hasegawa_Levin_BZAW_511_2018.pdf)).\n\nOne qualification: there is no clear archaeological evidence that the city of Samaria was completely destroyed. Its independence ended, which isn't the same as the end of its people or its settlement. The order of the conquest and the parts Shalmaneser V and Sargon II played are still debated, but the fall of the northern kingdom is firmly established.",
+        "description": "The Assyrian Empire conquers Samaria, ending the northern kingdom of Israel. Its last king, Hoshea, is captured, and some of its people are deported to other parts of the empire. Foreign peoples are resettled in the region, and Samaria becomes an Assyrian province. Israel is no longer an independent kingdom, though Israelite communities go on living in the land.",
+        "basis": "Second Kings 17:5–6 says the king of Assyria besieged Samaria for three years and took it in Hoshea's ninth year. Second Kings 18:9–11 repeats the account and names Shalmaneser as the Assyrian king who began the campaign.\n\nThe conventional date is about 722 BC, near the end of Shalmaneser V's reign. The Babylonian Chronicle records the destruction of Samaria in his reign and notes his death in 722 BC.\n\nSargon II, though, claims to have conquered Samaria in his second year, 720 BC. Scholars explain this in three ways: Shalmaneser V took Samaria in 722 BC and Sargon put down another revolt there in 720 BC; Sargon claimed a conquest his predecessor achieved; or Shalmaneser began the siege and Sargon finished it in 720 BC. The two-conquest model is widely accepted, though the exact order is still debated ([Park (2012)](https://www.bsw.org/biblica/vol-93-2012/a-new-historical-reconstruction-of-the-fall-of-samaria/490/); [Nelson (2014)](https://www.sbl-site.org/wp-content/uploads/2024/12/Historical-Roots_SBL_Nelson.pdf)). The deportations and resettlement also took place over time, not necessarily all at once.\n\nSo c. 722 BC is the plotting date for the fall of the northern kingdom. The later Assyrian campaigns and the reordering of the province shouldn't be confused with Israel's first loss of independence. The origins, Exodus and sojourn answers don't change it.",
+        "significance": "The fall of the northern kingdom ends independent Israel in the north and shows the cost of its persistent unfaithfulness to the covenant. The Assyrian exile scatters part of its people, while Judah remains as the surviving kingdom through which David's royal line continues.",
+        "note": "Not settled: the order of the Assyrian conquest; whether Shalmaneser V or Sargon II completed the capture; how many people were deported, and how widely they were displaced; and what became of Hoshea in his last years.",
+        "people": ["hoshea-1559", "shalmaneser", "hezekiah-1512"],
+        "places": [
+            "samaria",
+            "northern-kingdom-of-israel",
+            "assyria",
+            "halah",
+            "habor",
+            "gozan",
+            "media",
+            "babylon"
+        ],
+        "cite": [
+            "https://www.sbl-site.org/wp-content/uploads/2024/12/Historical-Roots_SBL_Nelson.pdf",
+            "https://epub.ub.uni-muenchen.de/58861/1/Radner_Hasegawa_Levin_BZAW_511_2018.pdf",
+            "https://www.bsw.org/biblica/vol-93-2012/a-new-historical-reconstruction-of-the-fall-of-samaria/490/"
+        ]
     }
 ]

@@ -145,6 +145,8 @@ export type Event = Was & {
     places: string[];
     /** the larger event this sits inside */
     partOf?: string;
+    /** the branch it's on: none for the main line */
+    branch?: string;
     /** 1 shows zoomed out, 3 only up close */
     rank: number;
     note?: string;
@@ -224,6 +226,20 @@ export type Lens<At = Year | string> = {
     ranges: LensRange<At>[];
     /** the lens's milestones on the timeline: the very biggest turns, each flying from an entry */
     flags?: Flag[];
+};
+
+/** a second line beside the main one, on the same years: see BRANCHES.md. Its ends are years,
+ * or entries, whose start or end it takes; without them it runs from its first entry to its last */
+export type Branch = {
+    id: string;
+    title: string;
+    source: Source;
+    from?: Year | string;
+    until?: Year | string;
+    /** curves out of the main line, rather than starting on its own */
+    splits?: boolean;
+    /** curves back into the main line, rather than ending */
+    remerges?: boolean;
 };
 
 /** a milestone flown on the timeline, at an entry's place, so it moves with its date */

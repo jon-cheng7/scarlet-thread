@@ -4,6 +4,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import type {
     Book,
+    Branch,
     Choice,
     DateSpec,
     Event,
@@ -374,6 +375,9 @@ const [mineEvents, historyEvents, minePeople, mineThreads, overrides] =
         readOwn<Override>('data/mine/overrides.json'),
     ]);
 const questions = await readOwn<Question>('data/mine/dating.json');
+const branches = (
+    await readOwn<Omit<Branch, 'source'>>('data/mine/branches.json')
+).map((b): Branch => ({ ...b, source: 'mine' }));
 const tagViews = await readOwn<TagView>('data/mine/tags.json');
 
 /** sources kept off the timeline for now, while the owner places dates by hand */
@@ -473,6 +477,22 @@ for (const { verses, ...p } of minePeople) {
 const byId = new Map<string, Event | Person | Place>();
 for (const item of [...events, ...people, ...places]) byId.set(item.id, item);
 
+for (const b of branches) {
+    const where = `data/mine/branches.json '${b.id}'`;
+    own(b.id, where);
+    if (!b.title) fail(`${where}: needs a title`);
+    for (const end of [b.from, b.until])
+        if (
+            typeof end === 'string' &&
+            !events.some((e) => e.id === end && e.source === b.source)
+        )
+            fail(`${where}: no entry '${end}' to take an end from`);
+    if (
+        b.from === undefined &&
+        !events.some((e) => e.branch === b.id && e.source === b.source)
+    )
+        fail(`${where}: needs a from, or entries to run from`);
+}
 for (const e of events) {
     if (e.source === 'theographic') continue;
     const where = `${dirs[e.source]}/events.json '${e.id}'`;
@@ -642,6 +662,17 @@ for (const e of events) {
         fail(
             `${where}: historicity should be one of ${Object.keys(historicities).join(', ')}`,
         );
+    if (e.branch !== undefined) {
+        const b = branches.find((x) => x.id === e.branch);
+        if (!b || b.source !== e.source)
+            fail(`${where}: no branch '${e.branch}' in its branches.json`);
+    }
+    // a collection and its parts are on one line
+    const whole = events.find((x) => x.id === e.partOf);
+    if (whole && whole.branch !== e.branch)
+        fail(
+            `${where}: on ${e.branch ?? 'the main line'}, but '${whole.id}' is on ${whole.branch ?? 'the main line'}`,
+        );
     if (e.agreement !== undefined && !(e.agreement in agreements))
         fail(
             `${where}: agreement should be one of ${Object.keys(agreements).join(', ')}`,
@@ -712,6 +743,7 @@ await Promise.all([
     write('lenses.json', lenses),
     write('dating.json', questions),
     write('tags.json', tagViews),
+    write('branches.json', branches),
     ...books.map((b) =>
         write(`text/${b.osis}.json`, text.get(b.aliases[0] ?? b.name)),
     ),

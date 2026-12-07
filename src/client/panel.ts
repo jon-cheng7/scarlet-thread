@@ -56,7 +56,7 @@ const meanings: Record<Historicity, string> = {
 };
 
 /** an entry's collection, if it's part of one, and its own parts, if it's one */
-export type Kin = { whole?: Dated; parts: Dated[] };
+export type Kin = { whole?: Dated; parts: Dated[]; line?: string };
 
 export type Panel = {
     node: HTMLElement;
@@ -284,7 +284,7 @@ export const panel = (
         open(e.id);
         const same = e.id === current;
         current = e.id;
-        const { whole, parts } = kin(e);
+        const { whole, parts, line } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);
         const rating = e.historicity;
         // an undated entry shows one only when it's rated
@@ -299,6 +299,7 @@ export const panel = (
                 closer,
             ),
             el('p', 'st-panel-date', dateText(e)),
+            line ? el('p', 'st-panel-line', line) : '',
             ...(e.description
                 ? paragraphs(e.description, 'st-panel-description')
                 : []),

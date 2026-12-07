@@ -186,6 +186,7 @@ A collection is an entry that holds others: from Egypt to Canaan, the Judges, Da
 
 - **Usually one thread of the story.** A period can be one too when it gathers the stories told in it, like The Judges, though the Biblical-Historical view also draws it.
 - **Nesting.** A collection can be part of another, as each king sits in the Monarchy. It opens only once the one holding it is open, and a part's panel names only the collection nearest it.
+- **One line.** A collection and all its parts sit on the same line: the main line, or one branch (`BRANCHES.md`).
 - **Its date:** written where the text gives one, often counted with a length: From Egypt to Canaan is `from` the Exodus, `after` 0, `lasting` 39 (to Moses' death in the fortieth year), so its end moves with its start. Otherwise none, and it runs from its first part to its last.
 - **Importance:** the collection carries the importance it has zoomed out; its parts usually sit a level lower.
 

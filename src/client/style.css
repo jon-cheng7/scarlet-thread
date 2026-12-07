@@ -666,6 +666,15 @@ textarea.st-input {
     font: var(--st-meta);
 }
 
+/* the branch an entry is on, under its date */
+.st-panel-line {
+    margin: 4px 0 0;
+    color: var(--st-ink-soft);
+    font: var(--st-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
 .st-panel-whole {
     margin: 2px 0 0;
     color: var(--st-ink-soft);

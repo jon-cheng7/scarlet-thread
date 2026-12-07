@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader/opsz.css';
 import './style.css';
 import type {
     Book,
+    Branch,
     Choice,
     Dated,
     Event,
@@ -22,19 +23,21 @@ import { load } from './load.ts';
 import { panel } from './panel.ts';
 import { spot, story } from './story.ts';
 import { place } from './ticks.ts';
-import { timeline, type Side } from './timeline.ts';
+import { timeline, type Line, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
-const [events, books, lenses, questions, tagViews] = await Promise.all([
-    load<Event[]>('events.json'),
-    load<Book[]>('books.json'),
-    load<Lens<number>[]>('lenses.json'),
-    load<Question[]>('dating.json'),
-    load<TagView[]>('tags.json'),
-    // the canvas can't wait for a font the way text does, so they're loaded first
-    document.fonts.load('17px "Newsreader Variable"'),
-    document.fonts.load('13px "Inter Variable"'),
-]);
+const [events, books, lenses, questions, tagViews, branches] =
+    await Promise.all([
+        load<Event[]>('events.json'),
+        load<Book[]>('books.json'),
+        load<Lens<number>[]>('lenses.json'),
+        load<Question[]>('dating.json'),
+        load<TagView[]>('tags.json'),
+        load<Branch[]>('branches.json'),
+        // the canvas can't wait for a font the way text does, so they're loaded first
+        document.fonts.load('17px "Newsreader Variable"'),
+        document.fonts.load('13px "Inter Variable"'),
+    ]);
 
 /** the datasets a slot can show */
 type Dataset = { id: string; title: string; source: Source };
@@ -146,6 +149,7 @@ const card = panel(
         const all = [...shown.above, ...shown.below];
         return {
             whole: all.find((x) => x.id === e.partOf),
+            line: branches.find((b) => b.id === e.branch)?.title,
             parts: all
                 .filter((x) => x.partOf === e.id)
                 .sort((a, b) => spot(a) - spot(b)),
@@ -241,21 +245,35 @@ const step = (way: Way): boolean => {
     }
     if (way === 'down') {
         const first = partsOf(e)[0];
-        if (!first) return true;
+        // with nothing to go into, down crosses to the line below
+        if (!first) {
+            const next = view.beside(e, 'down');
+            if (next) bring(next);
+            return true;
+        }
         // only a zoom in is remembered: coming out of one already open still zooms out to shut it
         if (view.opened(e)) entered.delete(e.id);
         else entered.set(e.id, move.aim());
         (view.opened(e) ? bring : visit)(first);
     } else if (way === 'up') {
         if (whole) leave(whole);
+        else {
+            const next = view.beside(e, 'up');
+            if (next) bring(next);
+        }
     } else {
         // the one picked is always on its row, even inside a collection that has since shut
         const unfold = (x: Dated): Dated[] =>
             view.opened(x) || wholes.includes(x)
                 ? [x, ...partsOf(x).flatMap(unfold)]
                 : [x];
+        // along its own line only
         const row = side
-            .filter((x) => !side.some((w) => w.id === x.partOf))
+            .filter(
+                (x) =>
+                    x.branch === e.branch &&
+                    !side.some((w) => w.id === x.partOf),
+            )
             .sort(by)
             .flatMap(unfold);
         const next = row[row.indexOf(e) + (way === 'right' ? 1 : -1)];
@@ -279,9 +297,48 @@ const plant = (): void => {
     );
 };
 
+/** a slot's branches, their ends placed under the chosen answers: a year, an entry's start or
+ * end, or else its own first and last entries */
+const linesOf = (side: Side): Line[] => {
+    const source = datasets.find((d) => d.id === chosen[side])?.source;
+    const told = shown[side].filter((e) => e.back === undefined);
+    const start = (e: Dated): number => place(e.when.at);
+    const end = (e: Dated): number => place((e.when.until ?? e.when.at) + 1);
+    return branches
+        .filter((b) => b.source === source)
+        .flatMap((b) => {
+            const own = told.filter((e) => e.branch === b.id);
+            const at = (
+                given: number | string | undefined,
+                of: (e: Dated) => number,
+                most: (...n: number[]) => number,
+                year: (y: number) => number,
+            ): number | undefined => {
+                if (typeof given === 'number') return year(given);
+                if (given !== undefined) {
+                    const e = told.find((x) => x.id === given);
+                    return e && of(e);
+                }
+                return own.length ? most(...own.map(of)) : undefined;
+            };
+            const from = at(b.from, start, Math.min, place);
+            if (from === undefined) return [];
+            return [
+                {
+                    id: b.id,
+                    title: b.title,
+                    from,
+                    until: at(b.until, end, Math.max, (y) => place(y + 1)),
+                    splits: !!b.splits,
+                    remerges: !!b.remerges,
+                },
+            ];
+        });
+};
+
 const show = (side: Side): void => {
     shown[side] = slotted()[side];
-    view.fill(side, shown[side]);
+    view.fill(side, shown[side], linesOf(side));
     plant();
     const e = picked
         ? [...shown.above, ...shown.below].find((x) => x.id === picked)

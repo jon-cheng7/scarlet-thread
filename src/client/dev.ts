@@ -9,6 +9,7 @@ import {
     historicities,
     type Agreement,
     type Book,
+    type Branch,
     type Choice,
     type DateSpec,
     type Dated,
@@ -57,19 +58,27 @@ const ranks: [number, string][] = [
 const mine = async (): Promise<Event[]> =>
     (await load<Event[]>('events.json')).filter((e) => e.source === 'mine');
 
-const [books, questions, tagViews, lenses, entriesAtStart, builtAtStart] =
-    await Promise.all([
-        load<Book[]>('books.json'),
-        load<Question[]>('dating.json'),
-        load<TagView[]>('tags.json'),
-        load<Lens<number>[]>('lenses.json'),
-        fetch(api, { cache: 'no-store' }).then(
-            (r) => r.json() as Promise<MineEvent[]>,
-        ),
-        mine(),
-        document.fonts.load('17px "Newsreader Variable"'),
-        document.fonts.load('13px "Inter Variable"'),
-    ]);
+const [
+    books,
+    questions,
+    tagViews,
+    lenses,
+    branches,
+    entriesAtStart,
+    builtAtStart,
+] = await Promise.all([
+    load<Book[]>('books.json'),
+    load<Question[]>('dating.json'),
+    load<TagView[]>('tags.json'),
+    load<Lens<number>[]>('lenses.json'),
+    load<Branch[]>('branches.json'),
+    fetch(api, { cache: 'no-store' }).then(
+        (r) => r.json() as Promise<MineEvent[]>,
+    ),
+    mine(),
+    document.fonts.load('17px "Newsreader Variable"'),
+    document.fonts.load('13px "Inter Variable"'),
+]);
 /** my entries as written in data/mine/events.json */
 let entries = entriesAtStart;
 let built = builtAtStart;
@@ -287,6 +296,19 @@ const agreement = el(
     }),
 );
 agreement.options[0]!.value = '';
+const branch = el(
+    'select',
+    'st-select',
+    el('option', '', 'Main line'),
+    ...branches
+        .filter((b) => b.source === 'mine')
+        .map((b) => {
+            const option = el('option', '', b.title);
+            option.value = b.id;
+            return option;
+        }),
+);
+branch.options[0]!.value = '';
 
 /** a box per tag, by its full name: 'covenantal/abrahamic' */
 const tagBoxes = new Map<string, HTMLInputElement>();
@@ -362,6 +384,7 @@ const fill = (e: MineEvent | undefined): void => {
     description.value = e?.description ?? '';
     historicity.value = e?.historicity ?? '';
     agreement.value = e?.agreement ?? '';
+    branch.value = e?.branch ?? '';
     for (const [tag, box] of tagBoxes) box.checked = !!e?.tags?.includes(tag);
     for (const { lens, pick } of overrides)
         pick.value = e?.tags?.find((t) => t.startsWith(`${lens.id}/`)) ?? '';
@@ -511,6 +534,7 @@ const read = (): MineEvent | string => {
             Historicity | undefined,
         evidence: evidence.value.trim() || undefined,
         agreement: (agreement.value || undefined) as Agreement | undefined,
+        branch: branch.value || undefined,
         basis: basis.value.trim() || undefined,
         significance: significance.value.trim() || undefined,
         description: description.value.trim() || undefined,
@@ -646,6 +670,7 @@ const form = el(
     ),
     field('Evidence', evidence, hint('Why its historicity is what it is.')),
     field('Importance', rank),
+    field('Branch', branch, hint('The line it sits on. See BRANCHES.md.')),
     field(
         'Passages',
         verses,

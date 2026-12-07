@@ -1,0 +1,9 @@
+[
+    {
+        "id": "northern-israel",
+        "title": "Northern Israel",
+        "from": "divided-monarchy",
+        "until": -721,
+        "splits": true
+    }
+]
