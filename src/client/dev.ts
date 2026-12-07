@@ -200,6 +200,7 @@ const until = yearBox();
 const earliest = yearBox();
 const latest = yearBox();
 const rough = input('checkbox', '');
+const collection = input('checkbox', '');
 const disputed = input('checkbox', '');
 const datingPick = el(
     'select',
@@ -385,6 +386,7 @@ const fill = (e: MineEvent | undefined): void => {
     historicity.value = e?.historicity ?? '';
     agreement.value = e?.agreement ?? '';
     branch.value = e?.branch ?? '';
+    collection.checked = !!e?.collection;
     for (const [tag, box] of tagBoxes) box.checked = !!e?.tags?.includes(tag);
     for (const { lens, pick } of overrides)
         pick.value = e?.tags?.find((t) => t.startsWith(`${lens.id}/`)) ?? '';
@@ -535,6 +537,7 @@ const read = (): MineEvent | string => {
         evidence: evidence.value.trim() || undefined,
         agreement: (agreement.value || undefined) as Agreement | undefined,
         branch: branch.value || undefined,
+        collection: collection.checked || undefined,
         basis: basis.value.trim() || undefined,
         significance: significance.value.trim() || undefined,
         description: description.value.trim() || undefined,
@@ -671,6 +674,12 @@ const form = el(
     field('Evidence', evidence, hint('Why its historicity is what it is.')),
     field('Importance', rank),
     field('Branch', branch, hint('The line it sits on. See BRANCHES.md.')),
+    el(
+        'label',
+        'st-check',
+        collection,
+        'A collection, even before it holds anything',
+    ),
     field(
         'Passages',
         verses,

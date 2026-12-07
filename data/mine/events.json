@@ -445,6 +445,7 @@
             "1 Sam 1:1-7:17"
         ],
         "rank": 1,
+        "collection": true,
         "tags": ["covenantal/mosaic", "biblical-historical/judges"],
         "historicity": "plausible",
         "evidence": "Research identifies distinctive highland settlement in Iron Age I, about 1200–1000 BC, though the origins and growth of these communities remain debated ([Miller (2004)](https://www.journals.uchicago.edu/doi/10.2307/1357794)). Neither it nor the Merneptah Stele confirms the particular judges, deliverances or the order of events the narratives tell.",
@@ -565,6 +566,7 @@
         "partOf": "united-monarchy",
         "verses": ["1 Sam 8:1-31:13", "1 Chr 10:1-14"],
         "rank": 2,
+        "collection": true,
         "tags": ["covenantal/mosaic", "biblical-historical/united-monarchy"],
         "historicity": "plausible",
         "evidence": "Samuel's account keeps a detailed geographical and political setting for Saul's rule in the highlands of Benjamin, and archaeology is compatible with an early highland territorial power in this period. Finkelstein argues that the Saulide regime was historical in its main outline, though not necessarily in every biblical detail. No contemporary inscription names Saul or confirms the particular campaigns and events in Samuel.",
@@ -618,6 +620,7 @@
         "partOf": "united-monarchy",
         "verses": ["2 Sam 1:1-24:25", "1 Kgs 1:1-2:12", "1 Chr 11:1-29:30"],
         "rank": 2,
+        "collection": true,
         "tags": ["covenantal/davidic", "biblical-historical/united-monarchy"],
         "historicity": "probable",
         "evidence": "The ninth-century BC Tel Dan Stele has an inscription widely read as naming the \"House of David\" ([Niesiołowski-Spanò (2021)](https://brill.com/display/book/9789004465978/BP000014.pdf)), independent evidence for a Davidic dynasty. It supports a historical founder named David, but it doesn't describe him or confirm the full extent of his kingdom. The details of his reign and the reach of his rule remain debated.",
@@ -673,6 +676,7 @@
         "partOf": "united-monarchy",
         "verses": ["1 Kgs 1:1-11:43", "2 Chr 1:1-9:31"],
         "rank": 2,
+        "collection": true,
         "tags": ["covenantal/davidic", "biblical-historical/united-monarchy"],
         "historicity": "plausible",
         "evidence": "Solomon is known directly only from the Hebrew Bible. No surviving Egyptian, Assyrian or other Near Eastern inscription of his time names him or confirms his reign. [Cline (2012)](https://onlinelibrary.wiley.com/doi/abs/10.1002/9781444338386.wbeah24197) sees no reason to doubt that he existed, but notes that the extent of his kingdom and Jerusalem's importance in his lifetime remain debated.\n\nArchaeology shows political authority, settlement and monumental building growing in the southern Levant in the tenth century BC, but which buildings are Solomon's is disputed. Megiddo is the main example: scholars disagree over the dates of its Iron Age structures and whether they belong to Solomon, Shoshenq I or later rulers. [Thomas (2022)](https://www.academia.edu/49095130/The_Political_History_of_Megiddo_in_the_Early_Iron_Age_and_the_Ambiguities_of_Evidence) concludes that the evidence allows several reconstructions without making any one of them objectively better.\n\nSo the details of the Temple and palace aren't independently confirmed. The wider setting is plausible, but archaeology alone can't establish the size, wealth and reach of his kingdom.",
@@ -727,6 +731,7 @@
         },
         "verses": ["1 Kgs 12:1-2 Kgs 25:30", "2 Chr 10:1-36:23"],
         "rank": 1,
+        "collection": true,
         "tags": [
             "covenantal/mosaic",
             "covenantal/davidic",
@@ -814,6 +819,46 @@
             "https://www.sbl-site.org/wp-content/uploads/2024/12/Historical-Roots_SBL_Nelson.pdf",
             "https://epub.ub.uni-muenchen.de/58861/1/Radner_Hasegawa_Levin_BZAW_511_2018.pdf",
             "https://www.bsw.org/biblica/vol-93-2012/a-new-historical-reconstruction-of-the-fall-of-samaria/490/"
+        ]
+    },
+    {
+        "id": "assyria-invades-judah",
+        "title": "Assyria Invades Judah",
+        "when": {
+            "at": -700
+        },
+        "partOf": "divided-monarchy",
+        "verses": ["2 Kgs 18:13-19:37", "Isa 36:1-37:38", "2 Chr 32:1-23"],
+        "rank": 2,
+        "tags": ["covenantal/davidic", "biblical-historical/divided-monarchy"],
+        "historicity": "established",
+        "evidence": "Sennacherib's royal annals describe taking 46 of Judah's fortified cities and many smaller settlements. They say Hezekiah was shut up in Jerusalem \"like a bird in a cage\", and list the tribute he paid. They present the campaign as an Assyrian victory, but never claim Jerusalem itself was taken ([Spar (2014)](https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/sennacherib-and-jerusalem)).\n\nThe palace reliefs at Nineveh show the siege and capture of Lachish, and excavations there have found the destruction layer and the Assyrian siege ramp ([Ussishkin (2017)](https://www.sidestone.com/openaccess/9789088904967.pdf#page=194)). Other towns in Judah show destruction from the same time.\n\nThe biblical accounts describe the invasion, Hezekiah's response, the threat to Jerusalem and the army's withdrawal, which they credit to God. The Assyrian records speak of Hezekiah's submission and tribute instead, so what happened around Jerusalem is still debated ([Kahn (2019)](https://assets.cambridge.org/97811084/95943/excerpt/9781108495943_excerpt.pdf)). The invasion, the devastation of Judah and the fall of Lachish are firmly established; the details of Jerusalem's deliverance can't be checked outside the Bible.",
+        "description": "Hezekiah rebels against Assyrian rule, and Sennacherib, king of Assyria, invades Judah. His army takes many fortified cities, Lachish among them, and threatens Jerusalem. Hezekiah pays tribute, but Jerusalem isn't taken: the Bible tells of God delivering the city and the Assyrian army withdrawing.",
+        "basis": "Sennacherib's third campaign fell in his fourth year, 701 BC. His royal annals are the main anchor, and the campaign is the one told in the biblical accounts of Hezekiah's reign ([Younger (2018)](https://www.sbl-site.org/wp-content/uploads/2024/12/9780884143482_OA.pdf#page=45)).\n\nThe date comes from the Assyrian reckoning of reigns and is widely accepted. Hezekiah's biblical synchronisms raise questions of their own, but they don't unsettle 701 BC.\n\nThe date covers the whole campaign: the invasion, the taking of the fortified cities, the siege of Lachish and the threat to Jerusalem were stages of one operation. The origins, Exodus and sojourn answers don't change it.",
+        "significance": "The invasion shows the might of Assyria and how exposed Judah was. Jerusalem's deliverance, as the Bible tells it, shows the LORD is sovereign even over the greatest empires on earth. Judah survives, and David's royal line goes on.",
+        "note": "Not settled: the order of events around Hezekiah's tribute and the later threat to Jerusalem; why the Assyrian army withdrew; how many people were deported; and the details of Jerusalem's deliverance.",
+        "people": [
+            "hezekiah-1512",
+            "sennacherib",
+            "isaiah",
+            "eliakim-1084",
+            "shebna-2577",
+            "joah-1621",
+            "rabshakeh"
+        ],
+        "places": [
+            "kingdom-of-judah",
+            "jerusalem",
+            "lachish",
+            "libnah",
+            "ekron",
+            "nineveh"
+        ],
+        "cite": [
+            "https://www.sbl-site.org/wp-content/uploads/2024/12/9780884143482_OA.pdf#page=45",
+            "https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/sennacherib-and-jerusalem",
+            "https://assets.cambridge.org/97811084/95943/excerpt/9781108495943_excerpt.pdf",
+            "https://www.sidestone.com/openaccess/9789088904967.pdf#page=194"
         ]
     }
 ]

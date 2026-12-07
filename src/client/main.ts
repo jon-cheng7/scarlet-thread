@@ -331,6 +331,7 @@ const linesOf = (side: Side): Line[] => {
                     until: at(b.until, end, Math.max, (y) => place(y + 1)),
                     splits: !!b.splits,
                     remerges: !!b.remerges,
+                    main: b.main,
                 },
             ];
         });

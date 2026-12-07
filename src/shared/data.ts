@@ -145,6 +145,8 @@ export type Event = Was & {
     places: string[];
     /** the larger event this sits inside */
     partOf?: string;
+    /** a collection before any parts name it: drawn as one, a band and a title, all the same */
+    collection?: boolean;
     /** the branch it's on: none for the main line */
     branch?: string;
     /** 1 shows zoomed out, 3 only up close */
@@ -240,6 +242,8 @@ export type Branch = {
     splits?: boolean;
     /** curves back into the main line, rather than ending */
     remerges?: boolean;
+    /** what the main line is called while this runs beside it: 'Judah' */
+    main?: string;
 };
 
 /** a milestone flown on the timeline, at an entry's place, so it moves with its date */

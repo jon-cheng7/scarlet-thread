@@ -253,6 +253,8 @@ export type Line = {
     until?: number;
     splits: boolean;
     remerges: boolean;
+    /** the main line's name while this runs beside it */
+    main?: string;
 };
 
 export type Timeline = {
@@ -350,12 +352,15 @@ const reach = (whole: Event, parts: Event[]): View => {
     };
 };
 
+/** each collection's parts: those that name it, none yet for one that only says it's one */
 const partsOf = (events: Event[]): Map<string, Event[]> => {
     const ids = new Set(events.map((e) => e.id));
     const parts = new Map<string, Event[]>();
-    for (const e of events)
+    for (const e of events) {
+        if (e.collection && !parts.has(e.id)) parts.set(e.id, []);
         if (e.partOf !== undefined && ids.has(e.partOf))
             parts.set(e.partOf, [...(parts.get(e.partOf) ?? []), e]);
+    }
     return parts;
 };
 
@@ -1035,35 +1040,54 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         c.restore();
     };
 
-    /** each branch's title, at its start and kept in sight while it is, on the side of its
-     * line facing the main one */
+    /** each branch's title, and the main line's name beside it, each written into a break in its
+     * own line just past the split, and kept in sight while the branch is. The branch's is
+     * faint, like all it holds */
     const branchTitles = (): void => {
         ctx.font = headFont;
         ctx.textBaseline = 'middle';
-        for (const s of [...lines.above, ...lines.below]) {
-            const l = s.line!;
-            const y = Math.round(middle() + s.at) + 0.5 - s.home * 13;
-            const bend = bendOf(l, scale.perYear);
-            const a = scale.x(l.from) + (l.splits ? bend : 0);
-            const b =
-                l.until === undefined
-                    ? width
-                    : scale.x(l.until) - (l.remerges ? bend : 0);
-            const title = l.title.toUpperCase();
-            const w = measure(title, headFont);
+        /** a name in a break in a line, from a to b on screen, at a strength */
+        const inline = (
+            name: string,
+            a: number,
+            b: number,
+            y: number,
+            strength: number,
+            k: number,
+        ): void => {
+            const text = name.toUpperCase();
+            const w = measure(text, headFont);
             const x = Math.min(
                 Math.max(a + headGap, edge),
                 b - w - headGap,
                 width - edge - w,
             );
-            const k = seen(l, scale.perYear);
-            if (x < a || !k) continue;
-            ctx.globalAlpha = branchFade * k;
-            ctx.fillStyle = alpha(ink.paper, 0.75);
-            ctx.fillRect(x - 3, y - 7, w + 6, 14);
+            if (x < a) return;
+            ctx.globalAlpha = k;
+            ctx.fillStyle = ink.paper;
+            ctx.fillRect(x - 6, y - 6, w + 12, 12);
+            ctx.globalAlpha = k * strength;
             ctx.fillStyle = ink.soft;
-            ctx.fillText(title, x, y);
+            ctx.fillText(text, x, y);
             ctx.globalAlpha = 1;
+        };
+        for (const s of [...lines.above, ...lines.below]) {
+            const l = s.line!;
+            const k = seen(l, scale.perYear);
+            if (!k) continue;
+            const bend = bendOf(l, scale.perYear);
+            const a = scale.x(l.from) + (l.splits ? bend : 0);
+            const b = l.until === undefined ? width : scale.x(l.until);
+            const y0 = Math.round(middle()) + 0.5;
+            if (l.main) inline(l.main, a, b, y0, 1, k);
+            inline(
+                l.title,
+                a,
+                b - (l.remerges ? bend : 0),
+                y0 + s.at,
+                branchFade,
+                k,
+            );
         }
     };
 

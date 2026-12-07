@@ -29,8 +29,9 @@ Main and branch are fixed per dataset, not per view: Judah is always the main li
 - A second branch at the same time runs further out again, with its own band of labels before it.
 - **The split** is one smooth S-curve, leaving the main line at the split year and settling onto the branch's own level over about 48px. A remerge is the same curve, mirrored. Both are drawn as one stroke with the line, so the branch reads as growing out of the main line, not as a separate thing laid next to it.
 - **Zoomed out**, a branch too short on screen for its curves (under three curves' length) isn't drawn at all, and fades in as it grows past that. While it's hidden, the main line's labels have their full room back.
+- **The main line's name** for the stretch a branch runs (`main` in branches.json, like "Judah") is written into a short break in the main line itself, just past the split, in the same small capitals, and kept in sight while the branch is.
 - **A start** with no split begins with a round cap and its title. **An end** stops with a round cap, a short fade over the last 24px leading into it, so it reads as finished, not cut off.
-- The branch's title sits at its start, like a collection's, in the label style, and stays in sight along the left edge while the branch is on screen. It also says which way it went: "NORTHERN ISRAEL".
+- The branch's title, "NORTHERN ISRAEL", is written into a break in its own line just past the split, in small capitals, and stays in sight along the left edge while the branch is on screen. The main line's name is written the same way.
 
 ### Faded, but readable
 

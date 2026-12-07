@@ -182,7 +182,7 @@ People, places, a description, historicity and its evidence, dating basis, theol
 
 ## Collections
 
-A collection is an entry that holds others: from Egypt to Canaan, the Judges, David's rise, Elijah and Elisha. Its parts name it in `partOf`.
+A collection is an entry that holds others: from Egypt to Canaan, the Judges, David's rise, Elijah and Elisha. Its parts name it in `partOf`. One whose parts aren't written yet says so with `collection: true`, and is drawn as a collection all the same: a ringed dot zoomed out, then a band and a title.
 
 - **Usually one thread of the story.** A period can be one too when it gathers the stories told in it, like The Judges, though the Biblical-Historical view also draws it.
 - **Nesting.** A collection can be part of another, as each king sits in the Monarchy. It opens only once the one holding it is open, and a part's panel names only the collection nearest it.
