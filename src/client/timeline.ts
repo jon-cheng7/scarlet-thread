@@ -1,6 +1,7 @@
 // The timeline on one canvas: a single line across the middle, with two slots of events
 // sprouting from it on curved stems, one above and one below. What fits gets a label,
-// crowds too close to label become one "14 more", and every event leaves a notch on the line
+// crowds too close to label become one "14 more", and every event leaves a notch on the line.
+// A collection shows as one event until there's room to open it into its parts, held in a bracket
 
 import { historicities, type Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
@@ -32,6 +33,9 @@ const crowdReach = 120;
 /** how long the zoom must rest before labels spread out for a closer view, in ms */
 const rest = 150;
 const margin = 48;
+/** how wide a collection must be on screen before it opens into its parts, in pixels */
+const opens = 200;
+const headFont = `600 10px ${sans}`;
 /** how far below the line the years sit */
 const yearDrop = 15;
 /** room kept left of a stem, from the stem to its text, and after the text */
@@ -159,6 +163,8 @@ export type Timeline = {
     /** where time begins, in places on the axis: nothing is drawn before it */
     begin: (at: number | undefined) => void;
     hit: (x: number, y: number) => Target | undefined;
+    /** where a collection reaches, its parts and all; none for an entry that isn't one */
+    reach: (e: Event) => View | undefined;
     focus: (e: Event | undefined) => void;
     hover: (e: Event | undefined) => void;
 };
@@ -183,6 +189,10 @@ type Slot = {
     shown: Map<string, Shown>;
     /** the shown labels sorted by year, so only those in sight are touched */
     order: Shown[];
+    /** each collection's parts, by its id */
+    parts: Map<string, Event[]>;
+    /** the collections open at the zoom step laid out for */
+    open: Set<string>;
     /** the furthest a label reaches right of its year, and out from the line each way */
     widest: number;
     up: number;
@@ -191,12 +201,36 @@ type Slot = {
 type Item = { n: Shown; x: number; tx: number; y: number; w: number };
 type Hit = { t: Target; x0: number; y0: number; x1: number; y1: number };
 
+/** where a collection reaches on the axis, its parts and all: never less than a year */
+const reach = (whole: Event, parts: Event[]): View => {
+    const ends = [whole, ...parts].map((e): [number, number] =>
+        e.back !== undefined
+            ? [spot(e), spot(e)]
+            : [place(e.when.at), place((e.when.until ?? e.when.at) + 1)],
+    );
+    return {
+        from: Math.min(...ends.map((p) => p[0])),
+        until: Math.max(...ends.map((p) => p[1])),
+    };
+};
+
+const partsOf = (events: Event[]): Map<string, Event[]> => {
+    const ids = new Set(events.map((e) => e.id));
+    const parts = new Map<string, Event[]>();
+    for (const e of events)
+        if (e.partOf !== undefined && ids.has(e.partOf))
+            parts.set(e.partOf, [...(parts.get(e.partOf) ?? []), e]);
+    return parts;
+};
+
 const emptySlot = (home: number, events: Event[] = []): Slot => ({
     events: [...events].sort((a, b) => dotYear(a) - dotYear(b)),
     home,
     level: NaN,
     shown: new Map(),
     order: [],
+    parts: partsOf(events),
+    open: new Set(),
     widest: 0,
     up: 0,
     down: 0,
@@ -415,7 +449,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
         // events at one point, to the pixel, share a stem: the picked and most important nearest the line
         const bunches: Event[][] = [];
-        for (const e of s.events) {
+        // an open collection gives way to its parts; a shut one hides them
+        const shows = (e: Event): boolean =>
+            s.parts.has(e.id)
+                ? !s.open.has(e.id)
+                : e.partOf === undefined ||
+                  !s.parts.has(e.partOf) ||
+                  s.open.has(e.partOf);
+        for (const e of s.events.filter(shows)) {
             const bunch = bunches[bunches.length - 1];
             if (bunch && (dotYear(e) - dotYear(bunch[0]!)) * perYear < 2)
                 bunch.push(e);
@@ -474,7 +515,15 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
      * so labels laid out at the step's start stay clear of each other */
     const relayout = (s: Slot, level: number): void => {
         s.level = level;
-        const placed = layout(s, 2 ** (level / 4));
+        const perYear = 2 ** (level / 4);
+        s.open = new Set(
+            [...s.parts].flatMap(([id, parts]) => {
+                const whole = s.events.find((e) => e.id === id)!;
+                const r = reach(whole, parts);
+                return (r.until - r.from) * perYear >= opens ? [id] : [];
+            }),
+        );
+        const placed = layout(s, perYear);
         for (const [key, n] of s.shown)
             if (!placed.has(key)) n.to = { ...n.to, a: 0 };
         for (const [key, { m, spot }] of placed) {
@@ -765,6 +814,56 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (n.a > 0.5) hitOf(it);
     };
 
+    /** each open collection: a band along the line over its reach, and its title at the left,
+     * kept in sight while the band is. Lit when it or one of its parts is picked */
+    const brackets = (s: Slot, y0: number): void => {
+        const ly = Math.round(y0) + 0.5;
+        const alone = sidesOf(s).length > 1;
+        const [top, bottom] = alone ? [-3, 3] : s.home < 0 ? [-6, 0] : [0, 6];
+        // above the line, or below the years when the slot keeps below it
+        const ty = s.home > 0 && !alone ? ly + 28 : ly - 13;
+        ctx.font = headFont;
+        ctx.textBaseline = 'middle';
+        for (const id of s.open) {
+            const whole = s.events.find((e) => e.id === id)!;
+            const r = reach(whole, s.parts.get(id)!);
+            const a = Math.max(scale.x(r.from), startX());
+            const b = Math.min(scale.x(r.until), width);
+            if (b <= a) continue;
+            const lit =
+                focused === whole ||
+                focused?.partOf === id ||
+                hovered === whole ||
+                hovered?.partOf === id;
+            const colour = lit ? ink.scarlet : ink.ink;
+            ctx.fillStyle = alpha(colour, lit ? 0.18 : 0.08);
+            ctx.fillRect(a, ly + top, b - a, bottom - top);
+            ctx.strokeStyle = alpha(colour, lit ? 0.7 : 0.35);
+            ctx.beginPath();
+            for (const x of [scale.x(r.from), scale.x(r.until)])
+                if (x >= a && x <= b) {
+                    ctx.moveTo(Math.round(x) + 0.5, ly + top - 2);
+                    ctx.lineTo(Math.round(x) + 0.5, ly + bottom + 2);
+                }
+            ctx.stroke();
+            const title = whole.title.toUpperCase();
+            const w = measure(title, headFont);
+            const x = Math.min(Math.max(a + 4, 4), b - w - 4);
+            if (x < a) continue;
+            ctx.fillStyle = alpha(ink.paper, 0.75);
+            ctx.fillRect(x - 3, ty - 7, w + 6, 14);
+            ctx.fillStyle = lit ? ink.scarlet : ink.soft;
+            ctx.fillText(title, x, ty);
+            hits.push({
+                t: { e: whole },
+                x0: x - 3,
+                y0: ty - 8,
+                x1: x + w + 3,
+                y1: ty + 8,
+            });
+        }
+    };
+
     /** draw a slot; true while its labels are still moving */
     const slot = (side: Side, dt: number): boolean => {
         const s = slots[side];
@@ -790,6 +889,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.lineTo(x, ly + bottom);
         }
         ctx.stroke();
+        brackets(s, y0);
 
         const year = (n: Shown): number => n.m.year;
         const from = seek(s.order, year, scale.year(-s.widest), false);
@@ -953,6 +1053,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         begin: (at) => {
             start = at;
             draw(view);
+        },
+        reach: (e) => {
+            for (const s of both()) {
+                const parts = s.parts.get(e.id);
+                if (parts) return reach(e, parts);
+            }
+            return undefined;
         },
         hit: (x, y) => {
             // the last drawn is on top

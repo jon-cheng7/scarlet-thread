@@ -169,6 +169,15 @@ The Ptolemaic Kingdom: a polity, 305–30 BC, `after` Alexander's empire, cultur
 
 People, places, historicity, dating basis, theological significance, sources, and later composition date, key verse and discussion questions. Prophecy, fulfilment and types are threads between two passages, not tags.
 
+## Collections
+
+A collection is an entry that holds others: the wilderness years, David's rise, Elijah and Elisha. Its parts name it in `partOf`.
+
+- **One thread of the story, not a period.** The Biblical-Historical view already draws the periods; "the Judges" or "the Exile" as a collection would only repeat them.
+- **One level.** A collection is never part of another.
+- **Its date:** written where the text gives one, often counted with a length: forty years in the wilderness is `from` the Exodus, `after` 0, `lasting` 40, so its end moves with its start. Otherwise none, and it runs from its first part to its last.
+- **Importance:** the collection carries the importance it has zoomed out; its parts usually sit a level lower.
+
 ## Open
 
 - **Intermediate Bronze Age** (also EB IV, c. 2500–2000 BC in the southern Levant): add as `archaeological/bronze-age/intermediate`? Half of Abraham's setting falls in it. Check against a source first.

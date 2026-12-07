@@ -131,14 +131,47 @@ const picker = (
 
 /** the picked event's id, kept so the panel follows it when the answers change its date */
 let picked: string | undefined;
-const card = panel(books, tagViews, lenses, () => {
-    view.focus(undefined);
-    pick(undefined);
-});
+const card = panel(
+    books,
+    tagViews,
+    lenses,
+    () => {
+        view.focus(undefined);
+        pick(undefined);
+    },
+    (e) => {
+        const all = [...shown.above, ...shown.below];
+        return {
+            whole: all.find((x) => x.id === e.partOf),
+            parts: all
+                .filter((x) => x.partOf === e.id)
+                .sort((a, b) => spot(a) - spot(b)),
+        };
+    },
+    (e) => visit(e),
+);
 const pick = (e: Dated | undefined): void => {
     picked = e?.id;
     card.show(e);
 };
+/** pick an entry from the panel and bring it into sight in the open part of the timeline:
+ * a collection, or a part of one, with the collection wide enough to open */
+const visit = (e: Dated): void => {
+    view.focus(e);
+    pick(e);
+    const all = [...shown.above, ...shown.below];
+    const whole = e.partOf ? all.find((x) => x.id === e.partOf) : e;
+    const at = spot(e);
+    const r = (whole && view.reach(whole)) ?? { from: at, until: at };
+    const width = canvas.clientWidth;
+    const open = card.node.offsetLeft || width;
+    const room = Math.max((r.until - r.from) * 0.2, 1);
+    const span = ((r.until - r.from + 2 * room) * width) / open;
+    // the middle of what's wanted sits in the middle of the open part
+    const centre = (r.from + r.until) / 2 + span * (0.5 - open / width / 2);
+    move.go({ from: centre - span / 2, until: centre + span / 2 });
+};
+
 /** a click's pick: one the panel would cover glides into the open part of the timeline */
 const choose = (e: Dated | undefined): void => {
     pick(e);

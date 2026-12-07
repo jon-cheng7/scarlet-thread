@@ -1,5 +1,6 @@
 // Settling dates for one choice of answers: each event takes the date written for its answer,
-// or its default, and a date counted from a question's year or another entry is worked out
+// or its default, and a date counted from a question's year or another entry is worked out.
+// A collection with no date of its own runs from its first part to its last
 
 import type { Choice, DateSpec, Event, Question, When } from './data.ts';
 
@@ -30,7 +31,7 @@ export const startOf = (
         .find((s) => s !== undefined);
 
 /** anything with dates written the way an entry writes them */
-type Dateable = Pick<Event, 'id' | 'when' | 'dates'>;
+type Dateable = Pick<Event, 'id' | 'when' | 'dates' | 'partOf'>;
 
 /** what went wrong settling a date: a missing anchor, or a loop */
 export type Unsettled = { id: string; why: string };
@@ -60,10 +61,30 @@ export const under = <E extends Dateable>(
         return when;
     };
 
+    /** a collection's span from its parts, if any of them is dated */
+    const whole = (e: E): When | undefined => {
+        const parts = events
+            .filter((p) => p.partOf === e.id)
+            .map(settle)
+            .filter((w): w is When => !!w);
+        if (!parts.length) return undefined;
+        const at = Math.min(...parts.map((w) => w.at));
+        const until = Math.max(...parts.map((w) => w.until ?? w.at));
+        return {
+            at,
+            until: until > at ? until : undefined,
+            rough: parts.some((w) => w.rough) || undefined,
+            disputed: parts.some((w) => w.disputed) || undefined,
+        };
+    };
+
     const solve = (e: E, spec: DateSpec | undefined): When | undefined => {
-        if (!spec) return undefined;
-        const { from, before, after, ...rest } = spec;
-        if (rest.at !== undefined) return { ...rest, at: rest.at };
+        if (!spec) return whole(e);
+        const { from, before, after, lasting, ...rest } = spec;
+        const end = (at: number): number | undefined =>
+            rest.until ?? (lasting === undefined ? undefined : at + lasting);
+        if (rest.at !== undefined)
+            return { ...rest, at: rest.at, until: end(rest.at) };
         if (from === undefined) {
             unsettled?.push({ id: e.id, why: 'a date needs a year or a from' });
             return undefined;
@@ -90,8 +111,16 @@ export const under = <E extends Dateable>(
         return {
             ...rest,
             at: base.at + shift,
+            until: end(base.at + shift),
             earliest: rest.earliest ?? moved(base.earliest),
-            latest: rest.latest ?? moved(base.latest),
+            // a span's latest is its latest end
+            latest:
+                rest.latest ??
+                moved(
+                    base.latest === undefined
+                        ? undefined
+                        : base.latest + (lasting ?? 0),
+                ),
             rough: rest.rough || base.rough || undefined,
             // a date that hangs on a question is as disputed as the question
             disputed: rest.disputed || base.disputed || !!question || undefined,

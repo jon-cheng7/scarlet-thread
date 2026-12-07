@@ -389,6 +389,7 @@ const readDate = (): DateSpec | undefined | string => {
             ...(was?.from
                 ? {
                       until: was.until,
+                      lasting: was.lasting,
                       earliest: was.earliest,
                       latest: was.latest,
                   }
@@ -464,8 +465,13 @@ const read = (): MineEvent | string => {
         return 'The id should be lowercase words joined by hyphens.';
     if (!current && entries.some((e) => e.id === key))
         return `The id '${key}' is already used.`;
-    if (!when && !Object.keys(dates).length)
-        return 'Give it a date under at least one answer.';
+    // a collection may go without, and run from its first part to its last
+    if (
+        !when &&
+        !Object.keys(dates).length &&
+        !entries.some((e) => e.partOf === key)
+    )
+        return 'Give it a date under at least one answer, or parts to take it from.';
     if (unread) return `Can't read the reference '${unread}'.`;
     const importance = Number(rank.value);
     const tags = [

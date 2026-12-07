@@ -1,5 +1,5 @@
 // The panel for a picked event: when it was under the chosen answers and why, how sure we can be
-// that it happened, where it sits in each view, and where to check it
+// that it happened, where it sits in each view, the collection it's part of or its parts, and where to check it
 
 import {
     historicities,
@@ -24,6 +24,9 @@ const meanings: Record<Historicity, string> = {
     na: "Historicity doesn't apply here.",
 };
 
+/** an entry's collection, if it's part of one, and its own parts, if it's one */
+export type Kin = { whole?: Dated; parts: Dated[] };
+
 export type Panel = {
     node: HTMLElement;
     /** show an event, or hide the panel */
@@ -44,6 +47,9 @@ export const panel = (
     tagViews: TagView[],
     lenses: Lens<number>[],
     close: () => void,
+    kin: (e: Dated) => Kin,
+    /** pick an entry and bring it into sight, a collection opened */
+    visit: (e: Dated) => void,
 ): Panel => {
     const byOrder = new Map(books.map((b) => [b.order, b]));
     const textLenses = lenses.filter((l) => l.over === 'text');
@@ -90,9 +96,13 @@ export const panel = (
         return el('li', '', link);
     };
 
+    const link = (e: Dated): HTMLButtonElement =>
+        button(e.title, () => visit(e), 'st-panel-entry');
+
     const show = (e: Dated | undefined): void => {
         node.hidden = !e;
         if (!e) return;
+        const { whole, parts } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);
         const rated = e.historicity;
         node.replaceChildren(
@@ -110,8 +120,26 @@ export const panel = (
                       e.verses.map((s) => spanLabel(s, byOrder)).join('; '),
                   )
                 : '',
+            whole
+                ? el('p', 'st-panel-whole', 'Part of ', link(whole))
+                : '',
             e.significance
                 ? el('p', 'st-panel-significance', e.significance)
+                : '',
+            parts.length
+                ? section(
+                      'Its parts',
+                      button(
+                          'Zoom to see its parts',
+                          () => visit(e),
+                          'st-btn st-panel-zoom',
+                      ),
+                      el(
+                          'ul',
+                          'st-panel-parts',
+                          ...parts.map((x) => el('li', '', link(x))),
+                      ),
+                  )
                 : '',
             rated
                 ? section(

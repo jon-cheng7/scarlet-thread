@@ -71,6 +71,8 @@ export type DateSpec = Omit<When, 'at'> & {
     from?: string;
     before?: number;
     after?: number;
+    /** how many years it runs, so a counted span's end moves with its start */
+    lasting?: number;
 };
 
 /** whether it happened, apart from when: see TAGGING.md */

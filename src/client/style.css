@@ -484,6 +484,41 @@ textarea.st-input {
     color: var(--st-ink-soft);
 }
 
+.st-panel-whole {
+    margin: 2px 0 0;
+    color: var(--st-ink-soft);
+}
+
+.st-panel-entry {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--st-ink);
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--st-rule);
+    cursor: pointer;
+}
+
+.st-panel-entry:hover {
+    color: var(--st-scarlet);
+}
+
+.st-panel-entry:focus-visible {
+    outline: 2px solid var(--st-scarlet);
+    outline-offset: 1px;
+}
+
+.st-panel-zoom {
+    margin-bottom: 8px;
+}
+
+.st-panel-parts {
+    margin: 0;
+    padding-left: 18px;
+}
+
 .st-panel-significance {
     margin: 14px 0 0;
     font: 400 16px/1.45 var(--st-face);

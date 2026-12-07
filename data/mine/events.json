@@ -191,7 +191,7 @@
         },
         "verses": ["Exod 19:1-20:21"],
         "rank": 2,
-        "partOf": "the-exodus-from-egypt",
+        "partOf": "forty-years-in-the-wilderness",
         "tags": [
             "covenantal/mosaic",
             "biblical-historical/exodus-and-wilderness"
@@ -204,6 +204,63 @@
         "cite": [
             "https://www.esv.org/Exodus+19/",
             "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Ten-Commandments"
+        ]
+    },
+    {
+        "id": "forty-years-in-the-wilderness",
+        "title": "Forty years in the wilderness",
+        "when": {
+            "from": "the-exodus-from-egypt",
+            "after": 0,
+            "lasting": 40
+        },
+        "verses": [
+            "Exod 13:17-24:18",
+            "Exod 32:1-34:35",
+            "Exod 40:1-38",
+            "Num 10:11-14:45",
+            "Num 16:1-17:13",
+            "Num 20:1-27:23",
+            "Num 33:1-49",
+            "Deut 29:1-31:8",
+            "Deut 34:1-12",
+            "Josh 3:1-4:24"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic",
+            "biblical-historical/exodus-and-wilderness"
+        ],
+        "historicity": "plausible",
+        "basis": "The span is the Bible's own count: forty years in the wilderness (Josh 5:6), from the Exodus to the crossing of the Jordan. So it counts from the Exodus entry rather than taking a date of its own. The outside sources interpret that count; they do not measure it independently.\n\nRobert G. Bratcher and Howard A. Hatton, A Handbook on Deuteronomy (2000), place the thirty-eight years of Deut 2:14 within the whole forty-year journey from Egypt to Canaan. Those thirty-eight years run from leaving Kadesh-barnea to crossing the Zered. The collection therefore includes the first journey and Sinai, without adding another forty years after the rebellion at Kadesh.\n\nAdrian R. Reynolds's Numbers commentary explains the journey through the contrasting experiences of two generations. His treatment of Num 33 connects the itinerary with Israel's rebellion and God's faithfulness, which supports grouping the main episodes of provision, covenant, rebellion and leadership into one collection.\n\nGeorge Adam Smith, The Book of Deuteronomy (1918), suggests that forty stands for a rounded generation. Forty is kept as the biblical duration for plotting, without claiming precision to the day. The years follow the chosen Exodus answer; the origins and sojourn answers don't change the span.",
+        "significance": "God sustains his covenant people, judges their unbelief and prepares a new generation to enter the land he promised. The journey shows his faithfulness despite Israel's repeated rebellion.",
+        "people": [
+            "moses",
+            "aaron",
+            "miriam-2087",
+            "joshua-1727",
+            "caleb-537",
+            "eleazar-1062",
+            "korah-levite"
+        ],
+        "places": [
+            "egypt",
+            "shur",
+            "sin",
+            "rephidim",
+            "mount-sinai",
+            "paran",
+            "kadesh-barnea",
+            "mount-hor",
+            "moab-815",
+            "jordan",
+            "canaan-272"
+        ],
+        "cite": [
+            "https://www.esv.org/Joshua+5:6/",
+            "https://tips.translation.bible/story/translation-commentary-on-deuteronomy-214/",
+            "https://www.thegospelcoalition.org/commentary/numbers/",
+            "https://biblehub.com/commentaries/cambridge/deuteronomy/2.htm"
         ]
     }
 ]

@@ -130,7 +130,14 @@ export const steer = (
     canvas.addEventListener('pointerleave', () => timeline.hover(undefined));
 
     canvas.addEventListener('dblclick', (e) => {
-        if (timeline.hit(...local(e))) return;
+        const t = timeline.hit(...local(e));
+        // a collection's double-click zooms in until it opens
+        const r = t && 'e' in t ? timeline.reach(t.e) : undefined;
+        if (r) {
+            const room = Math.max((r.until - r.from) * 0.2, 1);
+            mover.go({ from: r.from - room, until: r.until + room });
+        }
+        if (t) return;
         mover.zoom(e.shiftKey ? 2.5 : 0.4, yearAt(local(e)[0]));
     });
 

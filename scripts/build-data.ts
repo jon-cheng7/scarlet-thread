@@ -440,8 +440,14 @@ for (const [source, list] of [
                 );
             dated(w, `dates.${key}`);
         }
-        if (!e.when && !Object.keys(e.dates ?? {}).length)
-            fail(`${where}: needs a date, in when or under an answer in dates`);
+        if (
+            !e.when &&
+            !Object.keys(e.dates ?? {}).length &&
+            !list.some((x) => x.partOf === e.id)
+        )
+            fail(
+                `${where}: needs a date, in when or under an answer in dates, or parts to take one from`,
+            );
         events.push({
             ...e,
             source,
@@ -588,6 +594,18 @@ for (const l of lenses)
 for (const e of events) {
     if (e.source === 'theographic') continue;
     const where = `${dirs[e.source]}/events.json '${e.id}'`;
+    // a collection is an own entry, and holds no collections of its own
+    if (e.partOf !== undefined) {
+        const whole = events.find(
+            (x) => x.id === e.partOf && x.source !== 'theographic',
+        );
+        if (!whole || whole === e)
+            fail(`${where}: partOf '${e.partOf}' isn't another own entry`);
+        else if (whole.partOf !== undefined)
+            fail(
+                `${where}: '${whole.id}' is part of '${whole.partOf}', so it can't hold parts too`,
+            );
+    }
     for (const t of e.tags ?? [])
         if (!tagged.has(t))
             fail(
