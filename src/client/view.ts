@@ -27,7 +27,7 @@ const pull: Record<Exclude<Pace, 'jump'>, number> = { glide: 16, follow: 45 };
 
 /** a critically damped spring after dt seconds, from where it is and how fast it's moving:
  * it eases in and out, never overshoots, and takes a new goal mid-move without a jolt */
-export const spring = (
+const spring = (
     x: number,
     v: number,
     goal: number,

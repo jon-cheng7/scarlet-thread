@@ -7,7 +7,7 @@ import type { Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
 import { spot } from './story.ts';
 import { deepFrom, place, stretches, ticks, yearLabel } from './ticks.ts';
-import { spring, type View } from './view.ts';
+import type { View } from './view.ts';
 
 /** serif for the names of things, sans for everything else, on the type scale in STYLE.md */
 const serif = '"Newsreader Variable", Georgia, serif';
@@ -32,10 +32,6 @@ const clearAbove = 26;
 const clearBelow = 40;
 /** room a card keeps from the top and bottom of the screen */
 const cardMargin = 8;
-/** how far an undated label may trail behind the line as it moves, in pixels, and how hard
- * it's pulled back */
-const lag = 28;
-const drag = 11;
 /** how far the first row of labels stands off the line */
 const stemBase = 36;
 /** the height of the curve where a stem swings sideways */
@@ -139,8 +135,7 @@ const pair = (a: number, b: number, join = '–'): string =>
  * Bounds show only where the entry gives its own, not ones counted along from something else */
 export const dateText = (e: Event): string => {
     const w = e.when;
-    if (e.back !== undefined)
-        return 'Undated under these answers, in the order of the text';
+    if (e.back !== undefined) return 'Undated';
     let text =
         (w.rough ? 'c. ' : '') +
         (w.until !== undefined ? pair(w.at, w.until) : yearLabel(w.at));
@@ -848,30 +843,6 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     /** an undated entry has no stem: it hovers by its label, trailing the line a little */
     const floats = (m: Mark): boolean => m.e?.back !== undefined;
 
-    /** where each undated label is on screen, how fast it's catching up, and when it was drawn */
-    const drifts = new Map<string, { sx: number; v: number; at: number }>();
-    /** some undated label is still catching up */
-    let drifting = false;
-
-    /** an undated label where it's got to: it follows its place on a soft spring, never more
-     * than `lag` behind, so it seems loosely held while the line moves */
-    const drifted = (it: Item): Item => {
-        if (!ink.slow) return it;
-        const now = performance.now();
-        const key = it.n.m.key;
-        const d = drifts.get(key) ?? { sx: it.tx, v: 0, at: now };
-        const dt = Math.min(now - d.at, 64) / 1000;
-        let [sx, v] = spring(d.sx, d.v, it.tx, drag, dt);
-        if (Math.abs(sx - it.tx) > lag) {
-            sx = it.tx + Math.sign(sx - it.tx) * lag;
-            v = 0;
-        }
-        drifts.set(key, { sx, v, at: now });
-        if (Math.abs(sx - it.tx) > 0.3 || Math.abs(v) > 2) drifting = true;
-        const by = sx - it.tx;
-        return { ...it, x: it.x + by, tx: sx };
-    };
-
     /** a disputed or undated entry's stem is dashed */
     const disputed = (m: Mark): boolean =>
         !!m.e?.when.disputed || m.e?.back !== undefined;
@@ -1015,9 +986,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     };
 
     /** one label on its own: fading, hovered or picked */
-    const drawOne = (laid: Item, y0: number): void => {
-        const free = floats(laid.n.m);
-        const it = free ? drifted(laid) : laid;
+    const drawOne = (it: Item, y0: number): void => {
+        const free = floats(it.n.m);
         const { n, x, tx, y } = it;
         // where its dot sits: on the line, or, for one that hovers, at the head of its label
         const [px, py] = free ? [tx, y] : [x, y0];
@@ -1285,7 +1255,6 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         last = now;
         hits = [];
         cards = [];
-        drifting = false;
 
         if (width) {
             const level = Math.floor(Math.log2(scale.perYear) * 4);
@@ -1329,7 +1298,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             if (s.events.length) brackets(s, middle(), true);
         for (const c of cards) card(c);
 
-        if ((easing || busy() || drifting) && !frame)
+        if ((easing || busy()) && !frame)
             frame = requestAnimationFrame(() => {
                 frame = 0;
                 draw(view);

@@ -68,7 +68,7 @@ Motion explains change. The tokens are in STYLE.md.
     - It keeps clear of everything on the line: 26px above it, for collection titles, and 40px below, for the years and the titles kept beneath them.
     - It stays on screen. With no room right of its stem, it opens to the left instead.
     - It's drawn over everything, collection titles and years included, and clicking it keeps it picked.
-- **Undated entries** have no stem. Their labels hover off the line and trail it slightly on a soft spring as it moves, at most 28px behind, so their looseness shows in motion. With reduced motion they keep pace.
+- **Undated entries** have no stem. Their labels hover off the line, a hollow dot at their head.
 - **Content swapping** (picking another event while the panel is open) cross-fades the panel's contents. The panel itself stays put.
 - **Lists** stagger only when they first appear, at 20–30ms per item, capped at about 8 items.
 - Motion runs at 60fps or better. If it can't, it's simplified, not kept.

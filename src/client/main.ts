@@ -191,9 +191,33 @@ const bring = (e: Dated): void => {
         move.pan((x - open / 2) / view.scale().perYear);
 };
 
+/** the view before the arrows last went into a collection, to come back out to */
+let entered: { id: string; view: View } | undefined;
+
+/** pick a collection from inside it and zoom back out until it shuts: to the view it was
+ * entered from, or wide enough to close it, centred in the open part of the timeline */
+const leave = (whole: Dated): void => {
+    view.focus(whole);
+    pick(whole);
+    if (entered?.id === whole.id) {
+        move.go(entered.view);
+        entered = undefined;
+        return;
+    }
+    const r = view.reach(whole);
+    if (!r) return bring(whole);
+    const width = canvas.clientWidth;
+    const open = card.node.offsetLeft || width;
+    const now = move.aim();
+    // well past the quarter of the screen it opens at
+    const span = Math.max(now.until - now.from, (r.until - r.from) * 6);
+    const centre = (r.from + r.until) / 2 + span * (0.5 - open / width / 2);
+    move.go({ from: centre - span / 2, until: centre + span / 2 });
+};
+
 /** the arrows, with an event picked: left and right along its row, in time, with open
  * collections' parts after them and shut ones passed over whole; down into a collection and
- * up out of it. Without a pick they pan as ever */
+ * up back out, zooming out until it shuts. Without a pick they pan as ever */
 const step = (way: Way): boolean => {
     const all = [...shown.above, ...shown.below];
     const e = picked ? all.find((x) => x.id === picked) : undefined;
@@ -205,9 +229,12 @@ const step = (way: Way): boolean => {
     const whole = side.find((x) => x.id === e.partOf);
     if (way === 'down') {
         const first = partsOf(e)[0];
-        if (first) (view.opened(e) ? bring : visit)(first);
+        if (!first) return true;
+        // only a zoom in is remembered: coming out of one already open still zooms out to shut it
+        entered = view.opened(e) ? undefined : { id: e.id, view: move.aim() };
+        (view.opened(e) ? bring : visit)(first);
     } else if (way === 'up') {
-        if (whole) bring(whole);
+        if (whole) leave(whole);
     } else {
         // the one picked is always on its row, even inside a collection that has since shut
         const row = side
