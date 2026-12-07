@@ -702,11 +702,21 @@ textarea.st-input {
     line-height: 1.55;
 }
 
+.st-panel-rated {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+}
+
+.st-panel-rated .st-panel-label {
+    margin: 0;
+}
+
 .st-panel-rating {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-right: 4px;
     padding: 0 8px;
     border: 1px solid var(--st-h);
     border-radius: var(--st-round-full);
@@ -720,6 +730,19 @@ textarea.st-input {
     height: 7px;
     border-radius: 50%;
     background: var(--st-h);
+}
+
+/* a date's agreement borrows the historicity scale's colours for its three steps */
+.st-d-accepted {
+    --st-h: var(--st-h-established);
+}
+
+.st-d-conventional {
+    --st-h: var(--st-h-plausible);
+}
+
+.st-d-disputed {
+    --st-h: var(--st-h-disputed);
 }
 
 .st-h-established {

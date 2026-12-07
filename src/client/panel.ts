@@ -2,7 +2,10 @@
 // that it happened, where it sits in the big picture, why it's dated as it is, and where to check it
 
 import {
+    agreementOf,
+    agreements,
     historicities,
+    type Agreement,
     type Book,
     type Dated,
     type Historicity,
@@ -12,6 +15,34 @@ import {
 import { spanLabel } from '../shared/refs.ts';
 import { button, el } from './dom.ts';
 import { dateText } from './timeline.ts';
+
+/** what each date rating means, as TAGGING.md puts it */
+const agreed: Record<Agreement, string> = {
+    accepted: 'Scholars broadly agree on this date, give or take a little.',
+    conventional: 'The standard working date: widely used, but approximate.',
+    disputed: 'Scholars seriously disagree over when this was.',
+};
+
+/** a section whose rating sits beside its label, its meaning below */
+const rated = (
+    label: string,
+    chip: string,
+    word: string,
+    meaning: string,
+    ...body: (Node | string)[]
+): HTMLElement =>
+    el(
+        'section',
+        'st-panel-part',
+        el(
+            'div',
+            'st-panel-rated',
+            el('h3', 'st-panel-label', label),
+            el('span', `st-panel-rating ${chip}`, word),
+        ),
+        el('p', 'st-panel-text', meaning),
+        ...body,
+    );
 
 /** what each rating means, as TAGGING.md puts it */
 const meanings: Record<Historicity, string> = {
@@ -255,7 +286,8 @@ export const panel = (
         current = e.id;
         const { whole, parts } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);
-        const rated = e.historicity;
+        const rating = e.historicity;
+        const agreement = e.back === undefined ? agreementOf(e) : undefined;
         const where = places(e);
         folds = [];
         body.replaceChildren(
@@ -270,19 +302,15 @@ export const panel = (
                 ? paragraphs(e.description, 'st-panel-description')
                 : []),
             whole ? el('p', 'st-panel-whole', 'Part of ', link(whole)) : '',
-            rated
-                ? section(
+            rating
+                ? rated(
                       'Historicity',
-                      el(
-                          'p',
-                          'st-panel-text',
-                          el(
-                              'span',
-                              `st-panel-rating st-h-${rated}`,
-                              historicities[rated],
-                          ),
-                          ` ${meanings[rated]}`,
-                      ),
+                      `st-h-${rating}`,
+                      historicities[rating],
+                      meanings[rating],
+                      ...(e.evidence
+                          ? fold(paragraphs(e.evidence, 'st-panel-text'))
+                          : []),
                   )
                 : '',
             // its own words come later; for now, where it sits in each view
@@ -309,12 +337,22 @@ export const panel = (
                       ),
                   )
                 : '',
-            e.basis
-                ? section(
+            agreement
+                ? rated(
                       'The date',
-                      ...fold(paragraphs(e.basis, 'st-panel-text')),
+                      `st-d-${agreement}`,
+                      agreements[agreement],
+                      agreed[agreement],
+                      ...(e.basis
+                          ? fold(paragraphs(e.basis, 'st-panel-text'))
+                          : []),
                   )
-                : '',
+                : e.basis
+                  ? section(
+                        'The date',
+                        ...fold(paragraphs(e.basis, 'st-panel-text')),
+                    )
+                  : '',
             e.note
                 ? section('Note', ...paragraphs(e.note, 'st-panel-text'))
                 : '',

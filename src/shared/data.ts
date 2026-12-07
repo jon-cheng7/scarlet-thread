@@ -81,6 +81,15 @@ export type DateSpec = Omit<When, 'at'> & {
     lasting?: number;
 };
 
+/** how far scholars agree on when it was: see TAGGING.md */
+export type Agreement = 'accepted' | 'conventional' | 'disputed';
+
+export const agreements: Record<Agreement, string> = {
+    accepted: 'Broadly accepted',
+    conventional: 'Conventional',
+    disputed: 'Disputed',
+};
+
 /** whether it happened, apart from when: see TAGGING.md */
 export type Historicity =
     | 'established'
@@ -114,6 +123,10 @@ export type Event = Was & {
     /** tags as view and place: 'covenantal/abrahamic' */
     tags?: string[];
     historicity?: Historicity;
+    /** how far its date is agreed; worked out when not given */
+    agreement?: Agreement;
+    /** why its historicity is what it is; [text](url) links inline */
+    evidence?: string;
     /** what it is, in plain words */
     description?: string;
     /** why the date is what it is; [text](url) links inline */
@@ -143,6 +156,12 @@ export type Event = Was & {
  * under them sits in a stretch of undated story: `when.at` is the year the stretch comes before,
  * and `back` how far before it, in places on the axis */
 export type Dated = Event & { when: When; back?: number };
+
+/** how far a date is agreed: as rated, or else disputed when it's disputed or hangs on a
+ * question, conventional when rough, and broadly accepted otherwise */
+export const agreementOf = (e: Dated): Agreement =>
+    e.agreement ??
+    (e.when.disputed ? 'disputed' : e.when.rough ? 'conventional' : 'accepted');
 
 export type Person = Was & {
     id: string;

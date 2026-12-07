@@ -14,12 +14,30 @@ Events I want on a timeline but haven't got to yet. Full drafts, where there are
   - Eli's priesthood and the Philistine threat (1 Sam 1–4);
   - Samuel's leadership, deliverance from the Philistines and renewed worship (1 Sam 5–7).
 
-- **Parts of Israel's First King**, which holds none yet:
-  - Israel demands a king, and Samuel warns them what it will cost (1 Sam 8);
-  - Samuel anoints Saul in private (1 Sam 9:1–10:16);
-  - Saul is chosen king in public at Mizpah (1 Sam 10:17–27);
-  - Saul defeats the Ammonites and rescues Jabesh-gilead (1 Sam 11:1–13);
-  - Saul is confirmed at Gilgal, and Samuel calls Israel to faithfulness (1 Sam 11:14–12:25).
+- **Parts of the United Monarchy**, each a collection of its own:
+  - The Kingdom Divides (1 Kgs 12:1–24; 2 Chr 10).
+
+- **Parts of King Saul**, which holds none yet:
+  - Israel demands a king, and Saul is chosen (1 Sam 8–12), once Israel's First King, taken out for now;
+  - Saul's campaigns against the Philistines and Amalekites, and Samuel announces his rejection (1 Sam 13–15);
+  - David rises, and Saul turns against him (1 Sam 16–27);
+  - Saul seeks guidance at Endor and dies at Mount Gilboa (1 Sam 28–31).
+
+- **Parts of King David**, which holds none yet:
+  - David becomes king over Judah and then all Israel (2 Sam 1:1–5:5);
+  - Jerusalem becomes his capital, the Ark comes there, and God promises him a dynasty (2 Sam 5:6–7:29; 1 Chr 13–17);
+  - his campaigns and his royal administration (2 Sam 8–10; 1 Chr 18–20);
+  - Bathsheba and Uriah, Nathan's rebuke and the turmoil in his household (2 Sam 11–20);
+  - Samuel's closing accounts, with the census and the altar at Araunah's threshing floor (2 Sam 21–24);
+  - David prepares for the Temple and makes Solomon his successor (1 Chr 21–29; 1 Kgs 1:1–2:12).
+
+- **Parts of King Solomon**, which holds none yet:
+  - Solomon succeeds David and secures the throne (1 Kgs 1–2);
+  - he receives wisdom and orders his kingdom's administration and prosperity (1 Kgs 3–4; 2 Chr 1);
+  - he builds and dedicates the Temple (1 Kgs 5–8; 2 Chr 2–7);
+  - his palace and other building, his trade, and the Queen of Sheba's visit (1 Kgs 7, 9–10; 2 Chr 8–9);
+  - his foreign marriages, idolatry, adversaries and growing opposition (1 Kgs 11:1–40);
+  - he dies and Rehoboam succeeds him (1 Kgs 11:41–43; 2 Chr 9:29–31).
 
 ## Ancient Egypt
 

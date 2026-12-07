@@ -47,8 +47,9 @@
         "rank": 1,
         "tags": ["biblical-historical/primeval"],
         "historicity": "disputed",
+        "evidence": "No evidence outside Genesis identifies Adam and Eve.",
         "description": "The first man and woman live with God in a garden, until they disobey him and are sent out. Sin, death and the promise of a rescuer all begin here.",
-        "basis": "These dates are positions, not findings. No evidence outside Genesis identifies Adam and Eve, and each date follows from how a tradition reads Genesis alongside science.\n\nEvolutionary Creation: humanity descends from a population, never from a single pair. Most evolutionary creationists read Adam and Eve as a picture of humanity rather than two historical people, so they are not dated. They are placed near 100,000 BC only to give them a spot on the timeline. Some hold a historical couple chosen to represent humanity, or a recent pair whose descendants came to include everyone; they give no agreed date.\n\nOld Earth: Adam and Eve are specially created as the only ancestors of humanity, at the rise of modern human creativity in the archaeological record. Reasons to Believe dates them between about 55,000 and 130,000 years ago; c. 100,000 is the round figure.\n\nYoung Earth: Adam is made on day six (Gen 1:26–31). The Masoretic genealogies of Gen 5 and 11 count 1,948 years from his creation to Abraham’s birth.",
+        "basis": "These dates are positions, not findings: each follows from how a tradition reads Genesis alongside science.\n\nEvolutionary Creation: humanity descends from a population, never from a single pair. Most evolutionary creationists read Adam and Eve as a picture of humanity rather than two historical people, so they are not dated. They are placed near 100,000 BC only to give them a spot on the timeline. Some hold a historical couple chosen to represent humanity, or a recent pair whose descendants came to include everyone; they give no agreed date.\n\nOld Earth: Adam and Eve are specially created as the only ancestors of humanity, at the rise of modern human creativity in the archaeological record. Reasons to Believe dates them between about 55,000 and 130,000 years ago; c. 100,000 is the round figure.\n\nYoung Earth: Adam is made on day six (Gen 1:26–31). The Masoretic genealogies of Gen 5 and 11 count 1,948 years from his creation to Abraham’s birth.",
         "significance": "God forms the man from the dust, breathes life into him, sets him in the garden with one command, and makes the woman from his side: the first marriage (Gen 2:7, 2:15–17, 2:21–24).",
         "people": ["adam", "eve"],
         "places": ["eden"],
@@ -69,8 +70,9 @@
         "rank": 1,
         "tags": ["covenantal/abrahamic", "biblical-historical/patriarchal"],
         "historicity": "plausible",
+        "evidence": "His actual lifetime cannot be established historically.",
         "description": "God calls Abraham to leave his home, and promises him land, many descendants, and a blessing for every nation through him.",
-        "basis": "Dated by his arrival in Canaan, 25 years before Isaac was born: he left Haran at 75 and was 100 at Isaac’s birth (Gen 12:4; 21:5). His actual lifetime cannot be established historically.",
+        "basis": "Dated by his arrival in Canaan, 25 years before Isaac was born: he left Haran at 75 and was 100 at Isaac’s birth (Gen 12:4; 21:5).",
         "significance": "God calls Abraham and promises land, descendants and blessing for all nations through him.",
         "people": [
             "abraham",
@@ -344,8 +346,9 @@
             "biblical-historical/conquest-and-settlement"
         ],
         "historicity": "plausible",
+        "evidence": "The Merneptah Stele, dated to about 1207 BC, independently attests a people called Israel living in Canaan (Hasel 1994). It does not confirm the Jordan crossing or Joshua's campaigns. How Israel emerged in Canaan remains debated, between models of conquest, peaceful infiltration, indigenous development and mixed origins (Killebrew 2020).",
         "description": "Joshua leads Israel across the Jordan and into the land promised to Abraham.",
-        "basis": "The collection begins with Israel's entry into Canaan, forty years after the Exodus. Deuteronomy places Moses' final address in the fortieth year after the Exodus (Deut 1:3). Israel crosses the Jordan on the tenth day of the first month (Josh 4:19), and celebrates Passover in Canaan four days later (Josh 5:10).\n\nUnder the default late Exodus date of c. 1260 BC, the entry into Canaan is therefore dated around 1220 BC. Under the early Exodus date of 1446 BC, it is around 1406 BC. The short or long sojourn setting does not change these dates, because they are counted from the Exodus.\n\nThe major campaigns are generally estimated to have lasted approximately five to seven years. Caleb states that he was forty when Moses sent him to explore Canaan and eighty-five when he later requested Hebron (Josh 14:7, 10). Deuteronomy records thirty-eight years between Kadesh-Barnea and the crossing of the Zered (Deut 2:14). These figures are commonly used to estimate the duration of the campaigns, although Scripture does not state an exact total. The end date uses an approximate seven-year reconstruction.\n\nThe campaign period should not be confused with the complete occupation of Canaan. Joshua 13:1 explicitly states that considerable territory remained to be possessed. The next stage of the narrative concerns the distribution and settlement of the land.\n\nThe Merneptah Stele, dated to about 1207 BC, independently attests a people called Israel living in Canaan (Hasel 1994). It does not confirm the Jordan crossing or Joshua's campaigns. How Israel emerged in Canaan remains debated, between models of conquest, peaceful infiltration, indigenous development and mixed origins (Killebrew 2020).",
+        "basis": "The collection begins with Israel's entry into Canaan, forty years after the Exodus. Deuteronomy places Moses' final address in the fortieth year after the Exodus (Deut 1:3). Israel crosses the Jordan on the tenth day of the first month (Josh 4:19), and celebrates Passover in Canaan four days later (Josh 5:10).\n\nUnder the default late Exodus date of c. 1260 BC, the entry into Canaan is therefore dated around 1220 BC. Under the early Exodus date of 1446 BC, it is around 1406 BC. The short or long sojourn setting does not change these dates, because they are counted from the Exodus.\n\nThe major campaigns are generally estimated to have lasted approximately five to seven years. Caleb states that he was forty when Moses sent him to explore Canaan and eighty-five when he later requested Hebron (Josh 14:7, 10). Deuteronomy records thirty-eight years between Kadesh-Barnea and the crossing of the Zered (Deut 2:14). These figures are commonly used to estimate the duration of the campaigns, although Scripture does not state an exact total. The end date uses an approximate seven-year reconstruction.\n\nThe campaign period should not be confused with the complete occupation of Canaan. Joshua 13:1 explicitly states that considerable territory remained to be possessed. The next stage of the narrative concerns the distribution and settlement of the land.",
         "significance": "God brings Israel into the land promised to Abraham, advancing the fulfilment of the Abrahamic covenant. The narrative presents the land as God's gift, while reminding Israel that its continued possession depends on faithfulness to the LORD.",
         "people": [
             "joshua-1727",
@@ -391,8 +394,9 @@
             "biblical-historical/conquest-and-settlement"
         ],
         "historicity": "plausible",
+        "evidence": "The tribal boundaries and town lists preserve geographical traditions, but no independent evidence confirms that Joshua carried out a comprehensive national allotment as narrated, and scholars see literary development and schematic features in the account ([Weinfeld (1993)](https://publishing.cdlib.org/ucpressebooks/public/book/the-promise-of-the-land-the-inheritance-of-the-land-of-canaan-by-the-israelites.html); [Johnson (2022)](https://orca.cardiff.ac.uk/id/eprint/153571/)). The Merneptah Stele attests a people called Israel in Canaan by about 1207 BC ([Hasel (1994)](https://www.journals.uchicago.edu/doi/abs/10.2307/1357179)), but it confirms neither the distribution nor its date.",
         "description": "Joshua divides the land among the tribes of Israel by lot, giving each its own inheritance, though Canaanites still hold parts of it.",
-        "basis": "Joshua gives no date for the distribution of the land. The firmest reference is Caleb's: he is eighty-five, and forty-five years have passed since Moses sent him from Kadesh-Barnea to explore Canaan (Josh 14:7, 10).\n\nThe spies were sent in the second year after the Exodus, and Israel entered Canaan about forty years after it, so Caleb's request falls about forty-seven years after the Exodus, roughly seven years after the entry. Under the default late Exodus date of c. 1260 BC, that is c. 1213 BC; under the early Exodus date of 1446 BC, c. 1399 BC.\n\nThese are approximate plotting dates anchored to Caleb's statement, not dates for the whole process. Scripture does not say how long the allotments took.\n\nThe tribal boundaries and town lists preserve geographical traditions, but no independent evidence confirms that Joshua carried out a comprehensive national allotment as narrated, and scholars see literary development and schematic features in the account ([Weinfeld (1993)](https://publishing.cdlib.org/ucpressebooks/public/book/the-promise-of-the-land-the-inheritance-of-the-land-of-canaan-by-the-israelites.html); [Johnson (2022)](https://orca.cardiff.ac.uk/id/eprint/153571/)). The Merneptah Stele attests a people called Israel in Canaan by about 1207 BC ([Hasel (1994)](https://www.journals.uchicago.edu/doi/abs/10.2307/1357179)), but it confirms neither the distribution nor its date.",
+        "basis": "Joshua gives no date for the distribution of the land. The firmest reference is Caleb's: he is eighty-five, and forty-five years have passed since Moses sent him from Kadesh-Barnea to explore Canaan (Josh 14:7, 10).\n\nThe spies were sent in the second year after the Exodus, and Israel entered Canaan about forty years after it, so Caleb's request falls about forty-seven years after the Exodus, roughly seven years after the entry. Under the default late Exodus date of c. 1260 BC, that is c. 1213 BC; under the early Exodus date of 1446 BC, c. 1399 BC.\n\nThese are approximate plotting dates anchored to Caleb's statement, not dates for the whole process. Scripture does not say how long the allotments took.",
         "significance": "God apportions the promised land to Abraham's descendants as an inheritance, bringing a major part of the Abrahamic promise towards fulfilment. Each tribe receives its place in the land, establishing the territorial and communal foundations of Israel's life under God's covenant.",
         "note": "Not settled: the exact date and length of the allotment; whether it was one ceremony or a longer process told as one account; and how much of the listed territory Israel held at the time.",
         "people": [
@@ -429,7 +433,7 @@
         "when": {
             "from": "the-exodus-from-egypt",
             "after": 47,
-            "until": -1024,
+            "until": -1049,
             "rough": true
         },
         "verses": [
@@ -441,8 +445,9 @@
         "rank": 1,
         "tags": ["covenantal/mosaic", "biblical-historical/judges"],
         "historicity": "plausible",
+        "evidence": "Research identifies distinctive highland settlement in Iron Age I, about 1200–1000 BC, though the origins and growth of these communities remain debated ([Miller (2004)](https://www.journals.uchicago.edu/doi/10.2307/1357794)). Neither it nor the Merneptah Stele confirms the particular judges, deliverances or the order of events the narratives tell.",
         "description": "After Joshua's death, Israel struggles to stay faithful to God while living among the peoples left in Canaan. Again and again the tribes turn away, suffer oppression and cry out, and God raises judges to rescue them, but the cycle goes on. The stories of Ruth and Samuel belong here too, as Israel moves towards having a king.",
-        "basis": "The period begins after Joshua's death and the passing of the generation that had seen the LORD bring Israel into Canaan (Josh 24:29–31; Judg 2:7–10). Scripture gives no number of years between the conquest, Joshua's death and the first judges, so the start follows the approximate end of the conquest under each Exodus answer: c. 1213 BC late, c. 1399 BC early.\n\nIt ends with Samuel's leadership, before Israel has a king. First Samuel 7:15–17 has Samuel judging Israel all his life, and the next chapter turns towards kingship. Saul's accession is conventionally placed in the late eleventh century BC, around 1025 BC ([Finkelstein (2013)](https://www.sbl-site.org/assets/pdfs/pubs/9781589839106_oa.pdf#page=64)), and the period ends there, where Israel's First King begins. The precise date is uncertain.\n\nThe chronology within Judges is difficult. Its notices of oppression and leadership total about 410 years added end to end, and Jephthah says Israel had held towns east of the Jordan for 300 years (Judg 11:26). These figures can't simply be added to the wilderness, conquest, Eli, Samuel, Saul and David while keeping the 480 years of 1 Kings 6:1. Proposed solutions overlap the periods, read the notices differently, or treat them as literary structure, and there is no consensus ([Chisholm (2009)](https://etsjets.org/wp-content/uploads/2010/06/files_JETS-PDFs_52_52-2_JETS-52-2-247-255-Chisholm.pdf)).\n\nThis is a particular strain on the default late Exodus answer: from a conquest around 1213 BC to a monarchy in the late eleventh century is far shorter than the notices seem to need, so it requires heavy compression or a different reading of some of them. The early Exodus answer gives much more time and fits Jephthah's 300 years more readily, though it doesn't settle every question.\n\nArchaeology gives an independent anchor. The Merneptah Stele attests a people called Israel in Canaan by about 1208 BC, and research identifies distinctive highland settlement in Iron Age I, about 1200–1000 BC, though the origins and growth of these communities remain debated ([Miller (2004)](https://www.journals.uchicago.edu/doi/10.2307/1357794)). Neither confirms the particular judges, deliverances or the order of events the narratives tell.",
+        "basis": "The period begins after Joshua's death and the passing of the generation that had seen the LORD bring Israel into Canaan (Josh 24:29–31; Judg 2:7–10). Scripture gives no number of years between the conquest, Joshua's death and the first judges, so the start follows the approximate end of the conquest under each Exodus answer: c. 1213 BC late, c. 1399 BC early.\n\nIt ends with Samuel's leadership, before Israel has a king. First Samuel 7:15–17 has Samuel judging Israel all his life, and the next chapter turns towards kingship. The period ends at Saul's accession, c. 1050 BC in the traditional chronology, which takes the forty years of Acts 13:21 as his reign. Another common estimate puts it around 1025 BC ([Finkelstein (2013)](https://www.sbl-site.org/assets/pdfs/pubs/9781589839106_oa.pdf#page=64)). The precise date is uncertain.\n\nThe chronology within Judges is difficult. Its notices of oppression and leadership total about 410 years added end to end, and Jephthah says Israel had held towns east of the Jordan for 300 years (Judg 11:26). These figures can't simply be added to the wilderness, conquest, Eli, Samuel, Saul and David while keeping the 480 years of 1 Kings 6:1. Proposed solutions overlap the periods, read the notices differently, or treat them as literary structure, and there is no consensus ([Chisholm (2009)](https://etsjets.org/wp-content/uploads/2010/06/files_JETS-PDFs_52_52-2_JETS-52-2-247-255-Chisholm.pdf)).\n\nThis is a particular strain on the default late Exodus answer: from a conquest around 1213 BC to a monarchy in the late eleventh century is far shorter than the notices seem to need, so it requires heavy compression or a different reading of some of them. The early Exodus answer gives much more time and fits Jephthah's 300 years more readily, though it doesn't settle every question.\n\nArchaeology gives an independent anchor: the Merneptah Stele attests a people called Israel in Canaan by about 1208 BC.",
         "significance": "This period demonstrates the consequences of Israel's repeated unfaithfulness to the Mosaic covenant, while showing God's continued mercy in raising deliverers for his people. The failure of Israel's tribal leadership and the growing disorder of the nation prepare the way for the establishment of the monarchy.",
         "note": "Not settled: the precise beginning and end of the period; how the judges relate in time, and whether they overlap; the historical circumstances of each deliverance; and where in the period Ruth's story falls.",
         "people": [
@@ -491,38 +496,223 @@
         ]
     },
     {
-        "id": "israels-first-king",
-        "title": "Israel's First King",
+        "id": "united-monarchy",
+        "title": "United Monarchy",
         "when": {
-            "at": -1024,
+            "at": -1049,
+            "until": -930,
             "rough": true
         },
-        "verses": ["1 Sam 8:1-12:25"],
+        "verses": [
+            "1 Sam 8:1-31:13",
+            "2 Sam 1:1-24:25",
+            "1 Kgs 1:1-12:24",
+            "1 Chr 10:1-29:30",
+            "2 Chr 1:1-10:19"
+        ],
         "rank": 1,
         "tags": [
             "covenantal/mosaic",
-            "biblical-historical/judges",
+            "covenantal/davidic",
             "biblical-historical/united-monarchy"
         ],
         "historicity": "plausible",
-        "description": "Israel asks Samuel for a king to lead them like the nations around them. Samuel warns them what a king will cost, then anoints Saul, a Benjaminite, and the people accept him. After Saul rescues Jabesh-gilead from the Ammonites, the tribes gather at Gilgal and confirm him as king. Samuel reminds king and people alike to stay faithful to the LORD, Israel's true King.",
-        "basis": "First Samuel gives no calendar date for Saul's accession. The conventional chronology places his reign around 1025–1005 BC, so c. 1025 BC is the plotting date for the founding of his kingship. It is worked out from the biblical order of the early kings and the reigns given for David and Solomon, counting back from later kings whose dates can be tied to outside evidence.\n\nThat chronology is not secure. [Finkelstein (2013)](https://www.sbl-site.org/assets/pdfs/pubs/9781589839106_oa.pdf#page=64) notes that the commonly accepted dates rest on several assumptions about the biblical reign lengths and the order of the early kings, and discusses proposals that place Saul later, possibly in the tenth century BC. The year of his accession remains uncertain.\n\nThe origins and sojourn answers don't change this date. The Exodus answer changes how much time comes before it: from the end of the conquest to c. 1025 BC is about 190 years under the late Exodus, and about 375 under the early one. That difference matters for the numbers in Judges.\n\nThe biblical traditions preserve an account of Saul and the rise of early kingship, and archaeology supports the growth of regional political entities in the central highlands in the Iron Age. But no contemporary inscription names Saul or confirms the events of his accession, and scholars still debate the date, territory and extent of his kingdom.",
-        "significance": "Israel's transition to monarchy changes the nation's political leadership, but does not replace God's kingship or the Mosaic covenant. Samuel makes clear that Israel's king remains accountable to the LORD. This establishes the biblical framework for kingship and prepares the way for the Davidic covenant.",
-        "note": "Not settled: the year of Saul's accession; the extent and structure of his kingdom; the length of his reign; and any independent confirmation of the events of 1 Samuel 8–12.",
-        "people": ["samuel", "saul", "kish-1784", "nahash-2136"],
+        "evidence": "The [Tel Dan inscription](https://thejewishmuseum.org/wp-content/uploads/2025/07/JM_Collection_Tel_Dan_Section_Text_FINAL-2.pdf), from the ninth century BC, names the \"House of David\", independent evidence for a Davidic dynasty. It doesn't establish the full extent of the kingdom described in Samuel and Kings. Scholars disagree over whether Saul, David and Solomon ruled a highly centralised united kingdom, a smaller regional power, or a looser early monarchy, and the scale and growth of the United Monarchy remain debated.",
+        "description": "Israel moves from tribal leadership to monarchy under Saul, David and Solomon. David establishes Jerusalem as the kingdom's capital and receives God's covenant promise concerning his dynasty. Solomon builds the Temple and presides over the kingdom's wealth and influence. After Solomon's death, conflict over royal authority leads the northern tribes to reject Rehoboam, and the kingdom divides.",
+        "basis": "The Bible gives no calendar date for the start of Saul's reign or of the monarchy. Saul's accession is placed at c. 1050 BC, the traditional chronology, which takes the forty years of Acts 13:21 as his reign. It is a reconstruction rather than a date Scripture states, and another common estimate puts it around 1025 BC.\n\nThe end is conventionally placed around 931 BC, after Solomon's death and the division of the kingdom; the traditional chronology puts Solomon's reign at about 970–931 BC. The campaign of the Egyptian king Shoshenq I, commonly identified with the biblical Shishak, gives an important reference point shortly after the division (1 Kgs 14:25–26).\n\nThat makes the period about 120 years long. [Faust and Farber (2025)](https://assets.cambridge.org/97810095/26333/excerpt/9781009526333_excerpt.pdf), place its start a little later, in the late eleventh century BC, and its end in the last quarter of the tenth.\n\nThese dates are approximate. Other reconstructions exist, especially for Saul's reign and for how the biblical reigns line up with Egyptian chronology. The origins and sojourn answers don't change them.",
+        "significance": "Israel's monarchy establishes a new form of national leadership and provides the setting for God's covenant with David, promising an enduring royal house. The kingdom's rise and eventual division reveal both the significance and limitations of human kingship under God's authority, while the Davidic promise becomes central to the hope of the coming Messiah.",
+        "note": "Not settled: the precise dates of Saul's accession and reign; the exact extent and administration of the United Monarchy; how centralised it was under David and Solomon; and the precise circumstances of the kingdom's division.",
+        "people": [
+            "samuel",
+            "saul",
+            "jonathan-1692",
+            "david",
+            "nathan-2153",
+            "bathsheba",
+            "solomon",
+            "rehoboam",
+            "jeroboam-872"
+        ],
         "places": [
-            "ramah",
+            "united-kingdom-of-israel",
             "gibeah",
-            "mizpah",
-            "jabesh-gilead",
             "gilgal",
-            "benjamin"
+            "bethlehem",
+            "hebron",
+            "jerusalem",
+            "gibeon-470",
+            "tyre",
+            "philistia"
         ],
         "cite": [
-            "https://www.thegospelcoalition.org/commentary/1-samuel/",
-            "https://www.sbl-site.org/assets/pdfs/pubs/9781589839106_oa.pdf#page=64",
-            "https://publikationen.uni-tuebingen.de/xmlui/bitstream/handle/10900/146745/JKrause_041.pdf?sequence=1#page=1",
-            "https://assets.cambridge.org/97810095/26333/excerpt/9781009526333_excerpt.pdf#page=1"
+            "https://assets.cambridge.org/97810095/26333/excerpt/9781009526333_excerpt.pdf",
+            "https://researchers.mq.edu.au/en/publications/debating-the-united-monarchy-lets-see-how-far-weve-come/",
+            "https://www.sbl-site.org/wp-content/uploads/2024/12/9781628375121.pdf",
+            "https://thejewishmuseum.org/wp-content/uploads/2025/07/JM_Collection_Tel_Dan_Section_Text_FINAL-2.pdf"
+        ]
+    },
+    {
+        "id": "king-saul",
+        "title": "King Saul",
+        "when": {
+            "at": -1049,
+            "until": -1009,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "partOf": "united-monarchy",
+        "verses": ["1 Sam 8:1-31:13", "1 Chr 10:1-14"],
+        "rank": 2,
+        "tags": ["covenantal/mosaic", "biblical-historical/united-monarchy"],
+        "historicity": "plausible",
+        "evidence": "Samuel's account keeps a detailed geographical and political setting for Saul's rule in the highlands of Benjamin, and archaeology is compatible with an early highland territorial power in this period. Finkelstein argues that the Saulide regime was historical in its main outline, though not necessarily in every biblical detail. No contemporary inscription names Saul or confirms the particular campaigns and events in Samuel.",
+        "description": "Israel asks for a king, and Saul, a Benjaminite, is chosen and anointed by Samuel. Saul first leads Israel to victories, but his reign comes to be marked by conflict with the Philistines, disobedience to the LORD's commands and growing hostility towards David, whom Samuel anoints as his successor. Saul dies in battle against the Philistines at Mount Gilboa, and his reign ends.",
+        "basis": "The Bible gives no undisputed date for Saul's accession or death. Acts 13:21 says God gave Israel Saul as king for forty years. The traditional chronology takes this as the length of his reign and places it about 1050–1010 BC, with David beginning his reign around 1010 BC (2 Sam 5:4–5) ([Chronology of the Old Testament](https://www.biblicaltraining.org/library/chronology-of-the-old-testament)).\n\nFirst Samuel 13:1 has a serious textual problem ([NET Bible notes](https://classic.net.bible.org/passage.php?passage=1sa+13)). The Masoretic Text says Saul was one year old when he began to reign and reigned two years. The first number is clearly incomplete or corrupted, and the second is hard to square with the narrative. Most manuscripts of the Septuagint leave the verse out, and other traditions and translations supply different numbers.\n\nThe forty years of Acts 13:21 may be a round figure rather than an exact total, and some interpreters ask whether it takes in a wider period of leadership or transition. The precise length of Saul's reign remains uncertain.\n\nA commonly cited alternative places Saul's reign around 1025–1005 BC. [Finkelstein (2006)](https://www.academia.edu/1070440/Finkelstein_I_2006_The_Last_Labayu_King_Saul_and_the_Expansion_of_the_First_North_Israelite_Territorial_Entity_in_Y_Amit_E_Ben_Zvi_I_Finkelstein_and_O_Lipschits_eds_Essays_on_Ancient_Israel_in_its_Near_Eastern_Context_A_Tribute_to_Nadav_Naaman_Winona_Lake_171_177) notes that this rests on assumptions about the biblical reign lengths and the dates of David and Solomon, and that the evidence can't fix Saul's dates firmly. The timeline uses c. 1050–1010 BC, giving weight to the forty years of Acts, without treating the alternative as disproven.",
+        "significance": "Saul's reign marks Israel's move from tribal leadership to monarchy. His story shows that Israel's king remains accountable to the LORD and that human kingship can't replace God's authority. Saul's rejection and death prepare the way for David's kingship and the Davidic covenant.",
+        "note": "Not settled: Saul's age at his accession; the precise length of his reign; the boundaries and extent of his kingdom; where exactly Gibeah was; and independent confirmation of his campaigns.",
+        "people": [
+            "saul",
+            "kish-1784",
+            "samuel",
+            "jonathan-1692",
+            "david",
+            "michal",
+            "abner",
+            "ahimelech-126",
+            "doeg",
+            "agag-109",
+            "achish"
+        ],
+        "places": [
+            "gibeah",
+            "ramah",
+            "mizpah",
+            "gilgal",
+            "michmash",
+            "jabesh-gilead",
+            "bethlehem",
+            "nob",
+            "ziph-1266",
+            "engedi",
+            "ziklag",
+            "en-dor",
+            "mount-gilboa"
+        ],
+        "cite": [
+            "https://classic.net.bible.org/passage.php?passage=1sa+13",
+            "https://www.biblicaltraining.org/library/chronology-of-the-old-testament",
+            "https://www.academia.edu/1070440/Finkelstein_I_2006_The_Last_Labayu_King_Saul_and_the_Expansion_of_the_First_North_Israelite_Territorial_Entity_in_Y_Amit_E_Ben_Zvi_I_Finkelstein_and_O_Lipschits_eds_Essays_on_Ancient_Israel_in_its_Near_Eastern_Context_A_Tribute_to_Nadav_Naaman_Winona_Lake_171_177",
+            "https://www.jstor.org/stable/j.ctv16zk01k"
+        ]
+    },
+    {
+        "id": "king-david",
+        "title": "King David",
+        "when": {
+            "at": -1009,
+            "until": -969,
+            "rough": true
+        },
+        "partOf": "united-monarchy",
+        "verses": ["2 Sam 1:1-24:25", "1 Kgs 1:1-2:12", "1 Chr 11:1-29:30"],
+        "rank": 2,
+        "tags": ["covenantal/davidic", "biblical-historical/united-monarchy"],
+        "historicity": "probable",
+        "evidence": "The ninth-century BC Tel Dan Stele has an inscription widely read as naming the \"House of David\" ([Niesiołowski-Spanò (2021)](https://brill.com/display/book/9789004465978/BP000014.pdf)), independent evidence for a Davidic dynasty. It supports a historical founder named David, but it doesn't describe him or confirm the full extent of his kingdom. The details of his reign and the reach of his rule remain debated.",
+        "description": "After Saul's death, David becomes king over Judah and then all Israel. He makes Jerusalem the capital, brings the Ark of the Covenant there, and receives God's promise of an enduring dynasty. His reign widens Israel's influence, but is also marked by his sin with Bathsheba and against Uriah, turmoil in his family and rebellion. Near the end of his life, David prepares for Solomon to succeed him.",
+        "basis": "Second Samuel 5:4–5 says David was thirty when he became king and reigned forty years: seven years and six months in Hebron, and thirty-three in Jerusalem. First Kings 2:11 also gives forty years in all.\n\nThe conventional chronology places his reign about 1010–970 BC ([Carr (2010)](https://www.amas.hk/pdf/lishishenxue/1/An%20Introduction%20to%20the%20Old%20Testament%20Sacred%20Texts%20and%20Imperial%20Contexts%20of%20the%20Hebrew%20Bible%20%28David%20M.%20Carr%29%20%28z-lib.org%29.pdf)): in Hebron about 1010–1002 BC, then in Jerusalem about 1002–970 BC. These are approximate dates rebuilt from the biblical reigns and the chronology of the later monarchy, not dates Scripture gives.\n\nScholars debate whether the forty-year reigns are exact or schematic, standing for a generation. [Malena (2015)](https://escholarship.org/content/qt7wg1m1rv/qt7wg1m1rv_noSplash_ba9bf182b45f858940a0913bce41c050.pdf) sets out the conventional chronology but argues that David's and Solomon's reigns may have been shorter, and other reconstructions place David later in the tenth century BC. The timeline keeps c. 1010–970 BC, which follows on from King Saul. The origins, Exodus and sojourn answers don't change it.\n\nSamuel and Chronicles overlap but differ in emphasis. Samuel gives the main narrative of his reign, his family conflicts and political struggles included. Chronicles dwells on his ordering of worship, his preparations for the Temple and his arrangements for Solomon's succession. They tell the same reign, not two reigns one after the other.",
+        "significance": "God makes a lasting royal promise to David: his house and kingdom will endure. This promise becomes the foundation of Israel's messianic hope and is fulfilled in Jesus Christ, the Son of David. David's successes and failures also show that Israel's king remains accountable to God.",
+        "note": "Not settled: the precise length of David's reign; the full extent and administrative strength of his kingdom; the order of several events in his reign; and the history behind some of the campaigns and family narratives.",
+        "people": [
+            "david",
+            "nathan-2153",
+            "bathsheba",
+            "uriah",
+            "joab-1617",
+            "abner",
+            "ish-bosheth",
+            "michal",
+            "mephibosheth-1999",
+            "absalom",
+            "solomon",
+            "adonijah-97",
+            "hiram-1532"
+        ],
+        "places": [
+            "hebron",
+            "jerusalem",
+            "bethlehem",
+            "zion",
+            "gibeon-470",
+            "gath",
+            "mahanaim",
+            "rabbah",
+            "moab-815",
+            "ammon",
+            "edom",
+            "damascus",
+            "tyre"
+        ],
+        "cite": [
+            "https://yalebiblestudy.org/courses/the-books-of-samuel/lessons/davids-kingship-study-guide/",
+            "https://www.amas.hk/pdf/lishishenxue/1/An%20Introduction%20to%20the%20Old%20Testament%20Sacred%20Texts%20and%20Imperial%20Contexts%20of%20the%20Hebrew%20Bible%20%28David%20M.%20Carr%29%20%28z-lib.org%29.pdf",
+            "https://escholarship.org/content/qt7wg1m1rv/qt7wg1m1rv_noSplash_ba9bf182b45f858940a0913bce41c050.pdf",
+            "https://brill.com/display/book/9789004465978/BP000014.pdf"
+        ]
+    },
+    {
+        "id": "king-solomon",
+        "title": "King Solomon",
+        "when": {
+            "at": -969,
+            "until": -930,
+            "rough": true
+        },
+        "partOf": "united-monarchy",
+        "verses": ["1 Kgs 1:1-11:43", "2 Chr 1:1-9:31"],
+        "rank": 2,
+        "tags": ["covenantal/davidic", "biblical-historical/united-monarchy"],
+        "historicity": "plausible",
+        "evidence": "Solomon is known directly only from the Hebrew Bible. No surviving Egyptian, Assyrian or other Near Eastern inscription of his time names him or confirms his reign. [Cline (2012)](https://onlinelibrary.wiley.com/doi/abs/10.1002/9781444338386.wbeah24197) sees no reason to doubt that he existed, but notes that the extent of his kingdom and Jerusalem's importance in his lifetime remain debated.\n\nArchaeology shows political authority, settlement and monumental building growing in the southern Levant in the tenth century BC, but which buildings are Solomon's is disputed. Megiddo is the main example: scholars disagree over the dates of its Iron Age structures and whether they belong to Solomon, Shoshenq I or later rulers. [Thomas (2022)](https://www.academia.edu/49095130/The_Political_History_of_Megiddo_in_the_Early_Iron_Age_and_the_Ambiguities_of_Evidence) concludes that the evidence allows several reconstructions without making any one of them objectively better.\n\nSo the details of the Temple and palace aren't independently confirmed. The wider setting is plausible, but archaeology alone can't establish the size, wealth and reach of his kingdom.",
+        "description": "Solomon succeeds David as king of Israel. He asks God for wisdom, builds and dedicates the Temple in Jerusalem, and widens trade and diplomacy with neighbouring kingdoms. His reign is remembered for wisdom, wealth and prosperity, but his foreign marriages and worship of other gods lead to spiritual decline. After his death his son Rehoboam succeeds him, and the kingdom soon divides.",
+        "basis": "First Kings 11:42 says Solomon reigned over Israel forty years, and 2 Chronicles 9:30 agrees. The conventional chronology places his reign about 970–931 BC, after David's about 1010–970 BC.\n\nThese dates are rebuilt from the biblical reigns and outside anchors ([Kitchen (2001)](https://cojs.org/how_we_know_when_solomon_ruled-_kenneth_a-_kitchen-_bar_27-05-_sep-oct_2001/)). Assyrian records date Ahab at the Battle of Qarqar to 853 BC and Jehu's tribute to 841 BC. Counting back through the biblical synchronisms puts the division of the kingdom around 931/930 BC, and adding Solomon's forty years puts his accession around 971/970 BC.\n\nThe campaign of Shoshenq I, identified with the biblical Shishak, is another reference point. First Kings 14:25 sets it in Rehoboam's fifth year, conventionally about 926/925 BC. It supports the rough date of the division, though the Egyptian inscription names neither Rehoboam nor Solomon.\n\nFirst Kings 6:1 raises a question. It says Solomon began the Temple in his fourth year, 480 years after the Exodus. Read as exact elapsed years, the conventional Temple date of about 966 BC puts the Exodus around 1446 BC, the early Exodus answer.\n\nUnder the late Exodus answer, around 1260 BC, the gap to the Temple is about 294 years. So some scholars read the 480 years as a schematic figure for twelve generations rather than an exact count; [Laato (2016)](https://bibleinterp.arizona.edu/articles/2016/04/laa408018) discusses this and other reconstructions. Both readings stay open here.\n\nSolomon's reign stays about 970–931 BC under either Exodus answer, and the origins and sojourn answers don't change it either. The disagreement is over how the earlier biblical chronology connects to this independently rebuilt period.",
+        "significance": "Solomon builds the Temple, making Jerusalem the centre of Israel's worship and giving the Davidic kingdom a lasting religious and political heart. Yet his later unfaithfulness leads towards the division of the kingdom. His reign shows both the blessings of wisdom and covenant faithfulness and the cost of turning away from God.",
+        "note": "Not settled: the extent of Solomon's kingdom; the scale of his wealth and administration; which buildings are his, and when they were built; the archaeological details of the First Temple; and the history behind the Queen of Sheba's visit.",
+        "people": [
+            "solomon",
+            "david",
+            "bathsheba",
+            "nathan-2153",
+            "zadok-2973",
+            "adonijah-97",
+            "benaiah-439",
+            "hiram-1532",
+            "queen-of-sheba",
+            "jeroboam-872",
+            "rehoboam",
+            "hadad-1339",
+            "rezon",
+            "ahijah-135"
+        ],
+        "places": [
+            "jerusalem",
+            "gibeon-470",
+            "tyre",
+            "lebanon",
+            "gezer",
+            "hazor",
+            "megiddo",
+            "ezion-geber",
+            "ophir-911",
+            "sheba",
+            "edom",
+            "damascus"
+        ],
+        "cite": [
+            "https://cojs.org/how_we_know_when_solomon_ruled-_kenneth_a-_kitchen-_bar_27-05-_sep-oct_2001/",
+            "https://bibleinterp.arizona.edu/articles/2016/04/laa408018",
+            "https://onlinelibrary.wiley.com/doi/abs/10.1002/9781444338386.wbeah24197",
+            "https://www.academia.edu/49095130/The_Political_History_of_Megiddo_in_the_Early_Iron_Age_and_the_Ambiguities_of_Evidence"
         ]
     }
 ]

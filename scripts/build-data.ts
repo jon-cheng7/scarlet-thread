@@ -25,7 +25,7 @@ import type {
     When,
     Year,
 } from '../src/shared/data.ts';
-import { historicities } from '../src/shared/data.ts';
+import { agreements, historicities } from '../src/shared/data.ts';
 import { defaults, under, type Unsettled } from '../src/shared/dating.ts';
 import { bookFinder, parseRef } from '../src/shared/refs.ts';
 
@@ -641,6 +641,10 @@ for (const e of events) {
     if (e.historicity !== undefined && !(e.historicity in historicities))
         fail(
             `${where}: historicity should be one of ${Object.keys(historicities).join(', ')}`,
+        );
+    if (e.agreement !== undefined && !(e.agreement in agreements))
+        fail(
+            `${where}: agreement should be one of ${Object.keys(agreements).join(', ')}`,
         );
 }
 

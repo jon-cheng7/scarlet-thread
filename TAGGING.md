@@ -31,6 +31,12 @@ Dates hang on a few separate questions, each toggled on its own (`data/mine/dati
 - **Plotting date** (`at`): the single year an event is drawn at. Marked `rough` when it is "c.".
 - **Proposed setting** (`earliest` to `latest`): the span it could fall in. A counted date carries the range of what it counts from.
 - **Disputed date** (`disputed: true`): the date itself is seriously contested. Drawn with a dashed stem and a hollow dot. Any date that hangs on a question is marked disputed by itself. This is about *when*, not *whether*: see historicity.
+- **Agreement** (`agreement`): how far scholars agree on the date, shown as a chip beside The date in the panel.
+  - **Broadly accepted**: fixed by outside evidence or the text, with little argument.
+  - **Conventional**: the standard working date, widely used but approximate, like Solomon's 970–931 BC.
+  - **Disputed**: seriously contested, like Saul's 1050 against 1025 BC.
+
+  Left out, it's worked out: disputed if the date is disputed or hangs on a question, conventional if rough, broadly accepted otherwise. Set it only where that's wrong.
 - **Dating basis**: a line on why the date is what it is, such as "Conventional reconstruction and shared working date for visualisation, not an established historical date or universal scholarly consensus."
 
 ## Historicity
@@ -56,6 +62,8 @@ Choosing a rating, in order:
 4. Otherwise **Plausible**, **Probable** or **Established**, by how much outside evidence there is. From Abraham on, nearly everything is at least Plausible.
 
 So the scale reads one honest step at a time: it fits what can be checked; there's nothing to check it against; it is seriously argued over; or the question doesn't apply.
+
+**Evidence** (`evidence`) says why the rating is what it is: what outside evidence there is, what it confirms and what it doesn't. It shows under the rating. It stays out of the dating basis, which is only about *when*; evidence that fixes a date, like the Merneptah Stele placing Israel in Canaan by 1208 BC, stays in the basis.
 
 ## Views and what places them
 
@@ -167,10 +175,10 @@ The Ptolemaic Kingdom: a polity, 305–30 BC, `after` Alexander's empire, cultur
 
 ## Fields, not tags
 
-People, places, a description, historicity, dating basis, theological significance, sources, and later composition date, key verse and discussion questions.
+People, places, a description, historicity and its evidence, dating basis, theological significance, sources, and later composition date, key verse and discussion questions.
 
 - **Description:** what it is, in plain words anyone can follow. It opens the panel.
-- **Dating basis:** settles every dispute about the date. The date line only names the answers it hangs on. A work the basis cites can be linked where the text names it, as `[Ray (1986)](https://…)`; it shows as a short inline link. Prophecy, fulfilment and types are threads between two passages, not tags.
+- **Dating basis:** settles every dispute about the date, and only the date: whether it happened goes in the evidence. The date line only names the answers it hangs on. A work the basis cites can be linked where the text names it, as `[Ray (1986)](https://…)`; it shows as a short inline link. Prophecy, fulfilment and types are threads between two passages, not tags.
 
 ## Collections
 

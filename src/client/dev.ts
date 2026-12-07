@@ -5,7 +5,9 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/newsreader/opsz.css';
 import './style.css';
 import {
+    agreements,
     historicities,
+    type Agreement,
     type Book,
     type Choice,
     type DateSpec,
@@ -259,6 +261,8 @@ const basis = el('textarea', 'st-input');
 basis.rows = 2;
 const significance = el('textarea', 'st-input');
 significance.rows = 2;
+const evidence = el('textarea', 'st-input');
+evidence.rows = 2;
 const description = el('textarea', 'st-input');
 description.rows = 3;
 const historicity = el(
@@ -272,6 +276,17 @@ const historicity = el(
     }),
 );
 historicity.options[0]!.value = '';
+const agreement = el(
+    'select',
+    'st-select',
+    el('option', '', 'From the date'),
+    ...Object.entries(agreements).map(([value, label]) => {
+        const option = el('option', '', label);
+        option.value = value;
+        return option;
+    }),
+);
+agreement.options[0]!.value = '';
 
 /** a box per tag, by its full name: 'covenantal/abrahamic' */
 const tagBoxes = new Map<string, HTMLInputElement>();
@@ -343,8 +358,10 @@ const fill = (e: MineEvent | undefined): void => {
     note.value = e?.note ?? '';
     basis.value = e?.basis ?? '';
     significance.value = e?.significance ?? '';
+    evidence.value = e?.evidence ?? '';
     description.value = e?.description ?? '';
     historicity.value = e?.historicity ?? '';
+    agreement.value = e?.agreement ?? '';
     for (const [tag, box] of tagBoxes) box.checked = !!e?.tags?.includes(tag);
     for (const { lens, pick } of overrides)
         pick.value = e?.tags?.find((t) => t.startsWith(`${lens.id}/`)) ?? '';
@@ -492,6 +509,8 @@ const read = (): MineEvent | string => {
         tags: tags.length ? tags : undefined,
         historicity: (historicity.value || undefined) as
             Historicity | undefined,
+        evidence: evidence.value.trim() || undefined,
+        agreement: (agreement.value || undefined) as Agreement | undefined,
         basis: basis.value.trim() || undefined,
         significance: significance.value.trim() || undefined,
         description: description.value.trim() || undefined,
@@ -612,12 +631,20 @@ const form = el(
     untilField,
     rangeRow,
     rangeHint,
+    field(
+        'Agreement',
+        agreement,
+        hint(
+            'How far the date is agreed. Left alone: disputed if it hangs on a question, conventional if rough.',
+        ),
+    ),
     field('Dating basis', basis, hint('Why the date is what it is.')),
     field(
         'Historicity',
         historicity,
         hint('Whether it happened, apart from when. See TAGGING.md.'),
     ),
+    field('Evidence', evidence, hint('Why its historicity is what it is.')),
     field('Importance', rank),
     field(
         'Passages',

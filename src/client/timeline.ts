@@ -336,6 +336,9 @@ const wholes = (s: Slot, e: Event): Event[] => {
     return out;
 };
 
+const same = (a: Set<string>, b: Set<string>): boolean =>
+    a.size === b.size && [...a].every((id) => b.has(id));
+
 const emptySlot = (home: number, events: Event[] = []): Slot => ({
     events: [...events].sort((a, b) => dotYear(a) - dotYear(b)),
     home,
@@ -631,10 +634,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         return placed;
     };
 
-    /** lay a slot out for a zoom step. Within a step the years only spread,
-     * so labels laid out at the step's start stay clear of each other */
-    const relayout = (s: Slot, level: number): void => {
-        s.level = level;
+    /** the collections open at a zoom step: wide enough, and inside open ones */
+    const openAt = (s: Slot, level: number): Set<string> => {
         const perYear = 2 ** (level / 4);
         const wide = new Set(
             [...s.parts.keys()].filter((id) => {
@@ -645,8 +646,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 return (r.until - r.from) * perYear >= width * opens;
             }),
         );
-        // a collection opens only inside open ones
-        s.open = new Set(
+        return new Set(
             [...wide].filter((id) =>
                 wholes(
                     s,
@@ -654,6 +654,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 ).every((w) => wide.has(w.id)),
             ),
         );
+    };
+
+    /** lay a slot out for a zoom step. Within a step the years only spread,
+     * so labels laid out at the step's start stay clear of each other */
+    const relayout = (s: Slot, level: number): void => {
+        s.level = level;
+        const perYear = 2 ** (level / 4);
+        s.open = openAt(s, level);
         const placed = layout(s, perYear);
         for (const [key, n] of s.shown)
             if (!placed.has(key)) n.to = { ...n.to, a: 0 };
@@ -1415,8 +1423,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             let waiting = false;
             for (const s of both()) {
                 if (!s.events.length || level === s.level) continue;
-                // squeezed labels would overlap, so they move at once; spreading ones wait
-                if (due || Number.isNaN(s.level) || level < s.level)
+                // squeezed labels would overlap, so they move at once; spreading ones wait,
+                // unless a collection opens
+                if (
+                    due ||
+                    Number.isNaN(s.level) ||
+                    level < s.level ||
+                    !same(openAt(s, level), s.open)
+                )
                     relayout(s, level);
                 else waiting = true;
             }
