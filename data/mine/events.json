@@ -10,7 +10,7 @@
         },
         "dates": {
             "origins/young-earth": {
-                "from": "abraham-and-the-abrahamic-covenant",
+                "from": "abrahams-covenant",
                 "before": 2023
             }
         },
@@ -28,8 +28,8 @@
         ]
     },
     {
-        "id": "adam-and-eve-in-eden",
-        "title": "Adam and Eve in Eden",
+        "id": "adam-and-eve",
+        "title": "Adam and Eve",
         "dates": {
             "origins/old-earth": {
                 "at": -97999,
@@ -42,12 +42,13 @@
                 "after": 0
             }
         },
+        "near": -99999,
         "verses": ["Gen 2:4-25"],
         "rank": 1,
         "tags": ["biblical-historical/primeval"],
         "historicity": "disputed",
         "description": "The first man and woman live with God in a garden, until they disobey him and are sent out. Sin, death and the promise of a rescuer all begin here.",
-        "basis": "These dates are positions, not findings. No evidence outside Genesis identifies Adam and Eve, and each date follows from how a tradition reads Genesis alongside science.\n\nEvolutionary Creation: humanity descends from a population, never from a single pair. Most evolutionary creationists read Adam and Eve as a picture of humanity rather than two historical people, so they are not dated, and sit here in the order of the story. Some hold a historical couple chosen to represent humanity, or a recent pair whose descendants came to include everyone; they give no agreed date.\n\nOld Earth: Adam and Eve are specially created as the only ancestors of humanity, at the rise of modern human creativity in the archaeological record. Reasons to Believe dates them between about 55,000 and 130,000 years ago; c. 100,000 is the round figure.\n\nYoung Earth: Adam is made on day six (Gen 1:26–31). The Masoretic genealogies of Gen 5 and 11 count 1,948 years from his creation to Abraham’s birth.",
+        "basis": "These dates are positions, not findings. No evidence outside Genesis identifies Adam and Eve, and each date follows from how a tradition reads Genesis alongside science.\n\nEvolutionary Creation: humanity descends from a population, never from a single pair. Most evolutionary creationists read Adam and Eve as a picture of humanity rather than two historical people, so they are not dated. They are placed near 100,000 BC only to give them a spot on the timeline. Some hold a historical couple chosen to represent humanity, or a recent pair whose descendants came to include everyone; they give no agreed date.\n\nOld Earth: Adam and Eve are specially created as the only ancestors of humanity, at the rise of modern human creativity in the archaeological record. Reasons to Believe dates them between about 55,000 and 130,000 years ago; c. 100,000 is the round figure.\n\nYoung Earth: Adam is made on day six (Gen 1:26–31). The Masoretic genealogies of Gen 5 and 11 count 1,948 years from his creation to Abraham’s birth.",
         "significance": "God forms the man from the dust, breathes life into him, sets him in the garden with one command, and makes the woman from his side: the first marriage (Gen 2:7, 2:15–17, 2:21–24).",
         "people": ["adam", "eve"],
         "places": ["eden"],
@@ -58,8 +59,8 @@
         ]
     },
     {
-        "id": "abraham-and-the-abrahamic-covenant",
-        "title": "Abraham and the Abrahamic Covenant",
+        "id": "abrahams-covenant",
+        "title": "Abraham",
         "when": {
             "from": "birth-of-isaac",
             "before": 25
@@ -87,7 +88,7 @@
         "id": "birth-of-isaac",
         "title": "Birth of Isaac",
         "when": {
-            "from": "birth-of-jacob-and-esau",
+            "from": "jacob-and-esau",
             "before": 60
         },
         "verses": ["Gen 21:1-7"],
@@ -105,8 +106,8 @@
         ]
     },
     {
-        "id": "birth-of-jacob-and-esau",
-        "title": "Birth of Jacob and Esau",
+        "id": "jacob-and-esau",
+        "title": "Jacob and Esau",
         "when": {
             "from": "israel-settles-in-egypt",
             "before": 130
@@ -153,7 +154,7 @@
                 "before": 215
             }
         },
-        "partOf": "israels-sojourn-and-oppression-in-egypt"
+        "partOf": "israel-in-egypt"
     },
     {
         "id": "the-exodus-from-egypt",
@@ -272,8 +273,8 @@
         ]
     },
     {
-        "id": "israels-sojourn-and-oppression-in-egypt",
-        "title": "Israel's Sojourn and Oppression in Egypt",
+        "id": "israel-in-egypt",
+        "title": "Israel in Egypt",
         "when": {
             "from": "israel-settles-in-egypt",
             "after": 0,

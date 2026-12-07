@@ -17,7 +17,7 @@ import type {
 import { defaults, startOf, under } from '../shared/dating.ts';
 import { canon } from './canon.ts';
 import { button, el } from './dom.ts';
-import { steer } from './input.ts';
+import { steer, type Way } from './input.ts';
 import { load } from './load.ts';
 import { panel } from './panel.ts';
 import { spot, story } from './story.ts';
@@ -99,7 +99,6 @@ const worldOf = (): View => {
 const canvas = el('canvas', 'st-timeline');
 const view = timeline(canvas);
 const move = mover(worldOf(), fromUrl() ?? worldOf(), view.draw);
-const centre = (): number => (move.now().from + move.now().until) / 2;
 
 const remember = (): void => {
     const url = new URL(location.href);
@@ -182,6 +181,47 @@ const choose = (e: Dated | undefined): void => {
         move.pan((x - open / 2) / view.scale().perYear);
 };
 
+/** pick an entry and glide it into the open part of the timeline, if it's out of sight there */
+const bring = (e: Dated): void => {
+    view.focus(e);
+    pick(e);
+    const open = card.node.offsetLeft || canvas.clientWidth;
+    const x = view.scale().x(spot(e));
+    if (x < 48 || x > open - 48)
+        move.pan((x - open / 2) / view.scale().perYear);
+};
+
+/** the arrows, with an event picked: left and right along its row, in time, with open
+ * collections' parts after them and shut ones passed over whole; down into a collection and
+ * up out of it. Without a pick they pan as ever */
+const step = (way: Way): boolean => {
+    const all = [...shown.above, ...shown.below];
+    const e = picked ? all.find((x) => x.id === picked) : undefined;
+    if (!e) return false;
+    const side = shown.above.includes(e) ? shown.above : shown.below;
+    const by = (a: Dated, b: Dated): number => spot(a) - spot(b);
+    const partsOf = (w: Dated): Dated[] =>
+        side.filter((x) => x.partOf === w.id).sort(by);
+    const whole = side.find((x) => x.id === e.partOf);
+    if (way === 'down') {
+        const first = partsOf(e)[0];
+        if (first) (view.opened(e) ? bring : visit)(first);
+    } else if (way === 'up') {
+        if (whole) bring(whole);
+    } else {
+        // the one picked is always on its row, even inside a collection that has since shut
+        const row = side
+            .filter((x) => !side.some((w) => w.id === x.partOf))
+            .sort(by)
+            .flatMap((x) =>
+                view.opened(x) || x === whole ? [x, ...partsOf(x)] : [x],
+            );
+        const next = row[row.indexOf(e) + (way === 'right' ? 1 : -1)];
+        if (next) bring(next);
+    }
+    return true;
+};
+
 /** what each slot shows now: the very objects the timeline holds, so a pick can be found again */
 const shown: Record<Side, Dated[]> = { above: [], below: [] };
 
@@ -228,8 +268,6 @@ const picks = el('div', 'st-picks');
 const zoom = el(
     'nav',
     'st-zoom',
-    button('−', () => move.zoom(1.6, centre())),
-    button('+', () => move.zoom(1 / 1.6, centre())),
     button('All', () => move.fit()),
 );
 
@@ -288,6 +326,29 @@ const pickLens = (id: string): void => {
 };
 
 const stage = el('div', 'st-stage', canvas, card.node);
+
+// how to move, told once on a first visit and gone after the first move
+if (!localStorage.getItem('st-taught')) {
+    const teach = el(
+        'p',
+        'st-teach',
+        matchMedia('(pointer: coarse)').matches
+            ? 'Pinch to zoom, drag to move'
+            : 'Scroll to zoom, drag to move',
+    );
+    stage.append(teach);
+    const learnt = (): void => {
+        localStorage.setItem('st-taught', '1');
+        teach.classList.add('st-gone');
+        void Promise.allSettled(
+            teach.getAnimations().map((a) => a.finished),
+        ).then(() => teach.remove());
+        canvas.removeEventListener('wheel', learnt);
+        canvas.removeEventListener('pointerdown', learnt);
+    };
+    canvas.addEventListener('wheel', learnt, { passive: true });
+    canvas.addEventListener('pointerdown', learnt);
+}
 const app = document.getElementById('st-app')!;
 app.append(
     el(
@@ -302,9 +363,9 @@ app.append(
 );
 lay();
 
-steer(canvas, view, move, { pick: choose });
+steer(canvas, view, move, { pick: choose, step });
 rebuildWorld();
 
 show('above');
 show('below');
-move.go(move.now(), false);
+move.go(move.now(), 'jump');

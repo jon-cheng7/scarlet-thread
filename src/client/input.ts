@@ -9,11 +9,19 @@ import type { Mover } from './view.ts';
 const wheelZoom = 0.0018;
 /** how far a press can wander and still count as a click */
 const slop = 5;
+/** how long a drag carries on after letting go, as if still moving, in ms; and how recent its
+ * last movement must be to carry at all */
+const carry = 140;
+const fresh = 60;
 
-/** what the editor hears of clicks: an event picked or let go, or a year clicked on */
+export type Way = 'left' | 'right' | 'up' | 'down';
+
+/** what the page hears: an event picked or let go, a year clicked on, and an arrow pressed,
+ * which it takes, true, when it moves between events rather than letting the arrow pan */
 export type Hooks = {
     pick?: (e: Event | undefined) => void;
     empty?: (year: number) => void;
+    step?: (way: Way) => boolean;
 };
 
 export const steer = (
@@ -66,6 +74,8 @@ export const steer = (
     let pinch = 0;
     let pressed: [number, number] | undefined;
     let moved = false;
+    /** a one-finger drag's recent path, as [time, x], for how fast it was going when let go */
+    let trail: [number, number][] = [];
 
     canvas.addEventListener('pointerdown', (e) => {
         canvas.setPointerCapture(e.pointerId);
@@ -97,19 +107,22 @@ export const steer = (
         pointers.set(e.pointerId, [e.clientX, e.clientY]);
         const perYear = timeline.scale().perYear;
         if (pointers.size === 1) {
-            mover.pan((before[0] - e.clientX) / perYear, false);
+            mover.pan((before[0] - e.clientX) / perYear, 'follow');
             timeline.lift(e.clientY - before[1]);
+            trail.push([e.timeStamp, e.clientX]);
+            trail = trail.filter(([t]) => e.timeStamp - t < 100);
             return;
         }
+        trail = [];
         const [a, b] = [...pointers.values()];
         const apart = Math.abs(a![0] - b![0]);
         if (pinch > 0 && apart > 0) {
-            mover.pan((before[0] - e.clientX) / perYear / 2, false);
+            mover.pan((before[0] - e.clientX) / perYear / 2, 'follow');
             const box = canvas.getBoundingClientRect();
             mover.zoom(
                 pinch / apart,
                 yearAt((a![0] + b![0]) / 2 - box.left),
-                false,
+                'follow',
             );
         }
         pinch = apart;
@@ -120,6 +133,23 @@ export const steer = (
         pinch = 0;
         if (pointers.size) return;
         canvas.classList.remove('st-dragging');
+        // a drag let go while moving carries on a little, and eases to a stop
+        const first = trail[0];
+        const end = trail[trail.length - 1];
+        if (
+            moved &&
+            first &&
+            end &&
+            end !== first &&
+            e.timeStamp - end[0] < fresh
+        ) {
+            const pace = (end[1] - first[1]) / (end[0] - first[0]);
+            const { from, until } = mover.aim();
+            const most = (until - from) / 2;
+            const years = (-pace * carry) / timeline.scale().perYear;
+            mover.pan(Math.max(-most, Math.min(most, years)));
+        }
+        trail = [];
         // a press that didn't wander is a click: pick what's under it, or let go
         if (!moved && e.type === 'pointerup')
             choose(timeline.hit(...local(e)), local(e)[0]);
@@ -157,6 +187,18 @@ export const steer = (
             e.target.closest('.st-panel')
         )
             return;
+        const way = (
+            {
+                ArrowLeft: 'left',
+                ArrowRight: 'right',
+                ArrowUp: 'up',
+                ArrowDown: 'down',
+            } as const
+        )[e.key as 'ArrowLeft'];
+        if (way && hooks.step?.(way)) {
+            e.preventDefault();
+            return;
+        }
         const { from, until } = mover.now();
         const centre = (from + until) / 2;
         const span = until - from;

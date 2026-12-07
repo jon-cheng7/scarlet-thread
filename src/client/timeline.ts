@@ -7,14 +7,35 @@ import type { Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
 import { spot } from './story.ts';
 import { deepFrom, place, stretches, ticks, yearLabel } from './ticks.ts';
-import type { View } from './view.ts';
+import { spring, type View } from './view.ts';
 
-/** serif for the picked event's title, sans for everything else */
+/** serif for the names of things, sans for everything else, on the type scale in STYLE.md */
 const serif = '"Newsreader Variable", Georgia, serif';
 const sans = '"Inter Variable", system-ui, sans-serif';
 const dateFont = `400 12px ${sans}`;
 const pickedFont = `500 17px ${serif}`;
 const crowdFont = `500 12px ${sans}`;
+const nameSize = 15;
+const pickedSize = 17;
+const pickedWeight = 500;
+/** the picked event's card: room inside its edge, and its corners */
+const cardPad = 10;
+const cardRound = 10;
+/** the room between the stem and the card, which the stem's hook just spans */
+const cardGap = 6;
+const cardHeight = 52;
+/** how far a card reaches past its label's middle, towards the line */
+const cardNear = 10;
+/** room a card keeps from the line and what sits on it: collection titles above it; the years,
+ * and titles kept below them, beneath it */
+const clearAbove = 26;
+const clearBelow = 40;
+/** room a card keeps from the top and bottom of the screen */
+const cardMargin = 8;
+/** how far an undated label may trail behind the line as it moves, in pixels, and how hard
+ * it's pulled back */
+const lag = 28;
+const drag = 11;
 /** how far the first row of labels stands off the line */
 const stemBase = 36;
 /** the height of the curve where a stem swings sideways */
@@ -35,7 +56,7 @@ const rest = 150;
 const margin = 48;
 /** how much of the screen's width a collection must take before it opens into its parts */
 const opens = 1 / 4;
-const headFont = `600 10px ${sans}`;
+const headFont = `500 11px ${sans}`;
 /** room a sticky collection title keeps from the screen's edges */
 const edge = 16;
 /** how far below the line the years sit */
@@ -47,22 +68,57 @@ const after = 14;
 
 type Ink = {
     paper: string;
+    surface: string;
     ink: string;
     soft: string;
     rule: string;
     scarlet: string;
+    shade: string;
+    /** how long a card takes to open, in ms; none when motion is reduced */
+    slow: number;
 };
+
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 const readInk = (): Ink => {
     const css = getComputedStyle(document.documentElement);
     const v = (name: string): string => css.getPropertyValue(name).trim();
     return {
         paper: v('--st-paper'),
+        surface: v('--st-surface'),
         ink: v('--st-ink'),
         soft: v('--st-ink-soft'),
         rule: v('--st-rule'),
         scarlet: v('--st-scarlet'),
+        shade: v('--st-shade'),
+        slow: still.matches ? 0 : parseFloat(v('--st-slow')) || 0,
     };
+};
+
+/** the style guide's curves, near enough: settling in, and moving from one state to another */
+const easeOut = (p: number): number => 1 - (1 - p) ** 4;
+const easeBoth = (p: number): number =>
+    p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+/** how far into the settling curve a given openness lies, so a card can pick up where it was */
+const unease = (k: number): number => 1 - (1 - k) ** (1 / 4);
+const mix = (a: number, b: number, k: number): number => a + (b - a) * k;
+
+/** a colour, written as hex or rgba, as its channels */
+const channels = (c: string): [number, number, number, number] => {
+    if (c.startsWith('#')) {
+        const n = parseInt(c.slice(1), 16);
+        return [n >> 16, (n >> 8) & 255, n & 255, 1];
+    }
+    const [r = 0, g = 0, b = 0, a = 1] = (c.match(/[\d.]+/g) ?? []).map(Number);
+    return [r, g, b, a];
+};
+
+/** a colour partway from one to another */
+const blend = (from: string, to: string, k: number): string => {
+    const a = channels(from);
+    const b = channels(to);
+    const [r, g, bl, al] = a.map((v, i) => mix(v, b[i]!, k));
+    return `rgba(${Math.round(r!)}, ${Math.round(g!)}, ${Math.round(bl!)}, ${al})`;
 };
 
 /** a hex colour with some see-through */
@@ -179,6 +235,8 @@ export type Timeline = {
     hit: (x: number, y: number) => Target | undefined;
     /** where a collection reaches, its parts and all; none for an entry that isn't one */
     reach: (e: Event) => View | undefined;
+    /** whether a collection is open now, its parts showing */
+    opened: (e: Event) => boolean;
     focus: (e: Event | undefined) => void;
     hover: (e: Event | undefined) => void;
 };
@@ -213,6 +271,19 @@ type Slot = {
     down: number;
 };
 type Item = { n: Shown; x: number; tx: number; y: number; w: number };
+/** where a card is drawn as it opens: its box, its title's row and start, and which side of
+ * the stem it's on, 1 for the right */
+type Frame = {
+    left: number;
+    top: number;
+    w: number;
+    h: number;
+    row: number;
+    text: number;
+    side: number;
+};
+/** a card to draw once all else is drawn: its label, how far it's open, and where */
+type Card = { it: Item; e: Event; k: number; f: Frame };
 type Hit = { t: Target; x0: number; y0: number; x1: number; y1: number };
 
 /** where a collection reaches on the axis, its parts and all: never less than a year */
@@ -259,8 +330,16 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     let height = 0;
     let offset = 0;
     let focused: Event | undefined;
+    /** when the picked event was picked, for its card's opening */
+    let opened = 0;
+    /** the event picked before, its card folding away, and when it began to */
+    let leaving: Event | undefined;
+    let left = 0;
+    /** how open the old card was when it began to fold */
+    let leftFrom = 1;
     let hovered: Event | undefined;
     let hits: Hit[] = [];
+    let cards: Card[] = [];
     let frame = 0;
     let last = 0;
     let easing = false;
@@ -298,7 +377,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         key: e.id,
         year,
         title: e.title,
-        font: `${e.rank === 1 ? 600 : 400} 13px ${sans}`,
+        font: `${e.rank === 1 ? 600 : 400} ${nameSize}px ${serif}`,
         e,
     });
 
@@ -676,7 +755,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     const years = (): void => {
         const y = Math.round(middle()) + yearDrop;
         const veil = alpha(ink.paper, 0.75);
-        ctx.font = `450 11px ${sans}`;
+        ctx.font = `400 11px ${sans}`;
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'center';
         for (const t of ticks(view, width, 110)) {
@@ -730,14 +809,22 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (w.until !== undefined) bar(x(w.at), x(w.until), colour);
     };
 
-    /** up from the line, swinging across to the label's column, then a hook into the text */
-    const stemPath = (it: Item, y0: number): void => {
+    /** up from the line, swinging across to the label's column, then a hook into the text. A
+     * card's stem runs on to the card's title, hooking towards whichever side the card is on */
+    const stemPath = (it: Item, y0: number, f?: Frame): void => {
         const dir = it.n.dir;
         const mid = y0 + (dir * swing) / 2;
+        // never back past the swing, wherever a card ends up
+        const turn = y0 + dir * (swing + 6);
+        const end =
+            dir < 0
+                ? Math.min(f?.row ?? it.y, turn)
+                : Math.max(f?.row ?? it.y, turn);
+        const side = f?.side ?? 1;
         ctx.moveTo(it.x, y0);
         ctx.bezierCurveTo(it.x, mid, it.tx, mid, it.tx, y0 + dir * swing);
-        ctx.lineTo(it.tx, it.y - dir * 6);
-        ctx.quadraticCurveTo(it.tx, it.y, it.tx + 6, it.y);
+        ctx.lineTo(it.tx, end - dir * 6);
+        ctx.quadraticCurveTo(it.tx, end, it.tx + side * 6, end);
     };
 
     const dotPath = (x: number, y0: number): void => {
@@ -758,6 +845,33 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         !!m.e.when.rough ||
         !!m.e.when.disputed ||
         m.e.back !== undefined;
+    /** an undated entry has no stem: it hovers by its label, trailing the line a little */
+    const floats = (m: Mark): boolean => m.e?.back !== undefined;
+
+    /** where each undated label is on screen, how fast it's catching up, and when it was drawn */
+    const drifts = new Map<string, { sx: number; v: number; at: number }>();
+    /** some undated label is still catching up */
+    let drifting = false;
+
+    /** an undated label where it's got to: it follows its place on a soft spring, never more
+     * than `lag` behind, so it seems loosely held while the line moves */
+    const drifted = (it: Item): Item => {
+        if (!ink.slow) return it;
+        const now = performance.now();
+        const key = it.n.m.key;
+        const d = drifts.get(key) ?? { sx: it.tx, v: 0, at: now };
+        const dt = Math.min(now - d.at, 64) / 1000;
+        let [sx, v] = spring(d.sx, d.v, it.tx, drag, dt);
+        if (Math.abs(sx - it.tx) > lag) {
+            sx = it.tx + Math.sign(sx - it.tx) * lag;
+            v = 0;
+        }
+        drifts.set(key, { sx, v, at: now });
+        if (Math.abs(sx - it.tx) > 0.3 || Math.abs(v) > 2) drifting = true;
+        const by = sx - it.tx;
+        return { ...it, x: it.x + by, tx: sx };
+    };
+
     /** a disputed or undated entry's stem is dashed */
     const disputed = (m: Mark): boolean =>
         !!m.e?.when.disputed || m.e?.back !== undefined;
@@ -773,35 +887,181 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         });
     };
 
+    /** how far an event's card has opened, 0 to 1, and how much of its stem is drawn */
+    const opening = (e: Event | undefined): [card: number, stem: number] => {
+        const now = performance.now();
+        if (e && e === focused) {
+            const p = ink.slow ? Math.min((now - opened) / ink.slow, 1) : 1;
+            return [easeOut(p), easeOut(Math.min(p / 0.6, 1))];
+        }
+        // folding away runs the same road back, easing out of the card and into the label
+        if (e && e === leaving) {
+            const p = ink.slow
+                ? Math.min((now - left) / ((ink.slow * 2) / 3), 1)
+                : 1;
+            if (p >= 1) leaving = undefined;
+            return [leftFrom * (1 - easeBoth(p)), 1];
+        }
+        return [0, 1];
+    };
+
+    /** a card still opening or folding away */
+    const busy = (): boolean => {
+        const now = performance.now();
+        return now - opened < ink.slow || (!!leaving && now - left < ink.slow);
+    };
+
+    /** where a card sits when fully open. It grows away from the line, its near edge where the
+     * label's was, kept clear of what sits on the line and inside the screen; and it turns to the
+     * stem's left when there's no room on its right */
+    const seat = (
+        it: Item,
+        e: Event,
+        y0: number,
+    ): { left: number; top: number; w: number } => {
+        const above = it.n.dir < 0;
+        const w =
+            Math.max(
+                measure(it.n.m.title, pickedFont),
+                measure(dateText(e), dateFont),
+            ) +
+            cardPad * 2;
+        const right = it.tx + cardGap;
+        const left =
+            right + w > width - edge && it.tx - cardGap - w >= edge
+                ? it.tx - cardGap - w
+                : right;
+        let top = above ? it.y + cardNear - cardHeight : it.y - cardNear;
+        top = above
+            ? Math.min(top, y0 - clearAbove - cardHeight)
+            : Math.max(top, y0 + clearBelow);
+        top = Math.max(
+            cardMargin,
+            Math.min(top, height - cardMargin - cardHeight),
+        );
+        return { left, top, w };
+    };
+
+    /** a card partway open: from the label's own size and place to its seat */
+    const frameOf = (it: Item, e: Event, k: number, y0: number): Frame => {
+        const { n, tx, y } = it;
+        const to = seat(it, e, y0);
+        const side = to.left < tx ? -1 : 1;
+        const small = measure(n.m.title, n.m.font) + cardPad * 2;
+        const top = mix(y - 17, to.top, k);
+        return {
+            left: mix(
+                side < 0 ? to.left + to.w - small : tx + cardGap,
+                to.left,
+                k,
+            ),
+            top,
+            w: mix(small, to.w, k),
+            h: mix(34, cardHeight, k),
+            row: top + 17,
+            text: mix(tx + textGap, to.left + cardPad, k),
+            side,
+        };
+    };
+
+    /** a card, drawn over everything else: the label grows into a raised card on the panel's
+     * surface, its title sliding to full size and its date settling in beneath */
+    const card = ({ it, e, k, f }: Card): void => {
+        const { n } = it;
+        ctx.save();
+        ctx.globalAlpha = n.a * k;
+        ctx.shadowColor = ink.shade;
+        ctx.shadowBlur = 24 * k;
+        ctx.shadowOffsetY = 8 * k;
+        ctx.fillStyle = ink.surface;
+        ctx.beginPath();
+        ctx.roundRect(f.left, f.top, f.w, f.h, cardRound);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.globalAlpha = n.a * k * 0.35;
+        ctx.strokeStyle = ink.rule;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // the label itself becomes the card's title: one line of text that moves, grows, thickens
+        // and reddens, so at nothing open it's the label exactly
+        ctx.textBaseline = 'middle';
+        ctx.translate(f.text, f.row);
+        // set at its true size, not scaled: the face's shapes change with size, so only the
+        // label's own size matches the label on the last frame
+        const size = mix(nameSize, pickedSize, k);
+        const weight = Math.round(mix(parseInt(n.m.font), pickedWeight, k));
+        ctx.font = `${weight} ${size}px ${serif}`;
+        ctx.fillStyle = blend(ink.ink, ink.scarlet, k);
+        ctx.globalAlpha = n.a;
+        ctx.fillText(n.m.title, 0, 0);
+        ctx.restore();
+
+        const d = Math.max((k - 0.4) / 0.6, 0);
+        ctx.font = dateFont;
+        ctx.fillStyle = ink.soft;
+        ctx.globalAlpha = n.a * d;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(dateText(e), f.text, f.row + mix(10, 20, d));
+        ctx.globalAlpha = 1;
+        if (k > 0.5)
+            hits.push({
+                t: { e },
+                x0: f.left,
+                y0: f.top,
+                x1: f.left + f.w,
+                y1: f.top + f.h,
+            });
+    };
+
     /** one label on its own: fading, hovered or picked */
-    const drawOne = (it: Item, y0: number): void => {
+    const drawOne = (laid: Item, y0: number): void => {
+        const free = floats(laid.n.m);
+        const it = free ? drifted(laid) : laid;
         const { n, x, tx, y } = it;
+        // where its dot sits: on the line, or, for one that hovers, at the head of its label
+        const [px, py] = free ? [tx, y] : [x, y0];
         const e = n.m.e;
         const strong = !!e && e === focused;
         const lit = strong || (!!e && e === hovered);
+        const [k, grown] = opening(e);
+        // the picked and the folding are drawn as cards from their first frame to their last, so
+        // they never jump between a card and a label
+        const f =
+            e && (e === focused || e === leaving)
+                ? frameOf(it, e, k, y0)
+                : undefined;
         ctx.globalAlpha = n.a;
-        ctx.strokeStyle = strong
-            ? ink.scarlet
-            : lit
-              ? ink.ink
-              : bold(n.m)
-                ? ink.soft
-                : ink.rule;
-        ctx.lineWidth = strong ? 1.5 : 1;
+        // a carded event's stem and dot redden as its card opens, and fade back as it folds
+        const stem = lit && !strong ? ink.ink : bold(n.m) ? ink.soft : ink.rule;
+        ctx.strokeStyle = f
+            ? blend(stem, ink.scarlet, k)
+            : strong
+              ? ink.scarlet
+              : stem;
+        ctx.lineWidth = f ? mix(1, 1.5, k) : strong ? 1.5 : 1;
         if (disputed(n.m)) ctx.setLineDash([3, 3]);
-        ctx.beginPath();
-        stemPath(it, y0);
-        ctx.stroke();
+        else if (grown < 1) {
+            // near enough the stem's length, for drawing it up from the dot
+            const long = Math.abs((f?.row ?? y) - y0) + Math.abs(tx - x) + 24;
+            ctx.setLineDash([long * grown, long]);
+        }
+        if (!free) {
+            ctx.beginPath();
+            stemPath(it, y0, f);
+            ctx.stroke();
+        }
         ctx.setLineDash([]);
 
-        const colour = strong
-            ? ink.scarlet
-            : lit || bold(n.m)
-              ? ink.ink
-              : ink.soft;
+        const dot = (lit && !strong) || bold(n.m) ? ink.ink : ink.soft;
+        const colour = f
+            ? blend(dot, ink.scarlet, k)
+            : strong
+              ? ink.scarlet
+              : dot;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        dotPath(x, y0);
+        dotPath(px, py);
         if (hollow(n.m)) {
             ctx.fillStyle = ink.paper;
             ctx.strokeStyle = colour;
@@ -814,31 +1074,25 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (ringed(n.m)) {
             ctx.strokeStyle = colour;
             ctx.beginPath();
-            ringPath(x, y0);
+            ringPath(px, py);
             ctx.stroke();
+        }
+        // a ripple from the dot as it's picked
+        if (strong && k < 1) {
+            ctx.strokeStyle = ink.scarlet;
+            ctx.globalAlpha = n.a * (1 - k) * 0.6;
+            ctx.beginPath();
+            ctx.arc(px, py, mix(4, 18, k), 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = n.a;
         }
 
         ctx.textBaseline = 'middle';
-        if (strong) {
-            // a backing so the title and dates read over their neighbours
-            ctx.fillStyle = ink.paper;
-            ctx.fillRect(
-                tx + textGap - 4,
-                y - 12,
-                Math.max(
-                    measure(n.m.title, pickedFont),
-                    measure(dateText(e), dateFont),
-                ) + 8,
-                40,
-            );
-        }
-        ctx.font = strong ? pickedFont : n.m.font;
-        ctx.fillStyle = strong ? ink.scarlet : e ? ink.ink : ink.soft;
-        ctx.fillText(n.m.title, tx + textGap, y);
-        if (strong) {
-            ctx.font = dateFont;
-            ctx.fillStyle = ink.soft;
-            ctx.fillText(dateText(e), tx + textGap, y + 18);
+        if (e && f) cards.push({ it, e, k, f });
+        else {
+            ctx.font = n.m.font;
+            ctx.fillStyle = e ? ink.ink : ink.soft;
+            ctx.fillText(n.m.title, tx + textGap, y);
         }
         ctx.globalAlpha = 1;
         if (n.a > 0.5) hitOf(it);
@@ -861,7 +1115,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             lit: boolean,
         ): void => {
             ctx.fillStyle = alpha(colour, lit ? 0.18 : 0.08);
-            ctx.fillRect(a, ly + top, b - a, bottom - top);
+            ctx.beginPath();
+            ctx.roundRect(a, ly + top, b - a, bottom - top, (bottom - top) / 2);
+            ctx.fill();
             ctx.strokeStyle = alpha(colour, lit ? 0.7 : 0.35);
             ctx.beginPath();
             for (const x of [scale.x(r.from), scale.x(r.until)])
@@ -960,7 +1216,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 w: measure(n.m.title, n.m.font),
             };
             const e = n.m.e;
-            if (n.a < 0.99 || (e && (e === focused || e === hovered)))
+            if (
+                n.a < 0.99 ||
+                floats(n.m) ||
+                (e && (e === focused || e === hovered || e === leaving))
+            )
                 loud.push(it);
             else quiet.push(it);
         }
@@ -1024,6 +1284,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const dt = easing ? Math.min(now - last, 64) : 16;
         last = now;
         hits = [];
+        cards = [];
+        drifting = false;
 
         if (width) {
             const level = Math.floor(Math.log2(scale.perYear) * 4);
@@ -1065,8 +1327,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         years();
         for (const s of both())
             if (s.events.length) brackets(s, middle(), true);
+        for (const c of cards) card(c);
 
-        if (easing && !frame)
+        if ((easing || busy() || drifting) && !frame)
             frame = requestAnimationFrame(() => {
                 frame = 0;
                 draw(view);
@@ -1118,6 +1381,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             }
             return undefined;
         },
+        opened: (e) => both().some((s) => s.open.has(e.id)),
         hit: (x, y) => {
             // the last drawn is on top
             for (let i = hits.length - 1; i >= 0; i--) {
@@ -1128,6 +1392,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             return undefined;
         },
         focus: (e) => {
+            if (e !== focused) {
+                const now = performance.now();
+                // each card carries on from where it was: the old one folds from however open it
+                // got, and one picked again while folding reopens from there
+                const was = opening(focused)[0];
+                const back = e && e === leaving ? opening(e)[0] : 0;
+                leaving = focused;
+                leftFrom = was;
+                left = now;
+                opened = now - unease(back) * ink.slow;
+            }
             focused = e;
             // a picked event without a label gets one
             for (const s of both())

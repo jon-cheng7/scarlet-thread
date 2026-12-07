@@ -20,6 +20,33 @@
     --st-h-na: #a69e9d;
     --st-face: 'Newsreader Variable', Georgia, serif;
     --st-sans: 'Inter Variable', system-ui, sans-serif;
+    /* the type scale, and nothing off it: see STYLE.md. The timeline's canvas keeps the same sizes */
+    --st-feature: 500 27px var(--st-face);
+    --st-display: 500 22px var(--st-face);
+    --st-heading: 500 17px var(--st-face);
+    --st-reading: 400 17px var(--st-face);
+    --st-name: 400 15px var(--st-face);
+    --st-body: 400 13px var(--st-sans);
+    --st-control: 500 13px var(--st-sans);
+    --st-meta-size: 12px;
+    --st-meta: 400 var(--st-meta-size) var(--st-sans);
+    --st-label: 500 11px var(--st-sans);
+    /* corners, by size: see STYLE.md */
+    --st-round-s: 6px;
+    --st-round-m: 10px;
+    --st-round-l: 16px;
+    --st-round-full: 999px;
+    --st-lift-1: 0 1px 2px rgba(71, 65, 67, 0.06);
+    --st-lift-2: 0 4px 12px rgba(71, 65, 67, 0.08);
+    --st-lift-3: 0 12px 32px rgba(71, 65, 67, 0.12);
+    /* the shadow a card on the timeline casts, drawn by the canvas */
+    --st-shade: rgba(71, 65, 67, 0.16);
+    --st-quick: 120ms;
+    --st-calm: 220ms;
+    --st-slow: 360ms;
+    --st-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --st-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+    --st-ease: cubic-bezier(0.65, 0, 0.35, 1);
     color-scheme: light;
 }
 
@@ -38,6 +65,10 @@
         --st-h-disputed: #e0895a;
         --st-h-undetermined: #a8a2bd;
         --st-h-na: #8f8786;
+        --st-lift-1: 0 1px 2px rgba(0, 0, 0, 0.2);
+        --st-lift-2: 0 4px 12px rgba(0, 0, 0, 0.28);
+        --st-lift-3: 0 12px 32px rgba(0, 0, 0, 0.35);
+        --st-shade: rgba(0, 0, 0, 0.4);
         color-scheme: dark;
     }
 }
@@ -48,6 +79,28 @@
 
 [hidden] {
     display: none !important;
+}
+
+:focus-visible {
+    outline: 2px solid var(--st-scarlet);
+    outline-offset: 2px;
+}
+
+/* things that ease: colours on hover, a sink on press */
+button,
+a,
+.st-select,
+.st-input {
+    transition:
+        color var(--st-quick) var(--st-ease-out),
+        background-color var(--st-quick) var(--st-ease-out),
+        border-color var(--st-quick) var(--st-ease-out),
+        box-shadow var(--st-quick) var(--st-ease-out),
+        transform var(--st-quick) var(--st-ease-out);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
 html,
@@ -75,10 +128,7 @@ body {
 
 .st-title {
     margin: 0;
-    font-family: var(--st-face);
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
+    font: var(--st-display);
 }
 
 .st-picks {
@@ -96,24 +146,19 @@ body {
 
 .st-pick-label {
     color: var(--st-ink-soft);
-    font-size: 11px;
-    font-weight: 500;
+    font: var(--st-label);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
 }
 
 .st-select {
     padding: 3px 6px;
     border: 1px solid var(--st-rule);
-    border-radius: 3px;
+    border-radius: var(--st-round-m);
     background: var(--st-paper);
     color: var(--st-ink);
-    font: 400 13px var(--st-sans);
-}
-
-.st-select:focus-visible {
-    outline: 2px solid var(--st-scarlet);
-    outline-offset: 1px;
+    font: var(--st-body);
+    cursor: pointer;
 }
 
 .st-zoom {
@@ -125,21 +170,28 @@ body {
     min-width: 36px;
     padding: 4px 10px;
     border: 1px solid var(--st-rule);
-    border-radius: 3px;
+    border-radius: var(--st-round-m);
     background: none;
     color: var(--st-ink);
-    font: 500 13px var(--st-sans);
+    font: var(--st-control);
     cursor: pointer;
 }
 
-.st-btn:hover {
-    border-color: var(--st-ink-soft);
-    background: var(--st-surface);
+@media (hover: hover) {
+    .st-btn:hover:not(:disabled),
+    .st-select:hover {
+        border-color: var(--st-ink-soft);
+        background: var(--st-surface);
+        box-shadow: var(--st-lift-1);
+    }
 }
 
-.st-btn:focus-visible {
-    outline: 2px solid var(--st-scarlet);
-    outline-offset: 1px;
+/* fingers need room */
+@media (pointer: coarse) {
+    .st-btn,
+    .st-select {
+        min-height: 44px;
+    }
 }
 
 .st-timeline {
@@ -198,7 +250,7 @@ a.st-btn {
 
 .st-pane-title {
     margin: 0 0 12px;
-    font: 500 18px var(--st-face);
+    font: var(--st-heading);
 }
 
 .st-list {
@@ -213,21 +265,26 @@ a.st-btn {
     width: 100%;
     padding: 5px 6px;
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--st-round-s);
     background: none;
     color: var(--st-ink);
-    font: 400 13px var(--st-sans);
+    font: var(--st-body);
     text-align: left;
     cursor: pointer;
 }
 
-.st-list-item:hover,
 .st-list-item.st-on {
     background: var(--st-surface);
 }
 
+@media (hover: hover) {
+    .st-list-item:hover {
+        background: var(--st-surface);
+    }
+}
+
 .st-list-item.st-on {
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .st-list-year {
@@ -265,19 +322,14 @@ a.st-btn {
 .st-input {
     padding: 5px 7px;
     border: 1px solid var(--st-rule);
-    border-radius: 3px;
+    border-radius: var(--st-round-m);
     background: var(--st-paper);
     color: var(--st-ink);
-    font: 400 13px var(--st-sans);
+    font: var(--st-body);
 }
 
 textarea.st-input {
     resize: vertical;
-}
-
-.st-input:focus-visible {
-    outline: 2px solid var(--st-scarlet);
-    outline-offset: 1px;
 }
 
 .st-input:read-only {
@@ -298,12 +350,12 @@ textarea.st-input {
     align-items: center;
     gap: 6px;
     padding-bottom: 6px;
-    font: 400 13px var(--st-sans);
+    font: var(--st-body);
 }
 
 .st-hint {
     color: var(--st-ink-soft);
-    font: 400 12px var(--st-sans);
+    font: var(--st-meta);
 }
 
 .st-actions {
@@ -314,7 +366,7 @@ textarea.st-input {
 .st-status {
     margin: 0;
     color: var(--st-ink-soft);
-    font: 400 12px var(--st-sans);
+    font: var(--st-meta);
     white-space: pre-wrap;
 }
 
@@ -328,19 +380,20 @@ textarea.st-input {
 
 .st-passage-ref {
     margin: 0 0 6px;
-    font: 500 17px var(--st-face);
+    font: var(--st-heading);
 }
 
 .st-passage-text {
     max-width: 38em;
     margin: 0;
-    font: 400 16px/1.65 var(--st-face);
+    font: var(--st-reading);
+    line-height: 1.55;
 }
 
 .st-verse-no {
     margin-right: 2px;
     color: var(--st-ink-soft);
-    font: 500 10px var(--st-sans);
+    font: var(--st-label);
 }
 
 .st-btn:disabled {
@@ -366,6 +419,10 @@ textarea.st-input {
     border-top: 0;
 }
 
+.st-sect {
+    transition: background-color var(--st-quick) var(--st-ease-out);
+}
+
 .st-sect:hover {
     background: var(--st-hover);
 }
@@ -373,9 +430,7 @@ textarea.st-input {
 .st-sect-name {
     margin: 0;
     color: var(--st-ink-soft);
-    font: 300 22px var(--st-sans);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+    font: var(--st-display);
 }
 
 .st-sect:hover .st-sect-name {
@@ -385,13 +440,13 @@ textarea.st-input {
 .st-sect-span {
     margin: 6px 0 0;
     color: var(--st-ink-soft);
-    font: 400 13px var(--st-sans);
+    font: var(--st-body);
 }
 
 .st-sect-note {
     margin: 4px 0 0;
     color: var(--st-ink-soft);
-    font: italic 400 15px var(--st-face);
+    font: italic var(--st-name);
 }
 
 .st-sect-books {
@@ -409,12 +464,12 @@ textarea.st-input {
 }
 
 .st-book-name {
-    font: 500 12px var(--st-sans);
+    font: 500 15px var(--st-face);
 }
 
 .st-book-chapters {
     color: var(--st-ink-soft);
-    font-weight: 400;
+    font: var(--st-meta);
 }
 
 .st-chapters {
@@ -426,9 +481,10 @@ textarea.st-input {
 .st-chapter {
     width: 7px;
     height: 7px;
-    border-radius: 1.5px;
+    border-radius: 2px;
     background: var(--st-rule);
     opacity: 0.5;
+    transition: opacity var(--st-quick) var(--st-ease-out);
 }
 
 .st-sect:hover .st-chapter {
@@ -450,17 +506,103 @@ textarea.st-input {
     flex-direction: column;
 }
 
+/* it slides in from its edge and fades up; leaving is the same, quicker. Closed, it waits
+   unseen until its leaving ends, then is hidden */
 .st-panel {
     position: absolute;
     top: 12px;
     right: 12px;
     bottom: 12px;
-    width: min(360px, calc(100% - 24px));
+    width: min(clamp(320px, 32vw, 400px), calc(100% - 24px));
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 18px 20px 20px;
-    background: var(--st-paper);
-    border: 1px solid var(--st-rule);
-    font: 400 13px/1.55 var(--st-sans);
+    background: var(--st-surface);
+    border-radius: var(--st-round-l);
+    box-shadow:
+        var(--st-lift-3),
+        0 0 0 1px color-mix(in srgb, var(--st-rule) 35%, transparent);
+    font: var(--st-body);
+    line-height: 1.55;
+    opacity: 0;
+    transform: translateX(24px);
+    pointer-events: none;
+    transition:
+        opacity calc(var(--st-slow) * 2 / 3) var(--st-ease-in),
+        transform calc(var(--st-slow) * 2 / 3) var(--st-ease-in);
+}
+
+.st-panel.st-shown {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+        opacity var(--st-slow) var(--st-ease-out),
+        transform var(--st-slow) var(--st-ease-out);
+}
+
+/* the grip to drag a sheet by, only on a phone */
+.st-panel-grip {
+    display: none;
+}
+
+/* on a phone, a sheet from the bottom: half height, dragged up to full and down to close */
+@media (max-width: 639px) {
+    .st-panel {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        height: 55%;
+        padding: 0 16px calc(20px + env(safe-area-inset-bottom));
+        border-radius: var(--st-round-l) var(--st-round-l) 0 0;
+        opacity: 1;
+        transform: translateY(100%);
+        transition:
+            transform calc(var(--st-slow) * 2 / 3) var(--st-ease-in),
+            height var(--st-slow) var(--st-ease);
+    }
+
+    .st-panel.st-shown {
+        transform: none;
+        transition:
+            transform var(--st-slow) var(--st-ease-out),
+            height var(--st-slow) var(--st-ease);
+    }
+
+    .st-panel.st-tall {
+        height: calc(100% - 12px);
+    }
+
+    .st-panel.st-held {
+        transition: none;
+    }
+
+    .st-panel-grip {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        margin: 0 -16px 4px;
+        padding: 10px 0 12px;
+        background: var(--st-surface);
+        touch-action: none;
+        cursor: grab;
+    }
+
+    .st-panel-grip::before {
+        content: '';
+        width: 36px;
+        height: 5px;
+        border-radius: var(--st-round-full);
+        background: var(--st-rule);
+    }
+}
+
+.st-panel-body {
+    display: flow-root;
 }
 
 .st-panel:focus {
@@ -476,20 +618,52 @@ textarea.st-input {
 
 .st-panel-title {
     margin: 0;
-    font: 500 22px/1.2 var(--st-face);
+    font: var(--st-feature);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
     color: var(--st-scarlet);
 }
 
 .st-panel-close {
     flex: none;
-    padding: 0 8px;
-    font-size: 16px;
-    line-height: 1.4;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    min-width: 0;
+    height: 32px;
+    padding: 0;
+    border-color: transparent;
+    border-radius: var(--st-round-full);
+}
+
+/* the cross: two bars in the one middle cell */
+.st-panel-close::before,
+.st-panel-close::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: 13px;
+    height: 1.5px;
+    border-radius: var(--st-round-full);
+    background: currentColor;
+    transform: rotate(45deg);
+}
+
+.st-panel-close::after {
+    transform: rotate(-45deg);
+}
+
+@media (pointer: coarse) {
+    .st-panel-close {
+        width: 44px;
+        height: 44px;
+        margin: -6px -10px 0 0;
+    }
 }
 
 .st-panel-date {
-    margin: 6px 0 0;
+    margin: 8px 0 0;
     color: var(--st-ink-soft);
+    font: var(--st-meta);
 }
 
 .st-panel-whole {
@@ -509,17 +683,12 @@ textarea.st-input {
     cursor: pointer;
 }
 
-.st-panel-entry:hover {
-    color: var(--st-scarlet);
-}
-
-.st-panel-entry:focus-visible {
-    outline: 2px solid var(--st-scarlet);
-    outline-offset: 1px;
-}
-
-.st-panel-zoom {
-    margin-bottom: 8px;
+@media (hover: hover) {
+    .st-panel-entry:hover,
+    .st-panel-more:hover,
+    .st-panel-ref:hover {
+        color: var(--st-scarlet);
+    }
 }
 
 .st-panel-parts {
@@ -529,7 +698,8 @@ textarea.st-input {
 
 .st-panel-description {
     margin: 14px 0 0;
-    font: 400 16px/1.45 var(--st-face);
+    font: var(--st-reading);
+    line-height: 1.55;
 }
 
 .st-panel-rating {
@@ -539,9 +709,9 @@ textarea.st-input {
     margin-right: 4px;
     padding: 0 8px;
     border: 1px solid var(--st-h);
-    border-radius: 10px;
+    border-radius: var(--st-round-full);
     background: color-mix(in srgb, var(--st-h) 14%, transparent);
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .st-panel-rating::before {
@@ -581,6 +751,7 @@ textarea.st-input {
     max-height: 9em;
     overflow: hidden;
     mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    border-radius: var(--st-round-s);
 }
 
 .st-panel-fold.st-open {
@@ -593,17 +764,8 @@ textarea.st-input {
     border: 0;
     background: none;
     color: var(--st-ink-soft);
-    font: 500 12px var(--st-sans);
+    font: 500 var(--st-meta-size) var(--st-sans);
     cursor: pointer;
-}
-
-.st-panel-more:hover {
-    color: var(--st-scarlet);
-}
-
-.st-panel-more:focus-visible {
-    outline: 2px solid var(--st-scarlet);
-    outline-offset: 1px;
 }
 
 /* a cited work, linked where the text names it */
@@ -612,10 +774,6 @@ textarea.st-input {
     text-decoration: underline;
     text-decoration-color: var(--st-rule);
     text-underline-offset: 2px;
-}
-
-.st-panel-ref:hover {
-    color: var(--st-scarlet);
 }
 
 .st-panel-ref-mark {
@@ -632,8 +790,8 @@ textarea.st-input {
 
 .st-panel-label {
     margin: 0 0 6px;
-    font: 500 11px var(--st-sans);
-    letter-spacing: 0.12em;
+    font: var(--st-label);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--st-ink-soft);
 }
@@ -667,4 +825,69 @@ textarea.st-input {
     color: var(--st-ink);
     text-decoration-color: var(--st-rule);
     word-break: break-word;
+}
+
+/* a first-visit hint at how to move, gone after the first move */
+.st-teach {
+    position: absolute;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: var(--st-round-full);
+    background: var(--st-surface);
+    box-shadow: var(--st-lift-2);
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition:
+        opacity var(--st-calm) var(--st-ease-in),
+        transform var(--st-calm) var(--st-ease-in);
+}
+
+.st-teach.st-gone {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+}
+
+/* the header on a phone: the title, then its pickers wrapping below */
+@media (max-width: 639px) {
+    .st-head {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 12px 8px;
+    }
+
+    .st-picks {
+        order: 3;
+        width: 100%;
+        margin: 0;
+        gap: 6px 12px;
+    }
+}
+
+/* moves become fades, and nothing slides */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: var(--st-quick) !important;
+        scroll-behavior: auto !important;
+    }
+
+    button:active:not(:disabled) {
+        transform: none;
+    }
+
+    .st-panel,
+    .st-teach.st-gone {
+        transform: none !important;
+    }
+
+    @media (max-width: 639px) {
+        .st-panel:not(.st-shown) {
+            opacity: 0;
+        }
+    }
 }

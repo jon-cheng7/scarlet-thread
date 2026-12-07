@@ -84,6 +84,16 @@ const paragraphs = (text: string, className: string): HTMLElement[] =>
 const section = (label: string, ...body: (Node | string)[]): HTMLElement =>
     el('section', 'st-panel-part', el('h3', 'st-panel-label', label), ...body);
 
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const token = (name: string): string =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+/** a motion token's length in ms, or none when motion is reduced */
+const ms = (name: string): number =>
+    still.matches ? 0 : parseFloat(token(name)) || 0;
+
+/** how far a sheet is dragged before it lets go, or grows */
+const pull = 80;
+
 export const panel = (
     books: Book[],
     tagViews: TagView[],
@@ -95,10 +105,77 @@ export const panel = (
 ): Panel => {
     const byOrder = new Map(books.map((b) => [b.order, b]));
     const textLenses = lenses.filter((l) => l.over === 'text');
-    const node = el('aside', 'st-panel');
+    const grip = el('div', 'st-panel-grip');
+    const body = el('div', 'st-panel-body');
+    const node = el('aside', 'st-panel', grip, body);
     node.hidden = true;
     // takes focus when clicked, so the keys scroll it
     node.tabIndex = -1;
+
+    // a phone's sheet: dragged down to close, up to grow, or tapped to grow and shrink
+    let held: number | undefined;
+    grip.addEventListener('pointerdown', (e) => {
+        grip.setPointerCapture(e.pointerId);
+        held = e.clientY;
+        node.classList.add('st-held');
+    });
+    grip.addEventListener('pointermove', (e) => {
+        if (held === undefined) return;
+        const dy = e.clientY - held;
+        node.style.transform = dy > 0 ? `translateY(${dy}px)` : '';
+    });
+    const letGo = (e: PointerEvent): void => {
+        if (held === undefined) return;
+        const dy = e.clientY - held;
+        held = undefined;
+        node.classList.remove('st-held');
+        node.style.transform = '';
+        const tall = node.classList.contains('st-tall');
+        if (dy > pull && !tall) close();
+        else if (dy > pull / 2) node.classList.remove('st-tall');
+        else if (dy < -pull / 2) node.classList.add('st-tall');
+        else if (Math.abs(dy) < 6) node.classList.toggle('st-tall');
+    };
+    grip.addEventListener('pointerup', letGo);
+    grip.addEventListener('pointercancel', letGo);
+
+    /** the id shown, so a redraw of the same entry doesn't fade */
+    let current: string | undefined;
+
+    /** slide in, or fade new contents in if it's already open */
+    const open = (id: string): void => {
+        if (node.classList.contains('st-shown')) {
+            if (id !== current)
+                body.animate(
+                    [
+                        { opacity: 0, transform: 'translateY(4px)' },
+                        { opacity: 1, transform: 'none' },
+                    ],
+                    {
+                        duration: ms('--st-calm'),
+                        easing: token('--st-ease-out'),
+                    },
+                );
+            return;
+        }
+        node.hidden = false;
+        // from where it waits, so it slides rather than appears
+        void node.offsetWidth;
+        node.classList.add('st-shown');
+    };
+
+    /** slide out, then hide once it's gone */
+    const shut = (): void => {
+        current = undefined;
+        if (!node.classList.contains('st-shown')) return;
+        node.classList.remove('st-shown', 'st-tall');
+        node.style.transform = '';
+        void Promise.allSettled(
+            node.getAnimations().map((a) => a.finished),
+        ).then(() => {
+            if (!node.classList.contains('st-shown')) node.hidden = true;
+        });
+    };
 
     /** each view's place for the event: from its tags, or from its first passage */
     const places = (e: Dated): [string, string][] => {
@@ -141,8 +218,22 @@ export const panel = (
         const more = button(
             '… Read more',
             () => {
-                const open = box.classList.toggle('st-open');
-                more.textContent = open ? 'Show less' : '… Read more';
+                const from = box.offsetHeight;
+                const opening = box.classList.toggle('st-open');
+                more.textContent = opening ? 'Show less' : '… Read more';
+                const time = ms('--st-calm');
+                box.animate(
+                    [
+                        { height: `${from}px` },
+                        { height: `${box.offsetHeight}px` },
+                    ],
+                    {
+                        duration: opening ? time : (time * 2) / 3,
+                        easing: token(
+                            opening ? '--st-ease-out' : '--st-ease-in',
+                        ),
+                    },
+                );
             },
             'st-panel-more',
         );
@@ -150,23 +241,29 @@ export const panel = (
         return [box, more];
     };
 
+    // drawn in CSS, so it sits dead centre whatever the font
+    const closer = button('', close, 'st-btn st-panel-close');
+    closer.setAttribute('aria-label', 'Close');
+
     const link = (e: Dated): HTMLButtonElement =>
         button(e.title, () => visit(e), 'st-panel-entry');
 
     const show = (e: Dated | undefined): void => {
-        node.hidden = !e;
-        if (!e) return;
+        if (!e) return shut();
+        open(e.id);
+        const same = e.id === current;
+        current = e.id;
         const { whole, parts } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);
         const rated = e.historicity;
         const where = places(e);
         folds = [];
-        node.replaceChildren(
+        body.replaceChildren(
             el(
                 'header',
                 'st-panel-head',
                 el('h2', 'st-panel-title', e.title),
-                button('×', close, 'st-btn st-panel-close'),
+                closer,
             ),
             el('p', 'st-panel-date', dateText(e)),
             ...(e.description
@@ -204,12 +301,7 @@ export const panel = (
                 : '',
             parts.length
                 ? section(
-                      'Its parts',
-                      button(
-                          'Zoom to see its parts',
-                          () => visit(e),
-                          'st-btn st-panel-zoom',
-                      ),
+                      'Events',
                       el(
                           'ul',
                           'st-panel-parts',
@@ -251,7 +343,7 @@ export const panel = (
                 box.classList.add('st-open');
                 more.hidden = true;
             }
-        node.scrollTop = 0;
+        if (!same) node.scrollTop = 0;
     };
 
     return { node, show };

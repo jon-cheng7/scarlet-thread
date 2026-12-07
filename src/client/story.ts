@@ -1,5 +1,6 @@
 // Entries with no date under the chosen answers, set out in the order of the text on a dotted
-// stretch of story, just before the first dated entry the text comes to after them
+// stretch of story, just before the first dated entry the text comes to after them, or the year
+// they're placed near
 
 import type { Dated, Event } from '../shared/data.ts';
 import { place, tell } from './ticks.ts';
@@ -30,7 +31,8 @@ export const story = (all: Event[], dated: Dated[]): Dated[] => {
     for (const e of all
         .filter((x) => !settled.has(x.id))
         .sort((a, b) => first(a) - first(b))) {
-        const before = byText.find((d) => first(d) > first(e))?.when.at ?? last;
+        const before =
+            e.near ?? byText.find((d) => first(d) > first(e))?.when.at ?? last;
         groups.set(before, [...(groups.get(before) ?? []), e]);
     }
     tell(

@@ -1,9 +1,11 @@
-// The view: the span of years on screen. It glides towards where it's asked to go,
-// and settles into the URL so a reload or a link opens the same span
+// The view: the span of years on screen. It moves on a spring towards where it's asked to go,
+// so every move eases in and out, and settles into the URL so a reload or a link opens the same span
 
 import type { Dated, Year } from '../shared/data.ts';
 import { spot } from './story.ts';
 import { place } from './ticks.ts';
+
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 export type View = { from: Year; until: Year };
 
@@ -17,15 +19,35 @@ const around = (centre: number, width: number): View => ({
     until: centre + width / 2,
 });
 
+/** how a move gets there: a glide, a close follow for a hand on it, or a jump */
+export type Pace = 'glide' | 'follow' | 'jump';
+
+/** each pace's spring, how quickly it pulls: a glide all but settles in about 0.4s, a follow in 0.15s */
+const pull: Record<Exclude<Pace, 'jump'>, number> = { glide: 16, follow: 45 };
+
+/** a critically damped spring after dt seconds, from where it is and how fast it's moving:
+ * it eases in and out, never overshoots, and takes a new goal mid-move without a jolt */
+export const spring = (
+    x: number,
+    v: number,
+    goal: number,
+    w: number,
+    dt: number,
+): [x: number, v: number] => {
+    const e = x - goal;
+    const c = v + w * e;
+    const d = Math.exp(-w * dt);
+    return [goal + (e + c * dt) * d, (v - w * c * dt) * d];
+};
+
 export type Mover = {
     now: () => View;
-    /** where it's gliding to, or where it is when still */
+    /** where it's moving to, or where it is when still */
     aim: () => View;
-    /** go to a view: gliding, or straight there for drags and pinches */
-    go: (v: View, glide?: boolean) => void;
+    go: (v: View, pace?: Pace) => void;
     /** widen (factor > 1) or narrow the view, keeping one year still under the pointer */
-    zoom: (factor: number, at: Year, glide?: boolean) => void;
-    pan: (years: number, glide?: boolean) => void;
+    zoom: (factor: number, at: Year, pace?: Pace) => void;
+    pan: (years: number, pace?: Pace) => void;
     fit: () => void;
     /** change what there is to see, when datasets come and go; with `hard`, never look before its start */
     reworld: (w: View, hard?: boolean) => void;
@@ -44,6 +66,10 @@ export const mover = (
     let goal = start;
     let frame = 0;
     let last = 0;
+    let pace: Exclude<Pace, 'jump'> = 'glide';
+    /** how fast the centre moves, in years a second, and the width, in its log a second */
+    let speed = 0;
+    let growth = 0;
 
     /** the most the screen will widen to: all there is, with a little room */
     const widest = (): number => span(world) * 1.1;
@@ -63,16 +89,27 @@ export const mover = (
     };
 
     const step = (time: number): void => {
-        const dt = last ? Math.min(time - last, 64) : 16;
+        const dt = (last ? Math.min(time - last, 64) : 16) / 1000;
         last = time;
         // centre moves straight; width moves in ratios, so zooming feels even at every scale
-        const k = 1 - Math.exp(-dt / 90);
-        const centre = middle(now) + (middle(goal) - middle(now)) * k;
-        const ratio = Math.log(span(goal) / span(now));
-        const width = span(now) * Math.exp(ratio * k);
+        const w = pull[pace];
+        const [centre, v] = spring(middle(now), speed, middle(goal), w, dt);
+        const [logWidth, g] = spring(
+            Math.log(span(now)),
+            growth,
+            Math.log(span(goal)),
+            w,
+            dt,
+        );
+        speed = v;
+        growth = g;
+        const width = Math.exp(logWidth);
         const done =
             Math.abs(middle(goal) - centre) < span(goal) * 0.0005 &&
-            Math.abs(ratio) < 0.002;
+            Math.abs(Math.log(span(goal) / width)) < 0.002 &&
+            Math.abs(speed) < span(goal) * 0.01 &&
+            Math.abs(growth) < 0.02;
+        if (done) speed = growth = 0;
         now = done ? goal : around(centre, width);
         draw(now);
         if (done) {
@@ -82,24 +119,29 @@ export const mover = (
         } else frame = requestAnimationFrame(step);
     };
 
-    const go = (v: View, glide = true): void => {
+    const go = (v: View, how: Pace = 'glide'): void => {
         goal = clamp(v);
-        if (!glide) {
+        // with motion reduced, it jumps
+        if (how === 'jump' || still.matches) {
             now = goal;
+            speed = growth = 0;
             cancelAnimationFrame(frame);
             frame = 0;
             last = 0;
             draw(now);
             settle();
-        } else if (!frame) frame = requestAnimationFrame(step);
+        } else {
+            pace = how;
+            if (!frame) frame = requestAnimationFrame(step);
+        }
     };
 
     return {
         now: () => now,
         aim: () => goal,
         go,
-        zoom: (factor, at, glide = true) => {
-            const base = glide ? goal : now;
+        zoom: (factor, at, how = 'glide') => {
+            const base = how === 'jump' ? now : goal;
             // stop at the widest and narrowest views, or clamping the width would shift it sideways
             const f = Math.min(
                 Math.max(factor, narrowest / span(base)),
@@ -110,18 +152,18 @@ export const mover = (
                     from: at - (at - base.from) * f,
                     until: at + (base.until - at) * f,
                 },
-                glide,
+                how,
             );
         },
-        pan: (years, glide = true) => {
-            const base = glide ? goal : now;
-            go({ from: base.from + years, until: base.until + years }, glide);
+        pan: (years, how = 'glide') => {
+            const base = how === 'jump' ? now : goal;
+            go({ from: base.from + years, until: base.until + years }, how);
         },
         fit: () => go(world),
         reworld: (w, firm = false) => {
             world = w;
             hard = firm;
-            go(now, false);
+            go(now, 'jump');
         },
     };
 };

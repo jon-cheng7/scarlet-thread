@@ -6,7 +6,7 @@ The tagged views and their places live in `data/mine/tags.json`; a section of th
 
 ## Names
 
-- **Ids** are lowercase words joined by hyphens, made from the title: `abraham-and-the-abrahamic-covenant`. An id is fixed once saved and never reused.
+- **Ids** are lowercase words joined by hyphens, made from the title: `israel-in-egypt`. An id is fixed once saved and never reused.
 - **Tags** are paths: `view/period`, with a child where a period divides: `archaeological/bronze-age/middle`. Lowercase, hyphenated, no event-specific tags.
 - **Labels** are what people read: `redemptive/covenants-and-cycles` shows as Covenants & Cycles.
 - **Spelling** is British: colour, honour. The last redemptive section is **Consummation**, never Culmination.
@@ -27,7 +27,7 @@ Dates hang on a few separate questions, each toggled on its own (`data/mine/dati
 - **Count wherever the Bible counts.** The patriarchs hang from the Exodus: Israel into Egypt 430 years before it (215 if short), Jacob born 130 years before that, Isaac 60 before Jacob, Abraham reaching Canaan 25 before Isaac.
 - **`when`** is the date under the defaults. **`dates`** holds a date for another answer, keyed `question/answer` (`"sojourn/short"`), only where that answer moves it in a way counting can't.
 - **Where time begins**: an answer can name the entry time starts with (`"start": "creation"` on Young Earth). Under it the line, the years and the view all stop there: nothing before creation.
-- **Undated under an answer**: leave that answer without a date (no `when`, or no key for it in `dates`). The entry then sits in a dotted stretch of undated story, in text order, just before the next dated entry the text reaches. Adam under Evolutionary Creation is the case in mind.
+- **Undated under an answer**: leave that answer without a date (no `when`, or no key for it in `dates`). The entry then sits in a dotted stretch of undated story, in text order, just before the next dated entry the text reaches. To place it elsewhere, give `near` a year: its stretch then comes just before that year instead. Adam under Evolutionary Creation is the case in mind, placed near 100,000 BC.
 - **Plotting date** (`at`): the single year an event is drawn at. Marked `rough` when it is "c.".
 - **Proposed setting** (`earliest` to `latest`): the span it could fall in. A counted date carries the range of what it counts from.
 - **Disputed date** (`disputed: true`): the date itself is seriously contested. Drawn with a dashed stem and a hollow dot. Any date that hangs on a question is marked disputed by itself. This is about *when*, not *whether*: see historicity.

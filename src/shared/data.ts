@@ -124,6 +124,9 @@ export type Event = Was & {
     when?: DateSpec;
     /** dates under other answers, by question and answer: 'sojourn/short' */
     dates?: Record<string, DateSpec>;
+    /** where it sits when the chosen answers give it no date: its stretch of undated story comes
+     * just before this year, rather than before the next dated entry in the text */
+    near?: Year;
     verses: Span[];
     people: string[];
     places: string[];

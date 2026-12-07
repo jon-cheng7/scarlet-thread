@@ -158,7 +158,6 @@ const hint = (text: string): HTMLSpanElement => el('span', 'st-hint', text);
 const canvas = el('canvas', 'st-timeline');
 const view = timeline(canvas);
 const move = mover(spanOf(drawn()), fromUrl() ?? spanOf(drawn()), view.draw);
-const centre = (): number => (move.now().from + move.now().until) / 2;
 
 /** bring an entry to the middle of the timeline and pick it */
 const show = (id: string): void => {
@@ -785,8 +784,6 @@ document.getElementById('st-app')!.append(
         el(
             'nav',
             'st-zoom',
-            button('−', () => move.zoom(1.6, centre())),
-            button('+', () => move.zoom(1 / 1.6, centre())),
             button('All', () => move.fit()),
             Object.assign(el('a', 'st-btn', 'View the site'), { href: '/' }),
         ),
@@ -835,4 +832,4 @@ steer(canvas, view, move, {
 
 fill(undefined);
 redraw();
-move.go(move.now(), false);
+move.go(move.now(), 'jump');
