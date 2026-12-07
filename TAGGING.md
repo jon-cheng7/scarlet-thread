@@ -175,7 +175,7 @@ A collection is an entry that holds others: from Egypt to Canaan, David's rise, 
 
 - **One thread of the story, not a period.** The Biblical-Historical view already draws the periods; "the Judges" or "the Exile" as a collection would only repeat them.
 - **One level.** A collection is never part of another.
-- **Its date:** written where the text gives one, often counted with a length: From Egypt to Canaan is `from` the Exodus, `after` 0, `lasting` 40, so its end moves with its start. Otherwise none, and it runs from its first part to its last.
+- **Its date:** written where the text gives one, often counted with a length: From Egypt to Canaan is `from` the Exodus, `after` 0, `lasting` 39 (to Moses' death in the fortieth year), so its end moves with its start. Otherwise none, and it runs from its first part to its last.
 - **Importance:** the collection carries the importance it has zoomed out; its parts usually sit a level lower.
 
 ## Open

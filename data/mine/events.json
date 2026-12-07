@@ -214,7 +214,7 @@
         "when": {
             "from": "the-exodus-from-egypt",
             "after": 0,
-            "lasting": 40
+            "lasting": 39
         },
         "verses": [
             "Exod 12:31-24:18",
@@ -224,9 +224,7 @@
             "Num 16:1-17:13",
             "Num 20:1-27:23",
             "Num 33:1-49",
-            "Deut 29:1-31:8",
-            "Deut 34:1-12",
-            "Josh 3:1-4:24"
+            "Deut 29:1-34:12"
         ],
         "rank": 1,
         "tags": [
@@ -234,7 +232,7 @@
             "biblical-historical/exodus-and-wilderness"
         ],
         "historicity": "plausible",
-        "basis": "The span is the Bible's own count: forty years in the wilderness (Josh 5:6), from the Exodus to the crossing of the Jordan. So it counts from the Exodus entry rather than taking a date of its own. The outside sources interpret that count; they do not measure it independently.\n\nRobert G. Bratcher and Howard A. Hatton, A Handbook on Deuteronomy (2000), place the thirty-eight years of Deut 2:14 within the whole forty-year journey from Egypt to Canaan. Those thirty-eight years run from leaving Kadesh-barnea to crossing the Zered. The collection therefore includes the first journey and Sinai, without adding another forty years after the rebellion at Kadesh.\n\nAdrian R. Reynolds's Numbers commentary explains the journey through the contrasting experiences of two generations. His treatment of Num 33 connects the itinerary with Israel's rebellion and God's faithfulness, which supports grouping the main episodes of provision, covenant, rebellion and leadership into one collection.\n\nGeorge Adam Smith, The Book of Deuteronomy (1918), suggests that forty stands for a rounded generation. Forty is kept as the biblical duration for plotting, without claiming precision to the day. The years follow the chosen Exodus answer; the origins and sojourn answers don't change the span.",
+        "basis": "The span is the Bible's own count. Moses gives his last addresses in the fortieth year after the Exodus (Deut 1:3) and dies on Mount Nebo before Israel crosses the Jordan (Deut 34), so the collection runs from the Exodus into that fortieth year; the crossing itself, which closes the forty years in the wilderness (Josh 5:6), opens Israel Enters Canaan. So it counts from the Exodus entry rather than taking a date of its own. The outside sources interpret that count; they do not measure it independently.\n\nRobert G. Bratcher and Howard A. Hatton, A Handbook on Deuteronomy (2000), place the thirty-eight years of Deut 2:14 within the whole forty-year journey from Egypt to Canaan. Those thirty-eight years run from leaving Kadesh-barnea to crossing the Zered. The collection therefore includes the first journey and Sinai, without adding another forty years after the rebellion at Kadesh.\n\nAdrian R. Reynolds's Numbers commentary explains the journey through the contrasting experiences of two generations. His treatment of Num 33 connects the itinerary with Israel's rebellion and God's faithfulness, which supports grouping the main episodes of provision, covenant, rebellion and leadership into one collection.\n\nGeorge Adam Smith, The Book of Deuteronomy (1918), suggests that forty stands for a rounded generation. Forty is kept as the biblical count for plotting, without claiming precision to the day. The years follow the chosen Exodus answer; the origins and sojourn answers don't change the span.",
         "significance": "God sustains his covenant people, judges their unbelief and prepares a new generation to enter the land he promised. The journey shows his faithfulness despite Israel's repeated rebellion.",
         "people": [
             "moses",
@@ -255,8 +253,7 @@
             "kadesh-barnea",
             "mount-hor",
             "moab-815",
-            "jordan",
-            "canaan-272"
+            "jordan"
         ],
         "cite": [
             "https://www.esv.org/Joshua+5:6/",
@@ -318,6 +315,52 @@
             "https://www.ivpress.com/Media/Default/Downloads/Excerpts-and-Samples/A1400-excerpt.pdf",
             "https://www.deanbibleministries.org/file-downloads/download-file?path=Resources%252FMiscellaneous%252F2019-Petrovich-DeterminingThePreciseLengthOfIsraeliteSojournInEgypt.pdf",
             "https://link.springer.com/chapter/10.1007/978-3-031-13260-5_3"
+        ]
+    },
+    {
+        "id": "the-conquest-of-canaan",
+        "title": "The Conquest of Canaan",
+        "when": {
+            "from": "the-exodus-from-egypt",
+            "after": 40,
+            "lasting": 7,
+            "rough": true
+        },
+        "verses": ["Josh 1:1-12:24"],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic",
+            "biblical-historical/conquest-and-settlement"
+        ],
+        "historicity": "plausible",
+        "basis": "The collection begins with Israel's entry into Canaan, forty years after the Exodus. Deuteronomy places Moses' final address in the fortieth year after the Exodus (Deut 1:3). Israel crosses the Jordan on the tenth day of the first month (Josh 4:19), and celebrates Passover in Canaan four days later (Josh 5:10).\n\nUnder the default late Exodus date of c. 1260 BC, the entry into Canaan is therefore dated around 1220 BC. Under the early Exodus date of 1446 BC, it is around 1406 BC. The short or long sojourn setting does not change these dates, because they are counted from the Exodus.\n\nThe major campaigns are generally estimated to have lasted approximately five to seven years. Caleb states that he was forty when Moses sent him to explore Canaan and eighty-five when he later requested Hebron (Josh 14:7, 10). Deuteronomy records thirty-eight years between Kadesh-Barnea and the crossing of the Zered (Deut 2:14). These figures are commonly used to estimate the duration of the campaigns, although Scripture does not state an exact total. The end date uses an approximate seven-year reconstruction.\n\nThe campaign period should not be confused with the complete occupation of Canaan. Joshua 13:1 explicitly states that considerable territory remained to be possessed. The next stage of the narrative concerns the distribution and settlement of the land.\n\nThe Merneptah Stele, dated to about 1207 BC, independently attests a people called Israel living in Canaan (Hasel 1994). It does not confirm the Jordan crossing or Joshua's campaigns. How Israel emerged in Canaan remains debated, between models of conquest, peaceful infiltration, indigenous development and mixed origins (Killebrew 2020).",
+        "significance": "God brings Israel into the land promised to Abraham, advancing the fulfilment of the Abrahamic covenant. The narrative presents the land as God's gift, while reminding Israel that its continued possession depends on faithfulness to the LORD.",
+        "people": [
+            "joshua-1727",
+            "rahab",
+            "caleb-537",
+            "achan",
+            "adoni-zedek",
+            "jabin-676"
+        ],
+        "places": [
+            "shittim",
+            "jordan",
+            "gilgal",
+            "jericho",
+            "ai",
+            "mount-ebal",
+            "gibeon-470",
+            "makkedah",
+            "hebron",
+            "hazor",
+            "merom",
+            "canaan-272"
+        ],
+        "cite": [
+            "https://www.mohrsiebeck.com/en/article/the-south-north-divide-in-the-conquest-narrative-joshua-1-12-101628hebai-2023-0026/",
+            "https://cris.haifa.ac.il/en/publications/early-israels-origins-settlement-and-ethnogenesis/",
+            "https://www.journals.uchicago.edu/doi/abs/10.2307/1357179"
         ]
     }
 ]
