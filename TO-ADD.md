@@ -45,6 +45,15 @@ Events I want on a timeline but haven't got to yet. Full drafts, where there are
   - his foreign marriages, idolatry, adversaries and growing opposition (1 Kgs 11:1–40);
   - he dies and Rehoboam succeeds him (1 Kgs 11:41–43; 2 Chr 9:29–31).
 
+- **Parts of the Babylonian Exile**, which holds none yet:
+  - the first deportation, under Jehoiachin (597 BC);
+  - Gedaliah's governorship and the flight to Egypt;
+  - Judean life in Babylonia;
+  - the prophets and the books of the exile;
+  - Babylon falls to Persia (539 BC).
+
+  The Fall of Jerusalem stays in the Divided Monarchy, where the two overlap.
+
 ## Ancient Egypt
 
 A timeline of its own, not built yet.

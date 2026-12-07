@@ -860,5 +860,112 @@
             "https://assets.cambridge.org/97811084/95943/excerpt/9781108495943_excerpt.pdf",
             "https://www.sidestone.com/openaccess/9789088904967.pdf#page=194"
         ]
+    },
+    {
+        "id": "the-fall-of-jerusalem",
+        "title": "Fall of Jerusalem",
+        "when": {
+            "at": -585,
+            "earliest": -586
+        },
+        "partOf": "divided-monarchy",
+        "verses": [
+            "2 Kgs 24:18-25:21",
+            "2 Chr 36:11-21",
+            "Jer 34:1-7",
+            "Jer 37-39",
+            "Jer 52:1-30",
+            "Lam 1-5"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic",
+            "covenantal/davidic",
+            "biblical-historical/divided-monarchy",
+            "biblical-historical/exile"
+        ],
+        "historicity": "established",
+        "evidence": "Excavations in Jerusalem have found destruction layers from the Babylonian conquest: burned buildings, ash, collapsed walls and the things left in them. One study used archaeomagnetic and microscopic analysis to reconstruct how fire destroyed a monumental building in the city ([Shalom et al. (2023)](https://www.sciencedirect.com/science/article/pii/S0305440323001036)). Lachish, Arad and other sites in Judah show the same wider devastation ([Faust (2012)](https://www.jstor.org/stable/j.ctt5vjz28)).\n\nThe surviving Babylonian Chronicle records Nebuchadnezzar's earlier capture of Jerusalem in 597 BC, but not the final destruction, so the evidence for that rests on the biblical accounts, the archaeology and the wider Babylonian history ([Schmid](https://publikationen.uni-tuebingen.de/xmlui/bitstream/handle/10900/126772/Schmid_214.pdf?isAllowed=y&sequence=1)).\n\nThe destruction of Jerusalem, the end of Judah's monarchy and the burning of the First Temple are firmly established. How many were deported, and what it did to the land's people, is less certain.",
+        "description": "Nebuchadnezzar II and the Babylonian army take Jerusalem after a long siege. The city is destroyed, the First Temple and the royal palace are burned, and Zedekiah is captured. Many of its people are killed, and others are deported to Babylon. David's line no longer reigns, and Judah loses its independence.",
+        "basis": "Second Kings 25:8–9 dates the destruction to Nebuchadnezzar's nineteenth year, and Jeremiah 52:12–13 gives the same year. His reign is fixed by Babylonian chronology, which puts his nineteenth year in 586 BC ([Vaknin et al. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7413505/)).\n\nSome reckon it 587 BC instead. The difference comes from how the Babylonian and Judahite reigns are counted: whether a king's accession year counts as his first, and whether the year began in spring or autumn. Both dates are used, and the one year between them doesn't change what happened.\n\nThe timeline uses 586 BC, with 587 BC as the earliest it could be. The origins, Exodus and sojourn answers don't change it.",
+        "significance": "The fall of Jerusalem ends the Davidic monarchy in Judah, destroys the First Temple and begins the Babylonian Exile. God's people lose their land, their independence and their place of worship, yet the covenant promises aren't extinguished. The exile becomes a great turning point in the story, preparing the way for the return and for the hope of the promised King from David's line.",
+        "note": "Not settled: whether it was 587 or 586 BC; how many were killed or deported; how far the destruction reached across Judah; and the full effect of the exile on the people left in the land.",
+        "people": [
+            "nebuchadnezzar",
+            "zedekiah-1950",
+            "nebuzar-adan",
+            "jeremiah-853",
+            "gedaliah-1287",
+            "jehoiachin",
+            "seraiah-2494"
+        ],
+        "places": [
+            "jerusalem",
+            "kingdom-of-judah",
+            "babylon",
+            "riblah",
+            "lachish",
+            "arad-81"
+        ],
+        "cite": [
+            "https://www.sciencedirect.com/science/article/pii/S0305440323001036",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC7413505/",
+            "https://www.jstor.org/stable/j.ctt5vjz28",
+            "https://publikationen.uni-tuebingen.de/xmlui/bitstream/handle/10900/126772/Schmid_214.pdf?isAllowed=y&sequence=1"
+        ]
+    },
+    {
+        "id": "babylonian-exile",
+        "title": "Babylonian Exile",
+        "when": {
+            "at": -596,
+            "until": -538
+        },
+        "collection": true,
+        "verses": [
+            "2 Kgs 24:8-25:30",
+            "2 Chr 36:10-23",
+            "Jer 24",
+            "Jer 25",
+            "Jer 27-29",
+            "Jer 39-44",
+            "Jer 52",
+            "Ezek 1-48",
+            "Dan 1-6",
+            "Isa 40-55",
+            "Lam 1-5",
+            "Ps 137",
+            "Ezra 1:1-4"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic",
+            "covenantal/davidic",
+            "biblical-historical/exile"
+        ],
+        "historicity": "established",
+        "evidence": "Cuneiform ration lists from Babylon name Jehoiachin, king of Judah, and members of his household receiving provisions, which confirms his captivity there on their own account.\n\nCuneiform documents also show Judean people and communities across Babylonia, among them the settlement of Yāhūdu. The deportees weren't held in one prison or treated as one group: they took part in Babylonian economic and social life, in many different circumstances ([Alstola (2020)](https://tuhat.helsinki.fi/ws/portalfiles/portal/129018053/2020_Alstola_Judeans_in_Babylonia.pdf)).\n\nNot all of Judah was taken. Some stayed in the land, and others fled to Egypt ([Purvis and Meyers (1999)](https://cojs.org/james_d-_purvis-_and_eric_meyers-_-exile_and_return-_from_the_babylonian_destruction_to_the_reconstruction_of_the_jewish_state-_part_iv/)). How many were deported is uncertain, and the biblical figures differ. The exile and the Judean communities in Babylonia are established; the seventy years and when each exilic book was written are separate questions.",
+        "description": "Judah's people are taken to Babylonia in waves, from Jerusalem's surrender in 597 BC to after its destruction in 587/586 BC. The monarchy ends, the First Temple is gone, and the people must keep their identity and faith far from home. The exile becomes a time of prophecy, reflection and hope of return. Babylon falls to Persia in 539 BC, opening the way home.",
+        "basis": "The exile begins when Babylon takes Jerusalem and deports King Jehoiachin in 597 BC (2 Kgs 24:10–17; Jer 52:28), a date fixed by the Neo-Babylonian chronology. Jerusalem is destroyed in 587 or 586 BC, and more deportations follow: Jeremiah 52:28–30 counts three, in Nebuchadnezzar's seventh, eighteenth and twenty-third years ([Smith-Christopher (2023)](https://www.saet.ac.uk/Christianity/ExileHistoryInterpretationandTheology)).\n\nBabylon falls to Cyrus II of Persia in 539 BC, which Babylonian records, the Nabonidus Chronicle and the Cyrus Cylinder among them, establish on their own account ([Albertz (2003)](https://www.sbl-site.org/wp-content/uploads/2024/11/AlbertzIsrael.pdf)). That opens the way for the exiles to return.\n\nBoth ends are well anchored. The timing of each deportation, how widely the exile reached and how to read the seventy years are still discussed. The origins, Exodus and sojourn answers don't change it.",
+        "significance": "The exile is one of the great turning points of the Bible's story. Judah loses its king, its land and its Temple, yet God's covenant purposes go on. Through the prophets the people are called to repent, stay faithful and hope. The exile reshapes how Israel understands God's presence, his judgement, the covenant and the restoration he promises.",
+        "note": "Not settled: how many were deported in each wave; whether the third deportation (Jer 52:30) followed Gedaliah's murder; what the seventy years mean and how they're counted; how closely Daniel's stories reflect the Babylonian court of the sixth century; and when each exilic book was written and edited.",
+        "people": [
+            "nebuchadnezzar",
+            "jehoiachin",
+            "zedekiah-1950",
+            "jeremiah-853",
+            "ezekiel",
+            "daniel-975",
+            "gedaliah-1287",
+            "cyrus",
+            "zerubbabel"
+        ],
+        "places": ["jerusalem", "kingdom-of-judah", "babylon", "egypt"],
+        "cite": [
+            "https://www.saet.ac.uk/Christianity/ExileHistoryInterpretationandTheology",
+            "https://tuhat.helsinki.fi/ws/portalfiles/portal/129018053/2020_Alstola_Judeans_in_Babylonia.pdf",
+            "https://www.sbl-site.org/wp-content/uploads/2024/11/AlbertzIsrael.pdf",
+            "https://cojs.org/james_d-_purvis-_and_eric_meyers-_-exile_and_return-_from_the_babylonian_destruction_to_the_reconstruction_of_the_jewish_state-_part_iv/"
+        ]
     }
 ]
