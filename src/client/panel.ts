@@ -287,7 +287,8 @@ export const panel = (
         const { whole, parts } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);
         const rating = e.historicity;
-        const agreement = e.back === undefined ? agreementOf(e) : undefined;
+        // an undated entry shows one only when it's rated
+        const agreement = e.back === undefined ? agreementOf(e) : e.agreement;
         const where = places(e);
         folds = [];
         body.replaceChildren(

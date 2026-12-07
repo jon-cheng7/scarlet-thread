@@ -8,9 +8,10 @@
             "latest": -13767000000,
             "rough": true
         },
+        "agreement": "disputed",
         "dates": {
             "origins/young-earth": {
-                "from": "abrahams-covenant",
+                "from": "abrahams-call",
                 "before": 2023
             }
         },
@@ -57,10 +58,11 @@
             "Fazale Rana with Hugh Ross, Who Was Adam? (2nd ed., 2015), p. 252",
             "https://doi.org/10.3390/rel14060748",
             "https://www.esv.org/Genesis+5;Genesis+11:10-32/"
-        ]
+        ],
+        "agreement": "disputed"
     },
     {
-        "id": "abrahams-covenant",
+        "id": "abrahams-call",
         "title": "Abraham",
         "when": {
             "from": "birth-of-isaac",
@@ -88,7 +90,7 @@
     },
     {
         "id": "birth-of-isaac",
-        "title": "Birth of Isaac",
+        "title": "Isaac",
         "when": {
             "from": "jacob-and-esau",
             "before": 60
@@ -109,7 +111,7 @@
     },
     {
         "id": "jacob-and-esau",
-        "title": "Jacob and Esau",
+        "title": "Jacob",
         "when": {
             "from": "israel-settles-in-egypt",
             "before": 130
@@ -713,6 +715,70 @@
             "https://bibleinterp.arizona.edu/articles/2016/04/laa408018",
             "https://onlinelibrary.wiley.com/doi/abs/10.1002/9781444338386.wbeah24197",
             "https://www.academia.edu/49095130/The_Political_History_of_Megiddo_in_the_Early_Iron_Age_and_the_Ambiguities_of_Evidence"
+        ]
+    },
+    {
+        "id": "divided-monarchy",
+        "title": "Divided Monarchy",
+        "when": {
+            "at": -930,
+            "until": -585,
+            "rough": true
+        },
+        "verses": ["1 Kgs 12:1-2 Kgs 25:30", "2 Chr 10:1-36:23"],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic",
+            "covenantal/davidic",
+            "biblical-historical/divided-monarchy"
+        ],
+        "historicity": "probable",
+        "evidence": "The kingdoms of Israel and Judah, their rulers and their conflicts with neighbouring powers are backed by substantial independent evidence.\n\nThe Mesha Stele names Omri, king of Israel, and describes Israel's hold on land in Moab. Assyrian records name Ahab at the Battle of Qarqar in 853 BC and Jehu paying tribute in 841 BC ([Younger (2007)](https://doi.org/10.5871/bacad/9780197264010.003.0013)), and the Black Obelisk of Shalmaneser III shows a ruler identified as Jehu, or his envoy, bringing it. Assyrian inscriptions also record campaigns against Israel and Judah, among them Sennacherib's invasion of Judah in 701 BC.\n\nThe Babylonian Chronicle confirms Nebuchadnezzar II's capture of Jerusalem in 597 BC and the removal of Jehoiachin. Excavations in Jerusalem have uncovered destruction from the Babylonian conquest of 587/586 BC ([Shalom et al. (2023)](https://www.sciencedirect.com/science/article/pii/S0305440323001036)).\n\nThese sources establish that the two kingdoms were real, along with many of the major political events the Bible describes. They don't confirm every detail, and scholars still debate the circumstances of the division and the extent of the United Monarchy before it.",
+        "description": "After Solomon's death, Israel divides into two kingdoms: Israel in the north and Judah in the south. Each has its own kings, alliances and religious history. Israel eventually falls to the Assyrian Empire, while Judah survives more than a century longer. Its last kings face the rising Babylonian Empire, which conquers Jerusalem, destroys the Temple and ends the kingdom.",
+        "basis": "The period begins after Solomon's death, when the northern tribes reject Rehoboam and make Jeroboam king over Israel (1 Kgs 12). The timeline places the division around 931 BC, following Solomon's conventional reign of about 970–931 BC. Other chronologies place it around 922 BC, so the starting year depends on how the early monarchy is reconstructed.\n\nAn early reference point is the campaign of Shoshenq I, identified with the biblical Shishak (1 Kgs 14:25–26; 2 Chr 12:2–9). First Kings sets it in Rehoboam's fifth year, conventionally around 925 BC. Shoshenq's inscription at Karnak records a campaign through Canaan and lists many place names, though it names neither Rehoboam nor Jerusalem.\n\nAssyrian records give firmer anchors in the ninth century BC ([Younger (2007)](https://doi.org/10.5871/bacad/9780197264010.003.0013)). Ahab of Israel joined the coalition that fought Shalmaneser III at Qarqar in 853 BC, and Jehu appears paying tribute in 841 BC. These links help fix the chronology of both kingdoms and their kings.\n\nThe northern kingdom ends with the Assyrian conquest of Samaria, conventionally 722/721 BC, with 720 BC also appearing in reconstructions of the last Assyrian campaigns. Shalmaneser V and his successor Sargon II both claim a part in taking and subduing Samaria, and the order of events is still debated ([Park (2012)](https://www.bsw.org/biblica/index-by-authors/a-new-historical-reconstruction-of-the-fall-of-samaria/490/)).\n\nThe southern kingdom ends with the Babylonian destruction of Jerusalem and the First Temple in 587/586 BC. Which year depends on how the reigns of Zedekiah and Nebuchadnezzar II are counted, and whether the year began in spring or autumn ([Nelson (2014)](https://www.sbl-site.org/wp-content/uploads/2024/12/Historical-Roots_SBL_Nelson.pdf)).\n\nThe Exodus, origins and sojourn answers don't change these dates. The divided kingdoms are dated mainly through Egyptian, Assyrian and Babylonian links, not by counting from the Exodus.",
+        "significance": "The divided kingdoms show the cost of Israel's unfaithfulness to the covenant and the failure of its kings to lead the people faithfully. God keeps sending prophets to warn, correct and call both kingdoms to repentance. The northern kingdom falls to Assyria, while Judah's survival preserves the Davidic line through which the promised Messiah will come. The period ends in exile, but God's covenant promises remain.",
+        "note": "Not settled: the precise date of the division; the extent of the United Monarchy before it; the order of events in the Assyrian conquest of Samaria; whether Jerusalem fell in 587 or 586 BC; and the history behind every royal and prophetic narrative.",
+        "people": [
+            "rehoboam",
+            "jeroboam-872",
+            "omri-2243",
+            "ahab-113",
+            "jezebel",
+            "elijah-1131",
+            "elisha",
+            "jehu-817",
+            "jeroboam-873",
+            "hoshea-1559",
+            "asa-318",
+            "jehoshaphat-808",
+            "uzziah-375",
+            "ahaz-118",
+            "hezekiah-1512",
+            "josiah-1730",
+            "jeremiah-853",
+            "zedekiah-1950"
+        ],
+        "places": [
+            "northern-kingdom-of-israel",
+            "kingdom-of-judah",
+            "jerusalem",
+            "samaria",
+            "shechem",
+            "tirzah-1170",
+            "bethel",
+            "dan-323",
+            "jezreel",
+            "megiddo",
+            "lachish",
+            "damascus",
+            "nineveh",
+            "babylon"
+        ],
+        "cite": [
+            "https://www.sbl-site.org/wp-content/uploads/2024/12/Historical-Roots_SBL_Nelson.pdf",
+            "https://doi.org/10.5871/bacad/9780197264010.003.0013",
+            "https://www.bsw.org/biblica/index-by-authors/a-new-historical-reconstruction-of-the-fall-of-samaria/490/",
+            "https://www.sciencedirect.com/science/article/pii/S0305440323001036"
         ]
     }
 ]

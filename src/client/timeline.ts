@@ -68,6 +68,11 @@ const flagNear = 132;
 const flagHidden = 0.7;
 /** room a collection title keeps from the ends of its band */
 const headGap = 12;
+/** collections side by side in time take lanes: how far apart their bands and their titles
+ * stand, and the room each lane past the first takes from the labels */
+const laneBand = 8;
+const laneTitle = 14;
+const laneRoom = laneBand + laneTitle;
 /** room a sticky collection title keeps from the screen's edges */
 const edge = 16;
 /** how far below the line the years sit */
@@ -277,6 +282,9 @@ type Slot = {
     parts: Map<string, Event[]>;
     /** the collections open at the zoom step laid out for */
     open: Set<string>;
+    /** each open collection's lane, and the room the lanes past the first push the labels out */
+    lanes: Map<string, number>;
+    room: number;
     /** the furthest a label reaches right of its year, and out from the line each way */
     widest: number;
     up: number;
@@ -339,6 +347,31 @@ const wholes = (s: Slot, e: Event): Event[] => {
 const same = (a: Set<string>, b: Set<string>): boolean =>
     a.size === b.size && [...a].every((id) => b.has(id));
 
+/** each open collection's lane: one inside another shares its lane, while ones side by side
+ * in time that don't hold each other go in lanes of their own */
+const lanesOf = (s: Slot): Map<string, number> => {
+    const list = [...s.open]
+        .map((id) => {
+            const w = s.events.find((e) => e.id === id)!;
+            return { w, r: reach(w, within(s, id)), up: wholes(s, w) };
+        })
+        .sort((p, q) => p.up.length - q.up.length || p.r.from - q.r.from);
+    const lanes = new Map<string, number>();
+    const placed: { w: Event; r: View; lane: number }[] = [];
+    for (const { w, r, up } of list) {
+        let lane = Math.max(0, ...up.map((u) => lanes.get(u.id) ?? 0));
+        // a year's touch, one ending as the next begins, isn't side by side
+        const beside = (p: { w: Event; r: View; lane: number }): boolean =>
+            p.lane === lane &&
+            !up.includes(p.w) &&
+            Math.min(p.r.until, r.until) - Math.max(p.r.from, r.from) > 1;
+        while (placed.some(beside)) lane++;
+        lanes.set(w.id, lane);
+        placed.push({ w, r, lane });
+    }
+    return lanes;
+};
+
 const emptySlot = (home: number, events: Event[] = []): Slot => ({
     events: [...events].sort((a, b) => dotYear(a) - dotYear(b)),
     home,
@@ -347,6 +380,8 @@ const emptySlot = (home: number, events: Event[] = []): Slot => ({
     order: [],
     parts: partsOf(events),
     open: new Set(),
+    lanes: new Map(),
+    room: 0,
     widest: 0,
     up: 0,
     down: 0,
@@ -428,12 +463,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     };
 
     /** as many rows as fit between the line and the edge of the screen */
-    const budget = (): number =>
+    const budget = (s: Slot): number =>
         Math.min(
             maxRows,
             Math.max(
                 2,
-                Math.floor((height / 2 - stemBase - margin / 2) / rowGap) + 1,
+                Math.floor(
+                    (height / 2 - stemBase - s.room - margin / 2) / rowGap,
+                ) + 1,
             ),
         );
 
@@ -452,7 +489,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const stems = new Map<number, [number, number][]>(
             sides.map((d) => [d, []]),
         );
-        const most = budget();
+        const most = budget(s);
         const placed = new Map<string, { m: Mark; spot: Spot }>();
         type Found = { row: number; at: number; cost: number };
 
@@ -539,7 +576,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             for (const dir of sides) {
                 const old = s.shown.get(`${dir} ${marks[0]!.key}`);
                 if (!old?.to.a) continue;
-                const row = Math.round((old.to.d - stemBase) / rowGap);
+                const row = Math.round((old.to.d - stemBase - s.room) / rowGap);
                 const at = x + old.to.s;
                 const cost = row * rowGap + Math.abs(old.to.s) * shiftCost;
                 if (
@@ -662,11 +699,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         s.level = level;
         const perYear = 2 ** (level / 4);
         s.open = openAt(s, level);
+        s.lanes = lanesOf(s);
+        s.room = laneRoom * Math.max(0, ...s.lanes.values());
         const placed = layout(s, perYear);
         for (const [key, n] of s.shown)
             if (!placed.has(key)) n.to = { ...n.to, a: 0 };
         for (const [key, { m, spot }] of placed) {
-            const to = { d: stemBase + spot.row * rowGap, s: spot.shift, a: 1 };
+            const to = {
+                d: stemBase + s.room + spot.row * rowGap,
+                s: spot.shift,
+                a: 1,
+            };
             const n = s.shown.get(key);
             if (n) {
                 n.m = m;
@@ -1040,9 +1083,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 ? it.tx - cardGap - w
                 : right;
         let top = above ? it.y + cardNear - cardHeight : it.y - cardNear;
+        const room = Math.max(...both().map((s) => s.room));
         top = above
-            ? Math.min(top, y0 - clearAbove - cardHeight)
-            : Math.max(top, y0 + clearBelow);
+            ? Math.min(top, y0 - clearAbove - room - cardHeight)
+            : Math.max(top, y0 + clearBelow + room);
         top = Math.max(
             cardMargin,
             Math.min(top, height - cardMargin - cardHeight),
@@ -1213,26 +1257,40 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const ly = Math.round(y0) + 0.5;
         const alone = sidesOf(s).length > 1;
         const [top, bottom] = alone ? [-3, 3] : s.home < 0 ? [-6, 0] : [0, 6];
-        // above the line, or below the years when the slot keeps below it
-        const ty = s.home > 0 && !alone ? ly + 28 : ly - 13;
-        /** the band along the line, and its ends */
+        const down = s.home > 0 && !alone;
+        const past = s.room / laneRoom;
+        // lanes stack out from the line; below it, the second lane starts past the years
+        const shift = (lane: number): number =>
+            !lane
+                ? 0
+                : down
+                  ? laneRoom + laneBand * (lane - 1)
+                  : -laneBand * lane;
+        // titles sit past every band: above the line, or below the years when the slot keeps below it
+        const ty = (lane: number): number =>
+            down
+                ? ly + 28 + laneBand * past + laneTitle * lane
+                : ly - 13 - laneBand * past - laneTitle * lane;
+        /** the band along the line in its lane, and its ends */
         const band = (
             a: number,
             b: number,
             r: View,
             colour: string,
             lit: boolean,
+            lane: number,
         ): void => {
+            const y = ly + shift(lane);
             ctx.fillStyle = alpha(colour, lit ? 0.18 : 0.08);
             ctx.beginPath();
-            ctx.roundRect(a, ly + top, b - a, bottom - top, (bottom - top) / 2);
+            ctx.roundRect(a, y + top, b - a, bottom - top, (bottom - top) / 2);
             ctx.fill();
             ctx.strokeStyle = alpha(colour, lit ? 0.7 : 0.35);
             ctx.beginPath();
             for (const x of [scale.x(r.from), scale.x(r.until)])
                 if (x >= a && x <= b) {
-                    ctx.moveTo(Math.round(x) + 0.5, ly + top - 2);
-                    ctx.lineTo(Math.round(x) + 0.5, ly + bottom + 2);
+                    ctx.moveTo(Math.round(x) + 0.5, y + top - 2);
+                    ctx.lineTo(Math.round(x) + 0.5, y + bottom + 2);
                 }
             ctx.stroke();
         };
@@ -1264,8 +1322,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             const colour = on
                 ? shade(ink.scarlet, steps)
                 : shade(ink.ink, depth);
+            const lane = s.lanes.get(whole.id) ?? 0;
             if (!titles) {
-                band(a, b, r, colour, on);
+                band(a, b, r, colour, on, lane);
                 continue;
             }
             const title = whole.title.toUpperCase();
@@ -1285,16 +1344,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 )
             )
                 continue;
+            const y = ty(lane);
             ctx.fillStyle = alpha(ink.paper, 0.75);
-            ctx.fillRect(x - 3, ty - 7, w + 6, 14);
+            ctx.fillRect(x - 3, y - 7, w + 6, 14);
             ctx.fillStyle = on ? colour : ink.soft;
-            ctx.fillText(title, x, ty);
+            ctx.fillText(title, x, y);
             hits.push({
                 t: { e: whole },
                 x0: x - 3,
-                y0: ty - 8,
+                y0: y - 8,
                 x1: x + w + 3,
-                y1: ty + 8,
+                y1: y + 8,
             });
         }
     };

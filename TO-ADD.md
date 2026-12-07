@@ -17,6 +17,12 @@ Events I want on a timeline but haven't got to yet. Full drafts, where there are
 - **Parts of the United Monarchy**, each a collection of its own:
   - The Kingdom Divides (1 Kgs 12:1–24; 2 Chr 10).
 
+- **Parts of the Divided Monarchy**, each a collection of its own:
+  - Israel, the northern kingdom, from Jeroboam I to the fall of Samaria to Assyria (c. 931–722/720 BC);
+  - Judah, the southern kingdom, from Rehoboam to the fall of Jerusalem to Babylon (c. 931–587/586 BC).
+
+  The two run side by side until Samaria falls, each in its own lane.
+
 - **Parts of King Saul**, which holds none yet:
   - Israel demands a king, and Saul is chosen (1 Sam 8–12), once Israel's First King, taken out for now;
   - Saul's campaigns against the Philistines and Amalekites, and Samuel announces his rejection (1 Sam 13–15);
