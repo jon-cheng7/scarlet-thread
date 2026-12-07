@@ -181,5 +181,29 @@
             "https://en.wikipedia.org/wiki/Merneptah_Stele",
             "https://www.esv.org/Numbers+33:3/"
         ]
+    },
+    {
+        "id": "the-ten-commandments",
+        "title": "The Ten Commandments",
+        "when": {
+            "from": "the-exodus-from-egypt",
+            "after": 0
+        },
+        "verses": ["Exod 19:1-20:21"],
+        "rank": 2,
+        "partOf": "the-exodus-from-egypt",
+        "tags": [
+            "covenantal/mosaic",
+            "biblical-historical/exodus-and-wilderness"
+        ],
+        "historicity": "plausible",
+        "basis": "The text sets it about three days after Israel reaches Mount Sinai, in the third month after leaving Egypt (Exod 19:1, 10-16): roughly fifty days after the Exodus, so in the same year under every answer. Jewish tradition puts the day at Pentecost.\n\nThe form of the covenant has a bearing on its age. G. E. Mendenhall (1954) found it closely parallel to Hittite treaties between overlords and vassals: a preamble, a history of what the overlord has done, the terms, witnesses, then blessings and curses. Those treaties belong to the Late Bronze Age, before the Hittite empire fell around 1200 BC. Others, among them D. J. McCarthy and E. Gerstenberger, doubt the parallel can date the Sinai material, while the older critical view (Wellhausen) put the Decalogue after the great prophets.",
+        "significance": "At Sinai God speaks the Ten Commandments to the people he has just rescued. They are the heart of the covenant that makes Israel his treasured possession, a kingdom of priests and a holy nation.",
+        "people": ["moses", "aaron"],
+        "places": ["mount-sinai", "rephidim"],
+        "cite": [
+            "https://www.esv.org/Exodus+19/",
+            "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Ten-Commandments"
+        ]
     }
 ]

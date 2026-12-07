@@ -19,6 +19,8 @@ const around = (centre: number, width: number): View => ({
 
 export type Mover = {
     now: () => View;
+    /** where it's gliding to, or where it is when still */
+    aim: () => View;
     /** go to a view: gliding, or straight there for drags and pinches */
     go: (v: View, glide?: boolean) => void;
     /** widen (factor > 1) or narrow the view, keeping one year still under the pointer */
@@ -43,8 +45,11 @@ export const mover = (
     let frame = 0;
     let last = 0;
 
+    /** the most the screen will widen to: all there is, with a little room */
+    const widest = (): number => span(world) * 1.1;
+
     const clamp = (v: View): View => {
-        const width = Math.min(Math.max(span(v), narrowest), span(world) * 1.1);
+        const width = Math.min(Math.max(span(v), narrowest), widest());
         let centre = Math.min(Math.max(middle(v), world.from), world.until);
         if (hard) centre = Math.max(centre, world.from + width / 2);
         return around(centre, width);
@@ -91,13 +96,19 @@ export const mover = (
 
     return {
         now: () => now,
+        aim: () => goal,
         go,
         zoom: (factor, at, glide = true) => {
             const base = glide ? goal : now;
+            // stop at the widest and narrowest views, or clamping the width would shift it sideways
+            const f = Math.min(
+                Math.max(factor, narrowest / span(base)),
+                widest() / span(base),
+            );
             go(
                 {
-                    from: at - (at - base.from) * factor,
-                    until: at + (base.until - at) * factor,
+                    from: at - (at - base.from) * f,
+                    until: at + (base.until - at) * f,
                 },
                 glide,
             );

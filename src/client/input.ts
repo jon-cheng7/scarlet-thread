@@ -48,8 +48,12 @@ export const steer = (
         (e) => {
             e.preventDefault();
             const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
-            // the year under the pointer stays put
-            const centre = yearAt(local(e)[0]);
+            // the year under the pointer stays put. It's read off where the glide is going, not
+            // the frame on screen, or notches mid-glide would drift sideways
+            const aim = mover.aim();
+            const centre =
+                aim.from +
+                (local(e)[0] / canvas.clientWidth) * (aim.until - aim.from);
             // a trackpad pinch comes as a wheel with ctrl held, in small steps
             const speed = e.ctrlKey ? wheelZoom * 6 : wheelZoom;
             mover.zoom(Math.exp(e.deltaY * unit * speed), centre);
