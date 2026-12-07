@@ -605,17 +605,31 @@ for (const l of lenses)
 for (const e of events) {
     if (e.source === 'theographic') continue;
     const where = `${dirs[e.source]}/events.json '${e.id}'`;
-    // a collection is an own entry, and holds no collections of its own
+    // a collection is an own entry, and may sit in another, but never in itself
     if (e.partOf !== undefined) {
-        const whole = events.find(
-            (x) => x.id === e.partOf && x.source !== 'theographic',
-        );
+        const own = (
+            id: string | undefined,
+        ): (typeof events)[number] | undefined =>
+            events.find((x) => x.id === id && x.source !== 'theographic');
+        const whole = own(e.partOf);
         if (!whole || whole === e)
             fail(`${where}: partOf '${e.partOf}' isn't another own entry`);
-        else if (whole.partOf !== undefined)
-            fail(
-                `${where}: '${whole.id}' is part of '${whole.partOf}', so it can't hold parts too`,
-            );
+        else {
+            const seen = [e.id];
+            for (
+                let w: (typeof events)[number] | undefined = whole;
+                w;
+                w = own(w.partOf)
+            ) {
+                if (seen.includes(w.id)) {
+                    fail(
+                        `${where}: partOf runs round in a loop through '${w.id}'`,
+                    );
+                    break;
+                }
+                seen.push(w.id);
+            }
+        }
     }
     for (const t of e.tags ?? [])
         if (!tagged.has(t))

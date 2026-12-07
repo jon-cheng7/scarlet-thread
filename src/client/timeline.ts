@@ -1,7 +1,8 @@
 // The timeline on one canvas: a single line across the middle, with two slots of events
 // sprouting from it on curved stems, one above and one below. What fits gets a label,
 // crowds too close to label become one "14 more", and every event leaves a notch on the line.
-// A collection shows as one event until there's room to open it into its parts, held in a bracket
+// A collection shows as one event until there's room to open it into its parts, held in a band.
+// Collections can sit in collections, each opening only inside its open whole
 
 import type { Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
@@ -131,10 +132,10 @@ const blend = (from: string, to: string, k: number): string => {
     return `rgba(${Math.round(r!)}, ${Math.round(g!)}, ${Math.round(bl!)}, ${al})`;
 };
 
-/** a hex colour with some see-through */
-const alpha = (hex: string, a: number): string => {
-    const n = parseInt(hex.slice(1), 16);
-    return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+/** a colour with some see-through */
+const alpha = (c: string, a: number): string => {
+    const [r, g, b] = channels(c);
+    return `rgba(${r}, ${g}, ${b}, ${a})`;
 };
 
 /** two years as one span: '1220–1213 BC', 'AD 30–33', '4 BC – AD 30' */
@@ -317,6 +318,22 @@ const partsOf = (events: Event[]): Map<string, Event[]> => {
         if (e.partOf !== undefined && ids.has(e.partOf))
             parts.set(e.partOf, [...(parts.get(e.partOf) ?? []), e]);
     return parts;
+};
+
+/** a collection's parts, theirs, and so on down */
+const within = (s: Slot, id: string): Event[] =>
+    (s.parts.get(id) ?? []).flatMap((e) => [e, ...within(s, e.id)]);
+
+/** the collections here an entry sits in, nearest first */
+const wholes = (s: Slot, e: Event): Event[] => {
+    const out: Event[] = [];
+    let w = s.events.find((x) => x.id === e.partOf);
+    while (w && !out.includes(w)) {
+        out.push(w);
+        const up: string | undefined = w.partOf;
+        w = s.events.find((x) => x.id === up);
+    }
+    return out;
 };
 
 const emptySlot = (home: number, events: Event[] = []): Slot => ({
@@ -556,13 +573,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
         // events at one point, to the pixel, share a stem: the picked and most important nearest the line
         const bunches: Event[][] = [];
-        // an open collection gives way to its parts; a shut one hides them
+        // an open collection gives way to its parts; a shut one hides them, all the way down
         const shows = (e: Event): boolean =>
-            s.parts.has(e.id)
-                ? !s.open.has(e.id)
-                : e.partOf === undefined ||
-                  !s.parts.has(e.partOf) ||
-                  s.open.has(e.partOf);
+            !s.open.has(e.id) && wholes(s, e).every((w) => s.open.has(w.id));
         for (const e of s.events.filter(shows)) {
             const bunch = bunches[bunches.length - 1];
             if (bunch && (dotYear(e) - dotYear(bunch[0]!)) * perYear < 2)
@@ -623,14 +636,23 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     const relayout = (s: Slot, level: number): void => {
         s.level = level;
         const perYear = 2 ** (level / 4);
-        s.open = new Set(
-            [...s.parts].flatMap(([id, parts]) => {
-                const whole = s.events.find((e) => e.id === id)!;
-                const r = reach(whole, parts);
-                return (r.until - r.from) * perYear >= width * opens
-                    ? [id]
-                    : [];
+        const wide = new Set(
+            [...s.parts.keys()].filter((id) => {
+                const r = reach(
+                    s.events.find((e) => e.id === id)!,
+                    within(s, id),
+                );
+                return (r.until - r.from) * perYear >= width * opens;
             }),
+        );
+        // a collection opens only inside open ones
+        s.open = new Set(
+            [...wide].filter((id) =>
+                wholes(
+                    s,
+                    s.events.find((e) => e.id === id)!,
+                ).every((w) => wide.has(w.id)),
+            ),
         );
         const placed = layout(s, perYear);
         for (const [key, n] of s.shown)
@@ -1176,7 +1198,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     };
 
     /** each open collection: a band along the line over its reach, or, drawn last like the years,
-     * its title at the left, kept in sight while the band is. Lit when it or a part is picked */
+     * its title at the left, kept in sight while the band is. Bands nested in bands go paler with
+     * depth; lit when it or anything in it is picked, the nearest in full and those round it
+     * fading. A title gives way to the titles of open collections within it */
     const brackets = (s: Slot, y0: number, titles: boolean): void => {
         const ly = Math.round(y0) + 0.5;
         const alone = sidesOf(s).length > 1;
@@ -1204,22 +1228,36 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 }
             ctx.stroke();
         };
-        ctx.font = headFont;
-        ctx.textBaseline = 'middle';
-        for (const id of s.open) {
+        /** the open collections an entry is in, itself too if it's one, nearest first */
+        const chain = (e: Event | undefined): Event[] =>
+            e ? [e, ...wholes(s, e)].filter((w) => s.open.has(w.id)) : [];
+        const lit = [chain(focused), chain(hovered)];
+        const shade = (c: string, steps: number): string =>
+            blend(c, ink.soft, Math.min(steps * 0.4, 0.8));
+        const open = [...s.open].flatMap((id) => {
             const whole = s.events.find((e) => e.id === id)!;
-            const r = reach(whole, s.parts.get(id)!);
+            const r = reach(whole, within(s, id));
             const a = Math.max(scale.x(r.from), startX());
             const b = Math.min(scale.x(r.until), width);
-            if (b <= a) continue;
-            const lit =
-                focused === whole ||
-                focused?.partOf === id ||
-                hovered === whole ||
-                hovered?.partOf === id;
-            const colour = lit ? ink.scarlet : ink.ink;
+            return b > a
+                ? [{ whole, r, a, b, depth: wholes(s, whole).length }]
+                : [];
+        });
+        open.sort((p, q) => p.depth - q.depth);
+        ctx.font = headFont;
+        ctx.textBaseline = 'middle';
+        for (const { whole, r, a, b, depth } of open) {
+            const steps = Math.min(
+                ...lit.map((c) =>
+                    c.includes(whole) ? c.indexOf(whole) : Infinity,
+                ),
+            );
+            const on = steps < Infinity;
+            const colour = on
+                ? shade(ink.scarlet, steps)
+                : shade(ink.ink, depth);
             if (!titles) {
-                band(a, b, r, colour, lit);
+                band(a, b, r, colour, on);
                 continue;
             }
             const title = whole.title.toUpperCase();
@@ -1230,9 +1268,18 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 width - edge - w,
             );
             if (x < a) continue;
+            if (
+                open.some(
+                    (o) =>
+                        o.whole.partOf === whole.id &&
+                        o.a < x + w + headGap &&
+                        o.b > x - headGap,
+                )
+            )
+                continue;
             ctx.fillStyle = alpha(ink.paper, 0.75);
             ctx.fillRect(x - 3, ty - 7, w + 6, 14);
-            ctx.fillStyle = lit ? ink.scarlet : ink.soft;
+            ctx.fillStyle = on ? colour : ink.soft;
             ctx.fillText(title, x, ty);
             hits.push({
                 t: { e: whole },
@@ -1458,8 +1505,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         },
         reach: (e) => {
             for (const s of both()) {
-                const parts = s.parts.get(e.id);
-                if (parts) return reach(e, parts);
+                if (s.parts.has(e.id)) return reach(e, within(s, e.id));
             }
             return undefined;
         },

@@ -422,5 +422,107 @@
             "https://www.thegospelcoalition.org/commentary/joshua/",
             "https://www.journals.uchicago.edu/doi/abs/10.2307/1357179"
         ]
+    },
+    {
+        "id": "the-judges",
+        "title": "The Judges",
+        "when": {
+            "from": "the-exodus-from-egypt",
+            "after": 47,
+            "until": -1024,
+            "rough": true
+        },
+        "verses": [
+            "Josh 24:29-31",
+            "Judg 1:1-21:25",
+            "Ruth 1:1-4:22",
+            "1 Sam 1:1-7:17"
+        ],
+        "rank": 1,
+        "tags": ["covenantal/mosaic", "biblical-historical/judges"],
+        "historicity": "plausible",
+        "description": "After Joshua's death, Israel struggles to stay faithful to God while living among the peoples left in Canaan. Again and again the tribes turn away, suffer oppression and cry out, and God raises judges to rescue them, but the cycle goes on. The stories of Ruth and Samuel belong here too, as Israel moves towards having a king.",
+        "basis": "The period begins after Joshua's death and the passing of the generation that had seen the LORD bring Israel into Canaan (Josh 24:29–31; Judg 2:7–10). Scripture gives no number of years between the conquest, Joshua's death and the first judges, so the start follows the approximate end of the conquest under each Exodus answer: c. 1213 BC late, c. 1399 BC early.\n\nIt ends with Samuel's leadership, before Israel has a king. First Samuel 7:15–17 has Samuel judging Israel all his life, and the next chapter turns towards kingship. Saul's accession is conventionally placed in the late eleventh century BC, around 1025 BC ([Finkelstein (2013)](https://www.sbl-site.org/assets/pdfs/pubs/9781589839106_oa.pdf#page=64)), and the period ends there, where Israel's First King begins. The precise date is uncertain.\n\nThe chronology within Judges is difficult. Its notices of oppression and leadership total about 410 years added end to end, and Jephthah says Israel had held towns east of the Jordan for 300 years (Judg 11:26). These figures can't simply be added to the wilderness, conquest, Eli, Samuel, Saul and David while keeping the 480 years of 1 Kings 6:1. Proposed solutions overlap the periods, read the notices differently, or treat them as literary structure, and there is no consensus ([Chisholm (2009)](https://etsjets.org/wp-content/uploads/2010/06/files_JETS-PDFs_52_52-2_JETS-52-2-247-255-Chisholm.pdf)).\n\nThis is a particular strain on the default late Exodus answer: from a conquest around 1213 BC to a monarchy in the late eleventh century is far shorter than the notices seem to need, so it requires heavy compression or a different reading of some of them. The early Exodus answer gives much more time and fits Jephthah's 300 years more readily, though it doesn't settle every question.\n\nArchaeology gives an independent anchor. The Merneptah Stele attests a people called Israel in Canaan by about 1208 BC, and research identifies distinctive highland settlement in Iron Age I, about 1200–1000 BC, though the origins and growth of these communities remain debated ([Miller (2004)](https://www.journals.uchicago.edu/doi/10.2307/1357794)). Neither confirms the particular judges, deliverances or the order of events the narratives tell.",
+        "significance": "This period demonstrates the consequences of Israel's repeated unfaithfulness to the Mosaic covenant, while showing God's continued mercy in raising deliverers for his people. The failure of Israel's tribal leadership and the growing disorder of the nation prepare the way for the establishment of the monarchy.",
+        "note": "Not settled: the precise beginning and end of the period; how the judges relate in time, and whether they overlap; the historical circumstances of each deliverance; and where in the period Ruth's story falls.",
+        "people": [
+            "joshua-1727",
+            "othniel",
+            "ehud-1039",
+            "shamgar",
+            "deborah-997",
+            "barak",
+            "gideon",
+            "abimelech-41",
+            "tola-2879",
+            "jair-709",
+            "jephthah",
+            "ibzan",
+            "elon-1184",
+            "abdon-10",
+            "samson",
+            "eli",
+            "samuel",
+            "ruth",
+            "naomi",
+            "boaz",
+            "hannah"
+        ],
+        "places": [
+            "canaan-272",
+            "bethlehem",
+            "moab-815",
+            "shiloh",
+            "ramah",
+            "mizpah",
+            "gibeah",
+            "dan-323",
+            "benjamin",
+            "gilead",
+            "philistia"
+        ],
+        "cite": [
+            "https://bible.usccb.org/bible/judges/0",
+            "https://bible.usccb.org/bible/1samuel/0",
+            "https://etsjets.org/wp-content/uploads/2010/06/files_JETS-PDFs_52_52-2_JETS-52-2-247-255-Chisholm.pdf",
+            "https://www.journals.uchicago.edu/doi/10.2307/1357794",
+            "https://scielo.org.za/scielo.php?pid=S2074-77052016000100026&script=sci_arttext",
+            "https://www.sbl-site.org/assets/pdfs/pubs/9781589839106_oa.pdf#page=64"
+        ]
+    },
+    {
+        "id": "israels-first-king",
+        "title": "Israel's First King",
+        "when": {
+            "at": -1024,
+            "rough": true
+        },
+        "verses": ["1 Sam 8:1-12:25"],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic",
+            "biblical-historical/judges",
+            "biblical-historical/united-monarchy"
+        ],
+        "historicity": "plausible",
+        "description": "Israel asks Samuel for a king to lead them like the nations around them. Samuel warns them what a king will cost, then anoints Saul, a Benjaminite, and the people accept him. After Saul rescues Jabesh-gilead from the Ammonites, the tribes gather at Gilgal and confirm him as king. Samuel reminds king and people alike to stay faithful to the LORD, Israel's true King.",
+        "basis": "First Samuel gives no calendar date for Saul's accession. The conventional chronology places his reign around 1025–1005 BC, so c. 1025 BC is the plotting date for the founding of his kingship. It is worked out from the biblical order of the early kings and the reigns given for David and Solomon, counting back from later kings whose dates can be tied to outside evidence.\n\nThat chronology is not secure. [Finkelstein (2013)](https://www.sbl-site.org/assets/pdfs/pubs/9781589839106_oa.pdf#page=64) notes that the commonly accepted dates rest on several assumptions about the biblical reign lengths and the order of the early kings, and discusses proposals that place Saul later, possibly in the tenth century BC. The year of his accession remains uncertain.\n\nThe origins and sojourn answers don't change this date. The Exodus answer changes how much time comes before it: from the end of the conquest to c. 1025 BC is about 190 years under the late Exodus, and about 375 under the early one. That difference matters for the numbers in Judges.\n\nThe biblical traditions preserve an account of Saul and the rise of early kingship, and archaeology supports the growth of regional political entities in the central highlands in the Iron Age. But no contemporary inscription names Saul or confirms the events of his accession, and scholars still debate the date, territory and extent of his kingdom.",
+        "significance": "Israel's transition to monarchy changes the nation's political leadership, but does not replace God's kingship or the Mosaic covenant. Samuel makes clear that Israel's king remains accountable to the LORD. This establishes the biblical framework for kingship and prepares the way for the Davidic covenant.",
+        "note": "Not settled: the year of Saul's accession; the extent and structure of his kingdom; the length of his reign; and any independent confirmation of the events of 1 Samuel 8–12.",
+        "people": ["samuel", "saul", "kish-1784", "nahash-2136"],
+        "places": [
+            "ramah",
+            "gibeah",
+            "mizpah",
+            "jabesh-gilead",
+            "gilgal",
+            "benjamin"
+        ],
+        "cite": [
+            "https://www.thegospelcoalition.org/commentary/1-samuel/",
+            "https://www.sbl-site.org/assets/pdfs/pubs/9781589839106_oa.pdf#page=64",
+            "https://publikationen.uni-tuebingen.de/xmlui/bitstream/handle/10900/146745/JKrause_041.pdf?sequence=1#page=1",
+            "https://assets.cambridge.org/97810095/26333/excerpt/9781009526333_excerpt.pdf#page=1"
+        ]
     }
 ]

@@ -174,10 +174,10 @@ People, places, a description, historicity, dating basis, theological significan
 
 ## Collections
 
-A collection is an entry that holds others: from Egypt to Canaan, David's rise, Elijah and Elisha. Its parts name it in `partOf`.
+A collection is an entry that holds others: from Egypt to Canaan, the Judges, David's rise, Elijah and Elisha. Its parts name it in `partOf`.
 
-- **One thread of the story, not a period.** The Biblical-Historical view already draws the periods; "the Judges" or "the Exile" as a collection would only repeat them.
-- **One level.** A collection is never part of another.
+- **Usually one thread of the story.** A period can be one too when it gathers the stories told in it, like The Judges, though the Biblical-Historical view also draws it.
+- **Nesting.** A collection can be part of another, as each king sits in the Monarchy. It opens only once the one holding it is open, and a part's panel names only the collection nearest it.
 - **Its date:** written where the text gives one, often counted with a length: From Egypt to Canaan is `from` the Exodus, `after` 0, `lasting` 39 (to Moses' death in the fortieth year), so its end moves with its start. Otherwise none, and it runs from its first part to its last.
 - **Importance:** the collection carries the importance it has zoomed out; its parts usually sit a level lower.
 

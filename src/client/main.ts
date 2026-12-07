@@ -195,17 +195,18 @@ const bring = (e: Dated): void => {
         move.pan((x - open / 2) / view.scale().perYear);
 };
 
-/** the view before the arrows last went into a collection, to come back out to */
-let entered: { id: string; view: View } | undefined;
+/** the views the arrows went into collections from, to come back out to, by collection */
+const entered = new Map<string, View>();
 
 /** pick a collection from inside it and zoom back out until it shuts: to the view it was
  * entered from, or wide enough to close it, centred in the open part of the timeline */
 const leave = (whole: Dated): void => {
     view.focus(whole);
     pick(whole);
-    if (entered?.id === whole.id) {
-        move.go(entered.view);
-        entered = undefined;
+    const back = entered.get(whole.id);
+    if (back) {
+        move.go(back);
+        entered.delete(whole.id);
         return;
     }
     const r = view.reach(whole);
@@ -231,22 +232,32 @@ const step = (way: Way): boolean => {
     const partsOf = (w: Dated): Dated[] =>
         side.filter((x) => x.partOf === w.id).sort(by);
     const whole = side.find((x) => x.id === e.partOf);
+    /** the collections the picked one sits in, nearest first */
+    const wholes: Dated[] = [];
+    for (let w = whole; w && !wholes.includes(w);) {
+        wholes.push(w);
+        const up = w.partOf;
+        w = side.find((x) => x.id === up);
+    }
     if (way === 'down') {
         const first = partsOf(e)[0];
         if (!first) return true;
         // only a zoom in is remembered: coming out of one already open still zooms out to shut it
-        entered = view.opened(e) ? undefined : { id: e.id, view: move.aim() };
+        if (view.opened(e)) entered.delete(e.id);
+        else entered.set(e.id, move.aim());
         (view.opened(e) ? bring : visit)(first);
     } else if (way === 'up') {
         if (whole) leave(whole);
     } else {
         // the one picked is always on its row, even inside a collection that has since shut
+        const unfold = (x: Dated): Dated[] =>
+            view.opened(x) || wholes.includes(x)
+                ? [x, ...partsOf(x).flatMap(unfold)]
+                : [x];
         const row = side
             .filter((x) => !side.some((w) => w.id === x.partOf))
             .sort(by)
-            .flatMap((x) =>
-                view.opened(x) || x === whole ? [x, ...partsOf(x)] : [x],
-            );
+            .flatMap(unfold);
         const next = row[row.indexOf(e) + (way === 'right' ? 1 : -1)];
         if (next) bring(next);
     }
