@@ -11,6 +11,13 @@
     --st-scarlet: #a3201f;
     /* the faintest wash, for a section under the pointer */
     --st-hover: rgba(71, 65, 67, 0.035);
+    /* historicity, from most to least attested; disputed stands apart in amber */
+    --st-h-established: #3d6b4f;
+    --st-h-probable: #5f7a3c;
+    --st-h-plausible: #8a7430;
+    --st-h-disputed: #b2592b;
+    --st-h-undetermined: #6f6a80;
+    --st-h-na: #a69e9d;
     --st-face: 'Newsreader Variable', Georgia, serif;
     --st-sans: 'Inter Variable', system-ui, sans-serif;
     color-scheme: light;
@@ -25,6 +32,12 @@
         --st-rule: rgba(166, 158, 157, 0.45);
         --st-scarlet: #e0524a;
         --st-hover: rgba(231, 226, 218, 0.035);
+        --st-h-established: #7fb08f;
+        --st-h-probable: #a3b76f;
+        --st-h-plausible: #cdb35e;
+        --st-h-disputed: #e0895a;
+        --st-h-undetermined: #a8a2bd;
+        --st-h-na: #8f8786;
         color-scheme: dark;
     }
 }
@@ -479,11 +492,6 @@ textarea.st-input {
     color: var(--st-ink-soft);
 }
 
-.st-panel-verses {
-    margin: 2px 0 0;
-    color: var(--st-ink-soft);
-}
-
 .st-panel-whole {
     margin: 2px 0 0;
     color: var(--st-ink-soft);
@@ -519,9 +527,101 @@ textarea.st-input {
     padding-left: 18px;
 }
 
-.st-panel-significance {
+.st-panel-description {
     margin: 14px 0 0;
     font: 400 16px/1.45 var(--st-face);
+}
+
+.st-panel-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 4px;
+    padding: 0 8px;
+    border: 1px solid var(--st-h);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--st-h) 14%, transparent);
+    font-weight: 600;
+}
+
+.st-panel-rating::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--st-h);
+}
+
+.st-h-established {
+    --st-h: var(--st-h-established);
+}
+
+.st-h-probable {
+    --st-h: var(--st-h-probable);
+}
+
+.st-h-plausible {
+    --st-h: var(--st-h-plausible);
+}
+
+.st-h-disputed {
+    --st-h: var(--st-h-disputed);
+}
+
+.st-h-undetermined {
+    --st-h: var(--st-h-undetermined);
+}
+
+.st-h-na {
+    --st-h: var(--st-h-na);
+}
+
+/* the dating, shown in part until it's opened */
+.st-panel-fold {
+    max-height: 9em;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.st-panel-fold.st-open {
+    max-height: none;
+    mask-image: none;
+}
+
+.st-panel-more {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--st-ink-soft);
+    font: 500 12px var(--st-sans);
+    cursor: pointer;
+}
+
+.st-panel-more:hover {
+    color: var(--st-scarlet);
+}
+
+.st-panel-more:focus-visible {
+    outline: 2px solid var(--st-scarlet);
+    outline-offset: 1px;
+}
+
+/* a cited work, linked where the text names it */
+.st-panel-ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--st-rule);
+    text-underline-offset: 2px;
+}
+
+.st-panel-ref:hover {
+    color: var(--st-scarlet);
+}
+
+.st-panel-ref-mark {
+    margin-left: 1px;
+    color: var(--st-ink-soft);
+    font-size: 0.8em;
 }
 
 .st-panel-part {
@@ -557,7 +657,8 @@ textarea.st-input {
     margin: 0;
 }
 
-.st-panel-sources {
+.st-panel-sources,
+.st-panel-passages {
     margin: 0;
     padding-left: 18px;
 }

@@ -18,6 +18,7 @@
         "rank": 1,
         "tags": ["biblical-historical/primeval"],
         "historicity": "na",
+        "description": "God makes the heavens and the earth and everything in them, and calls it good. The Bible opens here, with God as the source of all that exists.",
         "basis": "Evolutionary Creation and Old Earth: the age of the universe from the Planck satellite’s measurements of the cosmic microwave background, 13.787 ± 0.020 billion years. Young Earth: the Masoretic genealogies of Gen 5 and 11 put Abraham’s birth 1,948 years after creation, with Terah 70 at his birth (Gen 11:26), and Abraham reached Canaan at 75 (Gen 12:4). Ussher, reading Terah as 130, has 2,008 years and 4004 BC.",
         "significance": "God creates all things by his word, calls them very good, and makes humanity in his image (Gen 1:26–31).",
         "cite": [
@@ -45,6 +46,7 @@
         "rank": 1,
         "tags": ["biblical-historical/primeval"],
         "historicity": "disputed",
+        "description": "The first man and woman live with God in a garden, until they disobey him and are sent out. Sin, death and the promise of a rescuer all begin here.",
         "basis": "These dates are positions, not findings. No evidence outside Genesis identifies Adam and Eve, and each date follows from how a tradition reads Genesis alongside science.\n\nEvolutionary Creation: humanity descends from a population, never from a single pair. Most evolutionary creationists read Adam and Eve as a picture of humanity rather than two historical people, so they are not dated, and sit here in the order of the story. Some hold a historical couple chosen to represent humanity, or a recent pair whose descendants came to include everyone; they give no agreed date.\n\nOld Earth: Adam and Eve are specially created as the only ancestors of humanity, at the rise of modern human creativity in the archaeological record. Reasons to Believe dates them between about 55,000 and 130,000 years ago; c. 100,000 is the round figure.\n\nYoung Earth: Adam is made on day six (Gen 1:26–31). The Masoretic genealogies of Gen 5 and 11 count 1,948 years from his creation to Abraham’s birth.",
         "significance": "God forms the man from the dust, breathes life into him, sets him in the garden with one command, and makes the woman from his side: the first marriage (Gen 2:7, 2:15–17, 2:21–24).",
         "people": ["adam", "eve"],
@@ -66,6 +68,7 @@
         "rank": 1,
         "tags": ["covenantal/abrahamic", "biblical-historical/patriarchal"],
         "historicity": "plausible",
+        "description": "God calls Abraham to leave his home, and promises him land, many descendants, and a blessing for every nation through him.",
         "basis": "Dated by his arrival in Canaan, 25 years before Isaac was born: he left Haran at 75 and was 100 at Isaac’s birth (Gen 12:4; 21:5). His actual lifetime cannot be established historically.",
         "significance": "God calls Abraham and promises land, descendants and blessing for all nations through him.",
         "people": [
@@ -91,6 +94,7 @@
         "rank": 1,
         "tags": ["covenantal/abrahamic", "biblical-historical/patriarchal"],
         "historicity": "plausible",
+        "description": "Abraham and Sarah are very old when their promised son is born. He is the first sign that God keeps his word.",
         "basis": "60 years before Jacob and Esau were born (Gen 25:26).",
         "significance": "God fulfils his promise of a son to Abraham and Sarah, through whom the covenant continues.",
         "people": ["isaac", "abraham", "sarah"],
@@ -111,6 +115,7 @@
         "rank": 1,
         "tags": ["covenantal/abrahamic", "biblical-historical/patriarchal"],
         "historicity": "plausible",
+        "description": "Isaac and Rebekah have twins. Jacob, the younger, receives the promise, and his twelve sons become the tribes of Israel.",
         "basis": "130 years before Jacob stood before Pharaoh (Gen 47:9).",
         "significance": "Through Jacob, God continues the Abrahamic Covenant and establishes the lineage of Israel.",
         "people": ["isaac", "rebekah", "israel", "esau"],
@@ -132,6 +137,7 @@
             "biblical-historical/egyptian-sojourn"
         ],
         "historicity": "plausible",
+        "description": "In a famine, Jacob's family moves to Egypt, where his son Joseph has risen to power.",
         "basis": "430 years before the Exodus (Exod 12:40), or 215 where the sojourn is short.",
         "significance": "God preserves the family of Israel through famine, beginning its sojourn in Egypt.",
         "people": ["israel", "joseph-son-of-jacob", "pharaoh-of-joseph"],
@@ -163,6 +169,7 @@
             "biblical-historical/exodus-and-wilderness"
         ],
         "historicity": "plausible",
+        "description": "God sends plagues on Egypt and brings Israel out of slavery, through the sea and into freedom.",
         "basis": "The date is the Exodus question's own answer. Late: Israel builds the store city of Rameses (Exod 1:11), usually identified with Pi-Ramesses, built by Ramesses II (1279–1213 BC), and the Merneptah Stele (c. 1208 BC) already names Israel as a people in Canaan. Early: 1 Kings 6:1 puts the Exodus 480 years before Solomon began the temple.\n\nThe text dates the departure to the fifteenth day of the first month, the day after the Passover (Num 33:3), at the end of the 430 years (Exod 12:40-41).",
         "significance": "God brings Israel out of slavery through the sea, keeping his promise to Abraham, and the exodus becomes the pattern of redemption for the rest of Scripture.",
         "people": ["moses", "aaron", "miriam-2087", "pharaoh-of-the-exodus"],
@@ -199,6 +206,7 @@
             "biblical-historical/exodus-and-wilderness"
         ],
         "historicity": "plausible",
+        "description": "At Mount Sinai, God gives Israel his law and makes them his people.",
         "basis": "The text sets it about three days after Israel reaches Mount Sinai, in the third month after leaving Egypt (Exod 19:1, 10-16): roughly fifty days after the Exodus, so in the same year under every answer. Jewish tradition puts the day at Pentecost.\n\nThe form of the covenant has a bearing on its age. G. E. Mendenhall (1954) found it closely parallel to Hittite treaties between overlords and vassals: a preamble, a history of what the overlord has done, the terms, witnesses, then blessings and curses. Those treaties belong to the Late Bronze Age, before the Hittite empire fell around 1200 BC. Others, among them D. J. McCarthy and E. Gerstenberger, doubt the parallel can date the Sinai material, while the older critical view (Wellhausen) put the Decalogue after the great prophets.",
         "significance": "At Sinai God speaks the Ten Commandments to the people he has just rescued. They are the heart of the covenant that makes Israel his treasured possession, a kingdom of priests and a holy nation.",
         "people": ["moses", "aaron"],
@@ -232,6 +240,7 @@
             "biblical-historical/exodus-and-wilderness"
         ],
         "historicity": "plausible",
+        "description": "Israel's journey from Egypt to the edge of the promised land, with forty years in the wilderness for refusing to go in. It ends with Moses' death.",
         "basis": "The span is the Bible's own count. Moses gives his last addresses in the fortieth year after the Exodus (Deut 1:3) and dies on Mount Nebo before Israel crosses the Jordan (Deut 34), so the collection runs from the Exodus into that fortieth year; the crossing itself, which closes the forty years in the wilderness (Josh 5:6), opens Israel Enters Canaan. So it counts from the Exodus entry rather than taking a date of its own. The outside sources interpret that count; they do not measure it independently.\n\nRobert G. Bratcher and Howard A. Hatton, A Handbook on Deuteronomy (2000), place the thirty-eight years of Deut 2:14 within the whole forty-year journey from Egypt to Canaan. Those thirty-eight years run from leaving Kadesh-barnea to crossing the Zered. The collection therefore includes the first journey and Sinai, without adding another forty years after the rebellion at Kadesh.\n\nAdrian R. Reynolds's Numbers commentary explains the journey through the contrasting experiences of two generations. His treatment of Num 33 connects the itinerary with Israel's rebellion and God's faithfulness, which supports grouping the main episodes of provision, covenant, rebellion and leadership into one collection.\n\nGeorge Adam Smith, The Book of Deuteronomy (1918), suggests that forty stands for a rounded generation. Forty is kept as the biblical count for plotting, without claiming precision to the day. The years follow the chosen Exodus answer; the origins and sojourn answers don't change the span.",
         "significance": "God sustains his covenant people, judges their unbelief and prepares a new generation to enter the land he promised. The journey shows his faithfulness despite Israel's repeated rebellion.",
         "people": [
@@ -284,6 +293,7 @@
             "biblical-historical/egyptian-sojourn"
         ],
         "historicity": "plausible",
+        "description": "Jacob's family grows into a people. A later pharaoh fears them and makes them slaves.",
         "basis": "The collection runs from Jacob's arrival in Egypt to the Exodus. Two principal interpretations of Exodus 12:40 produce different dates.\n\nThe long-sojourn view counts 430 years in Egypt, following the Masoretic Text. The short-sojourn view follows the Septuagint and Samaritan Pentateuch traditions, which include both Canaan and Egypt in the 430 years, leaving approximately 215 years in Egypt. Paul J. Ray Jr. examines the textual evidence in his 1986 study. Douglas Petrovich (2019) also surveys scholars supporting both interpretations, although he argues for the long sojourn.\n\nUnder the default late Exodus date of c. 1260 BC, subtracting 430 years places Jacob's arrival around 1690 BC. Subtracting 215 years places it around 1475 BC.\n\nThe late Exodus range of 1290–1250 BC produces corresponding arrival ranges of c. 1720–1680 BC and c. 1505–1465 BC. Under the early Exodus date of 1446 BC, the corresponding arrival dates are c. 1876 BC and c. 1661 BC.\n\nImportantly, these figures date the entire Egyptian sojourn, not necessarily the duration of harsh forced labour. Exodus 1:6–14 places the oppression after Joseph and his generation die and a new king arises. It does not state how many years passed between the family's arrival and the beginning of oppression.\n\nPaul R. Williamson, in Exodus: An Introduction and Commentary (2025), notes that the identity of this new king and his dynasty cannot be established with confidence. Identifying him as Seti I is one proposal, not an established fact.\n\nThe 400 years in Genesis 15:13 also require care. Scholars differ over how this figure relates to the 430 years and when the period of affliction begins. It should not be used to assign a precise starting date to the forced labour.",
         "significance": "God preserves and multiplies Abraham's descendants in Egypt, hears their cries and delivers them from oppression, bringing them towards the land promised to their fathers.",
         "people": [
@@ -333,6 +343,7 @@
             "biblical-historical/conquest-and-settlement"
         ],
         "historicity": "plausible",
+        "description": "Joshua leads Israel across the Jordan and into the land promised to Abraham.",
         "basis": "The collection begins with Israel's entry into Canaan, forty years after the Exodus. Deuteronomy places Moses' final address in the fortieth year after the Exodus (Deut 1:3). Israel crosses the Jordan on the tenth day of the first month (Josh 4:19), and celebrates Passover in Canaan four days later (Josh 5:10).\n\nUnder the default late Exodus date of c. 1260 BC, the entry into Canaan is therefore dated around 1220 BC. Under the early Exodus date of 1446 BC, it is around 1406 BC. The short or long sojourn setting does not change these dates, because they are counted from the Exodus.\n\nThe major campaigns are generally estimated to have lasted approximately five to seven years. Caleb states that he was forty when Moses sent him to explore Canaan and eighty-five when he later requested Hebron (Josh 14:7, 10). Deuteronomy records thirty-eight years between Kadesh-Barnea and the crossing of the Zered (Deut 2:14). These figures are commonly used to estimate the duration of the campaigns, although Scripture does not state an exact total. The end date uses an approximate seven-year reconstruction.\n\nThe campaign period should not be confused with the complete occupation of Canaan. Joshua 13:1 explicitly states that considerable territory remained to be possessed. The next stage of the narrative concerns the distribution and settlement of the land.\n\nThe Merneptah Stele, dated to about 1207 BC, independently attests a people called Israel living in Canaan (Hasel 1994). It does not confirm the Jordan crossing or Joshua's campaigns. How Israel emerged in Canaan remains debated, between models of conquest, peaceful infiltration, indigenous development and mixed origins (Killebrew 2020).",
         "significance": "God brings Israel into the land promised to Abraham, advancing the fulfilment of the Abrahamic covenant. The narrative presents the land as God's gift, while reminding Israel that its continued possession depends on faithfulness to the LORD.",
         "people": [

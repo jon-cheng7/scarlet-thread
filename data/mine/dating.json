@@ -6,15 +6,18 @@
         "answers": [
             {
                 "id": "evolutionary-creation",
-                "title": "Evolutionary Creation"
+                "title": "Evolutionary Creation",
+                "short": "evolutionary creation"
             },
             {
                 "id": "old-earth",
-                "title": "Old Earth"
+                "title": "Old Earth",
+                "short": "old earth"
             },
             {
                 "id": "young-earth",
                 "title": "Young Earth",
+                "short": "young earth",
                 "start": "creation"
             }
         ]
@@ -26,6 +29,7 @@
             {
                 "id": "late",
                 "title": "Late, c. 1260 BC",
+                "short": "late Exodus",
                 "note": "In the reign of Ramesses II: Israel builds Rameses (Exod 1:11), and is in Canaan by the Merneptah Stele, c. 1208 BC.",
                 "year": {
                     "at": -1259,
@@ -37,6 +41,7 @@
             {
                 "id": "early",
                 "title": "Early, 1446 BC",
+                "short": "early Exodus",
                 "note": "480 years before Solomon began the temple, c. 966 BC (1 Kgs 6:1).",
                 "year": {
                     "at": -1445
@@ -51,11 +56,13 @@
             {
                 "id": "long",
                 "title": "430 years in Egypt",
+                "short": "430-year sojourn",
                 "note": "Exod 12:40 in the Hebrew text."
             },
             {
                 "id": "short",
                 "title": "215 years in Egypt",
+                "short": "215-year sojourn",
                 "note": "Exod 12:40 in the Greek and Samaritan texts count the 430 years from Abraham reaching Canaan, as Gal 3:17 is often read."
             }
         ]

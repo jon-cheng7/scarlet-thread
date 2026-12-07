@@ -167,7 +167,10 @@ The Ptolemaic Kingdom: a polity, 305–30 BC, `after` Alexander's empire, cultur
 
 ## Fields, not tags
 
-People, places, historicity, dating basis, theological significance, sources, and later composition date, key verse and discussion questions. Prophecy, fulfilment and types are threads between two passages, not tags.
+People, places, a description, historicity, dating basis, theological significance, sources, and later composition date, key verse and discussion questions.
+
+- **Description:** what it is, in plain words anyone can follow. It opens the panel.
+- **Dating basis:** settles every dispute about the date. The date line only names the answers it hangs on. A work the basis cites can be linked where the text names it, as `[Ray (1986)](https://…)`; it shows as a short inline link. Prophecy, fulfilment and types are threads between two passages, not tags.
 
 ## Collections
 

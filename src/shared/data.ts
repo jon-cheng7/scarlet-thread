@@ -24,6 +24,10 @@ export type When = {
     disputed?: boolean;
     /** month and day, 'MM-DD', where the text fixes one */
     day?: string;
+    /** the earliest and latest come along with what it's counted from, rather than being its own */
+    carried?: boolean;
+    /** the answers it hangs on, as a date names them: 'late Exodus' */
+    by?: string[];
 };
 
 export type Book = {
@@ -46,6 +50,8 @@ type Was = { was?: Record<string, unknown> };
 export type Answer = {
     id: string;
     title: string;
+    /** how a date names it: 'late Exodus' */
+    short?: string;
     note?: string;
     /** the year it puts the question at, for dates counted from it */
     year?: When;
@@ -108,7 +114,9 @@ export type Event = Was & {
     /** tags as view and place: 'covenantal/abrahamic' */
     tags?: string[];
     historicity?: Historicity;
-    /** why the date is what it is */
+    /** what it is, in plain words */
+    description?: string;
+    /** why the date is what it is; [text](url) links inline */
     basis?: string;
     /** what it means in the story of redemption */
     significance?: string;

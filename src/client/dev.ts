@@ -260,6 +260,8 @@ const basis = el('textarea', 'st-input');
 basis.rows = 2;
 const significance = el('textarea', 'st-input');
 significance.rows = 2;
+const description = el('textarea', 'st-input');
+description.rows = 3;
 const historicity = el(
     'select',
     'st-select',
@@ -342,6 +344,7 @@ const fill = (e: MineEvent | undefined): void => {
     note.value = e?.note ?? '';
     basis.value = e?.basis ?? '';
     significance.value = e?.significance ?? '';
+    description.value = e?.description ?? '';
     historicity.value = e?.historicity ?? '';
     for (const [tag, box] of tagBoxes) box.checked = !!e?.tags?.includes(tag);
     for (const { lens, pick } of overrides)
@@ -492,6 +495,7 @@ const read = (): MineEvent | string => {
             Historicity | undefined,
         basis: basis.value.trim() || undefined,
         significance: significance.value.trim() || undefined,
+        description: description.value.trim() || undefined,
         note: note.value.trim() || undefined,
     };
 };
@@ -629,6 +633,7 @@ const form = el(
         ),
     ),
     ...tagFields,
+    field('Description', description, hint('What it is, in plain words.')),
     field('Significance', significance),
     field('Note', note),
     el(

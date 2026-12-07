@@ -1,5 +1,5 @@
-// The panel for a picked event: when it was under the chosen answers and why, how sure we can be
-// that it happened, where it sits in each view, the collection it's part of or its parts, and where to check it
+// The panel for a picked event: when it was under the chosen answers, what it is, how sure we can be
+// that it happened, where it sits in the big picture, why it's dated as it is, and where to check it
 
 import {
     historicities,
@@ -33,11 +33,53 @@ export type Panel = {
     show: (e: Dated | undefined) => void;
 };
 
+/** a link written in the text as [text](url) */
+const written = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+
+/** a link out, opening in a new tab */
+const out = (
+    className: string,
+    href: string,
+    ...body: (Node | string)[]
+): HTMLAnchorElement => {
+    const a = el('a', className, ...body);
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.title = href;
+    return a;
+};
+
+/** text with its written links made real, each a short inline link to what it cites */
+const rich = (text: string): (Node | string)[] => {
+    const nodes: (Node | string)[] = [];
+    let last = 0;
+    for (const m of text.matchAll(written)) {
+        const [all, label, href] = m;
+        nodes.push(text.slice(last, m.index));
+        nodes.push(
+            URL.canParse(href!)
+                ? out(
+                      'st-panel-ref',
+                      href!,
+                      label!,
+                      el('span', 'st-panel-ref-mark', '↗'),
+                  )
+                : label!,
+        );
+        last = m.index + all.length;
+    }
+    nodes.push(text.slice(last));
+    return nodes;
+};
+
 /** a block of text, its blank lines kept as paragraph breaks */
 const paragraphs = (text: string, className: string): HTMLElement[] =>
     text
         .split(/\n\s*\n/)
-        .map((p) => el('p', className, p.replace(/\s*\n\s*/g, ' ').trim()));
+        .map((p) =>
+            el('p', className, ...rich(p.replace(/\s*\n\s*/g, ' ').trim())),
+        );
 
 const section = (label: string, ...body: (Node | string)[]): HTMLElement =>
     el('section', 'st-panel-part', el('h3', 'st-panel-label', label), ...body);
@@ -85,15 +127,27 @@ export const panel = (
         return [...fromText, ...fromTags];
     };
 
-    const source = (cite: string): HTMLElement => {
-        if (!/^https?:\/\//.test(cite) || !URL.canParse(cite))
-            return el('li', '', cite);
-        const link = el('a', 'st-panel-link', new URL(cite).hostname);
-        link.href = cite;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        link.title = cite;
-        return el('li', '', link);
+    const source = (cite: string): HTMLElement =>
+        /^https?:\/\//.test(cite) && URL.canParse(cite)
+            ? el('li', '', out('st-panel-link', cite, new URL(cite).hostname))
+            : el('li', '', cite);
+
+    /** the folds just drawn, to unfold any short enough to need none */
+    let folds: [HTMLElement, HTMLButtonElement][] = [];
+
+    /** a long block shown in part, with a button to read the rest */
+    const fold = (body: HTMLElement[]): HTMLElement[] => {
+        const box = el('div', 'st-panel-fold', ...body);
+        const more = button(
+            '… Read more',
+            () => {
+                const open = box.classList.toggle('st-open');
+                more.textContent = open ? 'Show less' : '… Read more';
+            },
+            'st-panel-more',
+        );
+        folds.push([box, more]);
+        return [box, more];
     };
 
     const link = (e: Dated): HTMLButtonElement =>
@@ -105,6 +159,8 @@ export const panel = (
         const { whole, parts } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);
         const rated = e.historicity;
+        const where = places(e);
+        folds = [];
         node.replaceChildren(
             el(
                 'header',
@@ -113,18 +169,38 @@ export const panel = (
                 button('×', close, 'st-btn st-panel-close'),
             ),
             el('p', 'st-panel-date', dateText(e)),
-            e.verses.length
-                ? el(
-                      'p',
-                      'st-panel-verses',
-                      e.verses.map((s) => spanLabel(s, byOrder)).join('; '),
+            ...(e.description
+                ? paragraphs(e.description, 'st-panel-description')
+                : []),
+            whole ? el('p', 'st-panel-whole', 'Part of ', link(whole)) : '',
+            rated
+                ? section(
+                      'Historicity',
+                      el(
+                          'p',
+                          'st-panel-text',
+                          el(
+                              'span',
+                              `st-panel-rating st-h-${rated}`,
+                              historicities[rated],
+                          ),
+                          ` ${meanings[rated]}`,
+                      ),
                   )
                 : '',
-            whole
-                ? el('p', 'st-panel-whole', 'Part of ', link(whole))
-                : '',
-            e.significance
-                ? el('p', 'st-panel-significance', e.significance)
+            // its own words come later; for now, where it sits in each view
+            where.length
+                ? section(
+                      'The big picture',
+                      el(
+                          'dl',
+                          'st-panel-places',
+                          ...where.flatMap(([view, place]) => [
+                              el('dt', '', view),
+                              el('dd', '', place),
+                          ]),
+                      ),
+                  )
                 : '',
             parts.length
                 ? section(
@@ -141,35 +217,26 @@ export const panel = (
                       ),
                   )
                 : '',
-            rated
-                ? section(
-                      'Historicity',
-                      el(
-                          'p',
-                          'st-panel-text',
-                          el('strong', '', historicities[rated]),
-                          ` ${meanings[rated]}`,
-                      ),
-                  )
-                : '',
             e.basis
-                ? section('The date', ...paragraphs(e.basis, 'st-panel-text'))
-                : '',
-            places(e).length
                 ? section(
-                      'Where it sits',
-                      el(
-                          'dl',
-                          'st-panel-places',
-                          ...places(e).flatMap(([view, place]) => [
-                              el('dt', '', view),
-                              el('dd', '', place),
-                          ]),
-                      ),
+                      'The date',
+                      ...fold(paragraphs(e.basis, 'st-panel-text')),
                   )
                 : '',
             e.note
                 ? section('Note', ...paragraphs(e.note, 'st-panel-text'))
+                : '',
+            e.verses.length
+                ? section(
+                      'Passages',
+                      el(
+                          'ul',
+                          'st-panel-passages',
+                          ...e.verses.map((s) =>
+                              el('li', '', spanLabel(s, byOrder)),
+                          ),
+                      ),
+                  )
                 : '',
             cites.length
                 ? section(
@@ -178,6 +245,12 @@ export const panel = (
                   )
                 : '',
         );
+        // a fold with nothing hidden needs no button
+        for (const [box, more] of folds)
+            if (box.scrollHeight <= box.clientHeight + 2) {
+                box.classList.add('st-open');
+                more.hidden = true;
+            }
         node.scrollTop = 0;
     };
 

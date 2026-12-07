@@ -28,7 +28,7 @@ The timeline runs along the middle of the screen. Events grow from it on curved 
 - **Deep time:** before 10,000 BC the line turns dotted and the years compress, each tenfold step back taking the same width, so creation under any chronology fits on one screen.
 - **Zoom:** scrolling, with a mouse wheel or a trackpad, about the pointer, and never sideways; a pinch zooms about the fingers; `+` and `-`; double-click empty space to zoom in (shift to zoom out).
 - **Pan:** drag in any direction, or the arrow keys (up and down move between the slots).
-- **Pick an event:** click it to show its range on the line and open its panel on the right: its date under the chosen answers, passages, significance, historicity and what that rating means, why it's dated as it is, where it sits in each view, and its sources. `Escape`, the ×, or a click on empty space lets go. The pieces: `src/client/panel.ts`.
+- **Pick an event:** click it to show its range on the line and open its panel on the right. In order: its title; its date, naming the answers it hangs on ('c. 1220–1213 BC · late Exodus'); what it is, in plain words; the collection it's part of; its historicity, colour-coded, and what that means; the big picture (for now, where it sits in each view); why it's dated as it is, folded after a few lines, with cited works linked where the text names them; its passages; and its sources. `Escape`, the ×, or a click on empty space lets go. The pieces: `src/client/panel.ts`.
 - **Open a crowd:** click a "14 more" to zoom in until its events have room for labels.
 - **See it all:** `0`, `Home`, or **All**.
 - The address keeps the span on screen and the choices, so a link opens the same view.

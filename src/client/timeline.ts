@@ -3,7 +3,7 @@
 // crowds too close to label become one "14 more", and every event leaves a notch on the line.
 // A collection shows as one event until there's room to open it into its parts, held in a bracket
 
-import { historicities, type Dated as Event } from '../shared/data.ts';
+import type { Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
 import { spot } from './story.ts';
 import { deepFrom, place, stretches, ticks, yearLabel } from './ticks.ts';
@@ -71,21 +71,33 @@ const alpha = (hex: string, a: number): string => {
     return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 };
 
-/** when an event happened, and how sure: 'c. 516 BC', '167 BC – 160 BC; date disputed · Probable' */
+/** two years as one span: '1220–1213 BC', 'AD 30–33', '4 BC – AD 30' */
+const pair = (a: number, b: number, join = '–'): string =>
+    a <= 0 && b <= 0 && a > -10_000
+        ? `${1 - a}${join}${1 - b} BC`
+        : a > 0 && b > 0
+          ? `AD ${a}${join}${b}`
+          : `${yearLabel(a)}${join === '–' ? ' – ' : join}${yearLabel(b)}`;
+
+/** when an event happened, and the answers it hangs on: 'c. 1220–1213 BC · late Exodus'.
+ * Bounds show only where the entry gives its own, not ones counted along from something else */
 export const dateText = (e: Event): string => {
     const w = e.when;
-    const rated =
-        e.historicity && e.historicity !== 'na'
-            ? ` · ${historicities[e.historicity]}`
-            : '';
     if (e.back !== undefined)
-        return `Undated under these answers, in the order of the text${rated}`;
-    let text = (w.rough ? 'c. ' : '') + yearLabel(w.at);
-    if (w.until !== undefined) text += ` – ${yearLabel(w.until)}`;
-    if (w.earliest !== undefined || w.latest !== undefined)
-        text += `; between ${yearLabel(w.earliest ?? w.at)} and ${yearLabel(w.latest ?? w.until ?? w.at)}`;
-    if (w.disputed) text += '; date disputed';
-    return text + rated;
+        return 'Undated under these answers, in the order of the text';
+    let text =
+        (w.rough ? 'c. ' : '') +
+        (w.until !== undefined ? pair(w.at, w.until) : yearLabel(w.at));
+    const low = w.earliest ?? w.at;
+    const high = w.latest ?? w.until ?? w.at;
+    // deep-time bounds can read the same once rounded, and then say nothing
+    if (
+        !w.carried &&
+        (w.earliest !== undefined || w.latest !== undefined) &&
+        yearLabel(low) !== yearLabel(high)
+    )
+        text += `; between ${pair(low, high, ' and ')}`;
+    return w.by ? `${text} · ${w.by.join(', ')}` : text;
 };
 
 /** where an event's dot sits: the middle of its year, the start of something that lasted,

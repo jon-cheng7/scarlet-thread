@@ -47,6 +47,10 @@ export const under = <E extends Dateable>(
     const byId = new Map(events.map((e) => [e.id, e]));
     const settled = new Map<string, When | undefined>();
     const working = new Set<string>();
+    /** the questions each date hangs on: its own answers, what it counts from, its parts */
+    const hangs = new Map<string, Set<string>>();
+    const own = (e: E): Set<string> =>
+        new Set(Object.keys(e.dates ?? {}).map((k) => k.split('/')[0]!));
 
     const settle = (e: E): When | undefined => {
         if (settled.has(e.id)) return settled.get(e.id);
@@ -63,11 +67,16 @@ export const under = <E extends Dateable>(
 
     /** a collection's span from its parts, if any of them is dated */
     const whole = (e: E): When | undefined => {
-        const parts = events
-            .filter((p) => p.partOf === e.id)
-            .map(settle)
-            .filter((w): w is When => !!w);
+        const members = events.filter((p) => p.partOf === e.id);
+        const parts = members.map(settle).filter((w): w is When => !!w);
         if (!parts.length) return undefined;
+        hangs.set(
+            e.id,
+            new Set([
+                ...own(e),
+                ...members.flatMap((p) => [...(hangs.get(p.id) ?? [])]),
+            ]),
+        );
         const at = Math.min(...parts.map((w) => w.at));
         const until = Math.max(...parts.map((w) => w.until ?? w.at));
         return {
@@ -83,6 +92,7 @@ export const under = <E extends Dateable>(
         const { from, before, after, lasting, ...rest } = spec;
         const end = (at: number): number | undefined =>
             rest.until ?? (lasting === undefined ? undefined : at + lasting);
+        hangs.set(e.id, own(e));
         if (rest.at !== undefined)
             return { ...rest, at: rest.at, until: end(rest.at) };
         if (from === undefined) {
@@ -108,8 +118,25 @@ export const under = <E extends Dateable>(
         const shift = (after ?? 0) - (before ?? 0);
         const moved = (y: number | undefined): number | undefined =>
             y === undefined ? undefined : y + shift;
+        hangs.set(
+            e.id,
+            new Set([
+                ...own(e),
+                ...(question ? [question.id] : []),
+                ...(anchor ? (hangs.get(anchor.id) ?? []) : []),
+            ]),
+        );
+        const bounded =
+            rest.earliest !== undefined || rest.latest !== undefined;
         return {
             ...rest,
+            // bounds counted along from something else, rather than given for this date
+            carried:
+                (!bounded &&
+                    (base.earliest !== undefined ||
+                        base.latest !== undefined) &&
+                    (!question || shift !== 0 || lasting !== undefined)) ||
+                undefined,
             at: base.at + shift,
             until: end(base.at + shift),
             earliest: rest.earliest ?? moved(base.earliest),
@@ -127,8 +154,21 @@ export const under = <E extends Dateable>(
         };
     };
 
+    /** how a date names the answers it hangs on: 'late Exodus' */
+    const by = (id: string): string[] | undefined => {
+        const on = hangs.get(id);
+        const names = questions
+            .filter((q) => on?.has(q.id))
+            .map((q) => {
+                const a = q.answers.find((x) => x.id === choice[q.id]);
+                return a?.short ?? a?.title ?? '';
+            })
+            .filter(Boolean);
+        return names.length ? names : undefined;
+    };
+
     return events.flatMap((e) => {
         const when = settle(e);
-        return when ? [{ ...e, when }] : [];
+        return when ? [{ ...e, when: { ...when, by: by(e.id) } }] : [];
     });
 };
