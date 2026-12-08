@@ -26,5 +26,77 @@
             "https://science.nasa.gov/exoplanets/what-is-the-universe/",
             "https://www.lindahall.org/experience/digital-exhibitions/vulcans-forge-and-fingals-cave/section-ii/01-an-age-for-the-earth-1650/"
         ]
+    },
+    {
+        "id": "adam-and-eve",
+        "title": "Adam and Eve",
+        "dates": {
+            "origins/young-earth": {
+                "from": "creation",
+                "after": 0,
+                "rough": true
+            }
+        },
+        "near": -99999,
+        "agreement": "disputed",
+        "verses": [
+            "Gen 1:26-28",
+            "Gen 2:4-3:24",
+            "Rom 5:12-21",
+            "1 Cor 15:21-22",
+            "1 Cor 15:45-49"
+        ],
+        "rank": 1,
+        "historicity": "disputed",
+        "evidence": "Homo sapiens emerged in Africa about 300,000 years ago, and fossils and genetics trace human origins through populations over a long time ([Smithsonian](https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens)). That's a serious challenge to the traditional reading of Adam and Eve as the only ancestors of every human, and the only humans alive.\n\nIt doesn't show there was no historical Adam and Eve. Some models set them within a wider population, as ancestors of everyone by descent though not by every line; others read them as representative figures, or characters in a theological account of humanity ([van den Brink (2022)](https://www.saet.ac.uk/Christianity/TheologyandEvolution)). No archaeology identifies them, places Eden, or shows the Fall happened. So whether the couple and their disobedience are historical is seriously debated, and the science of human origins doesn't settle what the Fall means ([Torrance (2024)](https://www.saet.ac.uk/Christianity/ScienceandFallenness)).",
+        "description": "God forms Adam from the dust of the ground and puts him in the Garden of Eden to work it and keep it. He forms Eve from Adam's side as his companion, and commands them not to eat from the tree of the knowledge of good and evil. The serpent persuades Eve to eat its fruit, and she gives some to Adam, who eats too. Knowing they're naked, they hide from God, who confronts them and pronounces what will follow for the serpent, the woman and the man. God clothes them and sends them out of Eden, away from the tree of life.",
+        "basis": "Genesis 2–3 gives an order of events, but no ages, years or ties to anything dated independently.\n\nUnder Evolutionary Creation there's no agreed date. Joshua Swamidass proposes a couple living about 10,000 to 5,000 years ago who became ancestors of everyone by descent; William Lane Craig puts them more than 750,000 years ago, in an earlier human species; others read them as representative, with no date at all ([van den Brink (2022)](https://www.saet.ac.uk/Christianity/TheologyandEvolution); [Harris (2024)](https://www.saet.ac.uk/Christianity/BiblicalCriticismandModernScience)). These are rival proposals, not a chronology, so it's undated, set out in the order of the text.\n\nUnder Old Earth there's no shared date either: some hold to a specially created couple in an already ancient world, others read the story as representative. Under Young Earth, Ussher's reckoning puts creation in 4004 BC, and Adam and Eve with it. Genesis doesn't say how long they lived in Eden before they disobeyed.",
+        "significance": "Adam and Eve's disobedience begins the Bible's account of humanity's broken relationship with God, bringing sin, suffering, death and exile from Eden into the human story. Later scripture ties Adam's disobedience to the human condition, and sets it against Christ's obedience, through whom redemption and life are offered.",
+        "note": "Not settled: whether Adam and Eve were two historical people, representative figures or literary characters; whether they were the first humans or lived among others; whether the Fall was one historical event, and how it relates to the rise of human moral awareness; the serpent, called Satan only in later scripture (Rev 12:9; 20:2); what the fruit was, which the Bible doesn't say; how the Fall relates to death, suffering and inherited sin, read differently across Christian traditions; where Eden was; how long they lived there; and any date for their creation or their leaving Eden.",
+        "people": ["adam", "eve"],
+        "places": [
+            "eden",
+            "pison",
+            "gihon-472",
+            "hiddekel",
+            "euphrates",
+            "havilah-of-eden",
+            "ethiopia",
+            "assyria"
+        ],
+        "cite": [
+            "https://www.saet.ac.uk/Christianity/BiblicalCriticismandModernScience",
+            "https://www.saet.ac.uk/Christianity/TheologyandEvolution",
+            "https://www.saet.ac.uk/Christianity/ScienceandFallenness",
+            "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens"
+        ]
+    },
+    {
+        "id": "cain-and-abel",
+        "title": "Cain and Abel",
+        "dates": {
+            "origins/young-earth": {
+                "from": "creation",
+                "after": 130,
+                "rough": true
+            }
+        },
+        "near": -99999,
+        "agreement": "disputed",
+        "verses": ["Gen 4:1-16", "Heb 11:4", "1 John 3:11-12", "Jude 1:11"],
+        "rank": 1,
+        "historicity": "undetermined",
+        "evidence": "No archaeological find or record from the time confirms Cain, Abel or the murder. The story's early human setting can't be matched with confidence to any known archaeological context, and no settlement, inscription or remains offer a way to test it.\n\nHebrews, 1 John and Jude come back to the story, but they belong to the same biblical tradition, so they aren't independent corroboration ([Boloje (2021)](https://scielo.org.za/scielo.php?pid=S2305-08532021000100017&script=sci_arttext)). No outside evidence isn't evidence it didn't happen, but there's too little, in too unknown a setting, to judge it.",
+        "description": "Eve bears Cain and then Abel, the sons of Adam and Eve. Cain works the soil and Abel keeps flocks. Each brings God an offering: Cain from the produce of the ground, Abel from the firstborn of his flock. God looks with favour on Abel's offering but not on Cain's, and Cain grows angry, though God warns him he must master sin. Cain kills Abel in the field. God confronts him, sentences him to be a restless wanderer, and puts a mark on him so no one will kill him.",
+        "basis": "Genesis 4 tells of the brothers' births, their work, their offerings and the murder, but gives neither their ages nor any date.\n\nUnder Evolutionary Creation, some models hold to a historical Adam and Eve within an existing human population, and others read them as representative or literary figures; neither gives a date for their sons. Under Old Earth, views of human origins differ, and the earth's age doesn't date Cain and Abel. So under both it's undated, set out in the order of the text.\n\nUnder Young Earth, the date comes from adding up the figures in Genesis. Ussher puts Cain's birth just after creation and Abel's murder in 3874 BC, in Adam's 130th year, when Seth is born ([Ussher (1650)](https://www.studylight.org/historical-writings/annals/4004-BC.html)); it's counted here from creation, so it moves with it. The Septuagint's figures, in William Hales's reckoning, give much earlier dates, with the murder in 5210 BC ([Brenton (1844)](https://ccat.sas.upenn.edu/ioscs/brenton/brenton1844.pdf)). Neither is a date established independently.",
+        "significance": "Humanity's rebellion against God spills into violence against one another, even within a family. Abel's death shows how grave innocent bloodshed is, while God's confronting and judging Cain shows people are answerable for what they do, and puts limits on vengeance.",
+        "note": "Not settled: why God rejected Cain's offering, which Genesis doesn't say, though Hebrews 11:4 ties Abel's to faith and 1 John 3:12 calls Cain's works evil; the brothers' ages; what Cain's mark was and how it worked; how Cain killed Abel; where the field and the land of Nod were; and any date for their births or the murder.",
+        "people": ["adam", "eve", "cain", "abel"],
+        "places": ["eden", "nod"],
+        "cite": [
+            "https://scielo.org.za/scielo.php?pid=S2305-08532021000100017&script=sci_arttext",
+            "https://www.studylight.org/historical-writings/annals/4004-BC.html",
+            "https://ccat.sas.upenn.edu/ioscs/brenton/brenton1844.pdf"
+        ]
     }
 ]

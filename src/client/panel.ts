@@ -208,22 +208,13 @@ export const panel = (
         });
     };
 
-    /** each view's place for the event: from its tags, or from its first passage */
+    /** each view's place for the event, only where its tags give one */
     const places = (e: Dated): [string, string][] => {
         const tags = e.tags ?? [];
-        const first = e.verses[0]?.[0];
         const fromText = textLenses.flatMap((l): [string, string][] => {
-            const tagged = tags.find((t) => t.startsWith(`${l.id}/`));
-            const range = tagged
-                ? l.ranges.find((r) => `${l.id}/${r.id}` === tagged)
-                : l.ranges.find(
-                      (r) =>
-                          first !== undefined &&
-                          r.from !== undefined &&
-                          r.until !== undefined &&
-                          r.from <= first &&
-                          first <= r.until,
-                  );
+            const range = l.ranges.find((r) =>
+                tags.includes(`${l.id}/${r.id}`),
+            );
             return range ? [[l.title, range.title]] : [];
         });
         const fromTags = tagViews.flatMap((v): [string, string][] => {
