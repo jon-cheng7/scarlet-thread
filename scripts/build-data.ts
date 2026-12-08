@@ -3,6 +3,8 @@
 
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import type {
+    BookText,
+    Heading,
     Book,
     Branch,
     Choice,
@@ -28,7 +30,7 @@ import type {
 } from '../src/shared/data.ts';
 import { agreements, historicities } from '../src/shared/data.ts';
 import { defaults, under, type Unsettled } from '../src/shared/dating.ts';
-import { bookFinder, parseRef } from '../src/shared/refs.ts';
+import { bookFinder, loose, parseRef } from '../src/shared/refs.ts';
 
 const out = 'public/data';
 
@@ -119,6 +121,42 @@ for (const line of bsb.split(/\r?\n/)) {
     if (verses.length !== Number(v) - 1)
         fail(`BSB: ${name} ${ch}:${v} is out of order`);
     verses.push(words.trim());
+}
+
+// the headings, from the BSB in USFM: each set above the next verse after it
+/** the USFM's book codes, in the order of the books */
+const codes =
+    'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(
+        ' ',
+    );
+const levels: Record<string, Heading['level']> = { ms: 0, s1: 1, s2: 2 };
+const heads = new Map<number, Heading[]>();
+for (const [i, code] of codes.entries()) {
+    const found: Heading[] = [];
+    heads.set(i + 1, found);
+    const usfm = await readFile(`data/raw/bsb-usfm/${code}.usfm`, 'utf8').catch(
+        () => undefined,
+    );
+    if (usfm === undefined) {
+        fail(`BSB: no USFM for ${code}; run pnpm fetch`);
+        continue;
+    }
+    let chapter = 0;
+    let waiting: Omit<Heading, 'chapter' | 'verse'>[] = [];
+    for (const line of usfm.split(/\r?\n/)) {
+        const mark = /^\\(\w+)\s*(.*)$/.exec(line);
+        if (!mark) continue;
+        const [, tag = '', rest = ''] = mark;
+        if (tag === 'c') chapter = Number(rest);
+        const level = levels[tag];
+        if (level !== undefined) waiting.push({ level, text: rest.trim() });
+        const v = /\\v (\d+)/.exec(line);
+        if (v && waiting.length) {
+            for (const h of waiting)
+                found.push({ chapter, verse: Number(v[1]), ...h });
+            waiting = [];
+        }
+    }
 }
 
 const textNames = [...text.keys()];
@@ -415,6 +453,17 @@ for (const q of questions) {
     }
 }
 
+/** the fields written as prose, where verses are linked */
+const prose = [
+    'description',
+    'basis',
+    'significance',
+    'thread',
+    'messianic',
+    'evidence',
+    'note',
+] as const;
+
 for (const [source, list] of [
     ['mine', mineEvents],
     ['history', historyEvents],
@@ -422,6 +471,14 @@ for (const [source, list] of [
     for (const e of list) {
         const where = `${dirs[source]}/events.json '${e.id}'`;
         own(e.id, where);
+        // every verse in the prose names its book, so the panel can link it
+        for (const field of prose) {
+            const text = e[field]?.replace(/\[[^\]]*\]\([^)]*\)/g, '');
+            for (const bare of text ? loose(text, findBook) : [])
+                fail(
+                    `${where}: '${bare}' in its ${field} needs its book, like 'Gen ${bare}'`,
+                );
+        }
         if (questions.some((q) => q.id === e.id))
             fail(`${where}: a dating question has the same id`);
         const dated = (w: DateSpec | undefined, label: string): void => {
@@ -718,10 +775,22 @@ const firstDate = (e: Event): When | undefined => {
 };
 /** where a thing first shows on the timeline, for sorting */
 const start = (p: Person): number => p.born?.at ?? p.seen?.[0] ?? Infinity;
+const ownById = new Map(events.map((e) => [e.id, e]));
+/** whether a is counted, through any number of steps, from b */
+const countedFrom = (a: Event, b: Event): boolean => {
+    const seen = new Set<string>();
+    for (let from = a.when?.from; from && !seen.has(from);) {
+        if (from === b.id) return true;
+        seen.add(from);
+        from = ownById.get(from)?.when?.from;
+    }
+    return false;
+};
 events.sort(
     (a, b) =>
         (firstDate(a)?.at ?? 0) - (firstDate(b)?.at ?? 0) ||
         (firstDate(a)?.day ?? '').localeCompare(firstDate(b)?.day ?? '') ||
+        Number(countedFrom(a, b)) - Number(countedFrom(b, a)) ||
         (a.verses[0]?.[0] ?? 0) - (b.verses[0]?.[0] ?? 0),
 );
 people.sort((a, b) => start(a) - start(b));
@@ -745,7 +814,10 @@ await Promise.all([
     write('tags.json', tagViews),
     write('branches.json', branches),
     ...books.map((b) =>
-        write(`text/${b.osis}.json`, text.get(b.aliases[0] ?? b.name)),
+        write(`text/${b.osis}.json`, {
+            verses: text.get(b.aliases[0] ?? b.name) ?? [],
+            heads: heads.get(b.order) ?? [],
+        } satisfies BookText),
     ),
     writeFile(idsPath, JSON.stringify(ids, null, 4) + '\n'),
 ]);

@@ -10,10 +10,12 @@ import {
     type Dated,
     type Historicity,
     type Lens,
+    type Span,
     type TagView,
 } from '../shared/data.ts';
-import { spanLabel } from '../shared/refs.ts';
+import { bookFinder, findRefs, spanLabel } from '../shared/refs.ts';
 import { button, el } from './dom.ts';
+import { reader } from './reader.ts';
 import { dateText } from './timeline.ts';
 
 /** what each date rating means, as TAGGING.md puts it */
@@ -62,6 +64,8 @@ export type Panel = {
     node: HTMLElement;
     /** the Scarlet Thread, popped out beside the panel */
     thread: HTMLElement;
+    /** a passage opened from the panel, in the thread's place */
+    reader: HTMLElement;
     /** show an event, or hide the panel */
     show: (e: Dated | undefined) => void;
 };
@@ -83,13 +87,16 @@ const out = (
     return a;
 };
 
+/** plain text with its verse references made links */
+type Verses = (text: string) => (Node | string)[];
+
 /** text with its written links made real, each a short inline link to what it cites */
-const rich = (text: string): (Node | string)[] => {
+const rich = (text: string, verses: Verses): (Node | string)[] => {
     const nodes: (Node | string)[] = [];
     let last = 0;
     for (const m of text.matchAll(written)) {
         const [all, label, href] = m;
-        nodes.push(text.slice(last, m.index));
+        nodes.push(...verses(text.slice(last, m.index)));
         nodes.push(
             URL.canParse(href!)
                 ? out(
@@ -102,16 +109,24 @@ const rich = (text: string): (Node | string)[] => {
         );
         last = m.index + all.length;
     }
-    nodes.push(text.slice(last));
+    nodes.push(...verses(text.slice(last)));
     return nodes;
 };
 
 /** a block of text, its blank lines kept as paragraph breaks */
-const paragraphs = (text: string, className: string): HTMLElement[] =>
+const paragraphs = (
+    text: string,
+    className: string,
+    verses: Verses,
+): HTMLElement[] =>
     text
         .split(/\n\s*\n/)
         .map((p) =>
-            el('p', className, ...rich(p.replace(/\s*\n\s*/g, ' ').trim())),
+            el(
+                'p',
+                className,
+                ...rich(p.replace(/\s*\n\s*/g, ' ').trim(), verses),
+            ),
         );
 
 const section = (label: string, ...body: (Node | string)[]): HTMLElement =>
@@ -214,6 +229,44 @@ export const panel = (
         if (!slideIn(node) && id !== current) fade(body);
     };
 
+    /** the entry shown, to hand back its thread when a passage closes */
+    let shown: Dated | undefined;
+    const passage = reader(books, { slideIn, slideOut, fade }, () => {
+        if (shown) pop(shown, false);
+    });
+    /** a phone has room above the sheet for only one of them */
+    const narrow = matchMedia('(max-width: 639px)');
+    const read = (span: Span): void => {
+        if (narrow.matches) slideOut(thread);
+        // beside the thread, if it's out, so both stay in sight
+        else if (!passage.open())
+            passage.node.classList.toggle(
+                'st-beside',
+                thread.classList.contains('st-shown'),
+            );
+        passage.read(span);
+    };
+    const find = bookFinder(books);
+    const verses: Verses = (text) => {
+        const nodes: (Node | string)[] = [];
+        let last = 0;
+        for (const f of findRefs(text, find)) {
+            nodes.push(
+                text.slice(last, f.from),
+                button(
+                    text.slice(f.from, f.to),
+                    () => read(f.span),
+                    'st-panel-verse',
+                ),
+            );
+            last = f.to;
+        }
+        nodes.push(text.slice(last));
+        return nodes;
+    };
+    const para = (text: string, className: string): HTMLElement[] =>
+        paragraphs(text, className, verses);
+
     /** the Scarlet Thread beside the panel, or none */
     const pop = (e: Dated, fresh: boolean): void => {
         if (!e.thread) return slideOut(thread);
@@ -224,16 +277,18 @@ export const panel = (
                       'div',
                       'st-messianic',
                       el('h4', 'st-messianic-label', 'Messianic'),
-                      ...paragraphs(e.messianic, 'st-messianic-text'),
+                      ...para(e.messianic, 'st-messianic-text'),
                   )
                 : '',
-            ...paragraphs(e.thread, 'st-panel-text'),
+            ...para(e.thread, 'st-panel-text'),
         );
         if (!slideIn(thread) && fresh) fade(threadBody);
     };
 
     const shut = (): void => {
         current = undefined;
+        shown = undefined;
+        passage.shut();
         slideOut(thread);
         node.classList.remove('st-tall');
         node.style.transform = '';
@@ -306,8 +361,11 @@ export const panel = (
         if (!e) return shut();
         open(e.id);
         const same = e.id === current;
-        pop(e, !same);
+        // a passage belongs to the entry it was opened from
+        if (!same) passage.shut();
+        if (!passage.open() || !narrow.matches) pop(e, !same);
         current = e.id;
+        shown = e;
         const { whole, parts, line } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);
         const rating = e.historicity;
@@ -325,7 +383,7 @@ export const panel = (
             el('p', 'st-panel-date', dateText(e)),
             line ? el('p', 'st-panel-line', line) : '',
             ...(e.description
-                ? paragraphs(e.description, 'st-panel-description')
+                ? para(e.description, 'st-panel-description')
                 : []),
             whole ? el('p', 'st-panel-whole', 'Part of ', link(whole)) : '',
             rating
@@ -335,7 +393,7 @@ export const panel = (
                       historicities[rating],
                       meanings[rating],
                       ...(e.evidence
-                          ? fold(paragraphs(e.evidence, 'st-panel-text'))
+                          ? fold(para(e.evidence, 'st-panel-text'))
                           : []),
                   )
                 : '',
@@ -369,19 +427,12 @@ export const panel = (
                       `st-d-${agreement}`,
                       agreements[agreement],
                       agreed[agreement],
-                      ...(e.basis
-                          ? fold(paragraphs(e.basis, 'st-panel-text'))
-                          : []),
+                      ...(e.basis ? fold(para(e.basis, 'st-panel-text')) : []),
                   )
                 : e.basis
-                  ? section(
-                        'The date',
-                        ...fold(paragraphs(e.basis, 'st-panel-text')),
-                    )
+                  ? section('The date', ...fold(para(e.basis, 'st-panel-text')))
                   : '',
-            e.note
-                ? section('Note', ...paragraphs(e.note, 'st-panel-text'))
-                : '',
+            e.note ? section('Note', ...para(e.note, 'st-panel-text')) : '',
             e.verses.length
                 ? section(
                       'Passages',
@@ -389,7 +440,15 @@ export const panel = (
                           'ul',
                           'st-panel-passages',
                           ...e.verses.map((s) =>
-                              el('li', '', spanLabel(s, byOrder)),
+                              el(
+                                  'li',
+                                  '',
+                                  button(
+                                      spanLabel(s, byOrder),
+                                      () => read(s),
+                                      'st-panel-verse',
+                                  ),
+                              ),
                           ),
                       ),
                   )
@@ -410,5 +469,5 @@ export const panel = (
         if (!same) node.scrollTop = 0;
     };
 
-    return { node, thread, show };
+    return { node, thread, reader: passage.node, show };
 };

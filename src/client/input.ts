@@ -180,11 +180,11 @@ export const steer = (
             e.ctrlKey
         )
             return;
-        // arrows inside a panel scroll it
+        // arrows inside a panel or a passage scroll it
         if (
             e.key.startsWith('Arrow') &&
             e.target instanceof Element &&
-            e.target.closest('.st-panel')
+            e.target.closest('.st-panel, .st-reader')
         )
             return;
         const way = (

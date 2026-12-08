@@ -9,7 +9,7 @@
     "scripts": {
         "dev": "vite",
         "fetch": "node scripts/fetch.ts",
-        "data": "node scripts/fetch.ts && node scripts/build-data.ts",
+        "data": "node scripts/fetch.ts && node scripts/build-data.ts && node scripts/build-words.ts",
         "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.scripts.json",
         "build": "pnpm check && pnpm data && vite build",
         "preview": "vite preview",

@@ -451,7 +451,14 @@ const pickLens = (id: string): void => {
     lay();
 };
 
-const stage = el('div', 'st-stage', canvas, card.node, card.thread);
+const stage = el(
+    'div',
+    'st-stage',
+    canvas,
+    card.node,
+    card.thread,
+    card.reader,
+);
 
 // how to move, told once on a first visit and gone after the first move
 if (!localStorage.getItem('st-taught')) {

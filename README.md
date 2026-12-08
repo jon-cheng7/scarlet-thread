@@ -10,12 +10,12 @@ Needs Node 22.18 or later, and pnpm.
 
 ```sh
 pnpm install
-pnpm data     # fetch the sources (first time only) and build public/data/
+pnpm data     # fetch the sources (first time only) and build public/data/ and public/words/
 pnpm dev      # the site, on a local server
 pnpm build    # typecheck, build the data, then the site into dist/
 ```
 
-`pnpm fetch --fresh` downloads the sources again.
+`pnpm run fetch --fresh` downloads the sources again (`pnpm fetch` alone is pnpm's own command).
 
 ## Getting around
 
@@ -32,7 +32,7 @@ The timeline runs along the middle of the screen. Events grow from it on curved 
 - **Pan:** drag in any direction, or the arrow keys (up and down move between the slots). Every move eases in and out on a spring: a drag follows the hand closely and carries on a little when let go, and the arrows and zooms glide.
 - **Milestones:** **Lens** in the header flies a lens's milestones over the timeline: the very biggest turns, each a faint dashed pole up from the line, with a pennant and its title a little way out. They're the lowest of all, and they aren't for clicking. Each flies from an entry, so it moves with that entry's date. A pennant and its title never fly lower than their own height, but rise to the lowest height above it that's clear of every label, card, title, branch and other milestone, gliding there as the view changes; only where no height is clear do they stay put and show faintly through what covers them. None fly for now: the entries are being rewritten from the start. Pick "—" to take them down.
 - **Step through events:** with an event picked, the arrow keys move the pick instead. Left and right go to the previous or next event in its row, in time: a shut collection counts as one and is passed over whole, while an open one is followed by its parts. Down goes into a collection, zooming in to open it if it's shut; up goes back out to the collection, a level at a time, zooming out until it shuts, to the view you went in from when the arrows took you in. Anything off screen glides into view. Let go (`Escape`) and the arrows pan again.
-- **Pick an event:** click it and it opens up on the timeline into a card with its date, shows its range on the line, and opens its panel on the right. In order: its title; its date, naming the answers it hangs on ('c. 1220–1213 BC · late Exodus'); what it is, in plain words; the collection it's part of; its historicity, colour-coded, what that means, and the evidence for it; the big picture (for now, where it sits in each view); how far its date is agreed (broadly accepted, conventional or disputed) and why it's dated as it is, folded after a few lines, with cited works linked where the text names them; its passages; and its sources. It slides in and out, and fades its contents when another event is picked. Beside it, to its left, pops out the event's Scarlet Thread, if it has one: where it sits in the whole story, with a scarlet thread running down beside the words. Any promise of the Messiah it holds is called out at its head, under Messianic. On a phone it sits above the sheet, and goes while the sheet is pulled up tall. On a phone it's a sheet from the bottom: drag its grip up to grow it, down to close it. `Escape`, the ×, or a click on empty space lets go. The pieces: `src/client/panel.ts`.
+- **Pick an event:** click it and it opens up on the timeline into a card with its date, shows its range on the line, and opens its panel on the right. In order: its title; its date, naming the answers it hangs on ('c. 1220–1213 BC · late Exodus'); what it is, in plain words; the collection it's part of; its historicity, colour-coded, what that means, and the evidence for it; the big picture (for now, where it sits in each view); how far its date is agreed (broadly accepted, conventional or disputed) and why it's dated as it is, folded after a few lines, with cited works linked where the text names them; its passages; and its sources. It slides in and out, and fades its contents when another event is picked. Beside it, to its left, pops out the event's Scarlet Thread, if it has one: where it sits in the whole story, with a scarlet thread running down beside the words. Any promise of the Messiah it holds is called out at its head, under Messianic. On a phone it sits above the sheet, and goes while the sheet is pulled up tall. Every verse reference, in its Passages and in its text, opens that passage in the thread's place, in the Berean Standard Bible, with its own section headings: just the verses cited, with an offer beneath to read all of their chapter, or chapters, the cited verses faintly washed and scrolled into sight, and the chapters either side at the foot. Its title, or a chapter's name over its text, opens the books to choose from, then the chapters of the one chosen; the title again, or `Escape`, goes back to the passage. Pick out any of its text and **Word for word** offers itself beside it: the Hebrew, Aramaic or Greek under those words, in the English's order, each with how it's said, the English it becomes, its grammar and its Strong's number. Opened from an entry whose thread is out, it stands to the thread's left; on a phone it takes the thread's place. Drag the bar at its top to move it anywhere, and its bottom right corner to size it; its text stays the same size, and it keeps its place and size for the next passage. Its pin keeps it open while other entries are picked or let go, the thread showing beside it as usual, and `Escape` passes it by; only its × closes it then. On a phone it stays above the sheet. `Escape` or its × closes it, and the thread comes back. The pieces: `src/client/reader.ts`. On a phone the panel is a sheet from the bottom: drag its grip up to grow it, down to close it. `Escape`, the ×, or a click on empty space lets go. The pieces: `src/client/panel.ts`.
 - **Open a crowd:** click a "14 more" to zoom in until its events have room for labels.
 - **See it all:** `0`, `Home`, or **All**.
 - The address keeps the span on screen and the choices, so a link opens the same view.
@@ -57,7 +57,7 @@ The pieces: `dev.html` and `src/client/dev.ts` for the page, and the save endpoi
 ## Data
 
 - **Theographic Bible Metadata** gives the books, events, people and places, with their verses. It's pinned to one commit in `scripts/fetch.ts` and only moved on purpose.
-- **The Berean Standard Bible** gives the text.
+- **The Berean Standard Bible** gives the text, from its plain text, and its section headings, from its USFM download. Its interlinear tables give the Hebrew, Aramaic and Greek under each verse: the fetch keeps only the columns used, and `scripts/build-words.ts` ties each word to the stretch of the verse's English it becomes, a file per chapter in `public/words/`. It runs with `pnpm data`, and only when its sources have changed.
 - **`data/ids.json`** holds our own id for every dataset entry (`abraham`, `exodus-from-egypt`). An id is given once and never changes, so own entries can rely on it.
 - **`data/mine/`** holds own entries, written by hand:
   - `events.json`: points on the timeline. `when` is the date under the default answers, either a year or counted from another entry or the Exodus; `dates` holds a date for another answer, keyed like `sojourn/short`, only where needed. Either may mark itself `"disputed": true`.
@@ -78,7 +78,7 @@ The pieces: `dev.html` and `src/client/dev.ts` for the page, and the save endpoi
 
 `STYLE.md` is the style guide: colour, type, space, shape, depth and motion. `UX.md` is the UI and UX guide: gestures over buttons, states, motion, responsive layout, accessibility, and a polish checklist.
 
-Verse refs can be written as `Gen.22.1-19`, `John 3:16`, `2 Kings 18` or `Obad 2`.
+Verse refs can be written as `Gen.22.1-19`, `John 3:16`, `2 Kings 18` or `Obad 2`. In an entry's text, every reference names its book, like `(Gen 21:5; 25:26)`, so it can be linked: after a comma or a semicolon the same book carries on, and the build refuses a chapter and verse with no book before it.
 
 An own event:
 

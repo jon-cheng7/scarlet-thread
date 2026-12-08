@@ -9,6 +9,7 @@ import {
     historicities,
     type Agreement,
     type Book,
+    type BookText,
     type Branch,
     type Choice,
     type DateSpec,
@@ -761,7 +762,7 @@ const texts = new Map<string, Promise<string[][]>>();
 const textOf = (b: Book): Promise<string[][]> => {
     let text = texts.get(b.osis);
     if (!text) {
-        text = load<string[][]>(`text/${b.osis}.json`);
+        text = load<BookText>(`text/${b.osis}.json`).then((t) => t.verses);
         texts.set(b.osis, text);
     }
     return text;

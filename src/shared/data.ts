@@ -9,6 +9,31 @@ export type Verse = number;
 /** a run of verses, first to last */
 export type Span = [first: Verse, last: Verse];
 
+/** a heading set in the text above the verse it starts at: a part like Book I (0), a section (1),
+    or a section within one (2) */
+export type Heading = {
+    chapter: number;
+    verse: number;
+    level: 0 | 1 | 2;
+    text: string;
+};
+
+/** a Hebrew, Aramaic or Greek word under a verse, with the stretch of its English it becomes
+    (from and to, the same where it has none, or -1 where it couldn't be found); a chapter's words
+    are kept by verse number in public/words/ */
+export type Word = [
+    from: number,
+    to: number,
+    original: string,
+    sound: string,
+    grammar: string,
+    language: 'H' | 'A' | 'G',
+    strong: string,
+];
+
+/** a book's text: its verses by chapter, and its headings in order */
+export type BookText = { verses: string[][]; heads: Heading[] };
+
 /** where an entry comes from: the dataset, the owner, or well-attested history outside the Bible */
 export type Source = 'theographic' | 'mine' | 'history';
 

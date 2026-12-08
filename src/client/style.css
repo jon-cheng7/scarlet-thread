@@ -637,6 +637,619 @@ textarea.st-input {
         transform var(--st-slow) var(--st-ease-out);
 }
 
+/* a passage, opened in the thread's place and a little wider, for reading: the verses cited, or
+   their whole chapters with the cited verses washed in the faintest scarlet. Its bar moves it
+   and its corner sizes it; its text stays the same size */
+.st-reader {
+    position: absolute;
+    top: 12px;
+    right: calc(24px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)));
+    width: min(
+        380px,
+        calc(100% - 48px - min(clamp(320px, 32vw, 400px), calc(100% - 24px)))
+    );
+    max-height: calc(100% - 24px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--st-surface);
+    border-radius: var(--st-round-l);
+    box-shadow:
+        var(--st-lift-3),
+        0 0 0 1px color-mix(in srgb, var(--st-rule) 35%, transparent);
+    opacity: 0;
+    transform: translateX(24px);
+    pointer-events: none;
+    transition:
+        opacity calc(var(--st-slow) * 2 / 3) var(--st-ease-in),
+        transform calc(var(--st-slow) * 2 / 3) var(--st-ease-in);
+}
+
+.st-reader.st-shown {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+        opacity var(--st-slow) var(--st-ease-out),
+        transform var(--st-slow) var(--st-ease-out);
+}
+
+/* opened with the thread out, it stands to the thread's left, so both stay in sight */
+.st-reader.st-beside {
+    right: calc(
+        36px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)) +
+            min(
+                280px,
+                calc(
+                    100% - 48px -
+                        min(clamp(320px, 32vw, 400px), calc(100% - 24px))
+                )
+            )
+    );
+}
+
+/* moved, it's held by its top left; sized, by its own width and height */
+.st-reader.st-placed {
+    top: var(--st-reader-y);
+    right: auto;
+    left: var(--st-reader-x);
+}
+
+.st-reader.st-sized {
+    width: var(--st-reader-w);
+    height: var(--st-reader-h);
+    max-height: none;
+}
+
+.st-reader.st-held {
+    transition: none;
+    user-select: none;
+}
+
+/* the pin and the ×, side by side */
+.st-reader-tools {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.st-reader-pin {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    min-width: 0;
+    height: 32px;
+    padding: 0;
+    border-color: transparent;
+    border-radius: var(--st-round-full);
+    color: var(--st-ink-soft);
+}
+
+.st-reader-pin svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--st-calm) var(--st-ease);
+}
+
+/* pinned: inked in, and stood upright from its lean */
+.st-reader-pin svg {
+    transform: rotate(35deg);
+}
+
+.st-reader-pin[aria-pressed='true'] {
+    color: var(--st-ink);
+    background: var(--st-hover);
+}
+
+.st-reader-pin[aria-pressed='true'] svg {
+    transform: none;
+}
+
+@media (pointer: coarse) {
+    .st-reader-pin {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* the bar to move it by */
+.st-reader-grip {
+    flex: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 16px;
+    cursor: grab;
+    touch-action: none;
+}
+
+.st-reader-grip::before {
+    content: '';
+    width: 32px;
+    height: 4px;
+    border-radius: var(--st-round-full);
+    background: var(--st-rule);
+    opacity: 0.6;
+    transition: opacity var(--st-quick) var(--st-ease);
+}
+
+.st-reader.st-held .st-reader-grip {
+    cursor: grabbing;
+}
+
+@media (hover: hover) {
+    .st-reader-grip:hover::before {
+        opacity: 1;
+    }
+}
+
+/* the reference and the ×, staying in sight as the passage scrolls */
+.st-reader-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 12px 6px 20px;
+}
+
+.st-reader-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 20px 16px;
+}
+
+/* the corner to size it by: two short strokes */
+.st-reader-size {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 20px;
+    height: 20px;
+    border-bottom-right-radius: var(--st-round-l);
+    background: linear-gradient(
+        135deg,
+        transparent 0 52%,
+        var(--st-rule) 52% 57%,
+        transparent 57% 68%,
+        var(--st-rule) 68% 73%,
+        transparent 73%
+    );
+    opacity: 0.6;
+    cursor: nwse-resize;
+    touch-action: none;
+    transition: opacity var(--st-quick) var(--st-ease);
+}
+
+@media (hover: hover) {
+    .st-reader-size:hover {
+        opacity: 1;
+    }
+}
+
+.st-reader-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+
+/* the reference on one line, cut short with … only when there's truly no room */
+.st-reader-named {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* the reference, which opens the books to choose from */
+.st-reader-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    margin-left: -6px;
+    padding: 2px 6px;
+    border: 0;
+    border-radius: var(--st-round-s);
+    background: none;
+    color: var(--st-ink);
+    font: var(--st-heading);
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--st-quick) var(--st-ease);
+}
+
+.st-reader-title::after {
+    content: '';
+    flex: none;
+    width: 5px;
+    height: 5px;
+    margin-top: -3px;
+    border: solid var(--st-ink-soft);
+    border-width: 0 1.5px 1.5px 0;
+    border-radius: 1px;
+    transform: rotate(45deg);
+}
+
+/* a chapter's name over its text, which opens its book's chapters */
+.st-reader-label {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    transition: color var(--st-quick) var(--st-ease);
+}
+
+/* the books by testament, then a book's chapters */
+.st-reader-group + .st-reader-group {
+    margin-top: 14px;
+}
+
+.st-reader-books {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 2px 4px;
+    margin: 0 -8px;
+}
+
+.st-reader-chapters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.st-reader-pick {
+    min-height: 32px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--st-round-m);
+    background: none;
+    color: var(--st-ink);
+    font: var(--st-body);
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--st-quick) var(--st-ease);
+}
+
+.st-reader-chapters .st-reader-pick {
+    padding: 4px 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.st-reader-pick[aria-current='true'] {
+    background: var(--st-hover);
+    font-weight: 600;
+}
+
+@media (hover: hover) {
+    .st-reader-title:hover,
+    .st-reader-pick:hover {
+        background: var(--st-hover);
+    }
+
+    .st-reader-label:hover {
+        color: var(--st-ink);
+    }
+}
+
+@media (pointer: coarse) {
+    .st-reader-pick {
+        min-height: 44px;
+    }
+}
+
+.st-reader-chapter {
+    margin-top: 4px;
+}
+
+.st-reader-chapter + .st-reader-chapter {
+    margin-top: 16px;
+}
+
+.st-reader-text {
+    margin: 0;
+    font: var(--st-reading);
+    line-height: 1.55;
+}
+
+/* the button offered beside picked-out text */
+.st-reader-lift {
+    position: absolute;
+    z-index: 2;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: var(--st-round-full);
+    background: var(--st-ink);
+    color: var(--st-surface);
+    box-shadow: var(--st-lift-2);
+    font: var(--st-control);
+    white-space: nowrap;
+    cursor: pointer;
+    animation: st-lift-in var(--st-calm) var(--st-ease-out);
+}
+
+@keyframes st-lift-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+@media (pointer: coarse) {
+    .st-reader-lift {
+        min-height: 44px;
+    }
+}
+
+/* word for word: each Hebrew, Aramaic or Greek word, how it's said, its English, its grammar */
+.st-words-tongue {
+    margin: 10px 0 4px;
+}
+
+.st-words-verse + .st-words-verse {
+    margin-top: 14px;
+}
+
+.st-words {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.st-word {
+    padding: 8px 0;
+    border-bottom: 1px dotted var(--st-rule);
+}
+
+.st-word:last-child {
+    border-bottom: 0;
+}
+
+.st-word-top {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.st-word-original {
+    font:
+        400 22px 'SBL Hebrew',
+        'Ezra SIL',
+        'Newsreader Variable',
+        'Times New Roman',
+        serif;
+    line-height: 1.3;
+}
+
+.st-word-sound {
+    font: italic var(--st-name);
+    color: var(--st-ink-soft);
+}
+
+.st-word-english {
+    margin: 2px 0 0;
+    font: var(--st-name);
+}
+
+.st-word-none {
+    font: var(--st-meta);
+    color: var(--st-ink-soft);
+}
+
+.st-word-grammar {
+    margin: 2px 0 0;
+    font: var(--st-meta);
+    color: var(--st-ink-soft);
+}
+
+/* the Bible's own headings: a part like Book I, a section, and a section within one */
+.st-reader-heading {
+    margin: 14px 0 4px;
+}
+
+.st-reader-heading-0 {
+    font: var(--st-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--st-ink-soft);
+}
+
+.st-reader-heading-1 {
+    font: var(--st-name);
+    font-weight: 600;
+}
+
+.st-reader-heading-2 {
+    font: italic var(--st-name);
+    color: var(--st-ink-soft);
+}
+
+.st-reader-heading + .st-reader-heading {
+    margin-top: 0;
+}
+
+.st-reader-chapter > .st-reader-heading:first-child,
+.st-panel-label + .st-reader-heading {
+    margin-top: 4px;
+}
+
+.st-verse-num {
+    margin-right: 3px;
+    color: var(--st-ink-soft);
+    font: var(--st-label);
+    font-variant-numeric: tabular-nums;
+    line-height: 0;
+}
+
+mark.st-verse {
+    padding: 1px 2px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--st-scarlet) 20%, var(--st-surface));
+    color: inherit;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.st-reader-wait {
+    margin: 8px 0 0;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+}
+
+/* the chapters either side */
+.st-reader-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 4px;
+    border-top: 1px dotted var(--st-rule);
+}
+
+.st-reader-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    cursor: pointer;
+    transition: color var(--st-quick) var(--st-ease);
+}
+
+/* a chevron, drawn so it sits true whatever the font */
+.st-reader-step::before,
+.st-reader-step::after {
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 0 1.5px 1.5px;
+    border-radius: 1px;
+}
+
+.st-reader-back::before {
+    content: '';
+    transform: rotate(45deg);
+}
+
+.st-reader-on::after {
+    content: '';
+    transform: rotate(-135deg);
+}
+
+/* the quiet offer to read the whole chapter, or to go back to the verses */
+.st-reader-more {
+    display: block;
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--st-rule);
+    text-underline-offset: 2px;
+    cursor: pointer;
+    transition: color var(--st-quick) var(--st-ease);
+}
+
+.st-reader-credit {
+    margin: 8px 0 0;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+}
+
+/* a verse reference in the panel's text, opening its passage */
+.st-panel-verse {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--st-rule);
+    text-underline-offset: 2px;
+    cursor: pointer;
+    transition: color var(--st-quick) var(--st-ease);
+}
+
+@media (hover: hover) {
+    .st-panel-verse:hover,
+    .st-reader-step:hover,
+    .st-reader-more:hover {
+        color: var(--st-scarlet);
+    }
+}
+
+@media (pointer: coarse) {
+    .st-reader-step {
+        min-height: 44px;
+    }
+}
+
+/* on a phone, above the sheet like the thread, and gone while the sheet is pulled up tall */
+@media (max-width: 639px) {
+    .st-reader {
+        top: auto;
+        right: 12px;
+        bottom: calc(55% + 12px);
+        left: 12px;
+        width: auto;
+        max-height: calc(45% - 24px);
+        transform: translateY(24px);
+    }
+
+    /* a phone keeps it in its one place, at its one size */
+    .st-reader.st-placed {
+        top: auto;
+        right: 12px;
+        left: 12px;
+    }
+
+    .st-reader.st-sized {
+        width: auto;
+        height: auto;
+        max-height: calc(45% - 24px);
+    }
+
+    .st-reader-grip,
+    .st-reader-size {
+        display: none;
+    }
+
+    .st-reader-head {
+        padding: 10px 8px 6px 16px;
+    }
+
+    .st-reader-scroll {
+        padding: 0 16px 12px;
+    }
+
+    .st-panel.st-tall ~ .st-reader.st-shown {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
 /* the grip to drag a sheet by, only on a phone */
 .st-panel-grip {
     display: none;

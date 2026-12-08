@@ -112,3 +112,64 @@ export const parseRef = (
     const b = end && last(end);
     return a !== undefined && b !== undefined && a <= b ? [a, b] : undefined;
 };
+
+/** a verse reference met in running text: where it sits, and what it means */
+export type Found = { from: number; to: number; span: Span };
+
+const run = String.raw`\d+(?::\d+)?(?:[–-]\d+(?::\d+)?)?`;
+// a book's name, a run of verses, then maybe more runs of the same book after a comma or a semicolon
+const written = new RegExp(
+    String.raw`\b((?:[123] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)?) (${run})((?:[,;] ${run}(?! [A-Z]))*)`,
+    'g',
+);
+const more = new RegExp(String.raw`([,;]) (${run})(?! [A-Z])`, 'g');
+
+/** the verse references in a piece of prose, each run its own: 'Gen 17:1, 21; 18:10' is three */
+export const findRefs = (
+    text: string,
+    find: (name: string) => Book | undefined,
+): Found[] => {
+    const found: Found[] = [];
+    for (const m of text.matchAll(written)) {
+        const [all, name = '', head = '', tail = ''] = m;
+        const book = find(name);
+        // a bare chapter only counts as a range, so 'Exodus 1259' stays a year
+        if (!book || !/[:–-]/.test(head)) continue;
+        const first = parseRef(`${book.osis} ${head}`, find);
+        if (!first) continue;
+        found.push({
+            from: m.index,
+            to: m.index + name.length + 1 + head.length,
+            span: first,
+        });
+        let last = first;
+        let verses = head.includes(':');
+        const start = m.index + all.length - tail.length;
+        for (const r of tail.matchAll(more)) {
+            const [, sep, part = ''] = r;
+            // after a comma, a bare number is another verse of the same chapter
+            const ref =
+                part.includes(':') || sep === ';' || !verses
+                    ? `${book.osis} ${part}`
+                    : `${book.osis} ${chapterOf(last[1])}:${part}`;
+            const span = parseRef(ref, find);
+            if (!span) break;
+            const at = start + r.index + 2;
+            found.push({ from: at, to: at + part.length, span });
+            last = span;
+            verses = part.includes(':') || (sep === ',' && verses);
+        }
+    }
+    return found;
+};
+
+/** chapter-and-verse numbers in prose with no book to read them by */
+export const loose = (
+    text: string,
+    find: (name: string) => Book | undefined,
+): string[] => {
+    const refs = findRefs(text, find);
+    return [...text.matchAll(/\d+:\d+(?:[–-]\d+(?::\d+)?)?/g)]
+        .filter((m) => !refs.some((f) => f.from <= m.index && m.index < f.to))
+        .map((m) => m[0]);
+};

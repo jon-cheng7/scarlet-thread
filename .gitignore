@@ -6,6 +6,7 @@ dist/
 # downloads and what the data build makes from them
 data/raw/
 public/data/
+public/words/
 
 # local tooling
 .claude/
