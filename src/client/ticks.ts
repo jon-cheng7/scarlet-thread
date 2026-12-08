@@ -1,6 +1,7 @@
 // The axis: where a year sits on it, which round years get a tick, and how a year reads.
 // Before deepFrom, time is compressed, so billions of years fit without squashing the rest,
-// and stretches of undated story open up just before the years they lead into
+// stretches of undated story open up just before the years they lead into, and long empty
+// stretches fold away
 
 import type { Year } from '../shared/data.ts';
 import type { View } from './view.ts';
@@ -32,6 +33,59 @@ const unsqueeze = (at: number): Year =>
         ? at
         : deepFrom - 1000 * (10 ** ((deepFrom - at) / tenfold) - 1);
 
+/** a stretch with no events longer than this folds */
+const foldOver = 5000;
+/** the years kept at either end of a fold, before it starts to squeeze */
+const rim = 500;
+/** the room a fold takes, in years' worth of axis */
+const foldRoom = 400;
+
+/** a fold: the years from and until it squeezes into foldRoom */
+type Fold = { from: Year; until: Year };
+/** the folds now made, latest first */
+let folds: Fold[] = [];
+
+/** fold every stretch of time with no events longer than foldOver, given the events' spans.
+ * Deep time is squeezed already, so only years after deepFrom fold */
+export const fold = (spans: { from: Year; until: Year }[]): void => {
+    const sorted = [...spans].sort((a, b) => a.from - b.from);
+    folds = [];
+    let end = -Infinity;
+    for (const s of sorted) {
+        const from = Math.max(end, deepFrom);
+        if (s.from - from > foldOver)
+            folds.unshift({ from: from + rim, until: s.from - rim });
+        end = Math.max(end, s.until + 1);
+    }
+};
+
+/** a year on the axis, squeezed and folded, before stories make room. Each fold pulls
+ * everything before it forward */
+const bend = (year: Year): number =>
+    folds.reduce((at, f) => {
+        const k = foldRoom / (f.until - f.from);
+        return year >= f.until
+            ? at
+            : year >= f.from
+              ? at + (f.until - year) * (1 - k)
+              : at + f.until - f.from - foldRoom;
+    }, squeeze(year));
+
+const unbend = (at: number): Year => {
+    let shift = 0;
+    for (const f of folds) {
+        if (at >= f.until + shift) return unsqueeze(at - shift);
+        const from = f.until + shift - foldRoom;
+        if (at >= from)
+            return (
+                f.until -
+                ((f.until + shift - at) * (f.until - f.from)) / foldRoom
+            );
+        shift += f.until - f.from - foldRoom;
+    }
+    return unsqueeze(at - shift);
+};
+
 /** a stretch of undated story: it sits just before a year, this many places wide */
 export type Story = { before: Year; width: number };
 /** the stretches now open, earliest first */
@@ -46,7 +100,7 @@ export const tell = (s: Story[]): void => {
 export const place = (year: Year): number =>
     stories.reduce(
         (at, s) => (year < s.before ? at - s.width : at),
-        squeeze(year),
+        bend(year),
     );
 
 /** the year at a point on the axis; inside a story, the year it comes before */
@@ -54,13 +108,21 @@ export const unplace = (at: number): Year => {
     let shift = 0;
     for (let i = stories.length - 1; i >= 0; i--) {
         const s = stories[i]!;
-        const end = squeeze(s.before) - shift;
-        if (at >= end) return unsqueeze(at + shift);
+        const end = bend(s.before) - shift;
+        if (at >= end) return unbend(at + shift);
         if (at >= end - s.width) return s.before;
         shift += s.width;
     }
-    return unsqueeze(at + shift);
+    return unbend(at + shift);
 };
+
+/** the folds, from and until in places, with the years each folds away */
+export const folded = (): { from: number; until: number; years: number }[] =>
+    folds.map((f) => ({
+        from: place(f.from),
+        until: place(f.until),
+        years: f.until - f.from,
+    }));
 
 /** the stretches of story, from and until, in places */
 export const stretches = (): { from: number; until: number }[] =>
@@ -85,7 +147,11 @@ export const ticks = (view: View, width: number, gap = 96): Tick[] => {
     };
     const perYear = width / (view.until - view.from);
     const out = plain(years, perYear, gap)
-        .filter((t) => t.year >= deepFrom)
+        .filter(
+            (t) =>
+                t.year >= deepFrom &&
+                !folds.some((f) => t.year > f.from && t.year < f.until),
+        )
         .map((t) => ({ ...t, year: place(t.year) }));
     if (view.from >= place(deepFrom)) return out;
     const perPlace = width / (view.until - view.from);

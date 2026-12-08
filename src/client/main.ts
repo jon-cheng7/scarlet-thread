@@ -22,7 +22,7 @@ import { steer, type Way } from './input.ts';
 import { load } from './load.ts';
 import { panel } from './panel.ts';
 import { spot, story } from './story.ts';
-import { place } from './ticks.ts';
+import { fold, place } from './ticks.ts';
 import { timeline, type Line, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
@@ -56,7 +56,7 @@ const entriesOf = (id: string): Event[] => {
 };
 
 /** what each slot shows under the chosen answers: its dated events, and the undated ones set
- * out in stretches of story, which this opens on the axis */
+ * out in stretches of story, which this opens on the axis, folding the long empty stretches */
 const slotted = (): Record<Side, Dated[]> => {
     const all = new Map(
         [...entriesOf(chosen.above), ...entriesOf(chosen.below)].map((e) => [
@@ -66,6 +66,12 @@ const slotted = (): Record<Side, Dated[]> => {
     );
     const dated = under([...all.values()], questions, answers);
     const told = [...dated, ...story([...all.values()], dated)];
+    fold(
+        told.map((e) => ({
+            from: e.when.earliest ?? e.when.at,
+            until: e.when.latest ?? e.when.until ?? e.when.at,
+        })),
+    );
     const of = (side: Side): Dated[] => {
         const ids = new Set(entriesOf(chosen[side]).map((e) => e.id));
         return told.filter((e) => ids.has(e.id));

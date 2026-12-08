@@ -1,0 +1,54 @@
+{
+    "id": "biblical-historical",
+    "title": "Biblical-Historical",
+    "over": "time",
+    "story": "The Bible's own story of Israel, told in the eras its books mark out: out of Egypt, into the land, under judges and kings, into exile and home again.",
+    "note": "Narrative classifications; they do not imply independent historical corroboration.",
+    "groups": [
+        "israel-in-egypt",
+        "from-egypt-to-canaan",
+        "the-conquest-of-canaan",
+        "the-judges",
+        "united-monarchy",
+        "king-saul",
+        "king-david",
+        "king-solomon",
+        "divided-monarchy",
+        "babylonian-exile",
+        "restoration-of-jerusalem",
+        "intertestamental-period"
+    ],
+    "loose": [
+        "the-exodus-from-egypt",
+        "the-ten-commandments",
+        "the-fall-of-jerusalem"
+    ],
+    "stress": ["from-egypt-to-canaan", "united-monarchy", "babylonian-exile"],
+    "toWrite": [
+        {
+            "id": "primeval-history",
+            "title": "Primeval History",
+            "note": "Creation to Babel (Gen 1–11), holding Creation and Adam and Eve."
+        },
+        {
+            "id": "the-patriarchs",
+            "title": "The Patriarchs",
+            "note": "Abraham, Isaac and Jacob (Gen 12–50), holding the three, up to Israel settling in Egypt."
+        },
+        {
+            "id": "life-and-ministry-of-christ",
+            "title": "Life & Ministry of Christ",
+            "note": "From his birth, c. 4 BC, to the ascension."
+        },
+        {
+            "id": "the-apostolic-church",
+            "title": "The Apostolic Church",
+            "note": "From Pentecost to the death of the last apostle, c. AD 100."
+        },
+        {
+            "id": "the-post-apostolic-church",
+            "title": "The Post-Apostolic Church",
+            "note": "From c. AD 100 to Nicaea, AD 325."
+        }
+    ]
+}

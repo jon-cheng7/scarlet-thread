@@ -7,7 +7,14 @@
 import type { Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
 import { spot } from './story.ts';
-import { deepFrom, place, stretches, ticks, yearLabel } from './ticks.ts';
+import {
+    deepFrom,
+    folded,
+    place,
+    stretches,
+    ticks,
+    yearLabel,
+} from './ticks.ts';
 import type { View } from './view.ts';
 
 /** serif for the names of things, sans for everything else, on the type scale in STYLE.md */
@@ -1106,8 +1113,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.beginPath();
         ctx.moveTo(first, y);
         ctx.lineTo(deep, y);
-        // and dotted through each stretch of undated story
-        for (const { from, until } of stretches()) {
+        // and dotted through each stretch of undated story, and each fold
+        for (const { from, until } of [...stretches(), ...folded()]) {
             const a = Math.max(scale.x(from), first);
             const b = Math.min(scale.x(until), width);
             if (b <= a) continue;
@@ -1159,6 +1166,21 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             )
                 continue;
             ctx.fillText('undated', x, y);
+        }
+        for (const { from, until, years } of folded()) {
+            const x = (scale.x(from) + scale.x(until)) / 2;
+            if (
+                (until - from) * scale.perYear < 90 ||
+                x < startX() ||
+                x > width
+            )
+                continue;
+            const label = `${(Math.round(years / 100) * 100).toLocaleString('en-GB')} years`;
+            const w = measure(label, ctx.font);
+            ctx.fillStyle = veil;
+            ctx.fillRect(x - w / 2 - 3, y - 7, w + 6, 14);
+            ctx.fillStyle = ink.soft;
+            ctx.fillText(label, x, y);
         }
         ctx.textAlign = 'left';
     };

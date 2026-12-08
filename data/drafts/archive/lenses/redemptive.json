@@ -1,0 +1,25 @@
+{
+    "id": "redemptive",
+    "title": "Redemptive",
+    "over": "time",
+    "story": "God's plan to save, from creation and the fall through the covenants to Christ, the Church and the end. Its milestones carry the story; few groupings, so the turning points stand alone.",
+    "groups": ["from-egypt-to-canaan", "babylonian-exile"],
+    "loose": [
+        "creation",
+        "adam-and-eve",
+        "abrahams-call",
+        "the-exodus-from-egypt",
+        "the-ten-commandments",
+        "the-conquest-of-canaan",
+        "king-david",
+        "the-fall-of-jerusalem"
+    ],
+    "stress": [
+        "creation",
+        "adam-and-eve",
+        "abrahams-call",
+        "the-ten-commandments",
+        "king-david"
+    ],
+    "note": "The timeline's choice for this lens; its sections over the text and its milestones stay in data/mine/lenses/redemptive.json."
+}

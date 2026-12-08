@@ -6,7 +6,15 @@ Events I want on a timeline but haven't got to yet. Full drafts, where there are
 
 - **Joshua's covenant renewal and death** (Josh 23–24). Closes Joshua's leadership and leads into the Judges. A part of The Conquest of Canaan, which would then reach Josh 24.
 
-- **Parts of The Judges**, which holds none yet:
+The entries are being rewritten from the start, single events first, with groupings and lenses built around them afterwards. The first round, with its groupings and lens drafts, is in `data/drafts/archive/` to reuse. The lists below are ideas for single events, by the era they fall in.
+
+- **Redemptive's milestones** (`data/drafts/archive/redemptive-flags.json`), once their entries are back: Creation is, the rest aren't yet.
+
+- **Groupings still to write:**
+  - for Biblical-Historical: Primeval History, the Patriarchs, the Life & Ministry of Christ, the Apostolic Church, the Post-Apostolic Church;
+  - for Geopolitical: Alexander and his successors, the Ptolemies, the Seleucids, Rome through the Hasmoneans, Herod the Great, Archelaus, the Roman province of Judaea, which have a note and a link each, and the empires before Babylon.
+
+- **In the Judges:**
   - the incomplete occupation and growing compromise with the peoples of Canaan (Judg 1:1–3:6);
   - the cycles of apostasy, oppression and deliverance under the judges (Judg 3:7–16:31);
   - religious and tribal disorder: Dan's migration and the war with Benjamin (Judg 17–21);
@@ -14,14 +22,7 @@ Events I want on a timeline but haven't got to yet. Full drafts, where there are
   - Eli's priesthood and the Philistine threat (1 Sam 1–4);
   - Samuel's leadership, deliverance from the Philistines and renewed worship (1 Sam 5–7).
 
-- **Parts of the United Monarchy**, each a collection of its own:
-  - The Kingdom Divides (1 Kgs 12:1–24; 2 Chr 10).
-
-- **Parts of the Divided Monarchy**, each a collection of its own:
-  - Israel, the northern kingdom, from Jeroboam I to the fall of Samaria to Assyria (c. 931–722/720 BC);
-  - Judah, the southern kingdom, from Rehoboam to the fall of Jerusalem to Babylon (c. 931–587/586 BC).
-
-  The two run side by side until Samaria falls, each in its own lane.
+- **In the Divided Monarchy:** The Kingdom Divides (1 Kgs 12:1–24; 2 Chr 10), opening it. Northern Israel's kings go on its branch.
 
 - **Parts of King Saul**, which holds none yet:
   - Israel demands a king, and Saul is chosen (1 Sam 8–12), once Israel's First King, taken out for now;
@@ -45,13 +46,30 @@ Events I want on a timeline but haven't got to yet. Full drafts, where there are
   - his foreign marriages, idolatry, adversaries and growing opposition (1 Kgs 11:1–40);
   - he dies and Rehoboam succeeds him (1 Kgs 11:41–43; 2 Chr 9:29–31).
 
-- **Parts of the Babylonian Exile**, which holds none yet:
+- **In the Babylonian Exile:**
   - Gedaliah's governorship and the flight to Egypt;
   - Judean life in Babylonia;
   - the prophets and the books of the exile;
   - Babylon falls to Persia (539 BC).
 
-  The exile begins with the Fall of Jerusalem (586 BC), which stays in the Divided Monarchy. The first deportation, under Jehoiachin (597 BC), belongs to the Divided Monarchy too.
+  The first deportation, under Jehoiachin (597 BC), falls in the Divided Monarchy.
+
+- **In the Restoration:**
+  - the return from exile and the Temple rebuilt;
+  - Jerusalem and its community restored.
+
+- **Under Persian rule:** Jewish communities across the empire, the diaspora among them.
+
+- **In the Intertestamental Period:**
+  - the last of the Old Testament period;
+  - Jewish life and religious movements before Christ.
+
+- **Under the Seleucids and the Hasmoneans:**
+  - the Maccabean Revolt (from 167 BC), which falls under Seleucid rule, ending with independence;
+  - Hasmonean rule and the kingdom's growth;
+  - the dynasty's feuds and Rome stepping in.
+
+- **Under Rome:** the Jewish revolts and what followed.
 
 ## Ancient Egypt
 

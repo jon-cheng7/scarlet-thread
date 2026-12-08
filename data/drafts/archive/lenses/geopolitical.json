@@ -1,0 +1,92 @@
+{
+    "id": "geopolitical",
+    "title": "Geopolitical",
+    "over": "time",
+    "story": "Who held power over the land: Israel's own kingdoms, then the empires that took them, one after another, to Rome.",
+    "groups": [
+        "israel-in-egypt",
+        "united-monarchy",
+        "king-saul",
+        "king-david",
+        "king-solomon",
+        "divided-monarchy",
+        "babylonian-exile",
+        "persian-period",
+        "hellenistic-period",
+        "hasmonean-kingdom",
+        "roman-period"
+    ],
+    "loose": [
+        "fall-of-samaria",
+        "assyria-invades-judah",
+        "the-fall-of-jerusalem"
+    ],
+    "stress": ["divided-monarchy", "persian-period", "roman-period"],
+    "toWrite": [
+        {
+            "id": "macedonian-rule",
+            "title": "Alexander and his successors",
+            "from": -331,
+            "colour": "#ee7fac",
+            "note": "From 332 BC, then fought over by his generals until 301 BC",
+            "cite": ["https://en.wikipedia.org/wiki/Wars_of_the_Diadochi"],
+            "until": -300
+        },
+        {
+            "id": "ptolemaic-rule",
+            "title": "The Ptolemies",
+            "from": -300,
+            "colour": "#6a4ce2",
+            "note": "Ptolemy I took Coele-Syria after the Battle of Ipsus in 301 BC; lost at Panium in 200 BC",
+            "cite": ["https://en.wikipedia.org/wiki/Coele-Syria"],
+            "until": -199
+        },
+        {
+            "id": "seleucid-rule",
+            "title": "The Seleucids",
+            "from": -199,
+            "colour": "#008a17",
+            "note": "From the Battle of Panium in 200 BC to Hasmonean rule, c. 141 BC",
+            "cite": ["https://en.wikipedia.org/wiki/Battle_of_Panium"],
+            "until": -141
+        },
+        {
+            "id": "rome-over-the-hasmoneans",
+            "title": "Rome, through the Hasmoneans",
+            "from": -62,
+            "colour": "#257de0",
+            "note": "A client kingdom of Rome from 63 BC until Herod took Jerusalem in 37 BC",
+            "cite": [
+                "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(63_BC)"
+            ],
+            "until": -36
+        },
+        {
+            "id": "herods-rule",
+            "title": "Herod the Great",
+            "from": -36,
+            "colour": "#00b894",
+            "note": "Client king of Rome, 37 – 4 BC; some date his reign 36 – 1 BC",
+            "cite": ["https://en.wikipedia.org/wiki/Herod_the_Great"],
+            "until": -3
+        },
+        {
+            "id": "archelaus-rule",
+            "title": "Archelaus",
+            "from": -3,
+            "colour": "#00b894",
+            "note": "Herod's son, ethnarch of Judea, Samaria and Idumea, c. 4 BC – AD 6",
+            "cite": ["https://en.wikipedia.org/wiki/Herod_Archelaus"],
+            "until": 6
+        },
+        {
+            "id": "roman-judaea",
+            "title": "Roman province of Judaea",
+            "from": 6,
+            "colour": "#257de0",
+            "note": "Ruled by Roman governors from AD 6 to 135",
+            "cite": ["https://en.wikipedia.org/wiki/Judaea_(Roman_province)"],
+            "until": 135
+        }
+    ]
+}
