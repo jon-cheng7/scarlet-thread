@@ -715,17 +715,23 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             return best;
         };
 
-        /** place labels up one stem, innermost first; false if they don't fit */
+        /** place labels up one stem, given oldest first, so they read oldest to most recent
+         * down the page on either side; false if they don't fit */
         const put = (marks: Mark[]): boolean => {
             const x = marks[0]!.year * perYear;
-            const rights = marks.map(
-                (m) => textGap + measure(m.title, m.font) + after,
-            );
+            /** the labels on a side, innermost first */
+            const stack = (dir: number): Mark[] =>
+                dir < 0 ? [...marks].reverse() : marks;
+            const widths = (dir: number): number[] =>
+                stack(dir).map(
+                    (m) => textGap + measure(m.title, m.font) + after,
+                );
             let best: (Found & { dir: number }) | undefined;
             const year = marks[0]!.year;
             for (const reach of [maxShift, farShift]) {
                 if (best) break;
                 for (const dir of sides) {
+                    const rights = widths(dir);
                     const found = search(
                         dir,
                         x,
@@ -744,7 +750,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
             // a stem keeps its old spot unless a new one is clearly nearer the line
             for (const dir of sides) {
-                const old = s.shown.get(`${dir} ${marks[0]!.key}`);
+                const old = s.shown.get(`${dir} ${stack(dir)[0]!.key}`);
                 if (!old?.to.a) continue;
                 const row = Math.round(
                     (old.to.d - stemBase - s.room - s.drop) / rowGap,
@@ -754,7 +760,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 if (
                     old.to.s >= 0 &&
                     cost <= (best?.cost ?? Infinity) + stay &&
-                    fits(taken.get(dir)!, row, at, rights, mostAt(dir, year)) &&
+                    fits(
+                        taken.get(dir)!,
+                        row,
+                        at,
+                        widths(dir),
+                        mostAt(dir, year),
+                    ) &&
                     inOrder(dir, x, at)
                 )
                     best = { dir, row, at, cost };
@@ -763,7 +775,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             if (!best) return false;
             const { dir, row, at } = best;
             const rows = taken.get(dir)!;
-            rights.forEach((right, j) =>
+            widths(dir).forEach((right, j) =>
                 take(rows, row + j, at - before, at + right),
             );
             // the stem's path through the rows it rises past
@@ -774,7 +786,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 0,
                 [x, at],
             );
-            marks.forEach((m, j) =>
+            stack(dir).forEach((m, j) =>
                 placed.set(`${dir} ${m.key}`, {
                     m,
                     spot: { dir, row: row + j, shift: at - x },
@@ -783,7 +795,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             return true;
         };
 
-        // events a few pixels apart share a stem, at the first: the picked nearest the line
+        // events a few pixels apart share a stem, at the first
         const bunches: Event[][] = [];
         // an open collection gives way to its parts; a shut one hides them, all the way down
         // a shut branch shows nothing but the one picked
@@ -797,20 +809,32 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 bunch.push(e);
             else bunches.push([e]);
         }
+        /** each event's place in time, the text settling a shared year */
+        const order = new Map(s.events.map((e, i) => [e, i]));
+        const firstYear = new Map(bunches.map((b) => [b, dotYear(b[0]!)]));
         const picked = (es: Event[]): number =>
             Number(es.some((e) => e === focused));
         for (const bunch of bunches)
             bunch.sort((a, b) => Number(b === focused) - Number(a === focused));
         bunches.sort(
-            (a, b) => picked(b) - picked(a) || dotYear(b[0]!) - dotYear(a[0]!),
+            (a, b) =>
+                picked(b) - picked(a) || firstYear.get(b)! - firstYear.get(a)!,
         );
 
         const left: Event[] = [];
         for (const bunch of bunches) {
-            const year = dotYear(bunch[0]!);
-            // as many of the bunch as fit, the picked first
+            const year = firstYear.get(bunch)!;
+            // as many of the bunch as fit, the picked first, then stacked in time
             let k = bunch.length;
-            while (k && !put(bunch.slice(0, k).map((e) => markOf(e, year))))
+            while (
+                k &&
+                !put(
+                    bunch
+                        .slice(0, k)
+                        .sort((a, b) => order.get(a)! - order.get(b)!)
+                        .map((e) => markOf(e, year)),
+                )
+            )
                 k--;
             left.push(...bunch.slice(k));
         }
