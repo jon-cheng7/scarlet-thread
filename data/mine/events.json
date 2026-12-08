@@ -918,13 +918,13 @@
         "id": "babylonian-exile",
         "title": "Babylonian Exile",
         "when": {
-            "at": -596,
+            "at": -585,
             "until": -538
         },
         "collection": true,
         "verses": [
-            "2 Kgs 24:8-25:30",
-            "2 Chr 36:10-23",
+            "2 Kgs 25:8-30",
+            "2 Chr 36:17-23",
             "Jer 24",
             "Jer 25",
             "Jer 27-29",
@@ -945,8 +945,8 @@
         ],
         "historicity": "established",
         "evidence": "Cuneiform ration lists from Babylon name Jehoiachin, king of Judah, and members of his household receiving provisions, which confirms his captivity there on their own account.\n\nCuneiform documents also show Judean people and communities across Babylonia, among them the settlement of Yāhūdu. The deportees weren't held in one prison or treated as one group: they took part in Babylonian economic and social life, in many different circumstances ([Alstola (2020)](https://tuhat.helsinki.fi/ws/portalfiles/portal/129018053/2020_Alstola_Judeans_in_Babylonia.pdf)).\n\nNot all of Judah was taken. Some stayed in the land, and others fled to Egypt ([Purvis and Meyers (1999)](https://cojs.org/james_d-_purvis-_and_eric_meyers-_-exile_and_return-_from_the_babylonian_destruction_to_the_reconstruction_of_the_jewish_state-_part_iv/)). How many were deported is uncertain, and the biblical figures differ. The exile and the Judean communities in Babylonia are established; the seventy years and when each exilic book was written are separate questions.",
-        "description": "Judah's people are taken to Babylonia in waves, from Jerusalem's surrender in 597 BC to after its destruction in 587/586 BC. The monarchy ends, the First Temple is gone, and the people must keep their identity and faith far from home. The exile becomes a time of prophecy, reflection and hope of return. Babylon falls to Persia in 539 BC, opening the way home.",
-        "basis": "The exile begins when Babylon takes Jerusalem and deports King Jehoiachin in 597 BC (2 Kgs 24:10–17; Jer 52:28), a date fixed by the Neo-Babylonian chronology. Jerusalem is destroyed in 587 or 586 BC, and more deportations follow: Jeremiah 52:28–30 counts three, in Nebuchadnezzar's seventh, eighteenth and twenty-third years ([Smith-Christopher (2023)](https://www.saet.ac.uk/Christianity/ExileHistoryInterpretationandTheology)).\n\nBabylon falls to Cyrus II of Persia in 539 BC, which Babylonian records, the Nabonidus Chronicle and the Cyrus Cylinder among them, establish on their own account ([Albertz (2003)](https://www.sbl-site.org/wp-content/uploads/2024/11/AlbertzIsrael.pdf)). That opens the way for the exiles to return.\n\nBoth ends are well anchored. The timing of each deportation, how widely the exile reached and how to read the seventy years are still discussed. The origins, Exodus and sojourn answers don't change it.",
+        "description": "After Jerusalem's destruction in 586 BC, Judah's people live as exiles, many of them in Babylonia, joining those deported with Jehoiachin in 597 BC. The monarchy has ended, the First Temple is gone, and the people must keep their identity and faith far from home. The exile becomes a time of prophecy, reflection and hope of return. Babylon falls to Persia in 539 BC, opening the way home.",
+        "basis": "The exile here begins with Jerusalem's destruction in 586 BC, when the monarchy and the Temple are lost. Babylon had already taken Jerusalem and deported King Jehoiachin in 597 BC (2 Kgs 24:10–17; Jer 52:28), but that belongs to the Divided Monarchy, while Judah still had a king in the land. Jeremiah 52:28–30 counts three deportations, in Nebuchadnezzar's seventh, eighteenth and twenty-third years, so they go on after the city falls ([Smith-Christopher (2023)](https://www.saet.ac.uk/Christianity/ExileHistoryInterpretationandTheology)).\n\nBabylon falls to Cyrus II of Persia in 539 BC, which Babylonian records, the Nabonidus Chronicle and the Cyrus Cylinder among them, establish on their own account ([Albertz (2003)](https://www.sbl-site.org/wp-content/uploads/2024/11/AlbertzIsrael.pdf)). That opens the way for the exiles to return.\n\nBoth ends are well anchored, though some reckon the destruction 587 BC. The timing of each deportation, how widely the exile reached and how to read the seventy years are still discussed. The origins, Exodus and sojourn answers don't change it.",
         "significance": "The exile is one of the great turning points of the Bible's story. Judah loses its king, its land and its Temple, yet God's covenant purposes go on. Through the prophets the people are called to repent, stay faithful and hope. The exile reshapes how Israel understands God's presence, his judgement, the covenant and the restoration he promises.",
         "note": "Not settled: how many were deported in each wave; whether the third deportation (Jer 52:30) followed Gedaliah's murder; what the seventy years mean and how they're counted; how closely Daniel's stories reflect the Babylonian court of the sixth century; and when each exilic book was written and edited.",
         "people": [
