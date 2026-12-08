@@ -1662,6 +1662,10 @@ ol.st-panel-list {
 }
 
 /* a cited work, linked where the text names it */
+.st-panel-held {
+    white-space: nowrap;
+}
+
 .st-panel-ref {
     color: inherit;
     text-decoration: underline;

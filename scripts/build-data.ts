@@ -506,6 +506,8 @@ for (const [source, list] of [
                 );
             dated(w, `dates.${key}`);
         }
+        if (e.hides && !e.collection && !list.some((x) => x.partOf === e.id))
+            fail(`${where}: hides, but isn't a collection`);
         if (
             !e.when &&
             !Object.keys(e.dates ?? {}).length &&

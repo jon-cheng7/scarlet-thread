@@ -6,12 +6,12 @@ import type { Dated, Event } from '../shared/data.ts';
 import { place } from './ticks.ts';
 
 /** where on the axis an event's dot sits: the middle of its month if it has one, else of its year,
- * or of its first year for one that lasts, so it keeps its turn among others that year; a period's or a
- * collection's at its middle */
+ * or of its first year for one that lasts, so it keeps its turn among others that year; a period's at its
+ * middle. A collection sits at its start, so it leads its parts */
 export const spot = (e: Dated): number =>
     e.back !== undefined
         ? place(e.when.at) - e.back
-        : (e.period || e.collection) && e.when.until !== undefined
+        : e.period && e.when.until !== undefined
           ? (place(e.when.at) + place(e.when.until + 1)) / 2
           : place(
                 e.when.at +

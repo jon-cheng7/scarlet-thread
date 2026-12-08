@@ -13,7 +13,9 @@
             }
         },
         "agreement": "disputed",
-        "verses": ["Gen 1:1-2:3"],
+        "verses": [
+            "Gen 1:1-2:3"
+        ],
         "rank": 1,
         "historicity": "plausible",
         "evidence": "Science shows the universe has a finite age, about 13.8 billion years, and that the earth formed about 4.6 billion years ago, from the universe's expansion, the oldest stars and the radiometric dating of rocks and meteorites ([NASA (2024)](https://science.nasa.gov/exoplanets/what-is-the-universe/)).\n\nThat evidence doesn't show that God made the universe, that he made it in the way Genesis describes, or that the six days are six ordinary days in a row ([Brown (2022)](https://www.saet.ac.uk/Christianity/CreationintheOldTestament)). So the rating is for the claim of divine creation: the world's natural origins have evidence of their own, but who made it isn't something those measurements can settle. And no independent evidence for a supernatural act isn't evidence that it didn't happen.",
@@ -53,7 +55,10 @@
         "significance": "Adam and Eve's disobedience begins the Bible's account of humanity's broken relationship with God, bringing sin, suffering, death and exile from Eden into the human story. Later scripture ties Adam's disobedience to the human condition, and sets it against Christ's obedience, through whom redemption and life are offered.",
         "thread": "Here the thread begins. Sin and death come into the world through one man, yet even in the curse God promises a way back. Paul sets Christ against Adam: as in Adam all die, so in Christ all will be made alive (Rom 5:12–19; 1 Cor 15:22).",
         "messianic": "The first promise of a saviour: the woman's offspring will crush the serpent's head, though the serpent strikes his heel (Gen 3:15).",
-        "people": ["adam", "eve"],
+        "people": [
+            "adam",
+            "eve"
+        ],
         "places": [
             "eden",
             "pison",
@@ -83,15 +88,28 @@
         },
         "near": -144999,
         "agreement": "disputed",
-        "verses": ["Gen 4:1-16", "Heb 11:4", "1 John 3:11-12", "Jude 1:11"],
+        "verses": [
+            "Gen 4:1-16",
+            "Heb 11:4",
+            "1 John 3:11-12",
+            "Jude 1:11"
+        ],
         "rank": 1,
         "historicity": "undetermined",
         "evidence": "No archaeological find or record from the time confirms Cain, Abel or the murder. The story's early human setting can't be matched with confidence to any known archaeological context, and no settlement, inscription or remains offer a way to test it.\n\nHebrews, 1 John and Jude come back to the story, but they belong to the same biblical tradition, so they aren't independent corroboration ([Boloje (2021)](https://scielo.org.za/scielo.php?pid=S2305-08532021000100017&script=sci_arttext)). No outside evidence isn't evidence it didn't happen, but there's too little, in too unknown a setting, to judge it.",
         "description": "Eve bears Cain and then Abel, the sons of Adam and Eve. Cain works the soil and Abel keeps flocks. Each brings God an offering: Cain from the produce of the ground, Abel from the firstborn of his flock. God looks with favour on Abel's offering but not on Cain's, and Cain grows angry, though God warns him he must master sin. Cain kills Abel in the field. God confronts him, sentences him to be a restless wanderer, and puts a mark on him so no one will kill him.",
         "basis": "Genesis 4 tells of the brothers' births, their work, their offerings and the murder, but gives neither their ages nor any date.\n\nUnder Evolutionary Creation, some models hold to a historical Adam and Eve within an existing human population, and others read them as representative or literary figures; neither gives a date for their sons. Under Old Earth, views of human origins differ, and the earth's age doesn't date Cain and Abel. So under both it's undated, set out in the order of the text.\n\nUnder Young Earth, the date comes from adding up the figures in Genesis. Ussher puts Cain's birth just after creation and Abel's murder in 3874 BC, in Adam's 130th year, when Seth is born ([Ussher (1650)](https://www.studylight.org/historical-writings/annals/4004-BC.html)); it's counted here from creation, so it moves with it. The Septuagint's figures, in William Hales's reckoning, give much earlier dates, with the murder in 5210 BC ([Brenton (1844)](https://ccat.sas.upenn.edu/ioscs/brenton/brenton1844.pdf)). Neither is a date established independently.",
         "significance": "Humanity's rebellion against God spills into violence against one another, even within a family. Abel's death shows how grave innocent bloodshed is, while God's confronting and judging Cain shows people are answerable for what they do, and puts limits on vengeance.",
-        "people": ["adam", "eve", "cain", "abel"],
-        "places": ["eden", "nod"],
+        "people": [
+            "adam",
+            "eve",
+            "cain",
+            "abel"
+        ],
+        "places": [
+            "eden",
+            "nod"
+        ],
         "cite": [
             "https://scielo.org.za/scielo.php?pid=S2305-08532021000100017&script=sci_arttext",
             "https://www.studylight.org/historical-writings/annals/4004-BC.html",
@@ -110,7 +128,12 @@
         },
         "near": -139999,
         "agreement": "disputed",
-        "verses": ["Gen 4:25", "Gen 5:3-8", "1 Chr 1:1", "Luke 3:38"],
+        "verses": [
+            "Gen 4:25",
+            "Gen 5:3-8",
+            "1 Chr 1:1",
+            "Luke 3:38"
+        ],
         "rank": 2,
         "historicity": "undetermined",
         "evidence": "No archaeology, inscription or outside record identifies Seth or confirms his birth. The account belongs to the early genealogies of Genesis, which have no known historical setting, and Seth can't be matched with confidence to any known population or person.\n\n1 Chronicles 1:1 and Luke 3:38 keep his place in the biblical ancestry, but they belong to the same biblical tradition, not independent corroboration ([USCCB (2011)](https://bible.usccb.org/bible/genesis/5)). No outside evidence isn't evidence he didn't exist, but there's too little to judge.",
@@ -118,7 +141,13 @@
         "basis": "Genesis 4:25 records Seth's birth after Abel's death, with no date, and Genesis 5:3 says Adam was 130 when Seth was born.\n\nUnder Evolutionary Creation and Old Earth, there's no agreed date for Adam and Eve, so none for Seth either; it's undated, set out in the order of the text.\n\nUnder Young Earth, Ussher's reckoning puts creation in 4004 BC and Seth's birth in Adam's 130th year, about 3874 BC; it's counted here from Adam and Eve, so it moves with them. That follows the Masoretic Text, with which the Samaritan Pentateuch agrees here; the Septuagint makes Adam 230, which from the same start would put Seth about 3774 BC ([Rösel (2020)](https://hsbiblio.uni-tuebingen.de/xmlui/bitstream/handle/10900/160623/Roesel_116.pdf?isAllowed=y&sequence=1)). So even the traditional reckonings hang on which text is followed, and none is a date established independently.",
         "significance": "Seth's birth is God's gift of another child after Abel's murder, so Adam and Eve's family goes on. His line is the one traced from Adam to Noah, a thread that runs on through the rest of the Bible's story.",
         "thread": "Abel is dead and Cain driven out, but God gives Eve another son in Abel's place (Gen 4:25). In Seth's day people begin to call on the name of the LORD (Gen 4:26), and through him Luke traces Jesus' family back to Adam (Luke 3:38).",
-        "people": ["adam", "eve", "seth", "abel", "cain"],
+        "people": [
+            "adam",
+            "eve",
+            "seth",
+            "abel",
+            "cain"
+        ],
         "cite": [
             "https://bible.usccb.org/bible/genesis/5",
             "https://hsbiblio.uni-tuebingen.de/xmlui/bitstream/handle/10900/160623/Roesel_116.pdf?isAllowed=y&sequence=1"
@@ -191,8 +220,15 @@
         "description": "Rain pours down and the fountains of the deep burst open, and the waters rise over the earth. They cover the mountains, and every person and land animal outside the ark dies, while Noah, his family and the animals aboard survive. After 150 days the waters begin to go down, and the ark comes to rest on the mountains of Ararat. When the land is dry, Noah and his family come out of the ark.",
         "basis": "Genesis 7:11 dates the start of the flood to the seventeenth day of the second month of Noah's 600th year, and Genesis 8:13–14 has the earth dry in his 601st. So it lasts about a year.\n\nUnder Evolutionary Creation and Old Earth, there's no agreed date: archaeology shows several great regional floods in Mesopotamia, but none is securely the flood of Genesis, and some read the account as a theological narrative. So it's undated, set out in the order of the text.\n\nUnder Young Earth, adding up the genealogies gives two well-known dates: Ussher's 2348 BC, from the Hebrew Masoretic Text, and William Hales's 3155 BC, from the Septuagint, whose patriarchs are older when their sons are born. It's counted here, with Ussher, 1,656 years from creation, so it moves with it. Neither is borne out by history or archaeology, and the dispute is as much over whether the flood was worldwide, regional or theological as over its date.",
         "significance": "The flood shows God's judgement on widespread human wickedness, and his keeping of life through Noah and his family. It becomes the Bible's great pattern of judgement and rescue, and of a new beginning after destruction.",
-        "people": ["noah-2210", "shem", "ham", "japheth"],
-        "places": ["ararat"],
+        "people": [
+            "noah-2210",
+            "shem",
+            "ham",
+            "japheth"
+        ],
+        "places": [
+            "ararat"
+        ],
         "cite": [
             "https://www.geosociety.org/gsa-today/november-2012/the-evolution-of-creationism",
             "https://ncse.ngo/flood-mesopotamian-archaeological-evidence",
@@ -212,15 +248,25 @@
         },
         "near": -3399,
         "agreement": "disputed",
-        "verses": ["Gen 8:20-9:17", "Gen 6:18"],
+        "verses": [
+            "Gen 8:20-9:17",
+            "Gen 6:18"
+        ],
         "rank": 1,
-        "tags": ["covenantal/noahic"],
+        "tags": [
+            "covenantal/noahic"
+        ],
         "historicity": "disputed",
         "evidence": "No outside record or archaeology confirms that God made this covenant with Noah, or that it happened as Genesis tells it. It belongs to the Bible's flood account, and Mesopotamian writings, the Atrahasis Epic and the Epic of Gilgamesh among them, show flood stories were well known in the ancient Near East, but they don't confirm this covenant.\n\nThe Bible's account has a stress all its own: God's promise reaches past Noah and his family to every living creature and the earth itself ([Pontifical Biblical Commission (2008)](https://www.vatican.va/roman_curia/congregations/cfaith/pcb_documents/rc_con_cfaith_doc_20080511_bibbia-e-morale_en.html)). Scholars differ on its history and how it was written: some see a historical covenant after a real flood, others mainly a theological narrative. No outside evidence isn't evidence it didn't happen.",
         "description": "Out of the ark, Noah builds an altar and offers sacrifices to God. God promises that the seasons and the earth's rhythms will go on, and that he will never again destroy every living creature with a flood. He makes a covenant with Noah, his sons, their descendants and every living creature, and sets the rainbow in the clouds as its sign.",
         "basis": "Genesis 8:20–9:17 follows Noah out of the ark, and Genesis 9:8–17 records the covenant and the rainbow as its sign. Its date is the flood's.\n\nUnder Evolutionary Creation and Old Earth, there's no agreed date for Noah or the flood, and no flood found by archaeology is securely Noah's, so it's undated, set out in the order of the text.\n\nUnder Young Earth, Ussher has Noah leave the ark and the covenant made in the same year as the flood, 2348 BC, 1,656 years after creation; it's counted here from creation, so it moves with it. By William Hales's Septuagint reckoning, the flood is about 3155 BC and the covenant a year later, about 3154 BC. The gap between them comes from the Masoretic Text and the Septuagint's different figures, and neither is established independently.",
         "significance": "The Noahic Covenant is God's promise to keep the earth and every living creature from another destruction by flood. It reaches past humanity to the whole living world, with the rainbow as its lasting sign.",
-        "people": ["noah-2210", "shem", "ham", "japheth"],
+        "people": [
+            "noah-2210",
+            "shem",
+            "ham",
+            "japheth"
+        ],
         "cite": [
             "https://www.vatican.va/roman_curia/congregations/cfaith/pcb_documents/rc_con_cfaith_doc_20080511_bibbia-e-morale_en.html"
         ]
@@ -237,15 +283,23 @@
         },
         "near": -3099,
         "agreement": "disputed",
-        "verses": ["Gen 11:1-9", "Gen 10:25"],
+        "verses": [
+            "Gen 11:1-9",
+            "Gen 10:25"
+        ],
         "rank": 2,
         "historicity": "disputed",
         "evidence": "Ziggurats, Mesopotamia's great temple towers, were built across the land, and remains, royal inscriptions and cuneiform records confirm major ones, Etemenanki in Babylon among them ([George (2007)](https://soas-repository.worktribe.com/output/421527)). The baked brick and bitumen of Genesis fit Mesopotamian building too, so the setting in Shinar, with a great city and tower, has a recognisable background ([Walton (1995)](https://biblicalstudies.org.uk/pdf/bbr/tower_walton.pdf)).\n\nBut no archaeology identifies any ziggurat as the Tower of Babel, or shows building stopped when languages were suddenly confused. Nor is there independent evidence that humanity once spoke one language, or that all languages and peoples came from one sudden scattering. Some read the story as a memory of early settlement and dispersal; others as a theological challenge to human pride, empire and the grasp for power ([Putrawan et al. (2022)](https://scielo.org.za/scielo.php?pid=S1010-99192022000200004&script=sci_arttext)). The background is established; the event Genesis tells isn't confirmed.",
         "description": "The people of the earth settle together in the plain of Shinar and begin building a city and a great tower, to make a name for themselves and keep from being scattered. God confuses their language so they can't understand one another, and the building stops. The people are scattered across the earth, and the city is called Babel.",
         "basis": "Genesis 11:1–9 tells of the city and tower, the confusion of languages and the scattering, after the flood but with no date. Genesis 10:25 says the earth was divided in the days of Peleg, long linked with Babel, though the text doesn't join them.\n\nUnder Evolutionary Creation, languages are taken to have grown apart over a long time, and the story is often read as a theological account of human diversity, pride and division; some allow a historical community or dispersal behind it, but there's no agreed date. Under Old Earth, John Walton sets the story's building methods and cities in the Late Uruk and Jemdet Nasr periods of southern Mesopotamia, about 3200–3000 BC ([Walton (1995)](https://biblicalstudies.org.uk/pdf/bbr/tower_walton.pdf)), but that's a likely background, not a date. Etemenanki is sometimes named as the tower's model, but its best-known rebuilding is much later. So under both it's undated, set out in the order of the text.\n\nUnder Young Earth, the scattering is usually tied to Peleg, whose name echoes the Hebrew for division. On the Masoretic figures, Peleg lives from about 2247 to 2008 BC, and Andrew Sibley puts the scattering near the end of his life, about 340 years after the flood, to leave time for Joktan's family to grow ([Sibley (2017)](https://creation.com/en/articles/dating-the-tower-of-babel-events-with-reference-to-peleg-and)). That's 1,996 years after creation, counted here from it, so it moves with it. The Septuagint's figures give other dates, and the archaeology and the genealogies aren't evidence of the same kind.",
         "significance": "The story shows the limits of human pride and ambition when people seek their own greatness apart from God. It accounts, in the Bible's telling, for the scattering of peoples and the many languages, and shows God's authority over humanity and the nations.",
-        "people": ["peleg"],
-        "places": ["shinar", "babel"],
+        "people": [
+            "peleg"
+        ],
+        "places": [
+            "shinar",
+            "babel"
+        ],
         "cite": [
             "https://soas-repository.worktribe.com/output/421527",
             "https://biblicalstudies.org.uk/pdf/bbr/tower_walton.pdf",
@@ -276,7 +330,9 @@
             "Heb 11:8-10"
         ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "Archaeology confirms the cities of Abram's early life. Ur was a great city of southern Mesopotamia, and digs there have found royal tombs, records, writing and temples; Haran was a settled trading town in the north. So the places Genesis names are real.\n\nBut no inscription, document or find from the time names Abram, his family or their journey from Ur to Canaan. Some scholars think the stories of the patriarchs keep real memories, fitting the world of the second millennium BC ([Gordon (1975)](https://www.thegospelcoalition.org/themelios/issue/1-1/)); others that the likenesses to ancient customs are too loose to fix who Abraham was or when he lived ([Selman (1977)](https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/)); and more critical readings see the traditions growing in stages, reflecting later times ([Finkelstein and Römer (2014)](https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23)). The cities and their culture are established; Abram's life there and God's call aren't confirmed independently.",
         "description": "God calls Abram to leave his country and his family and go to a land he will show him. He promises to make him a great nation, to bless him, and to bless all the families of the earth through him. Abram leaves Haran with Sarai and Lot and travels to Canaan. There God promises the land to his descendants, and Abram builds altars to worship him.",
@@ -315,9 +371,16 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 15:1-21", "Rom 4:1-25", "Gal 3:6-18", "Heb 6:13-18"],
+        "verses": [
+            "Gen 15:1-21",
+            "Rom 4:1-25",
+            "Gal 3:6-18",
+            "Heb 6:13-18"
+        ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "Digs at Ur, Mari and Nuzi show the world the patriarchs are set in: great cities, and records of family arrangements, land grants, treaties and customs. Some of these have been set beside Genesis, and the rite of the divided animals is like treaty rites of the ancient Near East; Jeremiah 34:18–20 describes one too ([Delalay (2009)](https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR63178.PDF); [Gordon (1975)](https://www.thegospelcoalition.org/themelios/article/preaching-from-the-patriarchs-background-to-the-exposition-of-genesis-15/)).\n\nThese give the story a setting, but they don't name Abram or confirm that the covenant was made. No inscription, treaty or find records it. Some scholars think the patriarchal stories keep real memories of the second millennium BC; others that they grew later, through writing and theology. The setting of the rite is plausible; the meeting itself and God's covenant can't be established independently.",
         "description": "God reassures Abram that he will have an heir, and descendants as many as the stars. Abram believes God, and God counts it to him as righteousness. God promises the land of Canaan to his descendants and makes a covenant with him: a smoking firepot and a blazing torch pass between the halves of the animals Abram has laid out.",
@@ -325,8 +388,16 @@
         "significance": "God binds himself by covenant to give Abram's descendants the land and make them a great people. Abram's faith counted as righteousness becomes a foundation of later teaching on faith, God's promises, and the inheritance given through Christ.",
         "thread": "God binds himself to his promise, passing alone between the pieces while Abram sleeps. Abram believes, and it is counted to him as righteousness: Paul's great example of being made right with God by faith (Rom 4:3; Gal 3:6).",
         "messianic": "The promises are made to Abram and his offspring, and Paul says the offspring meant is one person: Christ (Gal 3:16).",
-        "people": ["abraham", "eliezer-abrahams-steward"],
-        "places": ["canaan-272", "ur-of-the-chaldees", "euphrates", "damascus"],
+        "people": [
+            "abraham",
+            "eliezer-abrahams-steward"
+        ],
+        "places": [
+            "canaan-272",
+            "ur-of-the-chaldees",
+            "euphrates",
+            "damascus"
+        ],
         "cite": [
             "https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR63178.PDF",
             "https://www.thegospelcoalition.org/themelios/article/preaching-from-the-patriarchs-background-to-the-exposition-of-genesis-15/"
@@ -349,13 +420,20 @@
             "Gen 25:12-18"
         ],
         "rank": 2,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "plausible",
         "evidence": "Laws and contracts of the ancient Near East show childless wives giving a servant to their husbands to bear children for them: the Code of Hammurabi (§146), Egyptian records and Mesopotamian marriage documents all have arrangements like it. So the household of Genesis 16 fits its world. But the terms, and the standing of the children, differ from one document to the next, and such likenesses can't date the patriarchs or prove the event ([Van Seters (1968)](https://wit-resources.s3.amazonaws.com/The-Problem-of-Childlessness-in-near-Eastern-Law-Patriarchs-of-Israel.pdf)).\n\nNo inscription, find or record from the time names Abram, Hagar or Ishmael. The custom is well attested; this family and this birth aren't confirmed independently.",
         "description": "Sarai has no children, so she gives her Egyptian servant Hagar to Abram as a wife, and Hagar conceives. The two women fall out, and Hagar flees into the wilderness. There the angel of the LORD finds her and promises that her son will have more descendants than can be counted. Hagar goes back and bears a son when Abram is 86, and Abram names him Ishmael.\n\nIshmael is Abraham's firstborn, and God promises to make him a great nation, the father of twelve princes (Gen 17:20). Islamic tradition honours him as a prophet and a forefather of the Arab peoples.",
         "basis": "Genesis gives the ages. Abram is 75 when he leaves Haran (Gen 12:4); Sarai gives him Hagar after ten years in Canaan (Gen 16:3); and he is 86 when Ishmael is born (Gen 16:16), in the Hebrew and Greek texts alike. So it's eleven years after the Call of Abram, and moves with it: about 1893 BC with a late Exodus and the longer sojourn, 1678 BC with the shorter; with an early Exodus, 2080 BC or 1865 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "Abram and Sarai try to get an heir their own way rather than wait for the son God promised. Yet God hears Hagar in her distress and promises Ishmael many descendants, while keeping the covenant line for Isaac (Gen 17:19–21).",
-        "people": ["abraham", "sarah", "hagar", "ishmael-son-of-hagar"],
+        "people": [
+            "abraham",
+            "sarah",
+            "hagar",
+            "ishmael-son-of-hagar"
+        ],
         "places": [
             "canaan-272",
             "shur",
@@ -376,17 +454,31 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 17:1-27", "Acts 7:8", "Rom 4:9-12", "Gal 3:16-18"],
+        "verses": [
+            "Gen 17:1-27",
+            "Acts 7:8",
+            "Rom 4:9-12",
+            "Gal 3:16-18"
+        ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "Circumcision was practised in ancient Egypt and elsewhere in the ancient Near East, as Egyptian remains and records show, long before Israel's later history ([Shakūrzāda and Omidsalar (1991)](https://www.iranicaonline.org/articles/circumcision/)). So the rite Genesis 17 describes was a known one in the region.\n\nBut that doesn't confirm that Abraham took it up as the sign of a covenant with God. No inscription, find or record from the time names Abraham, Sarah or Ishmael, or the covenant. Scholars also debate how Genesis 17 was written, how it stands to Genesis 15, and where it leaves Ishmael ([Nihan (2026)](https://doi.org/10.1515/9783111618517-003)). The practice is well attested; the meeting and the covenant can't be established independently.",
         "description": "When Abram is 99, God appears to him and confirms his covenant. He renames Abram Abraham, and Sarai Sarah, and promises that Sarah will bear a son, Isaac. He commands that every male in Abraham's household be circumcised as the covenant's sign, and that same day Abraham, Ishmael and all the males of his household are circumcised.",
         "basis": "Genesis gives the age. Abraham is 99 when God makes the covenant (Gen 17:1), and Ishmael 13 when they are circumcised (Gen 17:24–25); he was 75 when he left Haran (Gen 12:4). So it's 24 years after the Call of Abram, and moves with it: about 1880 BC with a late Exodus and the longer sojourn, 1665 BC with the shorter; with an early Exodus, 2067 BC or 1852 BC. That rests on the Call's own counting from the Exodus. The origins answers don't change it.\n\nGenesis 15 records an earlier covenant rite, over descendants and land. Genesis 17 confirms those promises, adds circumcision as their sign, renames Abram and Sarai, and names Isaac as the son the covenant goes on through ([Adelman (2024)](https://www.saet.ac.uk/Judaism/PatriarchsandMatriarchs)). The two are usually read as stages of one covenant, though how they relate is debated. No independent record dates it.",
         "significance": "God makes circumcision the sign of his covenant with Abraham and his descendants, marking them out as his. He confirms that Sarah will bear Isaac, through whom the promises will go on, and promises Ishmael a blessing of his own and many descendants.",
         "thread": "Here God names Isaac, not Ishmael, as the son the covenant goes on through (Gen 17:19–21). The New Testament traces Jesus' family through Abraham and Isaac (Matt 1:1–2), and calls Christ the promised offspring through whom God's blessing reaches the nations (Gal 3:16).",
-        "people": ["abraham", "sarah", "ishmael-son-of-hagar", "isaac"],
-        "places": ["canaan-272"],
+        "people": [
+            "abraham",
+            "sarah",
+            "ishmael-son-of-hagar",
+            "isaac"
+        ],
+        "places": [
+            "canaan-272"
+        ],
         "cite": [
             "https://www.saet.ac.uk/Judaism/PatriarchsandMatriarchs",
             "https://doi.org/10.1515/9783111618517-003",
@@ -410,14 +502,19 @@
             "2 Pet 2:6-9",
             "Jude 7"
         ],
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "Digs round the Dead Sea, especially in the south, have found ancient towns that were destroyed. Two often linked with the story are Bab adh-Dhra and Numeira, Early Bronze Age settlements destroyed and left around 2350 BC, which some have taken for Sodom and Gomorrah ([MacDonald (2000)](https://www.bu.edu/asor/pubs/books-monographs/macdonald.pdf); [Howard (1984)](https://etsjets.org/wp-content/uploads/2010/08/files_JETS-PDFs_27_27-4_27-4-pp385-400_JETS.pdf)). But neither has given an inscription or anything else naming it, and their dates don't sit easily with every chronology of Abraham.\n\nTall el-Hammam, north-east of the Dead Sea, has been put forward too. A 2021 paper in Scientific Reports argued that a cosmic airburst destroyed it, and linked it with Sodom; it was retracted on 24 April 2025 over its methods, data and conclusions ([Bunch et al. (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12022329/)). Some scholars think Genesis 18–19 keeps the memory of a real disaster, perhaps to several towns; others read it as a story told to show God's judgement ([Loader (1991)](https://hts.org.za/index.php/hts/article/download/2347/4161)). Towns round the Dead Sea were destroyed; that these were Sodom and Gomorrah, and that it happened as Genesis tells, can't be established independently.",
         "description": "God tells Abraham that he means to destroy Sodom and Gomorrah for their great wickedness, and Abraham pleads with him to spare them if righteous people can be found there. Two angels come to Sodom and warn Lot to leave with his family. God destroys Sodom, Gomorrah and the plain around them with burning sulphur, and Lot and his daughters escape; but Lot's wife looks back, and becomes a pillar of salt.",
         "basis": "Genesis doesn't give Abraham's age here. The story comes after the covenant of circumcision, when he is 99 (Gen 17:1), and before Isaac's birth, when he is 100 (Gen 21:5), with Isaac promised for the following year (Gen 18:10, 14). So it's placed at the covenant of circumcision, if the story runs in order, and moves with it: about 1880 BC with a late Exodus and the longer sojourn, 1665 BC with the shorter; with an early Exodus, 2067 BC or 1852 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "God judges grave wickedness, injustice and violence. Abraham's pleading raises the question of how God's justice works, and Lot's rescue shows his mercy, for God remembers Abraham (Gen 19:29). Later the Bible holds Sodom up as a warning against pride, idle plenty and neglect of the poor (Ezek 16:49–50).",
         "note": "The Bible names Sodom's sin in more than one way: Genesis 19 shows attempted sexual violence against Lot's guests, Ezekiel 16:49–50 pride, idle plenty and neglect of the poor, and Jude 7 sexual immorality. Traditions weigh these differently.",
-        "people": ["abraham", "lot"],
+        "people": [
+            "abraham",
+            "lot"
+        ],
         "places": [
             "mamre-762",
             "hebron",
@@ -451,15 +548,23 @@
             "Heb 11:11-12"
         ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Abraham, Sarah or Isaac. Some scholars think the patriarchal stories keep real memories of the second millennium BC; others see them growing in stages, reflecting later times ([Finkelstein and Römer (2014)](https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23)).\n\nThe story itself presents the birth as beyond nature: Sarah is barren and past the age of bearing children (Gen 18:11), and the son is God's doing. No outside evidence can confirm or rule out that. Abraham's family and Isaac's birth aren't confirmed independently.",
         "description": "At Mamre the LORD promises Abraham that Sarah will have a son by this time next year, though she is long past bearing children. The LORD does as he promised: Sarah conceives and bears Abraham a son in his old age. Abraham names him Isaac and circumcises him on the eighth day, as God commanded.",
         "basis": "Genesis gives the age. Abraham is 100 when Isaac is born (Gen 21:5); he was 75 when he left Haran (Gen 12:4), and 99 when God promised the son within a year (Gen 17:1, 21; 18:10, 14). So it's 25 years after the Call of Abram, and moves with it: about 1880 BC with a late Exodus and the longer sojourn, 1665 BC with the shorter; with an early Exodus, 2066 BC or 1851 BC. The origins answers don't change it.\n\nIt's the most closely fixed date in the patriarchs' story, since Genesis gives Abraham's age at the birth itself. Isaac is 60 when Jacob is born (Gen 25:26), and Jacob 130 when he goes down to Egypt (Gen 47:9), so Isaac is born 190 years before Jacob reaches Egypt. No independent record dates it.",
         "significance": "After 25 years of waiting, God keeps his promise and gives Abraham and Sarah a son when it's no longer humanly possible. Isaac is the heir God named, the son the covenant goes on through (Gen 17:19, 21), and Paul holds up Abraham's trust in this promise as the pattern of faith (Rom 4:18–21).",
         "thread": "The line of promise goes on, not through Ishmael but through the son God gives against all odds: \"through Isaac your offspring will be reckoned\" (Gen 21:12; Rom 9:7). Matthew traces Jesus' family through Abraham and Isaac (Matt 1:2), and Paul calls believers children of promise, like Isaac (Gal 4:28).",
-        "people": ["abraham", "sarah", "isaac"],
-        "places": ["mamre-762"],
+        "people": [
+            "abraham",
+            "sarah",
+            "isaac"
+        ],
+        "places": [
+            "mamre-762"
+        ],
         "cite": [
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23"
         ]
@@ -473,17 +578,29 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 22:1-19", "Heb 11:17-19", "Jas 2:21-23"],
+        "verses": [
+            "Gen 22:1-19",
+            "Heb 11:17-19",
+            "Jas 2:21-23"
+        ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Abraham or Isaac, or records the event. Some scholars think the patriarchal stories keep real memories of the second millennium BC; others see them growing in stages, reflecting later times ([Finkelstein and Römer (2014)](https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23)).\n\nChild sacrifice is attested in the ancient Near East, though how widely, and what the remains show, is debated; and scholars differ over whether Genesis 22 reflects a real practice it sets itself against, or is a story told to teach ([Rosini (2008)](https://escholarship.mcgill.ca/downloads/1r66j465d)). The setting is plausible; the test itself can't be established independently.",
         "description": "God tests Abraham, telling him to take Isaac, his only son whom he loves, to the land of Moriah and offer him there as a burnt offering. Abraham sets out, and on the mountain he binds Isaac and lays him on the altar. As he takes the knife, the angel of the LORD calls to him to stop. Abraham sees a ram caught in a thicket and offers it instead, and God swears by himself to bless him and his offspring.",
         "basis": "Genesis doesn't give Isaac's age. He is old enough to carry the wood up the mountain (Gen 22:6), so it comes after his weaning (Gen 21:8), and it comes before Sarah's death at 127 (Gen 23:1), when Isaac is 37, since she was 90 at his birth (Gen 17:17). Josephus has Isaac 25 at the time ([Antiquities 1.227](https://penelope.uchicago.edu/Josephus/ant-1.html)), and it's placed there, 25 years after the Birth of Isaac, within those bounds. It moves with it: about 1855 BC with a late Exodus and the longer sojourn, 1640 BC with the shorter; with an early Exodus, 2041 BC or 1826 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "Abraham's faith is tested to the limit, and he holds nothing back, trusting that God can raise Isaac even from the dead (Heb 11:19). God provides the sacrifice himself, and confirms his promises to Abraham with an oath (Gen 22:16–18).",
         "thread": "\"God himself will provide the lamb\" (Gen 22:8). A father offers his only, beloved son on a mountain, and a substitute dies in his place. The New Testament sees here God, who did not spare his own Son (Rom 8:32; John 3:16), and later scripture places Mount Moriah where Solomon built the Temple (2 Chr 3:1).",
-        "people": ["abraham", "isaac"],
-        "places": ["moriah", "beersheba"],
+        "people": [
+            "abraham",
+            "isaac"
+        ],
+        "places": [
+            "moriah",
+            "beersheba"
+        ],
         "cite": [
             "https://penelope.uchicago.edu/Josephus/ant-1.html",
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23",
@@ -499,15 +616,30 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 23:1-20", "Gen 25:9-10", "Heb 11:11-13"],
-        "tags": ["covenantal/abrahamic"],
+        "verses": [
+            "Gen 23:1-20",
+            "Gen 25:9-10",
+            "Heb 11:11-13"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Sarah or Abraham. Some scholars think the patriarchal stories keep real memories of the second millennium BC; others see them growing in stages, reflecting later times ([Finkelstein and Römer (2014)](https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23)).\n\nThe cave of Machpelah has been honoured at Hebron for some two thousand years, under a great enclosure usually dated to Herod's time. The caves beneath have hardly been explored, and nothing found there ties them to Sarah's burial ([Miller (1985)](https://library.biblicalarchaeology.org/article/patriarchal-burial-site-explored-for-first-time-in-700-years/)). The tradition of the site is old; the burial itself isn't confirmed independently.",
         "description": "Sarah dies at Hebron, aged 127, and Abraham mourns and weeps for her. He is a foreigner in the land with nowhere to bury her, so he asks the Hittites for a burial place. Ephron offers him the field and cave of Machpelah, near Mamre, and Abraham pays him 400 shekels of silver for it, in front of the people at the city gate. There he buries Sarah.",
         "basis": "Genesis gives the age. Sarah is 127 when she dies (Gen 23:1), and was 90 when Isaac was born (Gen 17:17), so it's 37 years after the Birth of Isaac, and moves with it: about 1843 BC with a late Exodus and the longer sojourn, 1628 BC with the shorter; with an early Exodus, 2029 BC or 1814 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "In burying Sarah, Abraham, still a foreigner, buys the first piece of the land God promised his descendants, paying full price in front of witnesses. The cave becomes the family's tomb, where Abraham, Isaac, Rebekah, Jacob and Leah are later buried too (Gen 49:29–32).",
-        "people": ["sarah", "abraham", "ephron"],
-        "places": ["hebron", "kiriath-arba", "machpelah", "mamre-762"],
+        "people": [
+            "sarah",
+            "abraham",
+            "ephron"
+        ],
+        "places": [
+            "hebron",
+            "kiriath-arba",
+            "machpelah",
+            "mamre-762"
+        ],
         "cite": [
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23",
             "https://library.biblicalarchaeology.org/article/patriarchal-burial-site-explored-for-first-time-in-700-years/"
@@ -522,8 +654,13 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 24:1-67", "Gen 25:20"],
-        "tags": ["covenantal/abrahamic"],
+        "verses": [
+            "Gen 24:1-67",
+            "Gen 25:20"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Isaac, Rebekah or their families. Some scholars think the patriarchal stories keep real memories of the second millennium BC; others see them growing in stages, reflecting later times ([Finkelstein and Römer (2014)](https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23)).\n\nThe servant's ten camels are one detail weighed in that debate. Camel bones from the copper mines of the Aravah date the arrival of domestic camels in the southern Levant to about 930–900 BC, centuries after any date for Abraham ([Sapir-Hen and Ben-Yosef (2013)](https://english.tau.ac.il/node/1415)). Some read the camels as a detail from the storyteller's own day; others allow for earlier, rarer use further east. The marriage isn't confirmed independently.",
         "description": "Abraham, now old, sends his servant back to his own people in Aram-naharaim to find a wife for Isaac, not one of the Canaanites. At a well outside the city of Nahor, the servant prays for a sign, and Rebekah, Bethuel's daughter, offers water to him and his camels. Her family agrees, Rebekah chooses to go, and she travels back with him. Isaac takes her as his wife, and he loves her, and is comforted after his mother's death.",
@@ -538,7 +675,11 @@
             "bethuel",
             "nahor-brother-of-abraham"
         ],
-        "places": ["aram-naharaim", "negeb", "beer-lahai-roi"],
+        "places": [
+            "aram-naharaim",
+            "negeb",
+            "beer-lahai-roi"
+        ],
         "cite": [
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23",
             "https://english.tau.ac.il/node/1415"
@@ -553,15 +694,28 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 25:1-11", "Heb 11:13-16"],
-        "tags": ["covenantal/abrahamic"],
+        "verses": [
+            "Gen 25:1-11",
+            "Heb 11:13-16"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Abraham. Some scholars think the patriarchal stories keep real memories of the second millennium BC; others see them growing in stages, reflecting later times ([Finkelstein and Römer (2014)](https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23)).\n\nThe cave of Machpelah has been honoured at Hebron as the patriarchs' tomb for some two thousand years, under a great enclosure usually dated to Herod's time. The caves beneath have hardly been explored, and nothing found there ties them to Abraham ([Miller (1985)](https://library.biblicalarchaeology.org/article/patriarchal-burial-site-explored-for-first-time-in-700-years/)). The tradition of the site is old; Abraham's life and burial aren't confirmed independently.",
         "description": "Abraham takes another wife, Keturah, and has more sons, but leaves everything he owns to Isaac, sending the others away east with gifts. He dies at 175, old and full of years, and is gathered to his people. His sons Isaac and Ishmael bury him in the cave of Machpelah, beside Sarah, and God blesses Isaac after him.",
         "basis": "Genesis gives the age. Abraham is 175 when he dies (Gen 25:7), and was 75 when he left Haran (Gen 12:4), so it's 100 years after the Call of Abram, and moves with it: about 1805 BC with a late Exodus and the longer sojourn, 1590 BC with the shorter; with an early Exodus, 1991 BC or 1776 BC. By then Isaac is 75 and his sons Jacob and Esau 15 (Gen 21:5; 25:26). The origins answers don't change it. No independent record dates it.",
         "significance": "Abraham dies having seen only the start of what God promised: one son of the covenant, grandsons, and a single field with a tomb in Canaan. He dies in faith, not having received the promises, but seeing them from far off (Heb 11:13). The blessing passes to Isaac (Gen 25:11), and Isaac and Ishmael meet again to bury their father.",
-        "people": ["abraham", "isaac", "ishmael-son-of-hagar", "keturah"],
-        "places": ["machpelah", "mamre-762"],
+        "people": [
+            "abraham",
+            "isaac",
+            "ishmael-son-of-hagar",
+            "keturah"
+        ],
+        "places": [
+            "machpelah",
+            "mamre-762"
+        ],
         "cite": [
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23",
             "https://library.biblicalarchaeology.org/article/patriarchal-burial-site-explored-for-first-time-in-700-years/"
@@ -576,17 +730,30 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 25:19-26", "Mal 1:2-3", "Rom 9:10-13"],
+        "verses": [
+            "Gen 25:19-26",
+            "Mal 1:2-3",
+            "Rom 9:10-13"
+        ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Isaac, Jacob or Esau. Genesis itself makes the twins the fathers of two peoples: Jacob, renamed Israel, of Israel, and Esau of Edom, its neighbour to the south-east (Gen 25:23, 30; 36:1).\n\nMany scholars read the stories of the twins as telling, through two brothers, the long rivalry between Israel and Edom, which is well attested later; whether Jacob and Esau were real people behind it is debated ([Britannica](https://www.britannica.com/EBchecked/topic/298924/Jacob); [University of Zurich](https://www.pentateuch.uzh.ch/en/Subprojects/Subproject-A.html)). Their birth isn't confirmed independently.",
         "description": "Rebekah is barren, and Isaac prays for her, and she conceives twins. The babies struggle inside her, and the LORD tells her that two nations are in her womb, and the older will serve the younger. The first is born red and hairy, and they call him Esau; his brother follows, gripping Esau's heel, and they call him Jacob. Isaac is 60 when they are born.",
         "basis": "Genesis gives the age. Isaac is 60 when the twins are born (Gen 25:26), so it's 60 years after the Birth of Isaac, and moves with it: about 1820 BC with a late Exodus and the longer sojourn, 1605 BC with the shorter; with an early Exodus, 2006 BC or 1791 BC. Jacob is 130 when he goes down to Egypt (Gen 47:9), so this birth is 130 years before it, and the dates of the patriarchs before it are counted back from there. The origins answers don't change it. No independent record dates it.",
         "significance": "God answers Isaac's prayer for his barren wife, as he answered Abraham's waiting. Before the twins are born, he says the older will serve the younger, setting up the rivalry between the brothers, and between Israel and Edom after them.",
         "thread": "God chooses Jacob, the younger, before either twin is born or has done anything good or bad, so that his purpose rests on his call, not on what they do (Rom 9:10–13). The line of promise runs through Jacob, and Matthew traces Jesus' family through him (Matt 1:2).",
-        "people": ["israel", "esau", "isaac", "rebekah"],
-        "places": ["beer-lahai-roi"],
+        "people": [
+            "israel",
+            "esau",
+            "isaac",
+            "rebekah"
+        ],
+        "places": [
+            "beer-lahai-roi"
+        ],
         "cite": [
             "https://www.britannica.com/EBchecked/topic/298924/Jacob",
             "https://www.pentateuch.uzh.ch/en/Subprojects/Subproject-A.html"
@@ -601,14 +768,22 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 25:27-34", "Heb 12:16-17"],
-        "tags": ["covenantal/abrahamic"],
+        "verses": [
+            "Gen 25:27-34",
+            "Heb 12:16-17"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Jacob or Esau. Tablets from Nuzi, in northern Mesopotamia, record a man selling his share of an inheritance to his brother for three sheep, much as Esau sells his birthright for a meal. Once taken as proof that the patriarchal stories are old, such parallels are now weighed more cautiously: the Nuzi tablets are from the 15th–14th centuries BC, and a likeness of custom shows the practice was known, not that this sale happened ([Selman (1977)](https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/); [Biblical Archaeology Society](https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/the-nuzi-tablets/)). It isn't confirmed independently.",
         "description": "The twins grow up: Esau a skilled hunter, a man of the open country, Jacob a quiet man who stays among the tents. One day Esau comes in from the field famished and asks for some of the red stew Jacob is cooking. Jacob makes him first sell him his birthright, and Esau swears it away for bread and lentil stew. So Esau despises his birthright.",
         "basis": "Genesis gives no age. The twins are grown, a hunter and a herdsman, and the story is told after Abraham's death, when they are 15, and before Esau marries at 40 (Gen 26:34), if the story runs in order. So it's placed 25 years after their birth, within those bounds, and moves with it: about 1795 BC with a late Exodus and the longer sojourn, 1580 BC with the shorter; with an early Exodus, 1981 BC or 1766 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "Esau trades the firstborn's place and inheritance for one meal, and the Bible remembers him for it as a man who held sacred things cheaply (Heb 12:16–17). Jacob gets what God had already promised him, but by grasping for it, the first of the schemes that mark his life.",
-        "people": ["esau", "israel"],
+        "people": [
+            "esau",
+            "israel"
+        ],
         "cite": [
             "https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/",
             "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/the-nuzi-tablets/"
@@ -623,17 +798,30 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 27:1-28:5", "Heb 11:20", "Heb 12:16-17"],
+        "verses": [
+            "Gen 27:1-28:5",
+            "Heb 11:20",
+            "Heb 12:16-17"
+        ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Isaac, Jacob or Esau. Many scholars read the twins' stories as telling, through two brothers, the rivalry between Israel and Edom. Isaac's words to Esau, that he will serve his brother but one day throw off his yoke (Gen 27:40), match Edom under Judah and then breaking free in Jehoram's reign (2 Kgs 8:20–22); some take that as a sign the story was shaped in the time of the kings, others as prophecy fulfilled ([Britannica](https://www.britannica.com/EBchecked/topic/298924/Jacob); [University of Zurich](https://www.pentateuch.uzh.ch/en/Subprojects/Subproject-A.html)). It isn't confirmed independently.",
         "description": "Isaac is old and blind, and sends Esau to hunt game so he can bless him before he dies. Rebekah overhears, and dresses Jacob in Esau's clothes, with goatskins on his hands and neck, to bring Isaac a meal in his place. Isaac, deceived, gives Jacob the blessing of the firstborn. When Esau comes back, the blessing can't be taken back, and Esau vows to kill his brother once their father is dead. Rebekah sends Jacob away to her brother Laban, and Isaac sends him off with the blessing of Abraham.",
         "basis": "Genesis gives no age here, but it can be counted. Jacob is 130 when he goes down to Egypt (Gen 47:9), when Joseph is 39: 30 when he stood before Pharaoh (Gen 41:46), then seven years of plenty and two of famine (Gen 45:6). So Joseph was born when Jacob was 91, at the end of Jacob's first 14 years with Laban (Gen 30:25; 31:41), and Jacob left home at 77. Isaac would then be 137, and lives on to 180 (Gen 35:28). So it's placed 77 years after the twins' birth, and moves with it: about 1743 BC with a late Exodus and the longer sojourn, 1528 BC with the shorter; with an early Exodus, 1929 BC or 1714 BC.\n\nJewish tradition, followed by Rashi, puts Jacob at 63 when he left, spending 14 years studying with Eber before he reached Laban ([Rashi on Genesis 28:9](https://www.chabad.org/library/bible_cdo/aid/8223/showrashi/true)); Genesis says nothing of those years. The origins answers don't change it. No independent record dates it.",
         "significance": "Jacob takes by deceit the blessing God had already promised him, and the deceit costs the family dearly: Esau's hatred, Jacob's flight, and twenty years away. Yet Isaac confirms the blessing knowingly as Jacob leaves, and God's purpose stands through it all.",
         "thread": "As Jacob leaves, Isaac passes him the blessing of Abraham: the promised land and a great people (Gen 28:3–4). The covenant now runs through Jacob, the son God chose before his birth.",
-        "people": ["isaac", "israel", "esau", "rebekah"],
-        "places": ["beersheba"],
+        "people": [
+            "isaac",
+            "israel",
+            "esau",
+            "rebekah"
+        ],
+        "places": [
+            "beersheba"
+        ],
         "cite": [
             "https://www.chabad.org/library/bible_cdo/aid/8223/showrashi/true",
             "https://www.britannica.com/EBchecked/topic/298924/Jacob",
@@ -649,17 +837,30 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 28:10-22", "Hos 12:4", "John 1:51"],
+        "verses": [
+            "Gen 28:10-22",
+            "Hos 12:4",
+            "John 1:51"
+        ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Jacob or records his dream. Bethel itself is usually placed at Beitin, north of Jerusalem, where digs show the site settled in several periods; how strong it was when, and what that means for the stories told of it, is argued over ([Finkelstein and Singer-Avitz (2009)](https://cris.haifa.ac.il/en/publications/reevaluating-bethel-5/); [Lipschits (2017)](https://cris.tau.ac.il/en/publications/bethel-revisited/)).\n\nBethel later became a royal sanctuary of the northern kingdom (1 Kgs 12:28–29), and many scholars read Genesis 28 as the story of how that holy place began; others take it as Jacob's own encounter, remembered. The dream, by its nature, can't be confirmed independently.",
         "description": "On his way from Beersheba to Haran, Jacob stops for the night and sleeps with a stone under his head. He dreams of a stairway set on the earth reaching to heaven, with God's angels going up and down on it, and the LORD standing above it. God gives him the promises he gave Abraham and Isaac: the land, offspring like the dust of the earth, and blessing for all families through them, and promises to be with him and bring him back. Jacob wakes, sets up the stone as a pillar, and names the place Bethel, house of God.",
         "basis": "It happens on Jacob's first night or so away from home, on the road from Beersheba to Haran (Gen 28:10–11), so it shares the year of Isaac's blessing, when Jacob is 77, and moves with it: about 1743 BC with a late Exodus and the longer sojourn, 1528 BC with the shorter; with an early Exodus, 1929 BC or 1714 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "Running from the brother he cheated, Jacob meets God for the first time, and God renews the covenant with him by his own word: the promises to Abraham are now Jacob's. Jacob vows that the LORD will be his God, and gives a tenth back to him.",
         "thread": "God, not Jacob, opens the way between heaven and earth. Jesus takes the dream to himself: \"you will see heaven opened, and the angels of God ascending and descending on the Son of Man\" (John 1:51). He is the stairway, the meeting place of God and people.",
-        "people": ["israel"],
-        "places": ["bethel", "luz", "beersheba", "haran"],
+        "people": [
+            "israel"
+        ],
+        "places": [
+            "bethel",
+            "luz",
+            "beersheba",
+            "haran"
+        ],
         "cite": [
             "https://cris.haifa.ac.il/en/publications/reevaluating-bethel-5/",
             "https://cris.tau.ac.il/en/publications/bethel-revisited/"
@@ -674,16 +875,30 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 29:1-30"],
-        "tags": ["covenantal/abrahamic"],
+        "verses": [
+            "Gen 29:1-30"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Jacob, Laban, Leah or Rachel. Tablets from Nuzi, in northern Mesopotamia, record family customs of marriage, adoption and inheritance that scholars have set beside the stories of Jacob and Laban. Scholars once took such parallels as proof of the stories' age; now they're weighed more cautiously, since a likeness of custom shows the practice was known, not that this marriage happened ([Selman (1977)](https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/); [Biblical Archaeology Society](https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/the-nuzi-tablets/)). It isn't confirmed independently.",
         "description": "Jacob reaches Haran and meets Rachel, his uncle Laban's younger daughter, at a well. He loves her, and agrees to work seven years for her, and they seem only a few days to him. But on the wedding night Laban gives him Leah, the elder, instead. Laban says the younger can't be married before the firstborn, and gives Jacob Rachel a week later, for another seven years' work. Jacob loves Rachel more than Leah.",
         "basis": "Jacob works seven years before the wedding (Gen 29:20), so it's placed seven years after he left home at Isaac's blessing, when he's 84, with Rachel a week after Leah. It moves with it: about 1736 BC with a late Exodus and the longer sojourn, 1521 BC with the shorter; with an early Exodus, 1922 BC or 1707 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "The deceiver is deceived: Jacob, who took the firstborn's blessing in disguise, is given the firstborn daughter in the dark. Out of a marriage of rivalry and favouritism come the twelve sons who become the tribes of Israel.",
         "thread": "Leah, the wife Jacob didn't choose and loved less, becomes the mother of Judah (Gen 29:35). The line of promise runs through her, not Rachel, to David and on to Christ (Matt 1:2–3).",
-        "people": ["israel", "leah", "rachel", "laban", "zilpah", "bilhah"],
-        "places": ["haran", "paddan-aram"],
+        "people": [
+            "israel",
+            "leah",
+            "rachel",
+            "laban",
+            "zilpah",
+            "bilhah"
+        ],
+        "places": [
+            "haran",
+            "paddan-aram"
+        ],
         "cite": [
             "https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/",
             "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/the-nuzi-tablets/"
@@ -699,9 +914,15 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 29:31-30:24", "Gen 35:16-18", "Gen 35:22-26"],
+        "verses": [
+            "Gen 29:31-30:24",
+            "Gen 35:16-18",
+            "Gen 35:22-26"
+        ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Jacob or his sons. Each of the twelve tribes of Israel takes its name from one of them, or, for Joseph, from his two sons, Ephraim and Manasseh ([Britannica](https://www.britannica.com/topic/Twelve-Tribes-of-Israel)). Many scholars read the sons as the tribes' shared family tree, drawn up once the tribes had settled in Canaan; others take them as real ancestors ([Bible Odyssey](https://bibleodyssey.org/people/main-articles/the-twelve-tribes-of-israel)). Their births aren't confirmed independently.",
         "description": "Leah is unloved, but God sees her and she bears Jacob four sons: Reuben, Simeon, Levi and Judah. Rachel has none, and in her envy gives Jacob her servant Bilhah, who bears Dan and Naphtali; Leah answers with her servant Zilpah, who bears Gad and Asher. Leah then bears Issachar, Zebulun and a daughter, Dinah. At last God remembers Rachel, and she bears Joseph. Each child is named for what the mother says at the birth. Benjamin, the twelfth son, is born years later on the road to Bethlehem, as Rachel dies.",
@@ -728,7 +949,10 @@
             "joseph-son-of-jacob",
             "benjamin-patriarch"
         ],
-        "places": ["haran", "paddan-aram"],
+        "places": [
+            "haran",
+            "paddan-aram"
+        ],
         "cite": [
             "https://www.britannica.com/topic/Twelve-Tribes-of-Israel",
             "https://bibleodyssey.org/people/main-articles/the-twelve-tribes-of-israel"
@@ -743,16 +967,27 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 32:22-32", "Gen 35:9-15", "Hos 12:3-5"],
+        "verses": [
+            "Gen 32:22-32",
+            "Gen 35:9-15",
+            "Hos 12:3-5"
+        ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Jacob or records the night at the Jabbok. The name Israel itself is first found outside the Bible on the Merneptah Stele, about 1208 BC, where an Egyptian king lists Israel among the peoples he defeated in Canaan ([Britannica](https://www.britannica.com/topic/Israel-Stela)). That shows a people called Israel by then, not the man the name was first given to. Many scholars read the wrestling as a story explaining the name Israel and the place Peniel; others take it as Jacob's own encounter, remembered ([Britannica](https://www.britannica.com/EBchecked/topic/298924/Jacob)). It can't be confirmed independently.",
         "description": "On his way home, afraid of meeting Esau, Jacob sends his family across the Jabbok and is left alone. A man wrestles with him until daybreak, and when he can't win, he touches Jacob's hip and puts it out of joint. Jacob won't let go unless the man blesses him. The man renames him Israel, \"for you have striven with God and with men, and have prevailed\", and blesses him. Israel calls the place Peniel, \"for I have seen God face to face, and yet my life has been delivered\", and goes on limping.",
         "basis": "Jacob serves Laban 20 years before leaving (Gen 31:38, 41), and this happens on the journey home, before he meets Esau. So it's placed 20 years after he left home at Isaac's blessing, when he's 97, and moves with it: about 1723 BC with a late Exodus and the longer sojourn, 1508 BC with the shorter; with an early Exodus, 1909 BC or 1694 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "Jacob, who has grasped and schemed all his life, is finally brought to cling to God for a blessing. He leaves wounded but renamed: Israel, the name his descendants will carry as a people. God confirms the new name later at Bethel (Gen 35:10).",
-        "people": ["israel"],
-        "places": ["jabbok", "peniel"],
+        "people": [
+            "israel"
+        ],
+        "places": [
+            "jabbok",
+            "peniel"
+        ],
         "cite": [
             "https://www.britannica.com/topic/Israel-Stela",
             "https://www.britannica.com/EBchecked/topic/298924/Jacob"
@@ -767,14 +1002,27 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 32:3-21", "Gen 33:1-20"],
+        "verses": [
+            "Gen 32:3-21",
+            "Gen 33:1-20"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Israel or Esau. Many scholars read the brothers' stories as telling, through two men, the long rivalry between Israel and Edom, the land of Seir where Esau settles; whether Israel and Esau were real people behind it is debated ([Britannica](https://www.britannica.com/EBchecked/topic/298924/Jacob); [University of Zurich](https://www.pentateuch.uzh.ch/en/Subprojects/Subproject-A.html)). The meeting isn't confirmed independently.",
         "description": "Israel hears that Esau is coming to meet him with 400 men, and in fear he sends ahead droves of animals as gifts and divides his family into groups. In the morning he goes ahead of them, bowing to the ground seven times as he comes near. But Esau runs to meet him, embraces him and kisses him, and they weep. Esau at first refuses the gifts, then accepts them, and goes back to Seir. Israel settles at Succoth, then comes safely to Shechem, where he buys land and sets up an altar.",
         "basis": "It happens the morning after the wrestling at the Jabbok (Gen 32:31–33:1), so it shares that year, when Israel is 97, and moves with it: about 1723 BC with a late Exodus and the longer sojourn, 1508 BC with the shorter; with an early Exodus, 1909 BC or 1694 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "Twenty years after Israel cheated him, Esau meets him with an embrace instead of revenge. Israel says that seeing Esau's face is like seeing the face of God, so gracious is his welcome (Gen 33:10). The brothers part in peace, and meet again only to bury their father (Gen 35:29).",
-        "people": ["israel", "esau", "leah", "rachel", "joseph-son-of-jacob"],
-        "places": ["seir-1042", "succoth", "shechem"],
+        "people": [
+            "israel",
+            "esau",
+            "leah",
+            "rachel",
+            "joseph-son-of-jacob"
+        ],
+        "places": [
+            "seir-1042",
+            "succoth",
+            "shechem"
+        ],
         "cite": [
             "https://www.britannica.com/EBchecked/topic/298924/Jacob",
             "https://www.pentateuch.uzh.ch/en/Subprojects/Subproject-A.html"
@@ -789,15 +1037,28 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 35:1-15", "Hos 12:4"],
-        "tags": ["covenantal/abrahamic"],
+        "verses": [
+            "Gen 35:1-15",
+            "Hos 12:4"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Israel or records his return to Bethel. Bethel is usually placed at Beitin, north of Jerusalem, where digs show the site settled in several periods, though how strong it was when is argued over ([Finkelstein and Singer-Avitz (2009)](https://cris.haifa.ac.il/en/publications/reevaluating-bethel-5/); [Lipschits (2017)](https://cris.tau.ac.il/en/publications/bethel-revisited/)). Bethel later became a royal sanctuary of the northern kingdom (1 Kgs 12:28–29), and many scholars read Israel's altar there as part of the story of how that holy place began. It isn't confirmed independently.",
         "description": "God tells Israel to go up to Bethel and build an altar to the God who appeared to him when he fled from Esau. Israel has his household put away their foreign gods and purify themselves, and buries the idols under the oak near Shechem. At Bethel he builds the altar, and God appears to him again. He confirms his new name, Israel, and renews the promises made to Abraham and Isaac: a nation and kings will come from him, and the land will be his and his offspring's. Israel sets up a stone pillar and pours oil on it.",
         "basis": "Genesis gives no age. It comes after Israel's return and the trouble at Shechem (Gen 33–34), and before Benjamin's birth on the road south (Gen 35:16–18) and Joseph's sale at 17, when Israel is 108 (Gen 37:2). So it falls between Israel's 98th year and his 108th, and it's placed about five years after Peniel, when he's around 102, within those bounds. It moves with it: about 1718 BC with a late Exodus and the longer sojourn, 1503 BC with the shorter; with an early Exodus, 1904 BC or 1689 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "Israel keeps the vow he made at Bethel twenty years before (Gen 28:20–22), and his household turns from other gods. God, for his part, stands by every promise: the fugitive who first met him here comes back as Israel, heir of the covenant with Abraham and Isaac.",
-        "people": ["israel"],
-        "places": ["bethel", "el-bethel", "luz", "shechem", "allon-bacuth"],
+        "people": [
+            "israel"
+        ],
+        "places": [
+            "bethel",
+            "el-bethel",
+            "luz",
+            "shechem",
+            "allon-bacuth"
+        ],
         "cite": [
             "https://cris.haifa.ac.il/en/publications/reevaluating-bethel-5/",
             "https://cris.tau.ac.il/en/publications/bethel-revisited/"
@@ -826,8 +1087,16 @@
         "basis": "It happens on the journey on from Bethel, after God appears to Israel there (Gen 35:16), so it shares that year, with Israel around 102, and moves with it: about 1718 BC with a late Exodus and the longer sojourn, 1503 BC with the shorter; with an early Exodus, 1904 BC or 1689 BC. Like Bethel, it's placed within the years before Joseph's sale at 17, when Israel is 108 (Gen 37:2). The origins answers don't change it. No independent record dates it.",
         "significance": "Rachel, who once cried to Israel, \"Give me children, or I shall die\" (Gen 30:1), dies giving birth to her second son. Benjamin completes the twelve sons of Israel, and Israel's love for Rachel passes to her two boys, Joseph and Benjamin.",
         "thread": "Rachel's grave lies near Bethlehem. Jeremiah hears her weeping for her children as Israel goes into exile (Jer 31:15), and Matthew hears it again when Herod kills the boys of Bethlehem at Jesus' birth (Matt 2:16–18).",
-        "people": ["rachel", "israel", "benjamin-patriarch"],
-        "places": ["ephrath", "bethlehem", "zelzah"],
+        "people": [
+            "rachel",
+            "israel",
+            "benjamin-patriarch"
+        ],
+        "places": [
+            "ephrath",
+            "bethlehem",
+            "zelzah"
+        ],
         "cite": [
             "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Rachels-Tomb",
             "https://www.bibleplaces.com/blog/2010/11/rachels-tomb-bible-vs-tradition/"
@@ -842,7 +1111,11 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 37:1-36", "Ps 105:16-17", "Acts 7:9"],
+        "verses": [
+            "Gen 37:1-36",
+            "Ps 105:16-17",
+            "Acts 7:9"
+        ],
         "rank": 1,
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Joseph or his brothers. The price, twenty shekels of silver (Gen 37:28), has been weighed for the story's age. Kenneth Kitchen argued it was the going price for a slave in the 19th and 18th centuries BC, against far higher prices later, and so fits a date early in the second millennium. Others answer that prices varied with a slave's age and sex, and that twenty shekels is also the value set for a boy of five to twenty in Leviticus 27:5, so it could fit a later time just as well ([Biblical Archaeology Review](https://library.biblicalarchaeology.org/sidebar/dating-the-patriarchal-age-where-kitchen-erred/)). The sale isn't confirmed independently.",
@@ -856,7 +1129,11 @@
             "judah-patriarch",
             "potiphar"
         ],
-        "places": ["shechem", "dothan", "egypt"],
+        "places": [
+            "shechem",
+            "dothan",
+            "egypt"
+        ],
         "cite": [
             "https://library.biblicalarchaeology.org/sidebar/dating-the-patriarchal-age-where-kitchen-erred/"
         ]
@@ -870,7 +1147,12 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 38:1-30", "Ruth 4:12", "Ruth 4:18-22", "Matt 1:3"],
+        "verses": [
+            "Gen 38:1-30",
+            "Ruth 4:12",
+            "Ruth 4:18-22",
+            "Matt 1:3"
+        ],
         "rank": 2,
         "historicity": "disputed",
         "evidence": "No inscription, document or find from the time names Judah or Tamar. The duty at the heart of the story, a dead man's brother marrying his widow to give him an heir, is found in law collections of the ancient Near East: the Middle Assyrian Laws and the Hittite Laws, from the later second millennium BC, as well as Deuteronomy 25:5–10. The Hittite law even lets the father-in-law take the widow when no brother is left, much as Tamar ends up with Judah ([Stol (2016)](https://www.degruyterbrill.com/document/doi/10.1515/9781614512639-016/pdf)). That shows the custom was real; this family isn't confirmed independently.",
@@ -889,7 +1171,11 @@
             "hirah",
             "shua"
         ],
-        "places": ["adullam", "enaim", "chezib"],
+        "places": [
+            "adullam",
+            "enaim",
+            "chezib"
+        ],
         "cite": [
             "https://www.degruyterbrill.com/document/doi/10.1515/9781614512639-016/pdf"
         ]
@@ -903,7 +1189,11 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 40:1-41:57", "Ps 105:17-22", "Acts 7:9-10"],
+        "verses": [
+            "Gen 40:1-41:57",
+            "Ps 105:17-22",
+            "Acts 7:9-10"
+        ],
         "rank": 1,
         "historicity": "disputed",
         "evidence": "No Egyptian record names Joseph, and Genesis never names the Pharaoh. The name Pharaoh gives Joseph, Zaphenath-paneah, is Egyptian, but what it means, and so when it fits, is debated: the most popular reading follows a pattern of name that Kenneth Kitchen notes isn't found before the 11th century BC ([Wikipedia](https://en.wikipedia.org/wiki/Zaphnath-Paaneah)).\n\nA seven-year famine also appears on the Famine Stela at Sehel, near Aswan, which tells of one under King Djoser and was carved in the Ptolemaic period, around the 2nd century BC. Once linked with Genesis 41, it's now usually seen as one instance of a widespread ancient motif of seven lean years, not a record of Joseph's famine ([Wikipedia](https://en.wikipedia.org/wiki/Famine_Stela)). The rise of a foreigner in Egypt isn't confirmed independently.",
@@ -916,7 +1206,10 @@
             "asenath",
             "poti-pherah"
         ],
-        "places": ["egypt", "on-908"],
+        "places": [
+            "egypt",
+            "on-908"
+        ],
         "cite": [
             "https://en.wikipedia.org/wiki/Zaphnath-Paaneah",
             "https://en.wikipedia.org/wiki/Famine_Stela"
@@ -931,9 +1224,15 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 42:1-47:12", "Gen 15:13-14", "Acts 7:11-15"],
+        "verses": [
+            "Gen 42:1-47:12",
+            "Gen 15:13-14",
+            "Acts 7:11-15"
+        ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "plausible",
         "evidence": "No Egyptian record names Israel, Joseph or their family. But people from Canaan and Syria did settle in Egypt's eastern Delta, where Genesis puts Goshen. At Tell el-Dab'a, ancient Avaris, digs by the Austrian Archaeological Institute show Western Asiatic settlers from the late 12th Dynasty, around the 19th century BC, living in houses of Syrian type and burying their dead in Canaanite ways; their town grew into the capital of the Hyksos, the foreign kings who later ruled northern Egypt ([Austrian Academy of Sciences](https://4dpuzzle.acdh.oeaw.ac.at/site)). So herders from Canaan coming down to the Delta in hard times fits what's known; this family's coming isn't confirmed independently.",
         "description": "Famine strikes Canaan, and Israel sends his sons to Egypt to buy grain. They bow before the governor, not knowing he is Joseph. Joseph tests them, holding Simeon and then demanding Benjamin, until Judah offers himself as a slave in Benjamin's place. Then Joseph makes himself known and forgives them. He sends for his father, and Israel, told by God in a vision at Beersheba not to be afraid, goes down to Egypt with all his family, seventy in all. Father and son meet again, and Pharaoh settles them in the land of Goshen.",
@@ -947,8 +1246,15 @@
             "simeon-2741",
             "pharaoh-of-joseph"
         ],
-        "places": ["beersheba", "egypt", "goshen", "rameses"],
-        "cite": ["https://4dpuzzle.acdh.oeaw.ac.at/site"]
+        "places": [
+            "beersheba",
+            "egypt",
+            "goshen",
+            "rameses"
+        ],
+        "cite": [
+            "https://4dpuzzle.acdh.oeaw.ac.at/site"
+        ]
     },
     {
         "id": "israel-blesses-his-sons",
@@ -959,9 +1265,15 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 48:1-49:28", "Heb 11:21", "Rev 5:5"],
+        "verses": [
+            "Gen 48:1-49:28",
+            "Heb 11:21",
+            "Rev 5:5"
+        ],
         "rank": 1,
-        "tags": ["covenantal/abrahamic"],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No Egyptian record names Israel or his sons. The blessings of Genesis 49 are a poem, in archaic, often obscure Hebrew with strong Canaanite colour, and many scholars count it among the oldest writing in the Bible ([Encyclopedia.com](https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/jacob-blessing)). Its sayings fit the tribes as they were later: Simeon and Levi scattered without land, Judah holding the sceptre. Some read that as prophecy fulfilled; others as tribal sayings gathered and set on Israel's lips, with Judah's lines shaped by the kingship of David's house ([Cambridge Bible](https://biblehub.com/commentaries/cambridge/genesis/49.htm)). The deathbed itself isn't confirmed independently.",
         "description": "Near death, Israel adopts Joseph's sons, Ephraim and Manasseh, as his own, and blesses them, crossing his hands to put the younger, Ephraim, first. Then he calls his twelve sons together to tell them what will happen to them in days to come. Reuben loses the firstborn's place for sleeping with his father's concubine; Simeon and Levi are cursed for their violence at Shechem; Judah is praised as a lion, and promised the sceptre. Joseph is blessed with the richest blessings of all. Each of the twelve tribes of Israel is given its word.",
@@ -986,7 +1298,10 @@
             "ephraim",
             "manasseh-son-of-joseph"
         ],
-        "places": ["egypt", "goshen"],
+        "places": [
+            "egypt",
+            "goshen"
+        ],
         "cite": [
             "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/jacob-blessing",
             "https://biblehub.com/commentaries/cambridge/genesis/49.htm"
@@ -1001,14 +1316,23 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 47:29-31", "Gen 49:29-50:14"],
-        "tags": ["covenantal/abrahamic"],
+        "verses": [
+            "Gen 47:29-31",
+            "Gen 49:29-50:14"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No Egyptian record names Israel or tells of his burial. Its details fit Egypt: embalming was a skilled trade there, and where Genesis gives forty days for the embalming and seventy of mourning, Herodotus gives seventy days for the whole process and Diodorus seventy-two ([Cambridge Bible](https://biblehub.com/commentaries/cambridge/genesis/50.htm)). The same commentary finds two accounts woven together, a long procession by way of Atad and a short note that his sons buried him, and finds Atad's place 'beyond the Jordan' hard to square with the road from Egypt to Hebron.\n\nThe cave of Machpelah is honoured at Hebron as the patriarchs' tomb, but the caves beneath have hardly been explored, and nothing found there ties them to Israel ([Miller (1985)](https://library.biblicalarchaeology.org/article/patriarchal-burial-site-explored-for-first-time-in-700-years/)). The burial isn't confirmed independently.",
         "description": "Israel makes Joseph swear to bury him not in Egypt but with his fathers in Canaan, and asks the same of all his sons. He dies at 147. Joseph has Egypt's physicians embalm him, which takes forty days, and Egypt mourns him for seventy. With Pharaoh's leave, Joseph, his brothers and a great company of Egyptian officials take him up to Canaan. They mourn for seven days at the threshing floor of Atad, and the Canaanites who see it call the place Abel-mizraim, the mourning of Egypt. Then his sons bury him in the cave of Machpelah, where Abraham, Sarah, Isaac, Rebekah and Leah lie.",
         "basis": "Israel lives 17 years in Egypt, and dies at 147 (Gen 47:28), as soon as he has finished blessing his sons (Gen 49:33). So it's placed with Israel Blesses His Sons, 17 years after the Descent into Egypt, and moves with it: about 1673 BC with a late Exodus and the longer sojourn, 1458 BC with the shorter; with an early Exodus, 1859 BC or 1644 BC. The origins answers don't change it. No independent record dates it.",
         "significance": "Israel dies in Egypt, honoured by its people, but won't be buried there. A grave in the one field his family owns in Canaan is his trust that God will bring his family back to the land, as he told Joseph (Gen 48:21). Joseph will ask the same for his own bones (Gen 50:24–25).",
-        "people": ["israel", "joseph-son-of-jacob", "pharaoh-of-joseph"],
+        "people": [
+            "israel",
+            "joseph-son-of-jacob",
+            "pharaoh-of-joseph"
+        ],
         "places": [
             "egypt",
             "goshen",
@@ -1031,8 +1355,15 @@
             "rough": true
         },
         "agreement": "disputed",
-        "verses": ["Gen 50:22-26", "Exod 13:19", "Josh 24:32", "Heb 11:22"],
-        "tags": ["covenantal/abrahamic"],
+        "verses": [
+            "Gen 50:22-26",
+            "Exod 13:19",
+            "Josh 24:32",
+            "Heb 11:22"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
         "historicity": "disputed",
         "evidence": "No Egyptian record names Joseph. His age at death, 110, is the span Egyptian writings hold up as the ideal life, and his coffin is an Egyptian mummy case, so the story knows Egypt's ways ([Cambridge Bible](https://biblehub.com/commentaries/cambridge/genesis/50.htm)). Whether that shows an early memory or later knowledge of Egypt is the same question as for the rest of his story.\n\nJoshua has his bones buried at Shechem, and a Tomb of Joseph has been honoured near there since at least the 4th century AD. The building there now dates from an 1868 rebuilding, and some Muslims hold it to be the tomb of a local sheikh; scholars haven't settled whether it marks the ancient grave ([Wikipedia](https://en.wikipedia.org/wiki/Joseph%27s_Tomb)). His death and burial aren't confirmed independently.",
         "description": "Joseph lives on in Egypt to 110, long enough to see Ephraim's children to the third generation, and to take Manasseh's grandsons, the sons of Machir, on his knees. Near death, he tells his brothers that God will surely come to them and bring them up out of Egypt to the land He promised Abraham, Isaac and Jacob, and makes them swear to carry his bones with them when He does. He dies, is embalmed, and is laid in a coffin in Egypt. At the Exodus, Moses takes his bones, and in Joshua's day they are buried at Shechem.",
@@ -1046,7 +1377,10 @@
             "moses",
             "joshua-1727"
         ],
-        "places": ["egypt", "shechem"],
+        "places": [
+            "egypt",
+            "shechem"
+        ],
         "cite": [
             "https://biblehub.com/commentaries/cambridge/genesis/50.htm",
             "https://en.wikipedia.org/wiki/Joseph%27s_Tomb"
@@ -1073,7 +1407,7 @@
             "covenantal/abrahamic"
         ],
         "historicity": "disputed",
-        "evidence": "No Egyptian source mentions Moses before the 4th century BC. Most scholars see the Moses of the Bible as a figure of legend, while leaving room for a real Moses, or someone like him, in the 13th century BC ([Wikipedia](https://en.wikipedia.org/wiki/Moses)).\n\nThe story of the baby in the basket follows a familiar pattern in the ancient Near East: the ruler who rises from humble beginnings. A legend of Sargon of Akkad, from the 23rd century BC, has his mother bear him in secret, seal him in a basket of rushes with bitumen and set him on the river. The name is debated too. It may come from the Egyptian for \"child of\", as in Thutmose, or, as Exodus has it, from the Hebrew for \"draw out\", which Kenneth Kitchen thinks most likely ([Wikipedia](https://en.wikipedia.org/wiki/Moses)). His birth isn't confirmed independently.",
+        "evidence": "Scholars read Moses very differently. Martin Noth recognised a historical core behind the Exodus but doubted most of what tradition gives Moses; others, following W. F. Albright, accept the essence of the story while allowing that it gathered layers in the telling. Many doubt the story of the basket, but the name Moses is Egyptian, from mose, \"is born\", as in Thutmose ([Britannica](https://www.britannica.com/biography/Moses-Hebrew-prophet)); Exodus explains it from the Hebrew for \"draw out\" (Exod 2:10).\n\nThe baby in the basket follows a familiar pattern. A legend of Sargon of Akkad, who reigned from 2334 to 2279 BC, has his mother set him in a basket of rushes sealed with bitumen and cast him into the river. Its earliest copy is from the 7th century BC, found in Ashurbanipal's library at Nineveh, and some scholars take it for the inspiration of the story of Moses ([World History Encyclopedia](https://www.worldhistory.org/article/746/the-legend-of-sargon-of-akkad/)). His birth isn't confirmed independently.",
         "description": "While Pharaoh has every Hebrew boy thrown into the Nile, a Levite woman hides her baby son for three months, then sets him in a papyrus basket among the reeds, his sister watching. Pharaoh's daughter finds him and takes pity on him. His own mother is fetched to nurse him, and when he is older Pharaoh's daughter adopts him and names him Moses, because she drew him out of the water.",
         "basis": "The text gives his age. Moses is 80 and Aaron 83 when they speak to Pharaoh (Exod 7:7), in the year of the Exodus. Stephen splits his life into three forties (Acts 7:23, 30), and he dies at 120 (Deut 34:7) at the end of forty years in the wilderness. So he's born 80 years before the Exodus, and moves with it: about 1340 BC with a late Exodus, 1526 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "In the middle of Pharaoh's slaughter, God keeps alive the one who will bring Israel out. Pharaoh's own daughter saves him and raises him in the palace, and his own mother nurses him. Hebrews counts his parents' hiding him as faith, since they weren't afraid of the king's order (Heb 11:23).",
@@ -1091,7 +1425,8 @@
             "nile"
         ],
         "cite": [
-            "https://en.wikipedia.org/wiki/Moses"
+            "https://www.britannica.com/biography/Moses-Hebrew-prophet",
+            "https://www.worldhistory.org/article/746/the-legend-of-sargon-of-akkad/"
         ]
     },
     {
@@ -1112,7 +1447,7 @@
             "covenantal/abrahamic"
         ],
         "historicity": "disputed",
-        "evidence": "Midian lay in the northwest of Arabia, east of the Gulf of Aqaba. Its painted pottery, Qurayyah ware, goes back as early as the 13th century BC, and turns up most at the copper mines of Timna, where Midianites made an Egyptian temple of Hathor into a tent shrine. The first mention of Midian outside the Bible is a Taymanitic inscription from before the 9th century BC ([Wikipedia](https://en.wikipedia.org/wiki/Midian)).\n\nSome scholars think the worship of Yahweh came north from Midian, through people like Jethro, priest of Midian. They point to early poems that bring God from the south, and to a 13th-century BC list of Rameses II naming the \"Shasu of Yhw\". Others reject the idea, and most see the Moses of the Bible as a figure of legend ([Wikipedia](https://en.wikipedia.org/wiki/Kenite_hypothesis)). His flight isn't confirmed independently.",
+        "evidence": "Midian proper lay east of the Gulf of Aqaba, in the north of the Hejaz in Arabia, though some Midianite clans seem to have settled in the east and south of Sinai; the Bible doesn't say where in Midian Moses lived ([Britannica](https://www.britannica.com/biography/Moses-Hebrew-prophet)). At the copper mines of Timna, after the Egyptians left, Midianites took over the Egyptian temple of Hathor and made it a tented shrine ([Jewish Virtual Library](https://www.jewishvirtuallibrary.org/timna)).\n\nSome scholars think the worship of Yahweh came north from Midian, through people like Jethro, priest of Midian. They point to early poems that bring God from the south, and to a 13th-century BC list of Rameses II naming the \"Shasu of Yhw\". Others reject the idea, and most see the Moses of the Bible as a figure of legend ([Wikipedia](https://en.wikipedia.org/wiki/Kenite_hypothesis)). His flight isn't confirmed independently.",
         "description": "Grown up, Moses sees an Egyptian beating a Hebrew, kills him and hides him in the sand. When the deed is known and Pharaoh seeks his life, Moses flees to Midian. There he defends the seven daughters of Reuel, priest of Midian, at a well, and Reuel gives him his daughter Zipporah. Long after, the king of Egypt dies, Israel groans under its slavery, and God remembers His covenant with Abraham, Isaac and Jacob.",
         "basis": "Exodus only says Moses had grown up (Exod 2:11). Stephen gives the age: Moses is 40 when he goes to visit his people (Acts 7:23), and the angel appears to him in the bush 40 years later (Acts 7:30), when he is 80 (Exod 7:7). So it's 40 years after the Birth of Moses, and moves with the Exodus: about 1300 BC with a late Exodus, 1486 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "Moses tries to rescue his people by his own hand, and they don't understand that God means to rescue them through him (Acts 7:25). He loses everything and spends forty years as a shepherd in the desert, until God sends him back. Hebrews sees faith in his choice to suffer with God's people rather than enjoy the treasures of Egypt (Heb 11:24–27).",
@@ -1128,7 +1463,8 @@
             "midian-796"
         ],
         "cite": [
-            "https://en.wikipedia.org/wiki/Midian",
+            "https://www.britannica.com/biography/Moses-Hebrew-prophet",
+            "https://www.jewishvirtuallibrary.org/timna",
             "https://en.wikipedia.org/wiki/Kenite_hypothesis"
         ]
     },
@@ -1152,7 +1488,7 @@
             "covenantal/abrahamic"
         ],
         "historicity": "disputed",
-        "evidence": "Nothing outside the Bible records it, and where it happened is unknown. Horeb and Sinai are generally taken as the same mountain, but its place has never been found ([Wikipedia](https://en.wikipedia.org/wiki/Mount_Sinai_(Bible))). Popular tradition puts it at Jebel Musa in the south of the Sinai Peninsula, where St Catherine's Monastery was built in the 6th century AD at a spot believed to be the bush's; a bramble grows there that's shown as the bush itself. Some scholars favour places in the Hijaz in Arabia, the northern Arabah, or the middle or north of the Sinai instead ([Wikipedia](https://en.wikipedia.org/wiki/Burning_bush)).\n\nSome scholars think the account was spliced together from two older sources, the Yahwist and the Elohist ([Wikipedia](https://en.wikipedia.org/wiki/Burning_bush)). A voice from a fire is beyond what history can check, and the scene isn't confirmed independently.",
+        "evidence": "Nothing outside the Bible records it, and where it happened is unknown. Horeb and Sinai are generally taken as the same mountain. Tradition puts it at Jebel Musa in the south of the Sinai Peninsula, where Christian hermits were already placing it by the 3rd century AD; Empress Helena had a chapel built around a bush there in 337, and Justinian built St Catherine's Monastery round it between 527 and 565. But there's no archaeological evidence that Jebel Musa is the biblical mountain ([Sacred Land Film Project](https://sacredland.org/?p=900)). Some scholars favour places in the Hijaz in Arabia, the northern Arabah, or the middle or north of the Sinai instead ([Wikipedia](https://en.wikipedia.org/wiki/Burning_bush)).\n\nSome scholars think the account was spliced together from two older sources, the Yahwist and the Elohist ([Wikipedia](https://en.wikipedia.org/wiki/Burning_bush)). A voice from a fire is beyond what history can check, and the scene isn't confirmed independently.",
         "description": "Keeping Jethro's flock at Horeb, the mountain of God, Moses sees a bush on fire that isn't burnt up. God calls to him from it: he must take off his sandals, for the ground is holy. God has seen His people's misery and come down to rescue them, and He sends Moses to Pharaoh. Asked His name, He answers, \"I AM WHO I AM\". When Moses pleads that he isn't eloquent, God gives him signs and sends Aaron to speak for him.",
         "basis": "Stephen puts it forty years after Moses fled to Midian (Acts 7:30), and Moses is 80 when he and Aaron speak to Pharaoh (Exod 7:7). So it's the year of the Exodus or just before, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "God reveals His name, and with it His faithfulness: He is the God of Abraham, Isaac and Jacob, and He remembers His promise. The rescue from Egypt begins here, with the call of the one who will lead it.",
@@ -1168,7 +1504,7 @@
             "egypt"
         ],
         "cite": [
-            "https://en.wikipedia.org/wiki/Mount_Sinai_(Bible)",
+            "https://sacredland.org/?p=900",
             "https://en.wikipedia.org/wiki/Burning_bush"
         ]
     },
@@ -1193,7 +1529,7 @@
             "covenantal/abrahamic"
         ],
         "historicity": "disputed",
-        "evidence": "No Egyptian record tells of the plagues, and most scholars don't take the Exodus as a historical account of Israel's beginnings. Exodus never gives the number ten, and Psalms 78 and 105 list only seven or eight, in another order, so some think the story first had seven. Natural causes have been put forward, like a volcanic eruption for the darkness, but biblical scholars have set them aside: the plagues' pattern, timing and quick succession, and above all Moses' control of them, mark them out as more than nature ([Wikipedia](https://en.wikipedia.org/wiki/Plagues_of_Egypt)).\n\nAn Egyptian poem, the Admonitions of Ipuwer, says \"the river is blood\" and tells of servants running off, and popular books have taken it as proof. It was written no earlier than the late 12th Dynasty, centuries before any date for the Exodus, and the line may be the red silt of the Nile's flood or a poetic picture of chaos. Most scholars see no link ([Wikipedia](https://en.wikipedia.org/wiki/Ipuwer_Papyrus)). The plagues aren't confirmed independently.",
+        "evidence": "No Egyptian record tells of the plagues. Natural causes have been put forward, like a volcanic eruption for the darkness, but biblical scholars have set them aside: the plagues' pattern, timing and quick succession, and above all Moses' control of them, mark them out as more than nature ([Wikipedia](https://en.wikipedia.org/wiki/Plagues_of_Egypt)). Exodus never calls them ten, and Psalms 78 and 105 list seven, in other orders; scholars debate whether the psalms are simply poetic or the list was fluid at first. Ten became the standard count in the Passover Haggadah ([Britannica](https://www.britannica.com/topic/Ten-Plagues-of-Egypt)).\n\nAn Egyptian text lamenting a land in chaos, the Admonitions of Ipuwer, has been claimed, as in the film Patterns of Evidence, as an Egyptian account of the Exodus. But it was composed in the Middle Kingdom, long before any date for the Exodus, and survives in one New Kingdom copy; first read as literature in 1929, it's now taken as part of a familiar genre of national distress, not as history ([Mark (2026)](https://www.worldhistory.org/article/981/the-admonitions-of-ipuwer/)). The plagues aren't confirmed independently.",
         "description": "Moses and Aaron ask Pharaoh to let Israel go to worship in the desert. He refuses, and makes their work harder: they must gather their own straw for the bricks. Then God strikes Egypt, sparing Goshen, where Israel lives:\n\n1. The Nile turns to blood (Exod 7:14–25)\n2. Frogs (Exod 8:1–15)\n3. Gnats (Exod 8:16–19)\n4. Flies (Exod 8:20–32)\n5. A disease on the livestock (Exod 9:1–7)\n6. Boils (Exod 9:8–12)\n7. Hail (Exod 9:13–35)\n8. Locusts (Exod 10:1–20)\n9. Three days of darkness (Exod 10:21–29)\n10. The death of every firstborn (Exod 11:1–10; 12:29–30)\n\nAgain and again Pharaoh promises to let the people go, then hardens his heart once the plague is lifted. After the last, he summons Moses and Aaron in the night and sends Israel out.",
         "basis": "It runs from Moses' return from the bush to the night Israel leaves. Moses is 80 when he and Aaron first speak to Pharaoh (Exod 7:7), and the last plague falls on the night of the Exodus (Exod 12:29–31). So it's within the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The text doesn't say how long it took. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "God shows Pharaoh, Egypt and Israel that He is the LORD (Exod 7:5). The plagues are His judgement on Egypt and on all its gods (Exod 12:12), and they free His people as He promised Abraham: the nation that enslaved them would be judged, and they would come out with great possessions (Gen 15:14).",
@@ -1209,7 +1545,8 @@
         ],
         "cite": [
             "https://en.wikipedia.org/wiki/Plagues_of_Egypt",
-            "https://en.wikipedia.org/wiki/Ipuwer_Papyrus"
+            "https://www.britannica.com/topic/Ten-Plagues-of-Egypt",
+            "https://www.worldhistory.org/article/981/the-admonitions-of-ipuwer/"
         ]
     },
     {
@@ -1234,7 +1571,7 @@
             "covenantal/abrahamic"
         ],
         "historicity": "disputed",
-        "evidence": "Nothing outside the Bible records the first Passover. Many scholars think the feast began before Israel, as a spring rite tied to the barley harvest ([Wikipedia](https://en.wikipedia.org/wiki/Passover)). The Bible tells of it being kept later, as in Josiah's reign (2 Kgs 23:21–23), when the lamb could be killed only at the one sanctuary in Jerusalem. Samaritans, Karaites and Beta Israel still keep the sacrifice ([Wikipedia](https://en.wikipedia.org/wiki/Passover_sacrifice)). The night in Egypt isn't confirmed independently.",
+        "evidence": "Nothing outside the Bible records the first Passover. Many scholars think the feast began before Israel, as a spring rite tied to the barley harvest ([Wikipedia](https://en.wikipedia.org/wiki/Passover)). Once the Temple stood in Jerusalem, Passover was one of the three pilgrimage feasts, with the lambs sacrificed there on the 14th of Nisan, until the Second Temple was destroyed in AD 70 ([Britannica](https://www.britannica.com/topic/Passover)). The night in Egypt isn't confirmed independently.",
         "description": "On the fourteenth day of the first month, each household kills a year-old lamb without blemish. They put its blood on the doorposts and lintel, and eat it that night with unleavened bread and bitter herbs, dressed to travel. The LORD strikes the firstborn of Egypt, but where He sees the blood He passes over the house. The day is to be kept as a feast for ever.",
         "basis": "It's the night of the last plague, when Israel leaves Egypt (Exod 12:29–31): the fourteenth day of the first month (Exod 12:6). So it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "Israel is saved not because it is better than Egypt, but because of the blood of a lamb in its place. The feast is kept every year to remember it, and it marks the start of Israel's year and its life as a people freed by God.",
@@ -1249,7 +1586,7 @@
         ],
         "cite": [
             "https://en.wikipedia.org/wiki/Passover",
-            "https://en.wikipedia.org/wiki/Passover_sacrifice"
+            "https://www.britannica.com/topic/Passover"
         ]
     },
     {
@@ -1273,7 +1610,7 @@
             "covenantal/abrahamic"
         ],
         "historicity": "disputed",
-        "evidence": "No clear find supports the story of the Exodus apart from the Bible's own account ([Wikipedia](https://en.wikipedia.org/wiki/Parting_of_the_Red_Sea)). Where it happened is unknown. The Hebrew is yam suph, which means \"sea of reeds\"; the Greek translation of the 3rd century BC made it the Red Sea. Proposals run from the reedy lakes between Suez and the Mediterranean, like Lake Timsah, the Ballah Lakes or Lake Bardawil, to the Gulf of Suez and the Gulf of Aqaba ([Wikipedia](https://en.wikipedia.org/wiki/Yam_Suph)).\n\nSome researchers think a strong wind could have pushed the water back and bared a path, as the text's east wind does (Exod 14:21). Others have tried a tsunami from the eruption of Thera, or a mirage. Scholars such as Hoffmeier warn against leaning on any of them to settle where it was ([Wikipedia](https://en.wikipedia.org/wiki/Parting_of_the_Red_Sea)). The crossing isn't confirmed independently.",
+        "evidence": "No clear find supports the story of the Exodus apart from the Bible's own account ([Wikipedia](https://en.wikipedia.org/wiki/Parting_of_the_Red_Sea)). Where it happened is unknown. The Hebrew is yam suph, which means \"sea of reeds\"; the Greek translation of the 3rd century BC made it the Red Sea. Bernard Batto argues the Greek was right, and yam suph means the Red Sea itself, with its two northern gulfs ([Batto (1984)](https://library.biblicalarchaeology.org/?p=70460)). Proposals run from the reedy lakes between Suez and the Mediterranean, like Lake Timsah, the Ballah Lakes or Lake Bardawil, to the Gulf of Suez and the Gulf of Aqaba ([Wikipedia](https://en.wikipedia.org/wiki/Yam_Suph)).\n\nSome researchers think a strong wind could have pushed the water back and bared a path, as the text's east wind does (Exod 14:21). Others have tried a tsunami from the eruption of Thera, or a mirage. Scholars such as Hoffmeier warn against leaning on any of them to settle where it was ([Wikipedia](https://en.wikipedia.org/wiki/Parting_of_the_Red_Sea)). The crossing isn't confirmed independently.",
         "description": "Pharaoh changes his mind and chases Israel with his chariots, trapping them by the sea. Moses tells the people to stand firm and see the LORD's salvation. He stretches out his hand, a strong east wind drives the sea back all night, and Israel crosses on dry ground, the water a wall on either side. The Egyptians follow, and at dawn the sea comes back over them. Moses and Miriam sing to the LORD, who has thrown horse and rider into the sea.",
         "basis": "Israel leaves the day after the Passover (Num 33:3) and comes to the sea a few camps on (Exod 13:20; 14:2). So it's days after the Passover, in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "The Exodus is complete: the army that held Israel is gone, and the people are free. It becomes the great saving act the rest of the Old Testament looks back to, the proof that the LORD rescues His people and judges their enemies (Ps 106:8–12).",
@@ -1295,7 +1632,8 @@
         ],
         "cite": [
             "https://en.wikipedia.org/wiki/Parting_of_the_Red_Sea",
-            "https://en.wikipedia.org/wiki/Yam_Suph"
+            "https://en.wikipedia.org/wiki/Yam_Suph",
+            "https://library.biblicalarchaeology.org/?p=70460"
         ]
     },
     {
@@ -1320,7 +1658,7 @@
             "covenantal/abrahamic"
         ],
         "historicity": "disputed",
-        "evidence": "Nothing outside the Bible records it. The name comes from the people's question, man hu, taken as \"What is it?\"; it may also be linked to an Arabic word for aphids. The best-known natural candidate is the honeydew of a scale insect that feeds on tamarisk trees in the Sinai, which melts in the sun and tastes sweet; around 1900 the Arabs of the Sinai sold it as \"heavenly manna\". But being mostly sugar it couldn't feed people for long, and would be hard to press into cakes. Others have suggested an edible lichen ([Wikipedia](https://en.wikipedia.org/wiki/Manna)).\n\nForm critics see two traditions spliced together here, an older one in Numbers and a later, priestly one in Exodus, and read the part about the Sabbath as a story explaining where the Sabbath came from ([Wikipedia](https://en.wikipedia.org/wiki/Manna)). The manna isn't confirmed independently.",
+        "evidence": "Nothing outside the Bible records it. The name comes from the people's question, man hu, taken as \"What is it?\"; it may also be linked to an Arabic word for aphids. The best-known natural candidate is the honeydew of a scale insect that feeds on tamarisk trees in the Sinai, which melts in the sun and tastes sweet ([Ben-Dov (1988)](https://www.scalenet.info/references/BenDov1988/)); around 1900 the Arabs of the Sinai sold it as \"heavenly manna\". But being mostly sugar it couldn't feed people for long, and would be hard to press into cakes. Others have suggested an edible lichen ([Wikipedia](https://en.wikipedia.org/wiki/Manna)).\n\nForm critics see two traditions spliced together here, an older one in Numbers and a later, priestly one in Exodus, and read the part about the Sabbath as a story explaining where the Sabbath came from ([Wikipedia](https://en.wikipedia.org/wiki/Manna)). The manna isn't confirmed independently.",
         "description": "A month out of Egypt, the people grumble that they'd rather have died there by the pots of meat. God sends quail that evening, and in the morning fine flakes lie on the ground. \"What is it?\" they ask, and call it manna. Each gathers as much as they need, twice as much on the sixth day, and none falls on the Sabbath. Israel eats manna for forty years, until they eat the produce of Canaan.",
         "basis": "Israel reaches the Desert of Sin on the fifteenth day of the second month after leaving Egypt (Exod 16:1), and the manna begins there. It lasts forty years (Exod 16:35), ending at Gilgal just after the first Passover in Canaan (Josh 5:10–12). So it runs from the year of the Exodus to forty years on, and moves with it: about 1260–1220 BC with a late Exodus, 1446–1406 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "God feeds His people every day in the desert, enough for each day and no more, so that they learn to trust Him and to rest on the Sabbath. Moses tells them what it was for: that man doesn't live on bread alone, but on every word from the mouth of the LORD (Deut 8:3).",
@@ -1337,13 +1675,15 @@
             "canaan-272"
         ],
         "cite": [
-            "https://en.wikipedia.org/wiki/Manna"
+            "https://en.wikipedia.org/wiki/Manna",
+            "https://www.scalenet.info/references/BenDov1988/"
         ]
     },
     {
         "id": "the-exodus",
         "title": "The Exodus",
         "collection": true,
+        "hides": true,
         "agreement": "disputed",
         "verses": [
             "Exod 3:1-15:21",
@@ -1355,7 +1695,7 @@
             "covenantal/abrahamic"
         ],
         "historicity": "disputed",
-        "evidence": "There's no direct evidence for any of the people or events of the Exodus, in ancient texts outside the Bible or in the ground, and most scholars leave it out of their histories of Israel. Most date the writing of the Pentateuch to the 5th century BC, though the prophets Amos and Hosea already allude to the Exodus in the 8th. Some, like Israel Finkelstein, see in it a long cultural memory reaching back to the second millennium BC ([Wikipedia](https://en.wikipedia.org/wiki/The_Exodus)).",
+        "evidence": "Scholars trace three strands in Exodus: J, perhaps written as early as 950 BC; E, from about 900–750 BC; and P, usually dated to the 5th century BC; each keeps material much older than itself ([Britannica](https://www.britannica.com/event/Exodus-Old-Testament)). The Bible never names the pharaoh, and the history, dating and setting of the Exodus are still vigorously debated. The earliest generally accepted mention of Israel outside the Bible is the Merneptah Stele, of about 1208 BC, which neither proves the Exodus nor says how Israel began ([Levy (2026)](https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-egypt/ramesses-great-and-missing-exodus/)). Others hold that it happened in one form or another, and split mainly between a 15th- and a 13th-century date ([BAS (2016)](https://www.biblicalarchaeology.org/daily/biblical-topics/exodus/exodus-fact-or-fiction/)).",
         "description": "God calls Moses at the burning bush and sends him back to Egypt to bring His people out. Pharaoh refuses, and God strikes Egypt with ten plagues. On the night of the last, Israel keeps the first Passover, and the firstborn of Egypt die while the houses marked with the lamb's blood are passed over. Pharaoh sends Israel away, then chases them to the sea, where God parts the water for Israel and brings it back over the Egyptian army.",
         "basis": "Its parts set its dates: from the burning bush to the crossing of the Red Sea, all in the year of the Exodus. Moses is 80 when he and Aaron speak to Pharaoh (Exod 7:7). With a late Exodus it's about 1260 BC, in the reign of Ramesses II; with an early one, 1446 BC, 480 years before Solomon began the temple (1 Kgs 6:1).",
         "significance": "The great rescue of the Old Testament. God keeps His promise to Abraham, judges Egypt and its gods, and makes Israel His own people, free to serve Him. The rest of the Bible looks back to it again and again as the pattern of how God saves.",
@@ -1373,7 +1713,9 @@
             "mount-sinai"
         ],
         "cite": [
-            "https://en.wikipedia.org/wiki/The_Exodus"
+            "https://www.britannica.com/event/Exodus-Old-Testament",
+            "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-egypt/ramesses-great-and-missing-exodus/",
+            "https://www.biblicalarchaeology.org/daily/biblical-topics/exodus/exodus-fact-or-fiction/"
         ]
     },
     {
@@ -1396,7 +1738,7 @@
             "covenantal/abrahamic"
         ],
         "historicity": "disputed",
-        "evidence": "Nothing outside the Bible records it, and Rephidim hasn't been found. Tradition places it in the Wadi Feiran, an oasis in the south of the Sinai near Jebel Musa; more recent scholars prefer the nearby Wadi Refayid for its name, and others look to northwest Arabia ([Wikipedia](https://en.wikipedia.org/wiki/Rephidim)).\n\nThe Bible tells two very like stories of water from a rock at a place called Meribah: this one, early in the wandering, and another at Kadesh near its end (Num 20:2–13). Textual scholars put the differences down to different sources, an older one here and a priestly one in Numbers ([Wikipedia](https://en.wikipedia.org/wiki/Massah_and_Meribah)). The event isn't confirmed independently.",
+        "evidence": "Nothing outside the Bible records it, and Rephidim hasn't been found. Modern research places it in the northwest of the Wadi Feiran, in the south of the Sinai ([Jewish Encyclopedia (1906)](https://www.jewishencyclopedia.com/articles/12682-rephidim)).\n\nThe Bible tells two very like stories of water from a rock at a place called Meribah: this one, early in the wandering, and another at Kadesh near its end (Num 20:2–13). In one Moses is told to strike the rock, in the other to speak to it, and some critics take one story as a duplicate of the other ([Jewish Encyclopedia (1906)](https://www.jewishencyclopedia.com/articles/10696-meribah)). The event isn't confirmed independently.",
         "description": "At Rephidim there's no water, and the people quarrel with Moses, asking why he brought them out of Egypt to die of thirst. God tells him to strike the rock at Horeb with his staff, and water comes out. Moses names the place Massah and Meribah, \"testing\" and \"quarrelling\", because the people tested the LORD, saying, \"Is the LORD among us or not?\"",
         "basis": "It comes after the manna begins in the Desert of Sin, a month after leaving Egypt (Exod 16:1; 17:1), and before Israel reaches Sinai in the third month (Exod 19:1). So it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "Freed from Egypt, the people still doubt that God is with them, and the name of the place keeps the memory of it. Later scripture holds it up as a warning not to harden your heart as they did at Massah and Meribah (Ps 95:8–9).",
@@ -1412,8 +1754,8 @@
             "sin"
         ],
         "cite": [
-            "https://en.wikipedia.org/wiki/Rephidim",
-            "https://en.wikipedia.org/wiki/Massah_and_Meribah"
+            "https://www.jewishencyclopedia.com/articles/12682-rephidim",
+            "https://www.jewishencyclopedia.com/articles/10696-meribah"
         ]
     },
     {
@@ -1435,7 +1777,7 @@
             "covenantal/abrahamic"
         ],
         "historicity": "disputed",
-        "evidence": "Egyptian and Assyrian inscriptions name many peoples of the Levant but never Amalek, which led the archaeologist Hugo Winckler to call the Amalekites and their stories unhistorical. The Bible places them in the Negev and the Sinai, living as nomads or near-nomads on the edge of southern Canaan's farmland. Some scholars link them to sites in the Negev highlands, but no find has been tied to Amalek for certain ([Wikipedia](https://en.wikipedia.org/wiki/Amalek)). Rephidim itself hasn't been found ([Wikipedia](https://en.wikipedia.org/wiki/Rephidim)). The battle isn't confirmed independently.",
+        "evidence": "The Amalekites were nomads of the far south: the Negev pastures and the Sinai Peninsula. Ancient inscriptions tell of war and trade with the nomads of Sinai, but the name Amalek hasn't been found in them. The scholar Hugo Winckler read most of the Amalek stories as myth, though his view stood rather alone ([Jewish Encyclopedia (1906)](https://www.jewishencyclopedia.com/articles/1351-amalek-amalekites)). Rephidim itself hasn't been found ([Jewish Encyclopedia (1906)](https://www.jewishencyclopedia.com/articles/12682-rephidim)). The battle isn't confirmed independently.",
         "description": "At Rephidim the Amalekites attack Israel. Joshua leads the fight while Moses stands on the hill with the staff of God. As long as Moses holds up his hands, Israel prevails. When they grow heavy, Aaron and Hur hold them up until sunset, and Joshua overwhelms Amalek. Moses builds an altar and names it The LORD Is My Banner.",
         "basis": "It's at Rephidim, where the water came from the rock (Exod 17:1, 8), before Israel reaches Sinai in the third month (Exod 19:1). So it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "Israel's first battle as a free people, won not by its own strength but as Moses holds up his hands to God, with others to hold them when he tires. It's Joshua's first appearance, the start of his road to leading Israel into Canaan. And it begins a long enmity: Deuteronomy commands that Amalek be remembered for attacking the weak at the rear (Deut 25:17–19), and Saul's failure to carry out that judgement costs him his throne (1 Sam 15).",
@@ -1449,13 +1791,14 @@
             "rephidim"
         ],
         "cite": [
-            "https://en.wikipedia.org/wiki/Amalek",
-            "https://en.wikipedia.org/wiki/Rephidim"
+            "https://www.jewishencyclopedia.com/articles/1351-amalek-amalekites",
+            "https://www.jewishencyclopedia.com/articles/12682-rephidim"
         ]
     },
     {
         "id": "the-ten-commandments",
         "title": "The Ten Commandments",
+        "partOf": "the-mount-sinai",
         "when": {
             "from": "the-battle-with-amalek",
             "after": 0,
@@ -1475,7 +1818,7 @@
             "covenantal/mosaic"
         ],
         "historicity": "disputed",
-        "evidence": "There's no direct evidence outside the Bible for any of the people or events of the Exodus, and most scholars date the writing of the Pentateuch to the 5th century BC ([Wikipedia](https://en.wikipedia.org/wiki/The_Exodus)). Where Mount Sinai stood has never been settled ([Wikipedia](https://en.wikipedia.org/wiki/Mount_Sinai_(Bible))).\n\nThe commandments themselves come down in three markedly different versions: Exodus 20, Deuteronomy 5, and a list about worship in Exodus 34. The Bible calls them \"the ten words\", but the passages hold more than ten commands, and Jewish and Christian traditions divide them into ten in different ways ([Wikipedia](https://en.wikipedia.org/wiki/Ten_Commandments)). Their giving at Sinai isn't confirmed independently.",
+        "evidence": "The Bible never names the pharaoh, and the history, dating and setting of the Exodus are still vigorously debated. The earliest generally accepted mention of Israel outside the Bible is the Merneptah Stele, of about 1208 BC, which neither proves the Exodus nor says how Israel began ([Levy (2026)](https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-egypt/ramesses-great-and-missing-exodus/)). Where Mount Sinai stood has never been settled, and there's no archaeological evidence that Jebel Musa, the traditional site, is the mountain ([Sacred Land Film Project](https://sacredland.org/?p=900)).\n\nThe commandments come in Exodus 20 and Deuteronomy 5, with differences that show changes as they were handed down, and they reflect a morality common to the ancient Middle East. Scholars date them anywhere from the 16th–13th centuries BC, with Moses and Sinai, to after 750 BC, as a summary of the prophets or of Israel's later law. Jewish and Christian traditions number the ten differently ([Britannica](https://www.britannica.com/topic/Ten-Commandments)). Their giving at Sinai isn't confirmed independently.",
         "description": "In the third month after leaving Egypt, Israel camps before Mount Sinai and agrees to keep God's covenant. On the third day thunder, lightning and a thick cloud cover the mountain, and it quakes as the LORD comes down on it in fire. God speaks all these words, beginning \"I am the LORD your God, who brought you out of the land of Egypt\":\n\n1. You shall have no other gods before Me\n2. You shall not make for yourself an idol\n3. You shall not take the name of the LORD your God in vain\n4. Remember the Sabbath day by keeping it holy\n5. Honour your father and your mother\n6. You shall not murder\n7. You shall not commit adultery\n8. You shall not steal\n9. You shall not bear false witness against your neighbour\n10. You shall not covet\n\nTerrified, the people beg Moses to speak to them instead. Traditions number the ten differently.",
         "basis": "Israel reaches the Wilderness of Sinai in the third month after leaving Egypt (Exod 19:1), and God speaks the commandments a few days later, on the third day after the people are told to make ready (Exod 19:10–16). So it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "The heart of the covenant God makes with Israel at Sinai. The God who rescued them first, \"who brought you out of the land of Egypt\", now tells His people how to live: with Him alone as God, and with justice and faithfulness towards each other. The rest of the law grows out of these words.",
@@ -1489,14 +1832,15 @@
             "sinai"
         ],
         "cite": [
-            "https://en.wikipedia.org/wiki/The_Exodus",
-            "https://en.wikipedia.org/wiki/Mount_Sinai_(Bible)",
-            "https://en.wikipedia.org/wiki/Ten_Commandments"
+            "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-egypt/ramesses-great-and-missing-exodus/",
+            "https://sacredland.org/?p=900",
+            "https://www.britannica.com/topic/Ten-Commandments"
         ]
     },
     {
         "id": "the-golden-calf",
         "title": "The Golden Calf",
+        "partOf": "the-mount-sinai",
         "when": {
             "from": "the-ten-commandments",
             "after": 0,
@@ -1516,7 +1860,7 @@
             "covenantal/mosaic"
         ],
         "historicity": "disputed",
-        "evidence": "Bull imagery was common in Canaan before Israel. A bronze bull figurine was found at the so-called Bull Site east of Tel Dothan, which Amihai Mazar dated to about the 12th–11th century BC and took for an open-air cult place. It shows bulls were used in worship in the region, but not which god this one stood for, nor anything about the story in Exodus ([Wikipedia](https://en.wikipedia.org/wiki/Golden_calf)).\n\nThe story is closely tied to Jeroboam's two golden calves at Bethel and Dan, centuries later. Both have the same cry, \"These, O Israel, are your gods, who brought you up out of the land of Egypt\" (Exod 32:4; 1 Kgs 12:28), and \"gods\" is plural though Aaron makes only one calf. Many scholars think the Exodus account borrows from Jeroboam's story to criticise worship in the north, while others think the borrowing went the other way. There's no agreed date or purpose for the story ([Wikipedia](https://en.wikipedia.org/wiki/Golden_calf)). It isn't confirmed independently.",
+        "evidence": "Bull imagery was used in worship in the land. A bronze bull, about 5 by 7 inches, was found on an isolated hilltop near Dothan in northern Samaria, at a site dated to about 1200 BC and taken for a high place; but the site's cultic purpose and who used it are contested ([Bloch-Smith](https://cojs.org/?p=5045)).\n\nThe story is closely tied to Jeroboam's two golden calves at Bethel and Dan, centuries later. Both have the same cry, \"These, O Israel, are your gods, who brought you up out of the land of Egypt\" (Exod 32:4; 1 Kgs 12:28), and \"gods\" is plural though Aaron makes only one calf. Many scholars think the Exodus account borrows from Jeroboam's story to criticise worship in the north, while others think the borrowing went the other way. There's no agreed date or purpose for the story ([Wikipedia](https://en.wikipedia.org/wiki/Golden_calf)). It isn't confirmed independently.",
         "description": "While Moses is on the mountain for forty days, the people ask Aaron for gods to go before them. He makes a molten calf from their gold earrings, and they say, \"These, O Israel, are your gods, who brought you up out of the land of Egypt!\" God threatens to consume them, but Moses pleads for them and the LORD relents. Coming down, Moses smashes the tablets and burns the calf, and about three thousand fall that day. Later the LORD passes before Moses, proclaiming Himself \"compassionate and gracious, slow to anger\", and writes the commandments on new tablets.",
         "basis": "Moses goes up the mountain for forty days and forty nights after the covenant is made (Exod 24:18), and the calf is made while he's away (Exod 32:1). The second tablets take another forty days (Exod 34:28). It's all before the tabernacle is raised on the first day of the second year (Exod 40:17), so it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "Barely weeks after hearing \"You shall have no other gods before Me\", Israel breaks the covenant at the foot of the mountain. Moses stands in the breach between God's anger and His people (Ps 106:23), and the covenant is renewed, not on Israel's faithfulness but on God's own name: compassionate, gracious and slow to anger. The Levites' loyalty here sets them apart for God's service (Exod 32:29).",
@@ -1529,7 +1873,679 @@
             "mount-sinai"
         ],
         "cite": [
+            "https://cojs.org/?p=5045",
             "https://en.wikipedia.org/wiki/Golden_calf"
+        ]
+    },
+    {
+        "id": "the-tabernacle",
+        "title": "The Tabernacle",
+        "partOf": "the-mount-sinai",
+        "when": {
+            "from": "the-passover",
+            "after": 1,
+            "month": 1,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 25:1-31:18",
+            "Exod 35:1-40:38",
+            "John 1:14",
+            "Rev 21:3"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Tent shrines were known in the region. At Timna, after the Egyptians left in the mid-12th century BC, Midianites took over the Egyptian temple of Hathor, and remains of woollen cloth along its walls suggest they made it a tented shrine ([Jewish Virtual Library](https://www.jewishvirtuallibrary.org/timna)). Michael Homan finds the tabernacle's size and layout conforming to Ramesses II's war camp at Kadesh, in the 13th century BC, as Kenneth Kitchen also argues ([Homan (2000)](https://library.biblicalarchaeology.org/article/the-divine-warrior-in-his-tent/)). But the prevailing view since the 19th century is that priestly writers largely invented it, and that it never existed as described, though it reflects the furniture of worship in Jerusalem ([Wikipedia](https://en.wikipedia.org/wiki/Tabernacle)). It isn't confirmed independently.",
+        "description": "On the mountain God tells Moses, \"They are to make a sanctuary for Me, so that I may dwell among them,\" and shows him the pattern. Bezalel, filled with the Spirit of God, leads the skilled workers, and the people give so freely they have to be told to stop. On the first day of the first month of the second year, Moses sets the tabernacle up, with the ark in the Most Holy Place behind the veil. The cloud covers the Tent of Meeting, and the glory of the LORD fills the tabernacle, so that Moses can't go in. From then on, whenever the cloud lifts, Israel sets out.",
+        "basis": "It's set up on the first day of the first month of the second year after leaving Egypt (Exod 40:17), a year after the Passover. So it moves with the Exodus: about 1259 BC with a late Exodus, 1445 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "The God who met Moses on the mountain now comes to live among His people, at the centre of their camp, and travels with them. It's where sacrifices are offered and the priests serve, and it sets the pattern for Solomon's Temple.",
+        "thread": "God dwelling among His people runs through the whole story. Jesus is Immanuel, \"God with us\" (Matt 1:23), and John says the Word became flesh and made His dwelling among us, and we have seen His glory (John 1:14), as Israel saw it fill the tabernacle. Jesus calls His body the temple (John 2:19–21), and His people now are God's temple, with His Spirit dwelling in them (1 Cor 3:16). At the end, the dwelling place of God is with man, and He will dwell with them (Rev 21:3).",
+        "people": [
+            "moses",
+            "aaron",
+            "bezaleel-490"
+        ],
+        "places": [
+            "mount-sinai"
+        ],
+        "cite": [
+            "https://www.jewishvirtuallibrary.org/timna",
+            "https://library.biblicalarchaeology.org/article/the-divine-warrior-in-his-tent/",
+            "https://en.wikipedia.org/wiki/Tabernacle"
+        ]
+    },
+    {
+        "id": "the-day-of-atonement",
+        "title": "The Day of Atonement",
+        "partOf": "the-mount-sinai",
+        "when": {
+            "from": "the-tabernacle",
+            "after": 0,
+            "month": 1,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Lev 16:1-34",
+            "Lev 23:26-32",
+            "Heb 9:6-14",
+            "Heb 9:24-28",
+            "Heb 10:1-22"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Rites in which an animal carries evil away from a community are widely attested in the ancient Near East. Two ritual texts of the 24th century BC from Ebla, in Syria, have a she-goat with a silver bracelet round her neck driven out into the wasteland, though, unlike Leviticus, with no confession of sins ([Wikipedia](https://en.wikipedia.org/wiki/Scapegoat)). The high priest's rite was kept at the Temple in Jerusalem until its destruction in AD 70, after which the rabbis put the weight on repentance and doing good in place of sacrifice ([Britannica](https://www.britannica.com/topic/Yom-Kippur)). Its giving in the wilderness isn't confirmed independently.",
+        "description": "After two of Aaron's sons die for coming near the LORD's presence, God tells Moses that Aaron mustn't enter the Most Holy Place freely, but only once a year, on the tenth day of the seventh month. Aaron offers a bull for his own sins, then casts lots over two goats. One is sacrificed, and its blood sprinkled on the mercy seat behind the veil. Over the other he lays both hands and confesses all Israel's sins, and it's sent away into the wilderness, carrying them. The people are to humble themselves and do no work, for on this day they will be clean from all their sins.",
+        "basis": "It's given after the death of Nadab and Abihu (Lev 16:1), at the ordination of the priests soon after the tabernacle is set up in the first month of the second year (Exod 40:17; Lev 9–10), and before the census in the second month (Num 1:1). So it's in the year after the Exodus, and moves with it: about 1259 BC with a late Exodus, 1445 BC with an early one. It's kept from then on in the seventh month. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "The one day a year the high priest goes into God's very presence, to cleanse the sanctuary and the people of everything the year's sacrifices haven't covered. It shows both how holy God is, and that He has made a way for sinners to live near Him.",
+        "thread": "Hebrews reads the day as a shadow of Christ: the high priest went in once a year with blood not his own, but Christ entered the Most Holy Place once for all by His own blood, securing eternal redemption (Heb 9:7, 12). The blood of bulls and goats can't take away sins (Heb 10:4), but He was offered once to bear the sins of many (Heb 9:28). At His death the veil of the temple is torn in two (Matt 27:51), and by His blood we may enter the Most Holy Place (Heb 10:19–20).",
+        "people": [
+            "moses",
+            "aaron"
+        ],
+        "places": [
+            "mount-sinai"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Scapegoat",
+            "https://www.britannica.com/topic/Yom-Kippur"
+        ]
+    },
+    {
+        "id": "the-mount-sinai",
+        "title": "Mount Sinai",
+        "collection": true,
+        "agreement": "disputed",
+        "verses": [
+            "Exod 19:1-40:38",
+            "Lev 1:1-27:34",
+            "Num 1:1-10:10"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Because scholars differ over the route of the Exodus, and the places named along it can't be matched to sites known today, the biblical Mount Sinai can't be identified with certainty. Jebel Musa, the granite peak in the south of the Sinai Peninsula, has long been accepted as the mountain in Judaism, Christianity and Islam, and the monastery of St Catherine was built at its foot in AD 530 ([Britannica](https://www.britannica.com/place/Mount-Sinai-mountain-Egypt)). Israel's year at the mountain isn't confirmed independently.",
+        "description": "Three months out of Egypt, Israel camps before the mountain, and stays almost a year. God comes down in fire and cloud and speaks the Ten Commandments, and Israel agrees to His covenant. While Moses is up the mountain they make a golden calf, and the covenant is nearly broken before it begins. Then, by God's pattern, they build the tabernacle, and His glory fills it. Laws for offerings, priests and the Day of Atonement follow, and in the second month of the second year the cloud lifts and Israel moves on.",
+        "basis": "Its parts set its dates: Israel reaches Sinai in the third month after leaving Egypt (Exod 19:1) and leaves on the twentieth day of the second month of the second year (Num 10:11). It moves with the Exodus: about 1260–1259 BC with a late Exodus, 1446–1445 BC with an early one. No independent record dates it.",
+        "significance": "Where a rescued people becomes a nation under God. At Sinai Israel receives the law, the priesthood and the tabernacle: how to live with a holy God, and how He will live among them.",
+        "people": [
+            "moses",
+            "aaron",
+            "bezaleel-490"
+        ],
+        "places": [
+            "mount-sinai"
+        ],
+        "cite": [
+            "https://www.britannica.com/place/Mount-Sinai-mountain-Egypt"
+        ]
+    },
+    {
+        "id": "the-twelve-spies",
+        "title": "The Twelve Spies",
+        "partOf": "40-years-of-wilderness",
+        "when": {
+            "from": "the-day-of-atonement",
+            "after": 0,
+            "month": 5,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Num 13:1-14:45",
+            "Deut 1:19-46",
+            "Josh 14:6-12",
+            "Heb 3:7-4:11"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Most scholars today take Tell el-Qudeirat, in the northeast of Sinai, as the best candidate for Kadesh. Rudolph Cohen's excavations there in 1976–1982 found three Iron Age fortresses, and nothing from before the 10th century BC. Lily Singer-Avitz has since argued that sherds of Qurayyah Painted Ware and Egyptian-style seals from the site point to a presence at the end of the Late Bronze Age and the start of the Iron Age, in the 12th and 11th centuries BC ([BAS (2015)](https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-places/wilderness-wanderings-where-is-kadesh/)). The mission itself isn't confirmed independently.",
+        "description": "From the Wilderness of Paran, Moses sends twelve men, one from each tribe, to spy out Canaan. After forty days they come back to Kadesh with a cluster of grapes so big it takes two men to carry it. The land flows with milk and honey, they say, but its cities are fortified and its people are giants: \"We seemed like grasshoppers.\" Only Caleb and Joshua urge them to go up, for the LORD is with them. The people weep, talk of choosing a leader to take them back to Egypt, and want to stone the two. God pardons them at Moses' plea, but none of that generation will enter the land except Caleb and Joshua: they will wander forty years, a year for each day.",
+        "basis": "Israel leaves Sinai in the second month of the second year (Num 10:11), and the spies go out in the season for the first ripe grapes (Num 13:20), so in high summer. Caleb was forty when he was sent (Josh 14:7). It's in the year after the Exodus, and moves with it: about 1259 BC with a late Exodus, 1445 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "The turning point of the wilderness. Standing at the edge of the promise, Israel refuses to believe God can give it, and a journey of weeks becomes forty years. Hebrews draws the lesson: they couldn't enter because of their unbelief (Heb 3:19).",
+        "people": [
+            "moses",
+            "aaron",
+            "joshua-1727",
+            "caleb-537"
+        ],
+        "places": [
+            "paran",
+            "kadesh-barnea",
+            "eshcol"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-places/wilderness-wanderings-where-is-kadesh/"
+        ]
+    },
+    {
+        "id": "moses-strikes-the-rock",
+        "title": "Moses Strikes the Rock",
+        "partOf": "40-years-of-wilderness",
+        "when": {
+            "from": "the-passover",
+            "after": 39,
+            "month": 1,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Num 20:1-13",
+            "Num 20:24",
+            "Deut 32:48-52",
+            "Ps 106:32-33"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "The Bible tells two very like stories of water from a rock at Meribah, here and in Exodus 17, and some critics take one as a duplicate of the other ([Jewish Encyclopedia (1906)](https://www.jewishencyclopedia.com/articles/10696-meribah)). Most scholars today take Tell el-Qudeirat, in the northeast of Sinai, as the best candidate for Kadesh. Rudolph Cohen's excavations there in 1976–1982 found three Iron Age fortresses, and nothing from before the 10th century BC. Lily Singer-Avitz has since argued that sherds of Qurayyah Painted Ware and Egyptian-style seals from the site point to a presence at the end of the Late Bronze Age and the start of the Iron Age, in the 12th and 11th centuries BC ([BAS (2015)](https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-places/wilderness-wanderings-where-is-kadesh/)). It isn't confirmed independently.",
+        "description": "In the first month Israel comes to Kadesh, and Miriam dies there. There's no water, and the people quarrel with Moses and Aaron again. God tells Moses to take the staff and speak to the rock before the people, and it will pour out water. But Moses says, \"Listen now, you rebels, must we bring you water out of this rock?\" and strikes it twice. Water gushes out. Then the LORD tells Moses and Aaron that because they didn't trust Him to show His holiness before Israel, they won't bring the people into the land.",
+        "basis": "Israel comes to Kadesh in the first month (Num 20:1), and Aaron dies soon after, in the fortieth year after leaving Egypt (Num 33:38), so it's at the start of that year. It moves with the Exodus: about 1221 BC with a late Exodus, 1407 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "After forty years of carrying the people, Moses himself fails at the last. Told to speak, he strikes, and takes the glory to himself and Aaron: \"must we bring you water?\" The man who led Israel out of Egypt will see the promised land only from a distance.",
+        "people": [
+            "moses",
+            "aaron",
+            "miriam-2087"
+        ],
+        "places": [
+            "kadesh"
+        ],
+        "cite": [
+            "https://www.jewishencyclopedia.com/articles/10696-meribah",
+            "https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-places/wilderness-wanderings-where-is-kadesh/"
+        ]
+    },
+    {
+        "id": "the-bronze-serpent",
+        "title": "The Bronze Serpent",
+        "partOf": "40-years-of-wilderness",
+        "when": {
+            "from": "moses-strikes-the-rock",
+            "after": 0,
+            "month": 6,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Num 21:4-9",
+            "2 Kgs 18:4",
+            "John 3:14-15"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Serpent images were used in worship in Canaan before Israel: a small bronze serpent at Gezer, and a bronze plaque of a woman flanked by two serpents at Late Bronze Age Hazor. Hezekiah broke up the bronze serpent in his reforms, as it had come to be thought idolatrous (2 Kgs 18:4), and some scholars read the Numbers story as explaining how Israel came to take up a pre-Israelite cult figure ([Fishbane](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/copper-serpent)). At Timna, in the Midianite shrine made from the Egyptian temple of Hathor, a copper snake with a gilded head was found ([Jewish Virtual Library](https://www.jewishvirtuallibrary.org/timna)). The story isn't confirmed independently.",
+        "description": "Setting out from Mount Hor to go round Edom, the people grow impatient and speak against God and Moses: there's no bread or water, and they detest the manna. The LORD sends venomous snakes among them, and many die. They confess their sin and ask Moses to pray, and God tells him to make a serpent and put it on a pole. Moses makes a bronze snake, and anyone bitten who looks at it lives.",
+        "basis": "It's on the way from Mount Hor, where Aaron dies in the fifth month of the fortieth year and is mourned thirty days (Num 20:29; 33:38). So it's late in that year, and moves with the Exodus: about 1221 BC with a late Exodus, 1407 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "The last of the wilderness rebellions, and a cure that asks for nothing but a look. The bronze snake is kept for centuries, until Israel worships it and Hezekiah breaks it up (2 Kgs 18:4).",
+        "thread": "Jesus takes it for Himself: just as Moses lifted up the snake in the wilderness, so the Son of Man must be lifted up, that everyone who believes in Him may have eternal life (John 3:14–15). Lifted up on the cross, He bears the curse, and whoever looks to Him in faith lives (John 12:32; Gal 3:13).",
+        "people": [
+            "moses"
+        ],
+        "places": [
+            "mount-hor",
+            "edom"
+        ],
+        "cite": [
+            "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/copper-serpent",
+            "https://www.jewishvirtuallibrary.org/timna"
+        ]
+    },
+    {
+        "id": "balaam-and-balak",
+        "title": "Balaam and Balak",
+        "partOf": "40-years-of-wilderness",
+        "when": {
+            "from": "the-bronze-serpent",
+            "after": 0,
+            "month": 9,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Num 22:1-24:25",
+            "Num 31:16",
+            "Deut 23:4-5",
+            "Mic 6:5",
+            "Rev 2:14"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Balaam son of Beor is known outside the Bible. In 1967 Dutch excavators at Tell Deir Alla, in the Jordan Valley near where the Jabbok meets the Jordan, found a text in red and black ink on wall plaster telling of a vision of \"Balaam son of Beor, a seer of the gods\". It was written in the late 9th or early 8th century BC, in a language scholars debate, between Aramaic and Canaanite. It isn't another version of the biblical story, but it shows a Balaam tradition shared on both sides of the Jordan ([Steinmeyer (2022)](https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/balaam-son-of-beor-part-three/); [Center for Online Judaic Studies](https://cojs.org/deir-alla_inscription-_750-700_bce/)). Pethor is generally taken to be the Aramean city of Pitru, in what's now northern Syria ([Steinmeyer (2022)](https://www.biblicalarchaeology.org/daily/biblical-topics/hebrew-bible/balaam-part-one/)).\n\nSource critics have read Numbers 22–24 as woven from two older accounts, J and E, with the talking donkey from J, and the poems perhaps older than both ([Jewish Encyclopedia (1906)](https://www.jewishencyclopedia.com/articles/2395-balaam)). The meeting with Balak isn't confirmed independently.",
+        "description": "Israel camps in the plains of Moab, and King Balak, afraid of them, sends for the seer Balaam to curse them. God tells Balaam not to go, then lets him go on the condition that he speaks only God's word. On the road his donkey sees the angel of the LORD barring the way, and when Balaam beats her, she speaks. Three times Balak takes him up to a height to curse Israel, and three times Balaam blesses them instead: \"How can I curse those whom God has not cursed?\" Last, unasked, he sees a star come forth from Jacob.",
+        "basis": "Israel reaches the plains of Moab after defeating Sihon and Og (Num 21:21–22:1), after Aaron's death in the fifth month of the fortieth year (Num 33:38) and before Moses speaks to them in the eleventh (Deut 1:3). So it's late in that year, and moves with the Exodus: about 1221 BC with a late Exodus, 1407 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "A foreign seer, hired to curse, can only bless: God's promise to Abraham holds, \"cursed are those who curse you\", even when Israel knows nothing of it (Num 24:9; Deut 23:5). Balaam himself is remembered badly: he later counsels Moab and Midian to lead Israel astray at Peor (Num 31:16; Rev 2:14).",
+        "messianic": "\"A star will come forth from Jacob, and a scepter will arise from Israel\" (Num 24:17): a king who will rise from Israel. Wise men from the east follow His star to Bethlehem (Matt 2:2), and Jesus calls Himself the bright Morning Star (Rev 22:16).",
+        "people": [
+            "balaam",
+            "balak"
+        ],
+        "places": [
+            "moab",
+            "pethor"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/balaam-son-of-beor-part-three/",
+            "https://cojs.org/deir-alla_inscription-_750-700_bce/",
+            "https://www.biblicalarchaeology.org/daily/biblical-topics/hebrew-bible/balaam-part-one/",
+            "https://www.jewishencyclopedia.com/articles/2395-balaam"
+        ]
+    },
+    {
+        "id": "40-years-of-wilderness",
+        "title": "40 Years of Wilderness",
+        "collection": true,
+        "agreement": "disputed",
+        "verses": [
+            "Num 10:11-36:13",
+            "Deut 1:1-3:29",
+            "Ps 95:8-11",
+            "Heb 3:7-19"
+        ],
+        "rank": 1,
+        "historicity": "disputed",
+        "evidence": "Kadesh, where Israel stays a very long time (Deut 1:46), is the one fixed point. Most scholars today take Tell el-Qudeirat, in the northeast of Sinai, as the best candidate. Rudolph Cohen's excavations there in 1976–1982 found nothing from before the 10th century BC, though Lily Singer-Avitz has argued that pottery and Egyptian-style seals from the site point to a presence in the 12th and 11th centuries BC ([BAS (2015)](https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-places/wilderness-wanderings-where-is-kadesh/)). The wanderings aren't confirmed independently.",
+        "description": "Israel leaves Sinai for Canaan, but at Kadesh the people believe the spies' bad report and refuse to go in. God sentences them to wander forty years, a year for each day the land was spied out, until that generation has died in the wilderness. Their children grow up on the way. Even Moses and Aaron fail at the rock and are barred from the land. At the end the new generation comes round Edom, defeats Sihon and Og, and camps in the plains of Moab across from Jericho.",
+        "basis": "Its parts set its dates: from the spies, in the second year after leaving Egypt, to Balaam in the plains of Moab late in the fortieth (Num 14:33–34; 33:38). It moves with the Exodus: about 1259–1221 BC with a late Exodus, 1445–1407 BC with an early one. No independent record dates it.",
+        "significance": "A generation that saw the plagues and the sea still won't trust God to give them the land, and dies outside it. Yet God keeps feeding and leading their children, and brings them to the border. Later scripture holds it up as a warning not to harden your heart (Ps 95:8–11; Heb 3:7–19).",
+        "people": [
+            "moses",
+            "aaron",
+            "miriam-2087",
+            "joshua-1727",
+            "caleb-537"
+        ],
+        "places": [
+            "paran",
+            "kadesh-barnea",
+            "edom",
+            "moab"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-places/wilderness-wanderings-where-is-kadesh/"
+        ]
+    },
+    {
+        "id": "the-death-of-moses",
+        "title": "The Death of Moses",
+        "when": {
+            "from": "balaam-and-balak",
+            "after": 0,
+            "month": 12,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Deut 1:1-5",
+            "Deut 6:4-9",
+            "Deut 18:15-19",
+            "Deut 30:15-20",
+            "Deut 31:1-8",
+            "Deut 34:1-12",
+            "Acts 3:22-23"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Deuteronomy is written as Moses' farewell, but scholars generally agree it comes from much later. An early edition, roughly chapters 5–26 and 28, is identified with the book of the law found in the Temple about 622 BC (2 Kgs 22:8), though it keeps very ancient laws; more was added after Josiah's reforms, including a second introduction in chapters 1–4 ([Britannica](https://www.britannica.com/topic/Deuteronomy)).\n\nWhere Moses was buried isn't known, as the text itself says (Deut 34:6). Early Christians placed his death on Mount Nebo, called Siyagha, in central Jordan; the pilgrim Egeria visited a little church there in the 380s, and a Byzantine basilica grew round it, with mosaics from about AD 530. An empty tomb found in its nave in 2013 may belong to an earlier shrine to Moses ([Dospěl (2022)](https://www.biblicalarchaeology.org/daily/biblical-sites-places/where-was-moses-buried/)). His death isn't confirmed independently.",
+        "description": "In the plains of Moab, in the eleventh month of the fortieth year, Moses speaks to Israel for the last time. He retells the journey from Horeb, gives them the law again, and calls them to love the LORD their God with all their heart, soul and strength. He sets before them life and death, blessing and curse: \"Therefore choose life.\" He charges Joshua to be strong and courageous, sings a song and blesses the tribes. Then he climbs Mount Nebo, sees the whole land God promised, and dies there at 120. God buries him, and no one knows where. Israel mourns him thirty days, and Joshua takes his place.",
+        "basis": "Moses begins to speak on the first day of the eleventh month of the fortieth year (Deut 1:3). Israel mourns him thirty days (Deut 34:8) and crosses the Jordan on the tenth day of the first month (Josh 4:19), so he dies around the end of that year. It moves with the Exodus: about 1221 BC with a late Exodus, 1407 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "The end of the wilderness. The man who led Israel out of Egypt and spoke with God face to face hands on the covenant to a new generation, and the leadership to Joshua, but doesn't enter the land himself. No prophet rises in Israel like him again (Deut 34:10).",
+        "messianic": "\"The LORD your God will raise up for you a prophet like me from among your brothers. You must listen to him\" (Deut 18:15). Peter preaches that this prophet is Jesus (Acts 3:22–23).",
+        "people": [
+            "moses",
+            "joshua-1727"
+        ],
+        "places": [
+            "moab",
+            "mount-nebo",
+            "pisgah",
+            "beth-peor"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Deuteronomy",
+            "https://www.biblicalarchaeology.org/daily/biblical-sites-places/where-was-moses-buried/"
+        ]
+    },
+    {
+        "id": "rahab-and-the-spies",
+        "title": "Rahab and the Spies",
+        "partOf": "entering-canaan",
+        "when": {
+            "from": "the-death-of-moses",
+            "after": 1,
+            "month": 1,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Josh 2:1-24",
+            "Josh 6:22-25",
+            "Matt 1:5",
+            "Heb 11:31",
+            "Jas 2:25"
+        ],
+        "rank": 1,
+        "historicity": "disputed",
+        "evidence": "Jericho was dug by Garstang in 1930–36 and by Kenyon in 1952–58, and the date of its fall has been disputed for over a century. Its last great wall was rebuilt around 1600 BC, and mudbrick houses were built up against the outer wall, as Rahab's is said to be. Kenyon dated the city's destruction to about 1550 BC, too early for either the late or the early Exodus; others set it about 1400 BC ([Kennedy (2023)](https://www.mdpi.com/2077-1444/14/6/796)). Rahab and the spies aren't confirmed independently.",
+        "description": "From Shittim, Joshua secretly sends two spies to look over Jericho, and they lodge with a prostitute named Rahab. When the king hears of them, she hides them on her roof under stalks of flax and sends his men off on a false trail. Jericho is melting with fear, she tells them, for the LORD your God is God in heaven above and on earth below. She lets them down by a rope from her window in the city wall, and they swear to spare her household if she ties a scarlet cord in that window.",
+        "basis": "It's in the days before Israel crosses the Jordan, on the tenth day of the first month (Josh 1:11; 4:19), after the thirty days of mourning for Moses (Deut 34:8). So it's early in the forty-first year, and moves with the Exodus: about 1220 BC with a late Exodus, 1406 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "The first person in Canaan to side with Israel is a foreign prostitute, who has heard what God did at the Red Sea and believes. She and her family are spared when Jericho falls, and she lives among Israel from then on (Josh 6:25). She is honoured for her faith (Heb 11:31) and for what she did (Jas 2:25).",
+        "thread": "A scarlet cord in the window marks the house to be spared, as the blood on the doorposts did in Egypt (Josh 2:18; Exod 12:13). Rahab, an outsider brought in under that sign, becomes the mother of Boaz and so an ancestor of David and of Jesus (Matt 1:5).",
+        "people": [
+            "rahab",
+            "joshua-1727"
+        ],
+        "places": [
+            "jericho",
+            "shittim"
+        ],
+        "cite": [
+            "https://www.mdpi.com/2077-1444/14/6/796"
+        ]
+    },
+    {
+        "id": "crossing-the-jordan",
+        "title": "Crossing the Jordan",
+        "partOf": "entering-canaan",
+        "when": {
+            "from": "rahab-and-the-spies",
+            "after": 0,
+            "month": 1,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Josh 3:1-4:24",
+            "Josh 5:10-12",
+            "Ps 114:3-5"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic"
+        ],
+        "historicity": "disputed",
+        "evidence": "The Jordan has been recorded stopping more than once. In 1267 it stopped at flood time; in 1546 a landslide above today's Damiya bridge cut off its waters for two days; and in 1906 it stopped near Jericho for 24 hours. The seismologist Ben-Menahem tied the crossing and the fall of Jericho to the fault between the Damiya and Allenby bridges, where such cut-offs have recurred many times in the last thousand years ([Ben-Menahem (1976)](https://deadseaquake.info/EarthquakeCatalogOfTheDeadSea/CollectionOfEarthquakeCatalogs/BenMenahem1976.html)). Adam, where the water backed up, is probably Tell Damieh ([Jewish Encyclopedia (1901)](https://www.jewishencyclopedia.com/articles/760-adam)). The crossing isn't confirmed independently.",
+        "description": "Israel camps at the Jordan, which is overflowing its banks in the harvest season. The priests carry the ark of the covenant ahead, and as soon as their feet touch the water, the river stops, piled up as far upstream as Adam. They stand on dry ground in the middle while the whole nation crosses opposite Jericho. Twelve men carry twelve stones from the riverbed, and Joshua sets them up at Gilgal as a memorial. There Israel keeps the Passover, and the day after they eat the produce of the land, the manna stops.",
+        "basis": "Israel comes up from the Jordan on the tenth day of the first month (Josh 4:19), forty years after leaving Egypt. It moves with the Exodus: about 1220 BC with a late Exodus, 1406 BC with an early one. The sojourn and origins answers don't change it. Ben-Menahem, following Keller, dated it about 1250 BC ([Ben-Menahem (1976)]({BM})), but no independent record dates it.",
+        "significance": "The wilderness ends as it began, with water parted, so that all Israel knows the LORD is with Joshua as He was with Moses (Josh 3:7; 4:14). Israel enters the land promised to Abraham, and the manna that fed them for forty years stops.",
+        "people": [
+            "joshua-1727"
+        ],
+        "places": [
+            "jordan",
+            "adam-21",
+            "zarethan",
+            "gilgal",
+            "jericho"
+        ],
+        "cite": [
+            "https://deadseaquake.info/EarthquakeCatalogOfTheDeadSea/CollectionOfEarthquakeCatalogs/BenMenahem1976.html",
+            "https://www.jewishencyclopedia.com/articles/760-adam"
+        ]
+    },
+    {
+        "id": "entering-canaan",
+        "title": "Entering Canaan",
+        "collection": true,
+        "agreement": "disputed",
+        "verses": [
+            "Josh 1:1-5:15"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic"
+        ],
+        "historicity": "disputed",
+        "evidence": "The Book of Joshua belongs with Deuteronomy, Judges, Samuel and Kings to a Deuteronomic history first written down about 550 BC, during the Exile. It keeps many ancient traditions, coloured by the historian's own point of view: it tells the conquest with great zeal, and its allotment of the land takes in territory that never belonged to Israel, or came to it much later ([Britannica](https://www.britannica.com/topic/Book-of-Joshua)). The entry into Canaan isn't confirmed independently.",
+        "description": "With Moses dead, God tells Joshua to arise and take the people over the Jordan. Joshua sends two spies to Jericho, and Rahab hides them in exchange for her family's lives. Then the priests carry the ark into the flooded river, the water stops, and all Israel crosses on dry ground. At Gilgal they set up twelve stones, the new generation is circumcised, and they keep the Passover in the land. The next day the manna stops.",
+        "basis": "Its parts set its dates: the spies go out a few days before the crossing on the tenth day of the first month, forty years after leaving Egypt (Josh 4:19). It moves with the Exodus: about 1220 BC with a late Exodus, 1406 BC with an early one. No independent record dates it.",
+        "significance": "Forty years after leaving Egypt, Israel finally stands in the land promised to Abraham. The crossing echoes the Red Sea, and the first Passover in Canaan closes the journey the first Passover began.",
+        "people": [
+            "joshua-1727",
+            "rahab"
+        ],
+        "places": [
+            "shittim",
+            "jordan",
+            "jericho",
+            "gilgal"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Book-of-Joshua"
+        ]
+    },
+    {
+        "id": "fall-of-jericho",
+        "title": "Fall of Jericho",
+        "when": {
+            "from": "crossing-the-jordan",
+            "after": 0,
+            "month": 1,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Josh 5:13-6:27",
+            "1 Kgs 16:34",
+            "Heb 11:30"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Jericho is the mound of Tell es-Sultan. Its excavators agree on how the last Bronze Age city ended: walls collapsed, a widespread fire, stored grain burned, and the site abandoned. The mudbrick walls fell outward all round the city rather than at a breach, which the excavators thought might be an earthquake, and jars full of burned barley suggest an attack soon after the spring harvest. When it happened is the dispute. Archaeologists almost all agree there was no walled city to destroy in the 13th century BC, which rules out a late Exodus; Kenyon put the destruction in the 16th century BC, and Kennedy argues for about 1400 BC, near an early Exodus ([Kennedy (2023)](https://www.mdpi.com/2077-1444/14/6/796)). Kenyon's own summary is that erosion has removed most of the later town, and that it may have been destroyed in the late 14th century BC, though the evidence is too scanty to be precise ([Britannica](https://www.britannica.com/place/Jericho-West-Bank)).",
+        "description": "Near Jericho, Joshua meets a man with a drawn sword, the Commander of the LORD's army, and falls facedown. The city is shut tight against Israel. For six days the army marches round it once a day, with seven priests blowing rams' horns before the ark. On the seventh day they circle it seven times, and at the long blast the people shout, the wall collapses, and they charge straight in. Rahab's household is spared, and the city is burned, its silver and gold given to the LORD.",
+        "basis": "It follows the Passover at Gilgal on the fourteenth day of the first month (Josh 5:10), a few days after the crossing. So it's early in the forty-first year, and moves with the Exodus: about 1220 BC with a late Exodus, 1406 BC with an early one. The sojourn and origins answers don't change it. The site's own dating is disputed, between the 16th and 14th centuries BC ([Kennedy (2023)]({K}); [Britannica]({B})).",
+        "significance": "The first city of the promised land falls to faith and obedience, not to siege (Heb 11:30). Joshua curses anyone who rebuilds it, and the curse falls on Hiel the Bethelite in Ahab's day (Josh 6:26; 1 Kgs 16:34).",
+        "people": [
+            "joshua-1727",
+            "rahab",
+            "hiel"
+        ],
+        "places": [
+            "jericho",
+            "gilgal"
+        ],
+        "cite": [
+            "https://www.mdpi.com/2077-1444/14/6/796",
+            "https://www.britannica.com/place/Jericho-West-Bank"
+        ]
+    },
+    {
+        "id": "achan-and-ai",
+        "title": "Achan and Ai",
+        "when": {
+            "from": "fall-of-jericho",
+            "after": 0,
+            "month": 2,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Josh 7:1-8:35",
+            "Hos 2:15"
+        ],
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Ai, \"the Ruin\", lay just east of Bethel, which points to the large Early Bronze Age site of et-Tell. A French expedition dug there in 1933–35 and found a temple and other remains of the 3rd millennium BC, but that town ended about 2500 BC and was never reoccupied, except briefly in the 12th–11th centuries BC. A widely accepted explanation is that early Israelite tradition took the Canaanite town under Bethel for the imposing ruins of et-Tell, 2.4 km to the east ([Britannica](https://www.britannica.com/place/Ai)).\n\nThe Associates for Biblical Research place Ai instead at Khirbet el-Maqatir, about 1 km west of et-Tell. After fourteen seasons they report a small fortress of under 3 acres with a gate on its north side, pottery of Late Bronze I (about 1500–1400 BC), and ash, burned stones and calcined bedrock from its destruction by fire ([ABR (2021)](https://biblearchaeology.org/?p=71398)). Most scholars still identify Ai with et-Tell, as ABR notes, and neither Achan nor the battle is confirmed independently.",
+        "description": "Achan of Judah takes some of Jericho's plunder, devoted to the LORD. Not knowing, Joshua sends a small force against the little town of Ai, and Israel is routed. God tells Joshua that Israel has broken His covenant. By lot the sin is traced to Achan, who confesses to hiding a cloak, silver and gold in his tent, and he and his household are stoned in the Valley of Achor. Then Israel takes Ai by ambush and burns it, and Joshua writes the law on stones at Mount Ebal and reads out its blessings and curses.",
+        "basis": "It follows the fall of Jericho (Josh 7:2), soon after Israel enters the land in the first month of the forty-first year. It moves with the Exodus: about 1220 BC with a late Exodus, 1406 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it, and Ai's site is disputed.",
+        "significance": "The first defeat in the land comes from within: one man's hidden sin, and the whole people suffer for it. Israel is forgiven only when the sin is brought into the open, and then renews the covenant at Ebal, as Moses commanded. Hosea later promises that the Valley of Achor, \"trouble\", will become a gateway of hope (Hos 2:15).",
+        "people": [
+            "achan",
+            "joshua-1727"
+        ],
+        "places": [
+            "ai",
+            "bethel",
+            "valley-of-achor",
+            "mount-ebal"
+        ],
+        "cite": [
+            "https://www.britannica.com/place/Ai",
+            "https://biblearchaeology.org/?p=71398"
+        ]
+    },
+    {
+        "id": "the-sun-stands-still",
+        "title": "The Sun Stands Still",
+        "when": {
+            "from": "achan-and-ai",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Josh 9:1-10:43"
+        ],
+        "rank": 1,
+        "historicity": "disputed",
+        "evidence": "The words to the sun and moon are a song the text quotes from the Book of Jashar (Josh 10:13; [Jewish Encyclopedia (1904)](https://www.jewishencyclopedia.com/articles/8907-joshua-book-of)). In 2017 Colin Humphreys and Graeme Waddington argued that the Hebrew could mean the sun and moon stopped shining rather than stopped moving, since the word for \"stand still\" shares a root with a Babylonian word for eclipses. They found that the only annular eclipse visible from Canaan between 1500 and 1050 BC fell on the afternoon of 30 October 1207 BC; if their reading is accepted, it would be the oldest solar eclipse yet recorded ([University of Cambridge (2017)](https://www.cam.ac.uk/research/news/oldest-recorded-solar-eclipse-helps-date-the-egyptian-pharaohs)). The battle isn't confirmed independently.",
+        "description": "The Gibeonites, afraid of Israel, come in threadbare clothes with dry, mouldy bread, claiming to be from a distant land, and Joshua makes a treaty with them without asking the LORD. When five Amorite kings, led by Adoni-zedek of Jerusalem, besiege Gibeon, Joshua keeps his word: he marches all night from Gilgal and catches them by surprise. As they flee down from Beth-horon, the LORD hurls hailstones on them, and Joshua cries out, \"O sun, stand still over Gibeon\". The sun stops, and the day is long enough for victory.",
+        "basis": "It comes after Ai, in the first year in the land, and the whole southern campaign is told as one (Josh 10:42). It moves with the Exodus: about 1220 BC with a late Exodus, 1406 BC with an early one. The sojourn and origins answers don't change it. Humphreys and Waddington's eclipse would put it on 30 October 1207 BC ([University of Cambridge (2017)]({C})), near but not on the late date.",
+        "significance": "There has been no day like it, before or since, \"when the LORD listened to the voice of a man, because the LORD fought for Israel\" (Josh 10:14). Even a treaty won by deceit is kept, and the Gibeonites, spared, serve at God's altar from then on (Josh 9:27).",
+        "people": [
+            "joshua-1727",
+            "adoni-zedek"
+        ],
+        "places": [
+            "gibeon-470",
+            "aijalon",
+            "beth-horon",
+            "gilgal",
+            "makkedah"
+        ],
+        "cite": [
+            "https://www.jewishencyclopedia.com/articles/8907-joshua-book-of",
+            "https://www.cam.ac.uk/research/news/oldest-recorded-solar-eclipse-helps-date-the-egyptian-pharaohs"
+        ]
+    },
+    {
+        "id": "the-death-of-joshua",
+        "title": "The Death of Joshua",
+        "when": {
+            "from": "the-twelve-spies",
+            "after": 45,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Josh 23:1-24:33",
+            "Judg 2:6-10"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Shechem lay in the pass between Mount Gerizim and Mount Ebal, and its ruins are the mound of Tell Balata, just east of Nablus, settled from about 1900 BC. It is named in Egyptian documents of the 19th century BC, and under the Hyksos, in the 17th–16th centuries BC, it was a strong walled city with a triple gate, a fortress-temple and an acropolis ([Britannica](https://www.britannica.com/place/Shechem-ancient-Canaanite-city)). The Book of Joshua was first written down about 550 BC, in the Exile, and its account of Joshua's farewell sets out the conditions on which Israel keeps the land ([Britannica](https://www.britannica.com/topic/Book-of-Joshua)).\n\nTimnath-serah, Joshua's town and burial place, is placed at Tibna, about ten miles north of Bethel on the Roman road from Caesarea to Jerusalem. Eusebius, in the 4th century AD, knew Joshua's grave as shown there, and among Tibna's ruins is a tomb of remarkable size that is probably the one meant. A Samaritan tradition puts the tomb instead at Kafr Haris, farther northeast ([Jewish Encyclopedia (1906)](https://www.jewishencyclopedia.com/articles/14400-timnath-serah)). Neither the covenant nor Joshua's death is confirmed independently.",
+        "description": "Joshua, now old, gathers all the tribes at Shechem and retells their story as God's own words. Then he puts the choice to them: serve the LORD, or the gods of their fathers. \"As for me and my house, we will serve the LORD!\" The people promise, and Joshua makes a covenant and sets up a great stone under the oak as a witness. Some time later he dies at 110 and is buried at Timnath-serah. Israel serves the LORD while his generation lives, but the next knows neither the LORD nor what He has done.",
+        "basis": "It's \"a long time\" after Israel has rest, when Joshua is old (Josh 23:1), and he dies some time after the covenant (Josh 24:29). Caleb receives Hebron forty-five years after the spies (Josh 14:10), so it's no earlier than that: about 1214 BC or later with a late Exodus, 1400 BC or later with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "Joshua's last act is to make a settled generation choose for itself, at Shechem, where God first promised Abram the land (Gen 12:6–7). Joseph's bones come home, as he asked (Gen 50:25). But the faith doesn't pass on: a generation that never saw God's works forgets Him (Judg 2:10), and the cycle of the Judges begins.",
+        "people": [
+            "joshua-1727",
+            "joseph-son-of-jacob"
+        ],
+        "places": [
+            "shechem",
+            "timnath-heres",
+            "gaash"
+        ],
+        "cite": [
+            "https://www.britannica.com/place/Shechem-ancient-Canaanite-city",
+            "https://www.britannica.com/topic/Book-of-Joshua",
+            "https://www.jewishencyclopedia.com/articles/14400-timnath-serah"
+        ]
+    },
+    {
+        "id": "the-cycle-of-sin",
+        "title": "The Cycle of Sin",
+        "when": {
+            "from": "the-death-of-joshua",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Judg 2:11-3:6",
+            "Judg 21:25"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Judges belongs to the Deuteronomic history first written down about 550 BC, in the Exile; the old view that Samuel wrote it in the 11th century BC is rejected by most scholars. The historian sets the stories of the judges in a repeated pattern of apostasy and deliverance, with set formulas, \"did what was evil in the sight of the LORD\" and \"cried to the LORD\", and gives the history of single tribes an all-Israel scope ([Britannica](https://www.britannica.com/topic/Book-of-Judges)). Baal himself is well known: tablets found at Ugarit, in northern Syria, from 1929 on, dating to the middle of the 2nd millennium BC, show a Canaanite storm and fertility god, Lord of Rain and Dew, whose battles with death were thought to bring years of plenty or of drought ([Britannica](https://www.britannica.com/topic/Baal-ancient-deity)). The pattern is an interpretation of the period, not an event confirmed independently.",
+        "description": "With Joshua's generation gone, Israel forsakes the LORD who brought them out of Egypt and serves the Baals and the Ashtoreths. In anger, God hands them over to raiders and enemies. When they groan under them, He is moved to pity and raises up a judge to save them, and while the judge lives, they are spared. But when the judge dies, they turn back, worse than before, and the cycle begins again. Israel lives among the Canaanites, marries them, and serves their gods.",
+        "basis": "It begins after Joshua and the elders who outlived him have died (Judg 2:7–10), and runs through the whole time of the judges. So it starts about 1214 BC or later with a late Exodus, 1400 BC or later with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "The pattern of the whole book: sin, oppression, a cry for help, a deliverer, and a fall back into sin, each time worse. It ends with the verdict that \"in those days there was no king in Israel; everyone did what was right in his own eyes\" (Judg 21:25), and so points ahead to the need for a king.",
+        "people": [],
+        "places": [
+            "canaan"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Book-of-Judges",
+            "https://www.britannica.com/topic/Baal-ancient-deity"
+        ]
+    },
+    {
+        "id": "deborah-and-barak",
+        "title": "Deborah and Barak",
+        "when": {
+            "at": -1149,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Judg 4:1-5:31",
+            "Heb 11:32"
+        ],
+        "rank": 1,
+        "historicity": "disputed",
+        "evidence": "The story is told twice, in prose in Judges 4 and in the poem of Judges 5. The Song of Deborah is thought to be one of the oldest parts of the Old Testament, possibly the oldest, and gives a glimpse of Israelite life around the 12th century BC. In it a sudden thunderstorm and flood on the Kishon bog down the Canaanite chariots, and the tribes of Ephraim, Benjamin, Machir, Zebulun, Issachar and Naphtali join the fight ([Britannica](https://www.britannica.com/biography/Deborah-biblical-figure)). The battle isn't confirmed independently.",
+        "description": "For twenty years Jabin of Hazor, with nine hundred iron chariots, oppresses Israel. Deborah, a prophetess judging Israel under her palm tree, summons Barak to lead ten thousand men to Mount Tabor. He won't go without her, so she tells him the honour will go to a woman. The LORD routs Sisera's army at the Kishon, and Sisera flees on foot to the tent of Jael, who drives a tent peg through his temple as he sleeps. Deborah and Barak sing of the victory, and the land has rest for forty years.",
+        "basis": "The Song of Deborah gives a glimpse of Israel around the 12th century BC ([Britannica]({D})), so it's placed about 1150 BC. Adding up the years in Judges from Joshua's death would put it about 166 years later (Judg 3:8–4:3), too long to fit with a late Exodus, and the judges may have overlapped. No independent record dates it.",
+        "significance": "A woman leads Israel and another wins the day, as Deborah foretold, while the commander hangs back. The song gives God the glory: the stars and the ancient river Kishon fight for Israel (Judg 5:20–21). Barak is remembered among the heroes of faith (Heb 11:32).",
+        "people": [
+            "deborah-997",
+            "barak",
+            "jael",
+            "sisera-army-captain",
+            "jabin-king-of-hazor"
+        ],
+        "places": [
+            "mount-tabor",
+            "kishon",
+            "hazor",
+            "harosheth-hagoyim",
+            "kedesh-naphtali"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Deborah-biblical-figure"
         ]
     }
 ]

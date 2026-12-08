@@ -189,6 +189,8 @@ export type Event = Was & {
     partOf?: string;
     /** a collection: written by hand before any parts name it, and set by the build once they do */
     collection?: boolean;
+    /** a collection that leaves only its parts once open: no rail, title or span of its own */
+    hides?: boolean;
     /** a stretch of time that holds nothing, like the Bondage in Egypt: tinted along the line, its
      * stem at its middle, opening into a band and a title once its title fits */
     period?: boolean;

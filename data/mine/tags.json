@@ -52,11 +52,13 @@
             },
             {
                 "id": "conquest-and-settlement",
-                "title": "Conquest & Settlement"
+                "title": "Conquest & Settlement",
+                "from": "crossing-the-jordan"
             },
             {
                 "id": "judges",
-                "title": "Judges"
+                "title": "Judges",
+                "from": "the-death-of-joshua"
             },
             {
                 "id": "united-monarchy",

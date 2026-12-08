@@ -185,10 +185,11 @@ People, places, a description, historicity and its evidence, dating basis, theol
 
 ## Collections
 
-A collection is an entry that holds others: from Egypt to Canaan, the Judges, David's rise, Elijah and Elisha. Its parts name it in `partOf`. One whose parts aren't written yet says so with `collection: true`, and is drawn as a collection all the same: a tint along the line zoomed out, then a band and a title once its title fits. Its parts show only once it's open, so a short one packed with parts stays one mark to click.
+A collection is an entry that holds others: from Egypt to Canaan, the Judges, David's rise, Elijah and Elisha. Its parts name it in `partOf`. One whose parts aren't written yet says so with `collection: true`, and is drawn as a collection all the same: a line in its own rail with a title once its title fits, and nothing while shut. Its parts show only once it's open, so a short one packed with parts stays one mark to click.
 
 - **Sparingly.** Only for a story known by name, with several parts close together: the Exodus, Joseph, David's rise. Not for a long era whose entries are spread out; that's a period, or left as it is. Two levels deep at most.
 - **Usually one thread of the story.** A period can be one too when it gathers the stories told in it, like The Judges, though the Biblical-Historical view also draws it.
+- **Hides** (`hides: true`). Once open, it leaves only its parts: no rail, title or span of its own. For one so short its band would only crowd its parts, like the Exodus.
 - **Nesting.** A collection can be part of another, as each king sits in the Monarchy. It opens only once the one holding it is open, and a part's panel names only the collection nearest it.
 - **One line.** A collection and all its parts sit on the same line: the main line, or one branch (`BRANCHES.md`).
 - **Its date:** written where the text gives one, often counted with a length: From Egypt to Canaan is `from` the Exodus, `after` 0, `lasting` 39 (to Moses' death in the fortieth year), so its end moves with its start. Otherwise none, and it runs from its first part to its last.

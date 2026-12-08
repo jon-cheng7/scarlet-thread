@@ -202,6 +202,7 @@ const earliest = yearBox();
 const latest = yearBox();
 const rough = input('checkbox', '');
 const collection = input('checkbox', '');
+const hides = input('checkbox', '');
 const period = input('checkbox', '');
 const disputed = input('checkbox', '');
 const datingPick = el(
@@ -398,6 +399,7 @@ const fill = (e: MineEvent | undefined): void => {
     agreement.value = e?.agreement ?? '';
     branch.value = e?.branch ?? '';
     collection.checked = !!e?.collection;
+    hides.checked = !!e?.hides;
     period.checked = !!e?.period;
     for (const [tag, box] of tagBoxes) box.checked = !!e?.tags?.includes(tag);
     for (const { lens, pick } of overrides)
@@ -552,6 +554,7 @@ const read = (): MineEvent | string => {
         agreement: (agreement.value || undefined) as Agreement | undefined,
         branch: branch.value || undefined,
         collection: collection.checked || undefined,
+        hides: hides.checked || undefined,
         period: period.checked || undefined,
         basis: basis.value.trim() || undefined,
         significance: significance.value.trim() || undefined,
@@ -697,6 +700,7 @@ const form = el(
         collection,
         'A collection, even before it holds anything',
     ),
+    el('label', 'st-check', hides, 'Hides once open, leaving only its parts'),
     el(
         'label',
         'st-check',

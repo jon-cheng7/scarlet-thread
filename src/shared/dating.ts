@@ -79,9 +79,16 @@ export const under = <E extends Dateable>(
         );
         const at = Math.min(...parts.map((w) => w.at));
         const until = Math.max(...parts.map((w) => w.until ?? w.at));
+        // it starts at its first part's month, if every part in that year has one
+        const first = parts.filter((w) => w.at === at);
+        const months = first.flatMap((w) =>
+            w.month === undefined ? [] : [w.month],
+        );
         return {
             at,
             until: until > at ? until : undefined,
+            month:
+                months.length < first.length ? undefined : Math.min(...months),
             rough: parts.some((w) => w.rough) || undefined,
             disputed: parts.some((w) => w.disputed) || undefined,
         };
