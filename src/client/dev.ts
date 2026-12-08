@@ -271,6 +271,8 @@ const basis = el('textarea', 'st-input');
 basis.rows = 2;
 const significance = el('textarea', 'st-input');
 significance.rows = 2;
+const thread = el('textarea', 'st-input');
+thread.rows = 3;
 const evidence = el('textarea', 'st-input');
 evidence.rows = 2;
 const description = el('textarea', 'st-input');
@@ -381,6 +383,7 @@ const fill = (e: MineEvent | undefined): void => {
     note.value = e?.note ?? '';
     basis.value = e?.basis ?? '';
     significance.value = e?.significance ?? '';
+    thread.value = e?.thread ?? '';
     evidence.value = e?.evidence ?? '';
     description.value = e?.description ?? '';
     historicity.value = e?.historicity ?? '';
@@ -540,6 +543,7 @@ const read = (): MineEvent | string => {
         collection: collection.checked || undefined,
         basis: basis.value.trim() || undefined,
         significance: significance.value.trim() || undefined,
+        thread: thread.value.trim() || undefined,
         description: description.value.trim() || undefined,
         note: note.value.trim() || undefined,
     };
@@ -695,6 +699,7 @@ const form = el(
     ...tagFields,
     field('Description', description, hint('What it is, in plain words.')),
     field('Significance', significance),
+    field('Scarlet Thread', thread, hint('Where it sits in the whole story.')),
     field('Note', note),
     el(
         'div',

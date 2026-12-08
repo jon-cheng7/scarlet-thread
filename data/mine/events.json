@@ -37,7 +37,7 @@
                 "rough": true
             }
         },
-        "near": -99999,
+        "near": -149999,
         "agreement": "disputed",
         "verses": [
             "Gen 1:26-28",
@@ -81,7 +81,7 @@
                 "rough": true
             }
         },
-        "near": -99999,
+        "near": -144999,
         "agreement": "disputed",
         "verses": ["Gen 4:1-16", "Heb 11:4", "1 John 3:11-12", "Jude 1:11"],
         "rank": 1,
@@ -109,7 +109,7 @@
                 "rough": true
             }
         },
-        "near": -99999,
+        "near": -139999,
         "agreement": "disputed",
         "verses": ["Gen 4:25", "Gen 5:3-8", "1 Chr 1:1", "Luke 3:38"],
         "rank": 2,
@@ -136,7 +136,7 @@
                 "rough": true
             }
         },
-        "near": -99999,
+        "near": -3499,
         "agreement": "disputed",
         "verses": [
             "Gen 5:28-32",
@@ -178,7 +178,7 @@
                 "rough": true
             }
         },
-        "near": -99999,
+        "near": -3449,
         "agreement": "disputed",
         "verses": [
             "Gen 7:11-8:19",
@@ -214,7 +214,7 @@
                 "rough": true
             }
         },
-        "near": -99999,
+        "near": -3399,
         "agreement": "disputed",
         "verses": ["Gen 8:20-9:17", "Gen 6:18"],
         "rank": 1,
@@ -230,6 +230,151 @@
             "https://www.thegospelcoalition.org/commentary/genesis/",
             "https://www.vatican.va/roman_curia/congregations/cfaith/pcb_documents/rc_con_cfaith_doc_20080511_bibbia-e-morale_en.html",
             "https://rsc.byu.edu/creation-sinai/rainbow-token-genesis"
+        ]
+    },
+    {
+        "id": "the-tower-of-babel",
+        "title": "The Tower of Babel",
+        "dates": {
+            "origins/young-earth": {
+                "from": "creation",
+                "after": 1996,
+                "rough": true
+            }
+        },
+        "near": -3099,
+        "agreement": "disputed",
+        "verses": ["Gen 11:1-9", "Gen 10:25"],
+        "rank": 2,
+        "historicity": "disputed",
+        "evidence": "Ziggurats, Mesopotamia's great temple towers, were built across the land, and remains, royal inscriptions and cuneiform records confirm major ones, Etemenanki in Babylon among them ([George (2007)](https://soas-repository.worktribe.com/output/421527)). The baked brick and bitumen of Genesis fit Mesopotamian building too, so the setting in Shinar, with a great city and tower, has a recognisable background ([Walton (1995)](https://biblicalstudies.org.uk/pdf/bbr/tower_walton.pdf)).\n\nBut no archaeology identifies any ziggurat as the Tower of Babel, or shows building stopped when languages were suddenly confused. Nor is there independent evidence that humanity once spoke one language, or that all languages and peoples came from one sudden scattering. Some read the story as a memory of early settlement and dispersal; others as a theological challenge to human pride, empire and the grasp for power ([Putrawan et al. (2022)](https://scielo.org.za/scielo.php?pid=S1010-99192022000200004&script=sci_arttext)). The background is established; the event Genesis tells isn't confirmed.",
+        "description": "The people of the earth settle together in the plain of Shinar and begin building a city and a great tower, to make a name for themselves and keep from being scattered. God confuses their language so they can't understand one another, and the building stops. The people are scattered across the earth, and the city is called Babel.",
+        "basis": "Genesis 11:1–9 tells of the city and tower, the confusion of languages and the scattering, after the flood but with no date. Genesis 10:25 says the earth was divided in the days of Peleg, long linked with Babel, though the text doesn't join them.\n\nUnder Evolutionary Creation, languages are taken to have grown apart over a long time, and the story is often read as a theological account of human diversity, pride and division; some allow a historical community or dispersal behind it, but there's no agreed date. Under Old Earth, John Walton sets the story's building methods and cities in the Late Uruk and Jemdet Nasr periods of southern Mesopotamia, about 3200–3000 BC ([Walton (1995)](https://biblicalstudies.org.uk/pdf/bbr/tower_walton.pdf)), but that's a likely background, not a date. Etemenanki is sometimes named as the tower's model, but its best-known rebuilding is much later. So under both it's undated, set out in the order of the text.\n\nUnder Young Earth, the scattering is usually tied to Peleg, whose name echoes the Hebrew for division. On the Masoretic figures, Peleg lives from about 2247 to 2008 BC, and Andrew Sibley puts the scattering near the end of his life, about 340 years after the flood, to leave time for Joktan's family to grow ([Sibley (2017)](https://creation.com/en/articles/dating-the-tower-of-babel-events-with-reference-to-peleg-and)). That's 1,996 years after creation, counted here from it, so it moves with it. The Septuagint's figures give other dates, and the archaeology and the genealogies aren't evidence of the same kind.",
+        "significance": "The story shows the limits of human pride and ambition when people seek their own greatness apart from God. It accounts, in the Bible's telling, for the scattering of peoples and the many languages, and shows God's authority over humanity and the nations.",
+        "note": "Not settled: whether the confusion and scattering happened as Genesis tells it; what the one language of Genesis 11:1 was; whether languages arose in one act of God or grew apart over time; whether Etemenanki or another ziggurat lies behind the tower; where in Shinar the city stood; whether the division in Peleg's days means languages, lands or something else; whether the scattering reached the whole earth or the known world; and any date for it.",
+        "people": ["peleg"],
+        "places": ["shinar", "babel"],
+        "cite": [
+            "https://soas-repository.worktribe.com/output/421527",
+            "https://biblicalstudies.org.uk/pdf/bbr/tower_walton.pdf",
+            "https://scielo.org.za/scielo.php?pid=S1010-99192022000200004&script=sci_arttext",
+            "https://creation.com/en/articles/dating-the-tower-of-babel-events-with-reference-to-peleg-and"
+        ]
+    },
+    {
+        "id": "the-call-of-abram",
+        "title": "The Call of Abram",
+        "when": {
+            "from": "exodus",
+            "before": 645,
+            "rough": true
+        },
+        "dates": {
+            "sojourn/short": {
+                "from": "exodus",
+                "before": 430,
+                "rough": true
+            }
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Gen 11:27-12:9",
+            "Josh 24:2-3",
+            "Acts 7:2-4",
+            "Heb 11:8-10"
+        ],
+        "rank": 1,
+        "tags": ["covenantal/abrahamic"],
+        "historicity": "disputed",
+        "evidence": "Archaeology confirms the cities of Abram's early life. Ur was a great city of southern Mesopotamia, and digs there have found royal tombs, records, writing and temples; Haran was a settled trading town in the north. So the places Genesis names are real.\n\nBut no inscription, document or find from the time names Abram, his family or their journey from Ur to Canaan. Some scholars think the stories of the patriarchs keep real memories, fitting the world of the second millennium BC ([Gordon (1975)](https://www.thegospelcoalition.org/themelios/issue/1-1/)); others that the likenesses to ancient customs are too loose to fix who Abraham was or when he lived ([Selman (1977)](https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/)); and more critical readings see the traditions growing in stages, reflecting later times ([Finkelstein and Römer (2014)](https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23)). The cities and their culture are established; Abram's life there and God's call aren't confirmed independently.",
+        "description": "God calls Abram to leave his country and his family and go to a land he will show him. He promises to make him a great nation, to bless him, and to bless all the families of the earth through him. Abram leaves Haran with Sarai and Lot and travels to Canaan. There God promises the land to his descendants, and Abram builds altars to worship him.",
+        "basis": "Genesis gives the ages that date it from the Exodus. Abram is 75 when he leaves Haran (Gen 12:4), and 100 when Isaac is born (21:5); Isaac is 60 when Jacob is born (25:26), and Jacob 130 when he goes down to Egypt (47:9). So Abram leaves 215 years before Jacob reaches Egypt.\n\nThe rest hangs on the sojourn. With 430 years in Egypt, as in the Hebrew text of Exodus 12:40, Abram leaves 645 years before the Exodus. With the Greek and Samaritan reading, the 430 years cover Canaan and Egypt together, 215 years each, so he leaves 430 years before it. It's counted here from the Exodus either way: about 1904 BC with a late Exodus and the longer sojourn, 1689 BC with the shorter; with an early Exodus, 2091 BC or 1876 BC. The origins answers don't change it.\n\nThe date is Abram leaving Haran at 75. Acts 7:2–4 has God first appearing to him in Mesopotamia, before Haran, so a first call in Ur would come earlier, by an unknown time; others read Genesis as a call at Haran ([Deffinbaugh (2004)](https://new.bible.org/seriespage/12-call-abram-genesis-1131-129)). No independent record dates it.",
+        "significance": "God calls Abram, promising to make him father of a great nation, give his descendants a land, and bless all nations through him. That promise is a foundation of the whole biblical story, God's purpose to bless humanity.",
+        "note": "Not settled: whether Abram was a historical person, since no record of the time names him; whether God first called him in Ur or in Haran; when Terah's family left Ur, and how long they stayed in Haran; the history behind the family's journey; the date, which hangs on the Exodus, the sojourn and the genealogies; and God's call itself, which only the Bible records.",
+        "people": [
+            "abraham",
+            "sarah",
+            "lot",
+            "terah",
+            "nahor-brother-of-abraham"
+        ],
+        "places": [
+            "ur-of-the-chaldees",
+            "haran",
+            "canaan-272",
+            "shechem",
+            "bethel",
+            "ai"
+        ],
+        "cite": [
+            "https://new.bible.org/seriespage/12-call-abram-genesis-1131-129",
+            "https://www.thegospelcoalition.org/themelios/issue/1-1/",
+            "https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/",
+            "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23"
+        ]
+    },
+    {
+        "id": "the-abrahamic-covenant",
+        "title": "Abrahamic Covenant",
+        "when": {
+            "from": "the-call-of-abram",
+            "after": 5,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": ["Gen 15:1-21", "Rom 4:1-25", "Gal 3:6-18", "Heb 6:13-18"],
+        "rank": 1,
+        "tags": ["covenantal/abrahamic"],
+        "historicity": "disputed",
+        "evidence": "Digs at Ur, Mari and Nuzi show the world the patriarchs are set in: great cities, and records of family arrangements, land grants, treaties and customs. Some of these have been set beside Genesis, and the rite of the divided animals is like treaty rites of the ancient Near East; Jeremiah 34:18–20 describes one too ([Delalay (2009)](https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR63178.PDF); [Gordon (1975)](https://www.thegospelcoalition.org/themelios/article/preaching-from-the-patriarchs-background-to-the-exposition-of-genesis-15/)).\n\nThese give the story a setting, but they don't name Abram or confirm that the covenant was made. No inscription, treaty or find records it. Some scholars think the patriarchal stories keep real memories of the second millennium BC; others that they grew later, through writing and theology. The setting of the rite is plausible; the meeting itself and God's covenant can't be established independently.",
+        "description": "God reassures Abram that he will have an heir, and descendants as many as the stars. Abram believes God, and God counts it to him as righteousness. God promises the land of Canaan to his descendants and makes a covenant with him: a smoking firepot and a blazing torch pass between the halves of the animals Abram has laid out.",
+        "basis": "Genesis 15 gives no age or year. It comes after Abram reaches Canaan at 75 (Gen 12:4), and before Sarai gives him Hagar, after ten years in the land (16:3), if the story runs in order. So it's placed five years after the Call of Abram, the middle of those ten, and moves with it: about 1899 BC with a late Exodus and the longer sojourn, 1684 BC with the shorter; with an early Exodus, 2086 BC or 1871 BC. That rests on the Call's own counting from the Exodus, through the patriarchs' ages and the 430 years of Exodus 12:40. The origins answers don't change it.\n\nThis is the covenant rite of Genesis 15 alone. The promises first come in Genesis 12:1–3; circumcision is given as the covenant's sign in 17:1–14; and God swears to the promises again in 22:15–18. No independent record dates it.",
+        "significance": "God binds himself by covenant to give Abram's descendants the land and make them a great people ([Adelman (2024)](https://www.saet.ac.uk/Judaism/PatriarchsandMatriarchs)). Abram's faith counted as righteousness becomes a foundation of later teaching on faith, God's promises, and the inheritance given through Christ.",
+        "note": "Not settled: whether it happened, since no record outside the Bible names Abram or the rite; whether the covenant is wholly unconditional or binds Abram's descendants too; whether Genesis 15 and 17 are two covenants or stages of one; what the divided animals, firepot and torch mean; how far the promised land reaches, and which river the river of Egypt is; how and when the promise of descendants is fulfilled; how the passage was composed; and the date.",
+        "people": ["abraham", "eliezer-abrahams-steward"],
+        "places": ["canaan-272", "ur-of-the-chaldees", "euphrates", "damascus"],
+        "cite": [
+            "https://www.saet.ac.uk/Judaism/PatriarchsandMatriarchs",
+            "https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR63178.PDF",
+            "https://www.thegospelcoalition.org/themelios/article/preaching-from-the-patriarchs-background-to-the-exposition-of-genesis-15/"
+        ]
+    },
+    {
+        "id": "the-birth-of-ishmael",
+        "title": "Birth of Ishmael",
+        "when": {
+            "from": "the-call-of-abram",
+            "after": 11,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Gen 16:1-16",
+            "Gen 17:18-21",
+            "Gen 21:13",
+            "Gen 21:18",
+            "Gen 25:12-18"
+        ],
+        "rank": 2,
+        "tags": ["covenantal/abrahamic"],
+        "historicity": "plausible",
+        "evidence": "Laws and contracts of the ancient Near East show childless wives giving a servant to their husbands to bear children for them: the Code of Hammurabi (§146), Egyptian records and Mesopotamian marriage documents all have arrangements like it. So the household of Genesis 16 fits its world. But the terms, and the standing of the children, differ from one document to the next, and such likenesses can't date the patriarchs or prove the event ([Van Seters (1968)](https://wit-resources.s3.amazonaws.com/The-Problem-of-Childlessness-in-near-Eastern-Law-Patriarchs-of-Israel.pdf)).\n\nNo inscription, find or record from the time names Abram, Hagar or Ishmael. The custom is well attested; this family and this birth aren't confirmed independently.",
+        "description": "Sarai has no children, so she gives her Egyptian servant Hagar to Abram as a wife, and Hagar conceives. The two women fall out, and Hagar flees into the wilderness. There the angel of the LORD finds her and promises that her son will have more descendants than can be counted. Hagar goes back and bears a son when Abram is 86, and Abram names him Ishmael.",
+        "basis": "Genesis gives the ages. Abram is 75 when he leaves Haran (Gen 12:4); Sarai gives him Hagar after ten years in Canaan (16:3); and he is 86 when Ishmael is born (16:16), in the Hebrew and Greek texts alike. So it's eleven years after the Call of Abram, and moves with it: about 1893 BC with a late Exodus and the longer sojourn, 1678 BC with the shorter; with an early Exodus, 2080 BC or 1865 BC. The origins answers don't change it. No independent record dates it.",
+        "significance": "Abram and Sarai try to get an heir their own way rather than wait for the son God promised. Yet God hears Hagar in her distress and promises Ishmael many descendants, while keeping the covenant line for Isaac (Gen 17:19–21) ([Onwukwe (2020)](https://scielo.org.za/scielo.php?pid=S2305-445X2020000100010&script=sci_arttext)).",
+        "thread": "Ishmael is Abraham's firstborn son, and the forefather of twelve princes who become the heads of their own peoples (Gen 25:12–16). The covenant goes on through Isaac, but God also promises to bless Ishmael and make him a great nation (17:20).\n\nIshmael matters greatly in Islam too. He's honoured as a prophet, linked with Abraham in building the Kaaba at Mecca, and held by Islamic tradition to be a forefather of the Arab peoples.",
+        "note": "Not settled: whether Abram, Hagar and Ishmael were historical people, since no record outside the Bible names them; how Hagar came into Sarai's household, perhaps during Abram's stay in Egypt; her standing, servant or wife, and Ishmael's; whether the custom shows anything of this family in particular; what the angel's words about Ishmael and his descendants mean; how Ishmael's blessing stands to the covenant with Isaac; and the date.",
+        "people": ["abraham", "sarah", "hagar", "ishmael-son-of-hagar"],
+        "places": [
+            "canaan-272",
+            "shur",
+            "beer-lahai-roi",
+            "kadesh",
+            "bered-178"
+        ],
+        "cite": [
+            "https://scielo.org.za/scielo.php?pid=S2305-445X2020000100010&script=sci_arttext",
+            "https://wit-resources.s3.amazonaws.com/The-Problem-of-Childlessness-in-near-Eastern-Law-Patriarchs-of-Israel.pdf"
         ]
     }
 ]

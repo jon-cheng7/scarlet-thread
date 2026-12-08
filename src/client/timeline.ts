@@ -7,14 +7,7 @@
 import type { Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
 import { spot } from './story.ts';
-import {
-    deepFrom,
-    folded,
-    place,
-    stretches,
-    ticks,
-    yearLabel,
-} from './ticks.ts';
+import { deepFrom, folded, place, ticks, yearLabel } from './ticks.ts';
 import type { View } from './view.ts';
 
 /** serif for the names of things, sans for everything else, on the type scale in STYLE.md */
@@ -48,6 +41,8 @@ const rowGap = 24;
 const maxRows = 40;
 /** how far a label may stray forward from its year, in pixels. Never back: its text starts at or after its year */
 const maxShift = 80;
+/** how far it may stray when nothing nearer fits, rather than go unlabelled */
+const farShift = 240;
 /** what a pixel of straying costs, against a pixel further out */
 const shiftCost = 0.5;
 /** how much nearer the line a new spot must be before a label leaves its old one */
@@ -677,6 +672,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             rights: number[],
             beat: number,
             most: number,
+            reach: number,
         ): Found | undefined => {
             const rows = taken.get(dir)!;
             const widest = Math.max(...rights);
@@ -692,8 +688,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                     const row = rows[i];
                     if (!row) continue;
                     for (
-                        let j = firstAfter(row, x - maxShift - before);
-                        j < row.length && row[j]![0] < x + maxShift + widest;
+                        let j = firstAfter(row, x - reach - before);
+                        j < row.length && row[j]![0] < x + reach + widest;
                         j++
                     ) {
                         const [a, b] = row[j]!;
@@ -702,7 +698,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                     }
                 }
                 const at = tries
-                    .filter((t) => t >= x && t - x <= maxShift)
+                    .filter((t) => t >= x && t - x <= reach)
                     .sort((a, b) => a - b)
                     .find(
                         (t) =>
@@ -724,15 +720,23 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             );
             let best: (Found & { dir: number }) | undefined;
             const year = marks[0]!.year;
-            for (const dir of sides) {
-                const found = search(
-                    dir,
-                    x,
-                    rights,
-                    best?.cost ?? Infinity,
-                    mostAt(dir, year),
-                );
-                if (found) best = { dir, ...found };
+            for (const reach of [maxShift, farShift]) {
+                if (best) break;
+                for (const dir of sides) {
+                    const found = search(
+                        dir,
+                        x,
+                        rights,
+                        best?.cost ?? Infinity,
+                        // straying far, only in the row nearest the line, so a long stem
+                        // never climbs past another label
+                        reach === maxShift
+                            ? mostAt(dir, year)
+                            : Math.min(mostAt(dir, year), rights.length),
+                        reach,
+                    );
+                    if (found) best = { dir, ...found };
+                }
             }
 
             // a stem keeps its old spot unless a new one is clearly nearer the line
@@ -776,7 +780,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             return true;
         };
 
-        // events at one point, to the pixel, share a stem: the picked and most important nearest the line
+        // events at one point, to the pixel, share a stem: the picked nearest the line
         const bunches: Event[][] = [];
         // an open collection gives way to its parts; a shut one hides them, all the way down
         // a shut branch shows nothing but the one picked
@@ -790,26 +794,18 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 bunch.push(e);
             else bunches.push([e]);
         }
-        const first = (es: Event[]): Event =>
-            es.find((e) => e === focused) ??
-            es.reduce((a, b) => (b.rank < a.rank ? b : a));
+        const picked = (es: Event[]): number =>
+            Number(es.some((e) => e === focused));
         for (const bunch of bunches)
-            bunch.sort(
-                (a, b) =>
-                    Number(b === focused) - Number(a === focused) ||
-                    a.rank - b.rank,
-            );
+            bunch.sort((a, b) => Number(b === focused) - Number(a === focused));
         bunches.sort(
-            (a, b) =>
-                Number(first(b) === focused) - Number(first(a) === focused) ||
-                first(a).rank - first(b).rank ||
-                dotYear(b[0]!) - dotYear(a[0]!),
+            (a, b) => picked(b) - picked(a) || dotYear(b[0]!) - dotYear(a[0]!),
         );
 
         const left: Event[] = [];
         for (const bunch of bunches) {
             const year = dotYear(bunch[0]!);
-            // as many of the bunch as fit, most important first
+            // as many of the bunch as fit, the picked first
             let k = bunch.length;
             while (k && !put(bunch.slice(0, k).map((e) => markOf(e, year))))
                 k--;
@@ -925,7 +921,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         for (const n of s.shown.values()) {
             s.widest = Math.max(
                 s.widest,
-                textGap + measure(n.m.title, n.m.font) + maxShift,
+                textGap + measure(n.m.title, n.m.font) + farShift,
             );
             if (!n.to.a) continue;
             const out = n.to.d + Math.abs(s.at);
@@ -1113,8 +1109,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.beginPath();
         ctx.moveTo(first, y);
         ctx.lineTo(deep, y);
-        // and dotted through each stretch of undated story, and each fold
-        for (const { from, until } of [...stretches(), ...folded()]) {
+        // and dotted through each fold
+        for (const { from, until } of folded()) {
             const a = Math.max(scale.x(from), first);
             const b = Math.min(scale.x(until), width);
             if (b <= a) continue;
@@ -1154,18 +1150,6 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.fillRect(x - w / 2 - 3, y - 7, w + 6, 14);
             ctx.fillStyle = t.major ? ink.ink : ink.soft;
             ctx.fillText(t.label, x, y);
-        }
-        // a stretch of story has no years, only a word for what it is
-        ctx.fillStyle = ink.soft;
-        for (const { from, until } of stretches()) {
-            const x = (scale.x(from) + scale.x(until)) / 2;
-            if (
-                (until - from) * scale.perYear < 90 ||
-                x < startX() ||
-                x > width
-            )
-                continue;
-            ctx.fillText('undated', x, y);
         }
         for (const { from, until, years } of folded()) {
             const x = (scale.x(from) + scale.x(until)) / 2;

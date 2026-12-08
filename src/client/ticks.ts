@@ -1,7 +1,6 @@
 // The axis: where a year sits on it, which round years get a tick, and how a year reads.
 // Before deepFrom, time is compressed, so billions of years fit without squashing the rest,
-// stretches of undated story open up just before the years they lead into, and long empty
-// stretches fold away
+// and long empty stretches fold away
 
 import type { Year } from '../shared/data.ts';
 import type { View } from './view.ts';
@@ -22,7 +21,7 @@ export const deepFrom = -10_000;
 /** the room one tenfold step takes, in years' worth of axis */
 const tenfold = 420;
 
-/** a year on the axis before any stories make room: itself, or squeezed when it's deep time */
+/** a year on the axis before any folds: itself, or squeezed when it's deep time */
 const squeeze = (year: Year): number =>
     year >= deepFrom
         ? year
@@ -59,9 +58,9 @@ export const fold = (spans: { from: Year; until: Year }[]): void => {
     }
 };
 
-/** a year on the axis, squeezed and folded, before stories make room. Each fold pulls
- * everything before it forward */
-const bend = (year: Year): number =>
+/** where a year sits on the axis, squeezed and folded. Each fold pulls everything before it
+ * forward */
+export const place = (year: Year): number =>
     folds.reduce((at, f) => {
         const k = foldRoom / (f.until - f.from);
         return year >= f.until
@@ -71,7 +70,8 @@ const bend = (year: Year): number =>
               : at + f.until - f.from - foldRoom;
     }, squeeze(year));
 
-const unbend = (at: number): Year => {
+/** the year at a point on the axis */
+export const unplace = (at: number): Year => {
     let shift = 0;
     for (const f of folds) {
         if (at >= f.until + shift) return unsqueeze(at - shift);
@@ -86,36 +86,6 @@ const unbend = (at: number): Year => {
     return unsqueeze(at - shift);
 };
 
-/** a stretch of undated story: it sits just before a year, this many places wide */
-export type Story = { before: Year; width: number };
-/** the stretches now open, earliest first */
-let stories: Story[] = [];
-
-/** open the stretches of undated story; everything before each one moves back to make room */
-export const tell = (s: Story[]): void => {
-    stories = [...s].sort((a, b) => a.before - b.before);
-};
-
-/** where a year sits on the axis */
-export const place = (year: Year): number =>
-    stories.reduce(
-        (at, s) => (year < s.before ? at - s.width : at),
-        bend(year),
-    );
-
-/** the year at a point on the axis; inside a story, the year it comes before */
-export const unplace = (at: number): Year => {
-    let shift = 0;
-    for (let i = stories.length - 1; i >= 0; i--) {
-        const s = stories[i]!;
-        const end = bend(s.before) - shift;
-        if (at >= end) return unbend(at + shift);
-        if (at >= end - s.width) return s.before;
-        shift += s.width;
-    }
-    return unbend(at + shift);
-};
-
 /** the folds, from and until in places, with the years each folds away */
 export const folded = (): { from: number; until: number; years: number }[] =>
     folds.map((f) => ({
@@ -123,13 +93,6 @@ export const folded = (): { from: number; until: number; years: number }[] =>
         until: place(f.until),
         years: f.until - f.from,
     }));
-
-/** the stretches of story, from and until, in places */
-export const stretches = (): { from: number; until: number }[] =>
-    stories.map((s) => {
-        const until = place(s.before);
-        return { from: until - s.width, until };
-    });
 
 /** the deep-time years worth a tick, counted BC */
 const deepTicks = [20_000, 50_000, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10];

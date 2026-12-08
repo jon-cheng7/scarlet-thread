@@ -541,6 +541,80 @@ textarea.st-input {
         transform var(--st-slow) var(--st-ease-out);
 }
 
+/* the Scarlet Thread, popped out to the left of the panel, coming and going with it. Ink on
+   the surface like the panel; the only scarlet is the thread itself, a dot and a line running
+   down beside the words and fading out */
+.st-thread {
+    position: absolute;
+    top: 12px;
+    right: calc(24px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)));
+    width: min(
+        280px,
+        calc(100% - 48px - min(clamp(320px, 32vw, 400px), calc(100% - 24px)))
+    );
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
+    padding: 16px 18px 10px 34px;
+    background: var(--st-surface);
+    border-radius: var(--st-round-l);
+    box-shadow:
+        var(--st-lift-3),
+        0 0 0 1px color-mix(in srgb, var(--st-rule) 35%, transparent);
+    opacity: 0;
+    transform: translateX(24px);
+    pointer-events: none;
+    transition:
+        opacity calc(var(--st-slow) * 2 / 3) var(--st-ease-in),
+        transform calc(var(--st-slow) * 2 / 3) var(--st-ease-in);
+}
+
+.st-thread-body {
+    position: relative;
+}
+
+/* the thread: a dot by the label, and a line down from it */
+.st-thread-body::before,
+.st-thread-body::after {
+    content: '';
+    position: absolute;
+    left: -17px;
+}
+
+.st-thread-body::before {
+    top: 4px;
+    width: 7px;
+    height: 7px;
+    margin-left: -2.5px;
+    border-radius: var(--st-round-full);
+    background: var(--st-scarlet);
+}
+
+.st-thread-body::after {
+    top: 14px;
+    bottom: 10px;
+    width: 2px;
+    border-radius: var(--st-round-full);
+    background: linear-gradient(
+        var(--st-scarlet),
+        color-mix(in srgb, var(--st-scarlet) 0%, transparent)
+    );
+}
+
+.st-thread .st-panel-text {
+    font: var(--st-name);
+    line-height: 1.55;
+    margin-bottom: 10px;
+}
+
+.st-thread.st-shown {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+        opacity var(--st-slow) var(--st-ease-out),
+        transform var(--st-slow) var(--st-ease-out);
+}
+
 /* the grip to drag a sheet by, only on a phone */
 .st-panel-grip {
     display: none;
@@ -577,6 +651,22 @@ textarea.st-input {
 
     .st-panel.st-held {
         transition: none;
+    }
+
+    /* above the sheet, and gone while it's pulled up tall */
+    .st-thread {
+        top: auto;
+        right: 12px;
+        bottom: calc(55% + 12px);
+        left: 12px;
+        width: auto;
+        max-height: calc(45% - 24px);
+        transform: translateY(24px);
+    }
+
+    .st-panel.st-tall ~ .st-thread.st-shown {
+        opacity: 0;
+        pointer-events: none;
     }
 
     .st-panel-grip {

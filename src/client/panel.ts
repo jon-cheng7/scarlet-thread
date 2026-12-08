@@ -60,6 +60,8 @@ export type Kin = { whole?: Dated; parts: Dated[]; line?: string };
 
 export type Panel = {
     node: HTMLElement;
+    /** the Scarlet Thread, popped out beside the panel */
+    thread: HTMLElement;
     /** show an event, or hide the panel */
     show: (e: Dated | undefined) => void;
 };
@@ -140,6 +142,9 @@ export const panel = (
     const body = el('div', 'st-panel-body');
     const node = el('aside', 'st-panel', grip, body);
     node.hidden = true;
+    const threadBody = el('div', 'st-thread-body');
+    const thread = el('aside', 'st-thread', threadBody);
+    thread.hidden = true;
     // takes focus when clicked, so the keys scroll it
     node.tabIndex = -1;
 
@@ -173,39 +178,58 @@ export const panel = (
     /** the id shown, so a redraw of the same entry doesn't fade */
     let current: string | undefined;
 
-    /** slide in, or fade new contents in if it's already open */
-    const open = (id: string): void => {
-        if (node.classList.contains('st-shown')) {
-            if (id !== current)
-                body.animate(
-                    [
-                        { opacity: 0, transform: 'translateY(4px)' },
-                        { opacity: 1, transform: 'none' },
-                    ],
-                    {
-                        duration: ms('--st-calm'),
-                        easing: token('--st-ease-out'),
-                    },
-                );
-            return;
-        }
-        node.hidden = false;
+    const fade = (box: HTMLElement): void => {
+        box.animate(
+            [
+                { opacity: 0, transform: 'translateY(4px)' },
+                { opacity: 1, transform: 'none' },
+            ],
+            { duration: ms('--st-calm'), easing: token('--st-ease-out') },
+        );
+    };
+
+    /** false when it was already in */
+    const slideIn = (box: HTMLElement): boolean => {
+        if (box.classList.contains('st-shown')) return false;
+        box.hidden = false;
         // from where it waits, so it slides rather than appears
-        void node.offsetWidth;
-        node.classList.add('st-shown');
+        void box.offsetWidth;
+        box.classList.add('st-shown');
+        return true;
     };
 
     /** slide out, then hide once it's gone */
+    const slideOut = (box: HTMLElement): void => {
+        if (!box.classList.contains('st-shown')) return;
+        box.classList.remove('st-shown');
+        void Promise.allSettled(
+            box.getAnimations().map((a) => a.finished),
+        ).then(() => {
+            if (!box.classList.contains('st-shown')) box.hidden = true;
+        });
+    };
+
+    /** slide in, or fade new contents in if it's already open */
+    const open = (id: string): void => {
+        if (!slideIn(node) && id !== current) fade(body);
+    };
+
+    /** the Scarlet Thread beside the panel, or none */
+    const pop = (text: string | undefined, fresh: boolean): void => {
+        if (!text) return slideOut(thread);
+        threadBody.replaceChildren(
+            el('h3', 'st-panel-label', 'Scarlet Thread'),
+            ...paragraphs(text, 'st-panel-text'),
+        );
+        if (!slideIn(thread) && fresh) fade(threadBody);
+    };
+
     const shut = (): void => {
         current = undefined;
-        if (!node.classList.contains('st-shown')) return;
-        node.classList.remove('st-shown', 'st-tall');
+        slideOut(thread);
+        node.classList.remove('st-tall');
         node.style.transform = '';
-        void Promise.allSettled(
-            node.getAnimations().map((a) => a.finished),
-        ).then(() => {
-            if (!node.classList.contains('st-shown')) node.hidden = true;
-        });
+        slideOut(node);
     };
 
     /** each view's place for the event, only where its tags give one */
@@ -274,6 +298,7 @@ export const panel = (
         if (!e) return shut();
         open(e.id);
         const same = e.id === current;
+        pop(e.thread, !same);
         current = e.id;
         const { whole, parts, line } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);
@@ -377,5 +402,5 @@ export const panel = (
         if (!same) node.scrollTop = 0;
     };
 
-    return { node, show };
+    return { node, thread, show };
 };

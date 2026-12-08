@@ -55,8 +55,8 @@ const entriesOf = (id: string): Event[] => {
     return source ? events.filter((e) => e.source === source) : [];
 };
 
-/** what each slot shows under the chosen answers: its dated events, and the undated ones set
- * out in stretches of story, which this opens on the axis, folding the long empty stretches */
+/** what each slot shows under the chosen answers: its dated events, and the undated ones
+ * hovering at their rough years, folding the long empty stretches between them */
 const slotted = (): Record<Side, Dated[]> => {
     const all = new Map(
         [...entriesOf(chosen.above), ...entriesOf(chosen.below)].map((e) => [
@@ -371,7 +371,7 @@ const pickSlot =
     (side: Side): ((id: string) => void) =>
     (id: string): void => {
         chosen[side] = id;
-        // the other side too: its undated entries may fall in new stretches
+        // the other side too: the folds hang on what both sides show
         show('above');
         show('below');
         remember();
@@ -451,7 +451,7 @@ const pickLens = (id: string): void => {
     lay();
 };
 
-const stage = el('div', 'st-stage', canvas, card.node);
+const stage = el('div', 'st-stage', canvas, card.node, card.thread);
 
 // how to move, told once on a first visit and gone after the first move
 if (!localStorage.getItem('st-taught')) {

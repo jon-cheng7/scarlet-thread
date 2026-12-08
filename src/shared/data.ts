@@ -133,6 +133,8 @@ export type Event = Was & {
     basis?: string;
     /** what it means in the story of redemption */
     significance?: string;
+    /** where it sits in the whole story, the Scarlet Thread; [text](url) links inline */
+    thread?: string;
     /** the date under the default answers, and under any that give none */
     when?: DateSpec;
     /** dates under other answers, by question and answer: 'sojourn/short' */
@@ -157,8 +159,8 @@ export type Event = Was & {
 };
 
 /** an event with its date settled for one choice of answers, ready to draw. One with no date
- * under them sits in a stretch of undated story: `when.at` is the year the stretch comes before,
- * and `back` how far before it, in places on the axis */
+ * under them hovers at a rough year: `when.at` is that year, and `back` nudges it earlier, in
+ * places on the axis, to keep the text's order among others at the same year */
 export type Dated = Event & { when: When; back?: number };
 
 /** how far a date is agreed: as rated, or else disputed when it's disputed or hangs on a

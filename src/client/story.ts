@@ -1,12 +1,9 @@
-// Entries with no date under the chosen answers, set out in the order of the text on a dotted
-// stretch of story, just before the first dated entry the text comes to after them, or the year
-// they're placed near
+// Entries with no date under the chosen answers. They're reported as undated, but hover over
+// a rough year to keep them in their place in the story: the year in their `near`, or else the
+// year of the first dated entry the text comes to after them
 
 import type { Dated, Event } from '../shared/data.ts';
-import { place, tell } from './ticks.ts';
-
-/** room for each undated entry, in places on the axis */
-const step = 120;
+import { place } from './ticks.ts';
 
 /** where on the axis an event's dot sits */
 export const spot = (e: Dated): number =>
@@ -14,8 +11,8 @@ export const spot = (e: Dated): number =>
         ? place(e.when.at) - e.back
         : place(e.when.until !== undefined ? e.when.at : e.when.at + 0.5);
 
-/** the undated entries among `all`, each set in its stretch of story. Opens the stretches on
- * the axis, so call it before anything is placed */
+/** the undated entries among `all`, each hovering at its rough year, those sharing one in the
+ * order of the text */
 export const story = (all: Event[], dated: Dated[]): Dated[] => {
     const settled = new Set(dated.map((e) => e.id));
     const first = (e: Event): number => e.verses[0]?.[0] ?? Infinity;
@@ -26,26 +23,21 @@ export const story = (all: Event[], dated: Dated[]): Dated[] => {
     const last = dated.length
         ? Math.max(...dated.map((e) => e.when.until ?? e.when.at)) + 1
         : 0;
-    /** the undated entries, by the year their stretch comes before */
+    /** the undated entries, by the year they hover at */
     const groups = new Map<number, Event[]>();
     for (const e of all
         .filter((x) => !settled.has(x.id))
         .sort((a, b) => first(a) - first(b))) {
-        const before =
+        const near =
             e.near ?? byText.find((d) => first(d) > first(e))?.when.at ?? last;
-        groups.set(before, [...(groups.get(before) ?? []), e]);
+        groups.set(near, [...(groups.get(near) ?? []), e]);
     }
-    tell(
-        [...groups].map(([before, list]) => ({
-            before,
-            width: step * (list.length + 1),
-        })),
-    );
-    return [...groups].flatMap(([before, list]) =>
+    // a hair apart, so those at one year keep the text's order
+    return [...groups].flatMap(([near, list]) =>
         list.map((e, i) => ({
             ...e,
-            when: { at: before },
-            back: step * (list.length - i),
+            when: { at: near },
+            back: list.length - 1 - i,
         })),
     );
 };
