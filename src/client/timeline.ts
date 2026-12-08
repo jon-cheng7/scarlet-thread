@@ -1679,9 +1679,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             colour: string,
             lit: boolean,
             lane: number,
+            period: boolean,
         ): void => {
             const y = ly + shift(lane);
-            ctx.fillStyle = alpha(colour, lit ? 0.18 : 0.08);
+            // a period's band is its only mark, so it's stronger
+            ctx.fillStyle = alpha(
+                colour,
+                period ? (lit ? 0.35 : 0.25) : lit ? 0.18 : 0.08,
+            );
             ctx.beginPath();
             ctx.roundRect(a, y + top, b - a, bottom - top, (bottom - top) / 2);
             ctx.fill();
@@ -1724,7 +1729,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 : shade(ink.ink, depth);
             const lane = s.lanes.get(whole.id) ?? 0;
             if (!titles) {
-                band(a, b, r, colour, on, lane);
+                band(a, b, r, colour, on, lane, !!whole.period);
                 continue;
             }
             const title = whole.title.toUpperCase();
@@ -1789,7 +1794,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
         ctx.stroke();
         // a shut period's span, tinted along the line whether its label shows or not
-        ctx.fillStyle = alpha(ink.ink, 0.1);
+        ctx.fillStyle = alpha(ink.ink, 0.25);
         ctx.beginPath();
         if (!s.shut)
             for (const e of s.events) {
