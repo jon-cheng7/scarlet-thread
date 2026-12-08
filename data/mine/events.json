@@ -1087,5 +1087,87 @@
             "https://en.wikipedia.org/wiki/The_Exodus",
             "https://en.wikipedia.org/wiki/Pi-Ramesses"
         ]
+    },
+    {
+        "id": "the-birth-of-moses",
+        "title": "Birth of Moses",
+        "when": {
+            "from": "exodus",
+            "before": 80,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 2:1-10",
+            "Exod 6:20",
+            "Exod 7:7",
+            "Acts 7:20-22",
+            "Heb 11:23"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic",
+            "biblical-historical/egyptian-sojourn"
+        ],
+        "historicity": "disputed",
+        "evidence": "No Egyptian source mentions Moses before the 4th century BC. Most scholars see the Moses of the Bible as a figure of legend, while leaving room for a real Moses, or someone like him, in the 13th century BC ([Wikipedia](https://en.wikipedia.org/wiki/Moses)).\n\nThe story of the baby in the basket follows a familiar pattern in the ancient Near East: the ruler who rises from humble beginnings. A legend of Sargon of Akkad, from the 23rd century BC, has his mother bear him in secret, seal him in a basket of rushes with bitumen and set him on the river. The name is debated too. It may come from the Egyptian for \"child of\", as in Thutmose, or, as Exodus has it, from the Hebrew for \"draw out\", which Kenneth Kitchen thinks most likely ([Wikipedia](https://en.wikipedia.org/wiki/Moses)). His birth isn't confirmed independently.",
+        "description": "While Pharaoh orders every Hebrew boy thrown into the Nile, a Levite couple, Amram and Jochebed, have a son. His mother hides him for three months. When she can hide him no longer, she makes a basket of papyrus, coats it with tar and pitch, and sets him among the reeds by the Nile, while his sister watches. Pharaoh's daughter comes to bathe, finds the crying baby and takes pity on him. His sister offers to fetch a Hebrew nurse, and brings his own mother, who is paid to nurse him. When he is older, she takes him to Pharaoh's daughter, who adopts him and names him Moses, because she drew him out of the water.",
+        "basis": "The text gives his age. Moses is 80 and Aaron 83 when they speak to Pharaoh (Exod 7:7), in the year of the Exodus. Stephen splits his life into three forties (Acts 7:23, 30), and he dies at 120 (Deut 34:7) at the end of forty years in the wilderness. So he's born 80 years before the Exodus, and moves with it: about 1340 BC with a late Exodus, 1526 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "In the middle of Pharaoh's slaughter, God keeps alive the one who will bring Israel out. Pharaoh's own daughter saves him and raises him in the palace, and his own mother nurses him. Hebrews counts his parents' hiding him as faith, since they weren't afraid of the king's order (Heb 11:23).",
+        "thread": "A king orders the boys of God's people killed, and the child who will rescue them is kept safe. Matthew tells Jesus' birth the same way: Herod kills the boys of Bethlehem, and Jesus is kept safe in Egypt (Matt 2:13–16). Moses later promises a prophet like himself, and Peter says Jesus is that prophet (Deut 18:15; Acts 3:22).",
+        "people": [
+            "moses",
+            "amram-242",
+            "jochebed",
+            "miriam-2087",
+            "aaron",
+            "daughter-of-pharaoh-988"
+        ],
+        "places": [
+            "egypt",
+            "nile"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Moses"
+        ]
+    },
+    {
+        "id": "moses-flees-to-midian",
+        "title": "Moses Flees to Midian",
+        "when": {
+            "from": "the-birth-of-moses",
+            "after": 40,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 2:11-25",
+            "Acts 7:23-29",
+            "Heb 11:24-27"
+        ],
+        "tags": [
+            "covenantal/abrahamic",
+            "biblical-historical/egyptian-sojourn"
+        ],
+        "historicity": "disputed",
+        "evidence": "Midian lay in the northwest of Arabia, east of the Gulf of Aqaba. Its painted pottery, Qurayyah ware, goes back as early as the 13th century BC, and turns up most at the copper mines of Timna, where Midianites made an Egyptian temple of Hathor into a tent shrine. The first mention of Midian outside the Bible is a Taymanitic inscription from before the 9th century BC ([Wikipedia](https://en.wikipedia.org/wiki/Midian)).\n\nSome scholars think the worship of Yahweh came north from Midian, through people like Jethro, priest of Midian. They point to early poems that bring God from the south, and to a 13th-century BC list of Rameses II naming the \"Shasu of Yhw\". Others reject the idea, and most see the Moses of the Bible as a figure of legend ([Wikipedia](https://en.wikipedia.org/wiki/Kenite_hypothesis)). His flight isn't confirmed independently.",
+        "description": "Grown up, Moses goes out to his own people and watches their hard labour. He sees an Egyptian beating a Hebrew, looks round, kills the Egyptian and hides him in the sand. The next day he finds two Hebrews fighting, and the one in the wrong asks who made him ruler and judge over them, and whether he means to kill him too. Moses is afraid the deed is known. Pharaoh hears of it and tries to kill him, so Moses flees to Midian. Sitting by a well, he drives off shepherds who chase away the seven daughters of Reuel, priest of Midian, and waters their flock. Reuel takes him in and gives him his daughter Zipporah, and she bears a son, Gershom: \"I have become a foreigner in a foreign land.\" Long after, the king of Egypt dies; Israel groans under its slavery, and God remembers His covenant with Abraham, Isaac and Jacob.",
+        "basis": "Exodus only says Moses had grown up (Exod 2:11). Stephen gives the age: Moses is 40 when he goes to visit his people (Acts 7:23), and the angel appears to him in the bush 40 years later (Acts 7:30), when he is 80 (Exod 7:7). So it's 40 years after the Birth of Moses, and moves with the Exodus: about 1300 BC with a late Exodus, 1486 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "Moses tries to rescue his people by his own hand, and they don't understand that God means to rescue them through him (Acts 7:25). He loses everything and spends forty years as a shepherd in the desert, until God sends him back. Hebrews sees faith in his choice to suffer with God's people rather than enjoy the treasures of Egypt (Heb 11:24–27).",
+        "people": [
+            "moses",
+            "jethro",
+            "zipporah",
+            "gershom-1302",
+            "pharaoh-2330"
+        ],
+        "places": [
+            "egypt",
+            "midian-796"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Midian",
+            "https://en.wikipedia.org/wiki/Kenite_hypothesis"
+        ]
     }
 ]
