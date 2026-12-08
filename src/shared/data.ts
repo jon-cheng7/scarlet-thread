@@ -135,6 +135,8 @@ export type Event = Was & {
     significance?: string;
     /** where it sits in the whole story, the Scarlet Thread; [text](url) links inline */
     thread?: string;
+    /** the promise of the Messiah it holds, called out in its Scarlet Thread */
+    messianic?: string;
     /** the date under the default answers, and under any that give none */
     when?: DateSpec;
     /** dates under other answers, by question and answer: 'sojourn/short' */

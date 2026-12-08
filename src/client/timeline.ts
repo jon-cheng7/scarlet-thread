@@ -49,6 +49,9 @@ const shiftCost = 0.5;
 const stay = rowGap;
 /** unlabelled events closer than this, in pixels, crowd together, up to a crowd's reach */
 const crowdGap = 16;
+/** events closer than this, in pixels, share a stem: any nearer and the earlier one's stem
+ * would have to pass through the later one's label */
+const bunchGap = 10;
 const crowdReach = 120;
 /** how long the zoom must rest before labels spread out for a closer view, in ms */
 const rest = 150;
@@ -612,7 +615,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
     /** each label's spot: the row nearest the line, straying as little as it can, clear of
      * every other label and of the stems rising past, with no two stems crossing.
-     * Most important first, then right to left, so overlapping labels step outwards
+     * The picked first, then right to left, so overlapping labels step outwards
      * leftwards like a staircase. Events at one point share a stem; what's left over
      * gathers into crowds */
     const layout = (
@@ -780,7 +783,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             return true;
         };
 
-        // events at one point, to the pixel, share a stem: the picked nearest the line
+        // events a few pixels apart share a stem, at the first: the picked nearest the line
         const bunches: Event[][] = [];
         // an open collection gives way to its parts; a shut one hides them, all the way down
         // a shut branch shows nothing but the one picked
@@ -790,7 +793,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             wholes(s, e).every((w) => s.open.has(w.id));
         for (const e of s.events.filter(shows)) {
             const bunch = bunches[bunches.length - 1];
-            if (bunch && (dotYear(e) - dotYear(bunch[0]!)) * perYear < 2)
+            if (bunch && (dotYear(e) - dotYear(bunch[0]!)) * perYear < bunchGap)
                 bunch.push(e);
             else bunches.push([e]);
         }

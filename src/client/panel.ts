@@ -215,11 +215,19 @@ export const panel = (
     };
 
     /** the Scarlet Thread beside the panel, or none */
-    const pop = (text: string | undefined, fresh: boolean): void => {
-        if (!text) return slideOut(thread);
+    const pop = (e: Dated, fresh: boolean): void => {
+        if (!e.thread) return slideOut(thread);
         threadBody.replaceChildren(
             el('h3', 'st-panel-label', 'Scarlet Thread'),
-            ...paragraphs(text, 'st-panel-text'),
+            e.messianic
+                ? el(
+                      'div',
+                      'st-messianic',
+                      el('h4', 'st-messianic-label', 'Messianic'),
+                      ...paragraphs(e.messianic, 'st-messianic-text'),
+                  )
+                : '',
+            ...paragraphs(e.thread, 'st-panel-text'),
         );
         if (!slideIn(thread) && fresh) fade(threadBody);
     };
@@ -298,7 +306,7 @@ export const panel = (
         if (!e) return shut();
         open(e.id);
         const same = e.id === current;
-        pop(e.thread, !same);
+        pop(e, !same);
         current = e.id;
         const { whole, parts, line } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);

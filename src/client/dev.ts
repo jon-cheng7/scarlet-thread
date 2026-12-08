@@ -273,6 +273,8 @@ const significance = el('textarea', 'st-input');
 significance.rows = 2;
 const thread = el('textarea', 'st-input');
 thread.rows = 3;
+const messianic = el('textarea', 'st-input');
+messianic.rows = 2;
 const evidence = el('textarea', 'st-input');
 evidence.rows = 2;
 const description = el('textarea', 'st-input');
@@ -384,6 +386,7 @@ const fill = (e: MineEvent | undefined): void => {
     basis.value = e?.basis ?? '';
     significance.value = e?.significance ?? '';
     thread.value = e?.thread ?? '';
+    messianic.value = e?.messianic ?? '';
     evidence.value = e?.evidence ?? '';
     description.value = e?.description ?? '';
     historicity.value = e?.historicity ?? '';
@@ -544,6 +547,7 @@ const read = (): MineEvent | string => {
         basis: basis.value.trim() || undefined,
         significance: significance.value.trim() || undefined,
         thread: thread.value.trim() || undefined,
+        messianic: messianic.value.trim() || undefined,
         description: description.value.trim() || undefined,
         note: note.value.trim() || undefined,
     };
@@ -700,6 +704,11 @@ const form = el(
     field('Description', description, hint('What it is, in plain words.')),
     field('Significance', significance),
     field('Scarlet Thread', thread, hint('Where it sits in the whole story.')),
+    field(
+        'Messianic',
+        messianic,
+        hint('The promise of the Messiah it holds, if any.'),
+    ),
     field('Note', note),
     el(
         'div',

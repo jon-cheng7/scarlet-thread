@@ -600,6 +600,28 @@ textarea.st-input {
     );
 }
 
+/* a promise of the Messiah, set apart at the head of the thread */
+.st-messianic {
+    margin: 2px 0 12px;
+    padding: 10px 12px 2px;
+    border-radius: var(--st-round-m);
+    background: color-mix(in srgb, var(--st-scarlet) 7%, var(--st-surface));
+}
+
+.st-messianic-label {
+    margin: 0 0 4px;
+    font: var(--st-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--st-scarlet);
+}
+
+.st-messianic-text {
+    margin: 0 0 8px;
+    font: italic var(--st-name);
+    line-height: 1.5;
+}
+
 .st-thread .st-panel-text {
     font: var(--st-name);
     line-height: 1.55;
