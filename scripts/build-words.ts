@@ -2,12 +2,14 @@
 // tied to the stretch of the verse's English it becomes. Skipped while it's newer than its sources
 
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
-import type { Book, Word } from '../src/shared/data.ts';
+import type { Book, Meaning, Word } from '../src/shared/data.ts';
 
 const out = 'public/words';
 const sources = [
     'data/raw/bsb-words.tsv',
     'data/raw/bsb.txt',
+    'data/raw/stepbible/tbesh.txt',
+    'data/raw/stepbible/tbesg.txt',
     'scripts/build-words.ts',
 ];
 const done = `${out}/built`;
@@ -145,5 +147,45 @@ for (const [osis, book] of chapters) {
         ),
     );
 }
+// what each word means, from the STEPBible brief lexicons: Tyndale's short meaning for every word,
+// and for Greek the fuller Abbott-Smith definition too. The Hebrew definitions are left out: they're
+// abridged BDB from Online Bible, whose permission they need
+/** a definition's html as plain lines */
+const plain = (html: string): string =>
+    html
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<[^>]*>/g, '')
+        .replace(/_{2,}/g, '')
+        .replace(/&nbsp;/g, ' ')
+        .split('\n')
+        .map((l) => l.replace(/\s+/g, ' ').trim())
+        .filter(Boolean)
+        .join('\n');
+const meanings = new Map<string, Record<string, Meaning>>();
+for (const [file, full] of [
+    ['data/raw/stepbible/tbesh.txt', false],
+    ['data/raw/stepbible/tbesg.txt', true],
+] as const) {
+    for (const line of (await readFile(file, 'utf8')).split(/\r?\n/)) {
+        const [strong = '', , , , , , gloss = '', definition = ''] =
+            line.split('\t');
+        const m = /^([HG])(\d+)$/.exec(strong);
+        if (!m || !gloss.trim()) continue;
+        const key = `${m[1]}${Number(m[2])}`;
+        const bucket = `${m[1]}${Math.floor(Number(m[2]) / 100)}`;
+        const list = meanings.get(bucket) ?? {};
+        meanings.set(bucket, list);
+        // the first entry for a number is its main sense
+        if (list[key]) continue;
+        list[key] = full ? [gloss.trim(), plain(definition)] : [gloss.trim()];
+    }
+}
+await mkdir(`${out}/meanings`, { recursive: true });
+await Promise.all(
+    [...meanings].map(([bucket, list]) =>
+        writeFile(`${out}/meanings/${bucket}.json`, JSON.stringify(list)),
+    ),
+);
+
 await writeFile(done, '');
 console.log(`words: ${lined} verses lined up word for word, ${missed} in part`);

@@ -2,7 +2,8 @@
 // sprouting from it on curved stems, one above and one below. What fits gets a label,
 // crowds too close to label become one "14 more", and every event leaves a notch on the line.
 // A collection shows as one event until there's room to open it into its parts, held in a band.
-// Collections can sit in collections, each opening only inside its open whole
+// Collections can sit in collections, each opening only inside its open whole. A period is
+// tinted along the line, a short bar when it's too short to see, and opens once its title fits
 
 import type { Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
@@ -58,6 +59,8 @@ const rest = 150;
 const margin = 48;
 /** how much of the screen's width a collection must take before it opens into its parts */
 const opens = 1 / 4;
+/** the width of a period too short to see, drawn as a bar instead */
+const bar = 14;
 const headFont = `500 11px ${sans}`;
 /** a lens's milestones: their titles, the room they keep from the screen's edge, the step
  * between the heights they try, and how faint they are */
@@ -357,12 +360,13 @@ const reach = (whole: Event, parts: Event[]): View => {
     };
 };
 
-/** each collection's parts: those that name it, none yet for one that only says it's one */
+/** each collection's parts: those that name it, none yet for one that only says it's one, and
+ * none ever for a period */
 const partsOf = (events: Event[]): Map<string, Event[]> => {
     const ids = new Set(events.map((e) => e.id));
     const parts = new Map<string, Event[]>();
     for (const e of events) {
-        if (e.collection && !parts.has(e.id)) parts.set(e.id, []);
+        if ((e.collection || e.period) && !parts.has(e.id)) parts.set(e.id, []);
         if (e.partOf !== undefined && ids.has(e.partOf))
             parts.set(e.partOf, [...(parts.get(e.partOf) ?? []), e]);
     }
@@ -887,11 +891,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const perYear = 2 ** (level / 4);
         const wide = new Set(
             [...s.parts.keys()].filter((id) => {
-                const r = reach(
-                    s.events.find((e) => e.id === id)!,
-                    within(s, id),
+                const w = s.events.find((e) => e.id === id)!;
+                const r = reach(w, within(s, id));
+                return (
+                    (r.until - r.from) * perYear >=
+                    (w.period
+                        ? measure(w.title.toUpperCase(), headFont) + 2 * headGap
+                        : width * opens)
                 );
-                return (r.until - r.from) * perYear >= width * opens;
             }),
         );
         return new Set(
@@ -1382,7 +1389,18 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.quadraticCurveTo(it.tx, end, it.tx + side * 6, end);
     };
 
-    const dotPath = (x: number, y0: number): void => {
+    /** a period too short on screen to see */
+    const short = (e: Event | undefined): boolean => {
+        if (!e?.period) return false;
+        const r = reach(e, []);
+        return (r.until - r.from) * scale.perYear < bar;
+    };
+    /** an event's dot, or a short period's bar */
+    const dotPath = (x: number, y0: number, m?: Mark): void => {
+        if (short(m?.e)) {
+            ctx.roundRect(x - bar / 2, y0 - 3, bar, 6, 3);
+            return;
+        }
         ctx.moveTo(x + 3, y0);
         ctx.arc(x, y0, 3, 0, Math.PI * 2);
     };
@@ -1391,9 +1409,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.moveTo(x + 6, y0);
         ctx.arc(x, y0, 6, 0, Math.PI * 2);
     };
-    /** a collection, which shows as a mark only while it's shut */
+    /** a collection, which shows as a mark only while it's shut; a period isn't ringed */
     const ringed = (m: Mark): boolean =>
-        !!m.e && everything().some((s) => s.parts.has(m.e!.id));
+        !!m.e && !m.e.period && everything().some((s) => s.parts.has(m.e!.id));
 
     const hollow = (m: Mark): boolean =>
         !m.e ||
@@ -1594,7 +1612,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
               : dot;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        dotPath(px, py);
+        dotPath(px, py, n.m);
         if (hollow(n.m)) {
             ctx.fillStyle = ink.paper;
             ctx.strokeStyle = colour;
@@ -1770,6 +1788,19 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.lineTo(x, ly + bottom);
         }
         ctx.stroke();
+        // a shut period's span, tinted along the line whether its label shows or not
+        ctx.fillStyle = alpha(ink.ink, 0.1);
+        ctx.beginPath();
+        if (!s.shut)
+            for (const e of s.events) {
+                if (!e.period || s.open.has(e.id)) continue;
+                const r = reach(e, []);
+                const a = scale.x(r.from);
+                const b = scale.x(r.until);
+                if (b > 0 && a < width)
+                    ctx.roundRect(a, ly + top, b - a, bottom - top, 3);
+            }
+        ctx.fill();
         brackets(s, y0, false);
         ctx.globalAlpha = 1;
 
@@ -1822,13 +1853,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.beginPath();
             for (const it of quiet)
                 if (!hollow(it.n.m) && bold(it.n.m) === strong)
-                    dotPath(it.x, y0);
+                    dotPath(it.x, y0, it.n.m);
             ctx.fill();
         }
         ctx.fillStyle = ink.paper;
         ctx.strokeStyle = ink.soft;
         ctx.beginPath();
-        for (const it of quiet) if (hollow(it.n.m)) dotPath(it.x, y0);
+        for (const it of quiet) if (hollow(it.n.m)) dotPath(it.x, y0, it.n.m);
         ctx.fill();
         ctx.stroke();
         for (const strong of [false, true]) {

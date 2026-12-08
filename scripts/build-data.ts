@@ -691,6 +691,10 @@ for (const e of events) {
         const whole = own(e.partOf);
         if (!whole || whole === e)
             fail(`${where}: partOf '${e.partOf}' isn't another own entry`);
+        else if (whole.period)
+            fail(
+                `${where}: partOf '${e.partOf}' is a period, which holds nothing`,
+            );
         else {
             const seen = [e.id];
             for (

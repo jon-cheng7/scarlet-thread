@@ -64,11 +64,24 @@ export type Panel = {
     node: HTMLElement;
     /** the Scarlet Thread, popped out beside the panel */
     thread: HTMLElement;
+    /** the tab on the panel's edge that opens the thread */
+    tab: HTMLElement;
     /** a passage opened from the panel, in the thread's place */
     reader: HTMLElement;
     /** show an event, or hide the panel */
     show: (e: Dated | undefined) => void;
 };
+
+/** the Scarlet Thread's mark, as drawn: one thread, looping and running on */
+const mark =
+    'M5.00012 39.1569C81.0001 133.157 225 74.6567 165.5 16.1568C97.1323 -51.0619 6.11676 206.142 189 237.157C274.5 251.657 332 175.157 274.5 117.657C217 60.1568 60.0001 185.157 126.5 426.157';
+/** how many lengths it's drawn in, each a little finer, so it tapers to its end */
+const tapers = 16;
+const logo = `<svg viewBox="-30 -30 363 492" aria-hidden="true">${Array.from(
+    { length: tapers },
+    (_, i) =>
+        `<path d="${mark}" pathLength="100" stroke-dasharray="${100 / tapers + 1} 200" stroke-dashoffset="${(-i * 100) / tapers}" stroke-width="${52 - (i * 22) / (tapers - 1)}"/>`,
+).join('')}</svg>`;
 
 /** a link written in the text as [text](url) */
 const written = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
@@ -267,9 +280,29 @@ export const panel = (
     const para = (text: string, className: string): HTMLElement[] =>
         paragraphs(text, className, verses);
 
-    /** the Scarlet Thread beside the panel, or none */
+    // the tab on the panel's edge that opens the thread, there only when the entry has one
+    const tab = button('', () => toggle(), 'st-thread-tab');
+    tab.innerHTML = logo;
+    tab.setAttribute('aria-label', 'Scarlet Thread');
+    tab.setAttribute('aria-pressed', 'false');
+    tab.title = 'Scarlet Thread';
+    tab.hidden = true;
+    /** whether the thread is wanted out, kept from entry to entry */
+    let wanted = false;
+    const toggle = (): void => {
+        wanted = !wanted;
+        tab.setAttribute('aria-pressed', String(wanted));
+        if (shown) pop(shown, false);
+    };
+
+    /** the Scarlet Thread beside the panel, when it's asked for */
     const pop = (e: Dated, fresh: boolean): void => {
-        if (!e.thread) return slideOut(thread);
+        if (!e.thread) {
+            slideOut(tab);
+            return slideOut(thread);
+        }
+        slideIn(tab);
+        if (!wanted) return slideOut(thread);
         threadBody.replaceChildren(
             el('h3', 'st-panel-label', 'Scarlet Thread'),
             e.messianic
@@ -290,6 +323,7 @@ export const panel = (
         shown = undefined;
         passage.shut();
         slideOut(thread);
+        slideOut(tab);
         node.classList.remove('st-tall');
         node.style.transform = '';
         slideOut(node);
@@ -469,5 +503,5 @@ export const panel = (
         if (!same) node.scrollTop = 0;
     };
 
-    return { node, thread, reader: passage.node, show };
+    return { node, thread, tab, reader: passage.node, show };
 };

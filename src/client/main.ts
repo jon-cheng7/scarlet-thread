@@ -457,6 +457,7 @@ const stage = el(
     canvas,
     card.node,
     card.thread,
+    card.tab,
     card.reader,
 );
 

@@ -547,10 +547,10 @@ textarea.st-input {
 .st-thread {
     position: absolute;
     top: 12px;
-    right: calc(24px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)));
+    right: calc(48px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)));
     width: min(
         280px,
-        calc(100% - 48px - min(clamp(320px, 32vw, 400px), calc(100% - 24px)))
+        calc(100% - 72px - min(clamp(320px, 32vw, 400px), calc(100% - 24px)))
     );
     max-height: calc(100% - 24px);
     overflow-y: auto;
@@ -677,11 +677,11 @@ textarea.st-input {
 /* opened with the thread out, it stands to the thread's left, so both stay in sight */
 .st-reader.st-beside {
     right: calc(
-        36px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)) +
+        60px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)) +
             min(
                 280px,
                 calc(
-                    100% - 48px -
+                    100% - 72px -
                         min(clamp(320px, 32vw, 400px), calc(100% - 24px))
                 )
             )
@@ -1035,6 +1035,18 @@ textarea.st-input {
     line-height: 1.3;
 }
 
+a.st-word-original {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--st-quick) var(--st-ease);
+}
+
+@media (hover: hover) {
+    a.st-word-original:hover {
+        color: var(--st-scarlet);
+    }
+}
+
 .st-word-sound {
     font: italic var(--st-name);
     color: var(--st-ink-soft);
@@ -1048,6 +1060,45 @@ textarea.st-input {
 .st-word-none {
     font: var(--st-meta);
     color: var(--st-ink-soft);
+}
+
+/* what the word means, from the lexicon */
+.st-word-meaning {
+    margin: 2px 0 0;
+    font: var(--st-body);
+}
+
+.st-word-key {
+    margin-right: 6px;
+    font: var(--st-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--st-ink-soft);
+}
+
+/* a Greek word's fuller definition, folded away until asked for */
+.st-word-more {
+    margin-top: 4px;
+}
+
+.st-word-more summary {
+    width: fit-content;
+    color: var(--st-ink-soft);
+    font: 500 var(--st-meta-size) var(--st-sans);
+    cursor: pointer;
+    transition: color var(--st-quick) var(--st-ease);
+}
+
+@media (hover: hover) {
+    .st-word-more summary:hover {
+        color: var(--st-scarlet);
+    }
+}
+
+.st-word-definition {
+    margin: 4px 0 0;
+    font: var(--st-body);
+    white-space: pre-line;
 }
 
 .st-word-grammar {
@@ -1245,6 +1296,87 @@ mark.st-verse {
     }
 
     .st-panel.st-tall ~ .st-reader.st-shown {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+/* the tab on the panel's left edge, carrying the Scarlet Thread's mark, that opens the thread */
+.st-thread-tab {
+    position: absolute;
+    top: 72px;
+    right: calc(12px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)));
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 44px;
+    padding: 0 0 0 2px;
+    border: 0;
+    border-radius: var(--st-round-m) 0 0 var(--st-round-m);
+    background: var(--st-surface);
+    box-shadow:
+        var(--st-lift-2),
+        0 0 0 1px color-mix(in srgb, var(--st-rule) 35%, transparent);
+    clip-path: inset(-24px 0 -24px -24px);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateX(24px);
+    pointer-events: none;
+    transition:
+        opacity calc(var(--st-slow) * 2 / 3) var(--st-ease-in),
+        transform calc(var(--st-slow) * 2 / 3) var(--st-ease-in),
+        background var(--st-quick) var(--st-ease);
+}
+
+.st-thread-tab.st-shown {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+        opacity var(--st-slow) var(--st-ease-out),
+        transform var(--st-slow) var(--st-ease-out),
+        background var(--st-quick) var(--st-ease);
+}
+
+.st-thread-tab svg {
+    width: 16px;
+    height: 22px;
+}
+
+/* its width is in the drawing, tapering along it */
+.st-thread-tab path {
+    fill: none;
+    stroke: var(--st-scarlet);
+    stroke-linecap: round;
+}
+
+/* out: the tab takes the thread's faint wash */
+.st-thread-tab[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--st-scarlet) 9%, var(--st-surface));
+}
+
+@media (hover: hover) {
+    .st-thread-tab:hover {
+        background: color-mix(in srgb, var(--st-scarlet) 6%, var(--st-surface));
+    }
+}
+
+/* on a phone, a tab on the sheet's top edge, gone while the sheet is pulled up tall */
+@media (max-width: 639px) {
+    .st-thread-tab {
+        top: auto;
+        right: auto;
+        bottom: 55%;
+        left: 20px;
+        width: 44px;
+        height: 28px;
+        padding: 2px 0 0;
+        border-radius: var(--st-round-m) var(--st-round-m) 0 0;
+        clip-path: inset(-24px -24px 0 -24px);
+        transform: translateY(24px);
+    }
+
+    .st-panel.st-tall ~ .st-thread-tab.st-shown {
         opacity: 0;
         pointer-events: none;
     }

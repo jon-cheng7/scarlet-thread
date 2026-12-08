@@ -190,6 +190,13 @@ A collection is an entry that holds others: from Egypt to Canaan, the Judges, Da
 - **Its date:** written where the text gives one, often counted with a length: From Egypt to Canaan is `from` the Exodus, `after` 0, `lasting` 39 (to Moses' death in the fortieth year), so its end moves with its start. Otherwise none, and it runs from its first part to its last.
 - **Importance:** the collection carries the importance it has zoomed out; its parts usually sit a level lower.
 
+## Periods
+
+A period is a stretch of time that holds nothing, marked `period: true`, like the Bondage in Egypt. It needs a date with a length: `from`, `after` and `lasting`, or `at` and `until`. Nothing names it in `partOf`.
+
+- **On the timeline:** its span is always tinted along the line, its stem at the middle. Too short on screen to see, it's a short bar. Once its title fits within its span, it opens into a band and a title like a collection's, and takes a lane beside open collections.
+- **When to use one:** for a time the story passes over or sums up, rather than a single happening. A time with stories told in it is a collection.
+
 ## Open
 
 - **Intermediate Bronze Age** (also EB IV, c. 2500–2000 BC in the southern Levant): add as `archaeological/bronze-age/intermediate`? Half of Abraham's setting falls in it. Check against a source first.

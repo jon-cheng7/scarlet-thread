@@ -10,6 +10,9 @@ import { inflateRawSync } from 'node:zlib';
 const commit = '4886c5adb73e2237463cc35d3e97cb4a8614fabd';
 const theographic = `https://raw.githubusercontent.com/robertrouse/theographic-bible-metadata/${commit}/json`;
 
+const lexicons =
+    'https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons';
+
 const files: [url: string, path: string][] = [
     ...['books', 'events', 'people', 'places', 'verses'].map(
         (name): [string, string] => [
@@ -18,6 +21,11 @@ const files: [url: string, path: string][] = [
         ],
     ),
     ['https://bereanbible.com/bsb.txt', 'data/raw/bsb.txt'],
+    // the STEPBible brief lexicons, for what each Hebrew and Greek word means
+    ...(['Hebrew', 'Greek'] as const).map((tongue): [string, string] => [
+        `${lexicons}/TBES${tongue[0]}%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20${tongue}%20-%20STEPBible.org%20CC%20BY.txt`,
+        `data/raw/stepbible/tbes${tongue[0]!.toLowerCase()}.txt`,
+    ]),
 ];
 
 const fresh = process.argv.includes('--fresh');

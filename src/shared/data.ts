@@ -31,6 +31,10 @@ export type Word = [
     strong: string,
 ];
 
+/** what a Strong's number means: a short meaning, and for Greek a fuller definition; kept a
+    hundred numbers to a file in public/words/meanings/, like H4.json for H400 to H499 */
+export type Meaning = [gloss: string, definition?: string];
+
 /** a book's text: its verses by chapter, and its headings in order */
 export type BookText = { verses: string[][]; heads: Heading[] };
 
@@ -176,6 +180,9 @@ export type Event = Was & {
     partOf?: string;
     /** a collection before any parts name it: drawn as one, a band and a title, all the same */
     collection?: boolean;
+    /** a stretch of time that holds nothing, like the Bondage in Egypt: tinted along the line, its
+     * stem at its middle, opening into a band and a title once its title fits */
+    period?: boolean;
     /** the branch it's on: none for the main line */
     branch?: string;
     /** 1 shows zoomed out, 3 only up close */

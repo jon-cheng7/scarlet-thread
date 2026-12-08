@@ -2,7 +2,14 @@
 // It shows just the verses cited, in the Berean Standard Bible, and opens out to their whole
 // chapters on asking. Its bar moves it anywhere on screen, and its corner sizes it
 
-import type { Book, BookText, Heading, Span, Word } from '../shared/data.ts';
+import type {
+    Book,
+    BookText,
+    Heading,
+    Meaning,
+    Span,
+    Word,
+} from '../shared/data.ts';
 import {
     bookOf,
     chapterOf,
@@ -240,7 +247,7 @@ export const reader = (
     let choosing = false;
 
     /** swap the body for something to choose from */
-    const offer = (name: string, ...parts: HTMLElement[]): void => {
+    const offer = (name: string, ...parts: (Node | string)[]): void => {
         asked++;
         choosing = true;
         named.textContent = name;
@@ -481,6 +488,39 @@ export const reader = (
         return got;
     };
 
+    /** the file of meanings a Strong's number is kept in */
+    const bucketOf = (strong: string): string | undefined => {
+        const m = /^([HG])(\d+)$/.exec(strong);
+        return m ? `${m[1]}${Math.floor(Number(m[2]) / 100)}` : undefined;
+    };
+    const meaningFiles = new Map<string, Promise<Record<string, Meaning>>>();
+    const meaningsOf = (bucket: string): Promise<Record<string, Meaning>> => {
+        let got = meaningFiles.get(bucket);
+        if (!got) {
+            got = fetch(`/words/meanings/${bucket}.json`).then((r) => {
+                if (!r.ok) throw new Error(`${bucket}: ${r.status}`);
+                return r.json() as Promise<Record<string, Meaning>>;
+            });
+            got.catch(() => meaningFiles.delete(bucket));
+            meaningFiles.set(bucket, got);
+        }
+        return got;
+    };
+    /** a link out, opening in a new tab */
+    const outLink = (text: string, href: string): HTMLAnchorElement => {
+        const a = el('a', 'st-panel-ref', text);
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        return a;
+    };
+
+    /** a web search for a Strong's number, like "Strong's Hebrew 1254" */
+    const strongSearch = (strong: string): string =>
+        `https://www.google.com/search?q=${encodeURIComponent(
+            `Strong's ${strong[0] === 'G' ? 'Greek' : 'Hebrew'} ${strong.slice(1)}`,
+        )}`;
+
     /** the text picked out in the passage, if any */
     const picked = (): Range | undefined => {
         const sel = getSelection();
@@ -560,12 +600,35 @@ export const reader = (
             [...new Set(parts.map((p) => p.ch))].map((ch, i) => [ch, files[i]]),
         );
         const tongue = new Set<Word[5]>();
-        const sections = parts.map(({ ch, v, text, from, to }) => {
-            const words = (byChapter.get(ch)?.[v] ?? []).filter(
+        const chosen = parts.map(({ ch, v, from, to }) =>
+            (byChapter.get(ch)?.[v] ?? []).filter(
                 ([a, b]) =>
                     a >= 0 &&
                     (a === b ? a >= from && a < to : a < to && b > from),
-            );
+            ),
+        );
+        // what each word means, a hundred Strong's numbers to a file
+        const buckets = [
+            ...new Set(
+                chosen
+                    .flat()
+                    .map((w) => bucketOf(w[6]))
+                    .filter((b): b is string => !!b),
+            ),
+        ];
+        const known = new Map<string, Record<string, Meaning>>();
+        await Promise.all(
+            buckets.map((b) =>
+                meaningsOf(b).then(
+                    (m) => void known.set(b, m),
+                    () => undefined,
+                ),
+            ),
+        );
+        const meaning = (strong: string): Meaning | undefined =>
+            known.get(bucketOf(strong) ?? '')?.[strong];
+        const sections = parts.map(({ ch, v, text }, i) => {
+            const words = chosen[i] ?? [];
             for (const w of words) tongue.add(w[5]);
             return el(
                 'section',
@@ -579,13 +642,17 @@ export const reader = (
                           'st-words',
                           ...words.map(
                               ([a, b, word, sound, grammar, lang, strong]) => {
-                                  const said = el(
-                                      'span',
-                                      'st-word-original',
-                                      word,
-                                  );
+                                  // the word itself looks up its Strong's number
+                                  const said = strong
+                                      ? outLink(word, strongSearch(strong))
+                                      : el('span', '', word);
+                                  said.className = 'st-word-original';
+                                  if (strong)
+                                      said.title = `Search for Strong's ${strong}`;
                                   said.lang = tongues[lang];
                                   if (lang !== 'G') said.dir = 'rtl';
+                                  const [gloss, definition] =
+                                      meaning(strong) ?? [];
                                   return el(
                                       'li',
                                       'st-word',
@@ -606,6 +673,18 @@ export const reader = (
                                                 )
                                               : text.slice(a, b),
                                       ),
+                                      gloss
+                                          ? el(
+                                                'p',
+                                                'st-word-meaning',
+                                                el(
+                                                    'span',
+                                                    'st-word-key',
+                                                    'Means',
+                                                ),
+                                                gloss,
+                                            )
+                                          : '',
                                       el(
                                           'p',
                                           'st-word-grammar',
@@ -613,6 +692,18 @@ export const reader = (
                                               .filter(Boolean)
                                               .join(' · '),
                                       ),
+                                      definition
+                                          ? el(
+                                                'details',
+                                                'st-word-more',
+                                                el('summary', '', 'Definition'),
+                                                el(
+                                                    'p',
+                                                    'st-word-definition',
+                                                    definition,
+                                                ),
+                                            )
+                                          : '',
                                   );
                               },
                           ),
@@ -649,6 +740,18 @@ export const reader = (
                     'Word for word',
             ),
             ...sections,
+            known.size
+                ? el(
+                      'p',
+                      'st-reader-credit',
+                      'Meanings from the ',
+                      outLink(
+                          'STEPBible brief lexicons',
+                          'https://STEPBible.github.io/STEPBible-Data',
+                      ),
+                      ', Tyndale House and STEPBible.org (CC BY 4.0)',
+                  )
+                : '',
         );
     };
 
