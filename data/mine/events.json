@@ -98,5 +98,138 @@
             "https://www.studylight.org/historical-writings/annals/4004-BC.html",
             "https://ccat.sas.upenn.edu/ioscs/brenton/brenton1844.pdf"
         ]
+    },
+    {
+        "id": "the-birth-of-seth",
+        "title": "Birth of Seth",
+        "dates": {
+            "origins/young-earth": {
+                "from": "adam-and-eve",
+                "after": 130,
+                "rough": true
+            }
+        },
+        "near": -99999,
+        "agreement": "disputed",
+        "verses": ["Gen 4:25", "Gen 5:3-8", "1 Chr 1:1", "Luke 3:38"],
+        "rank": 2,
+        "historicity": "undetermined",
+        "evidence": "No archaeology, inscription or outside record identifies Seth or confirms his birth. The account belongs to the early genealogies of Genesis, which have no known historical setting, and Seth can't be matched with confidence to any known population or person.\n\n1 Chronicles 1:1 and Luke 3:38 keep his place in the biblical ancestry, but they belong to the same biblical tradition, not independent corroboration ([USCCB (2011)](https://bible.usccb.org/bible/genesis/5)). No outside evidence isn't evidence he didn't exist, but there's too little to judge.",
+        "description": "After Abel's death, Adam and Eve have another son, whom Eve names Seth. She sees him as God's gift of another child in Abel's place. Seth carries on Adam and Eve's family line, through which the genealogy runs to Noah.",
+        "basis": "Genesis 4:25 records Seth's birth after Abel's death, with no date, and Genesis 5:3 says Adam was 130 when Seth was born.\n\nUnder Evolutionary Creation and Old Earth, there's no agreed date for Adam and Eve, so none for Seth either; it's undated, set out in the order of the text.\n\nUnder Young Earth, Ussher's reckoning puts creation in 4004 BC and Seth's birth in Adam's 130th year, about 3874 BC; it's counted here from Adam and Eve, so it moves with them. That follows the Masoretic Text, with which the Samaritan Pentateuch agrees here; the Septuagint makes Adam 230, which from the same start would put Seth about 3774 BC ([Rösel (2020)](https://hsbiblio.uni-tuebingen.de/xmlui/bitstream/handle/10900/160623/Roesel_116.pdf?isAllowed=y&sequence=1)). So even the traditional reckonings hang on which text is followed, and none is a date established independently.",
+        "significance": "Seth's birth is God's gift of another child after Abel's murder, so Adam and Eve's family goes on. His line is the one traced from Adam to Noah, a thread that runs on through the rest of the Bible's story ([Alexander](https://www.thegospelcoalition.org/commentary/genesis/)).",
+        "note": "Not settled: whether Seth was a historical person; any date for his birth; why the Masoretic Text, Septuagint and Samaritan Pentateuch differ in their figures; how his birth fits in time with Cain's descendants, told before it; and Adam's other children (Gen 5:4), unnamed and in no known order.",
+        "people": ["adam", "eve", "seth", "abel", "cain"],
+        "cite": [
+            "https://www.thegospelcoalition.org/commentary/genesis/",
+            "https://bible.usccb.org/bible/genesis/5",
+            "https://hsbiblio.uni-tuebingen.de/xmlui/bitstream/handle/10900/160623/Roesel_116.pdf?isAllowed=y&sequence=1"
+        ]
+    },
+    {
+        "id": "noah-and-the-ark",
+        "title": "Noah and the Ark",
+        "dates": {
+            "origins/young-earth": {
+                "from": "creation",
+                "after": 1656,
+                "rough": true
+            }
+        },
+        "near": -99999,
+        "agreement": "disputed",
+        "verses": [
+            "Gen 5:28-32",
+            "Gen 6:1-22",
+            "Gen 7:1-10",
+            "Heb 11:7",
+            "1 Pet 3:20"
+        ],
+        "rank": 1,
+        "historicity": "disputed",
+        "evidence": "Ancient Mesopotamia had several flood stories, the Epic of Gilgamesh's among them, so tales of a great flood and a man who survived it were well established in the ancient Near East. Their likeness to Genesis doesn't confirm Noah or his ark on its own account ([Adamczewski (2021)](https://czasopisma.uksw.edu.pl/index.php/ct/article/download/8425/7866)).\n\nNo archaeology has identified Noah, the ark or any vessel that can be tied to it. Geology and biology don't support a recent flood over all the earth, with every land animal kept on one boat ([Zink (2025)](https://link.springer.com/article/10.1186/s12052-025-00220-9)), but that doesn't rule out a historical Noah, or a great regional flood behind the old flood stories. So the flood traditions are established; the events Genesis tells are not confirmed independently.",
+        "description": "Noah is a righteous man who walks with God, while wickedness and corruption spread across the earth. God tells him he will bring a great flood, and tells him to build an ark to save his family and the animals. Noah does all God commands and readies the ark. He, his family and the animals go in before the flood begins.",
+        "basis": "Genesis 6–7 tells of God's instructions, the building of the ark and the boarding of Noah's family and the animals. Genesis 7:6 makes Noah 600 when the flood begins, but the Bible never says when the building began.\n\nUnder Evolutionary Creation and Old Earth, there's no agreed date: some read the account as a theological narrative drawing on older flood stories, others allow a historical Noah and a regional flood. So it's undated, set out in the order of the text.\n\nUnder Young Earth, adding up the genealogies in Genesis, Ussher has Noah born in 2948 BC and the flood beginning in 2348 BC, 1,656 years after creation; it's counted here from creation, so it moves with it. The Septuagint's figures, in William Hales's reckoning, put the flood about 3155 BC ([Edersheim (1890)](https://www.holybibleinstitute.com/files/BibleHistoryOldTestament-Edersheim.pdf)). The date marks the ark finished and boarded, just before the flood. If the 120 years of Genesis 6:3 are a countdown to the flood rather than a limit on human life, the building could reach back to about 2468 BC, or 3275 BC by Hales. Neither date is established independently.",
+        "significance": "Noah's obedience is faithfulness to God among widespread wickedness. Saving his family and the animals shows God providing for life to go on, even with judgement coming ([Zhang (2026)](https://journals.sagepub.com/doi/10.1177/03090892251367447)).",
+        "note": "Not settled: how long the building took, and what the 120 years of Genesis 6:3 mean; where Noah built the ark; whether Noah was a historical person; any remains of the ark; whether the flood covered the world, a region, or is a theological account drawing on older stories; how many animals came aboard, which hangs on how Genesis 6:19–20 and 7:2–3 relate; and any date for the building or boarding.",
+        "people": [
+            "noah-2210",
+            "lamech-father-of-noah",
+            "methuselah",
+            "shem",
+            "ham",
+            "japheth"
+        ],
+        "cite": [
+            "https://czasopisma.uksw.edu.pl/index.php/ct/article/download/8425/7866",
+            "https://journals.sagepub.com/doi/10.1177/03090892251367447",
+            "https://link.springer.com/article/10.1186/s12052-025-00220-9",
+            "https://www.holybibleinstitute.com/files/BibleHistoryOldTestament-Edersheim.pdf"
+        ]
+    },
+    {
+        "id": "great-flood",
+        "title": "The Great Flood",
+        "dates": {
+            "origins/young-earth": {
+                "from": "creation",
+                "after": 1656,
+                "lasting": 1,
+                "rough": true
+            }
+        },
+        "near": -99999,
+        "agreement": "disputed",
+        "verses": [
+            "Gen 7:11-8:19",
+            "Matt 24:37-39",
+            "Luke 17:26-27",
+            "1 Pet 3:20",
+            "2 Pet 2:5",
+            "2 Pet 3:5-6"
+        ],
+        "rank": 1,
+        "historicity": "disputed",
+        "evidence": "Excavations have found the deposits of great floods at several Mesopotamian cities: Ur, about 3500 BC; Kish, about 3000–2900 BC and again about 2600 BC; and Shuruppak, about 2950–2850 BC. They show heavy regional flooding, but they're separate events, and none can be tied securely to the flood in Genesis ([MacDonald (1988)](https://ncse.ngo/flood-mesopotamian-archaeological-evidence)).\n\nMesopotamian writings keep flood stories of their own, in the Epic of Gilgamesh and the Atrahasis Epic. They share much with Genesis: a divine warning, a man who survives, a boat, animals, the waters going down. They show flood stories were well known in the ancient Near East, but don't confirm Noah's flood ([Heath-Whyte (2024)](https://tyndalehouse.com/2024/10/09/the-flood-tablet/)).\n\nGeology doesn't support one recent flood over all the land ([Montgomery (2012)](https://www.geosociety.org/gsa-today/november-2012/the-evolution-of-creationism)), though it shows severe regional floods throughout human history. Some read Genesis as a worldwide historical flood, others as a great regional disaster, or a theological account drawing on old flood stories ([Davidson (2004)](https://andrews.elsevierpure.com/ws/portalfiles/portal/40072131/The%20Genesis%20flood%20narrative_%20Crucial%20issues%20in%20the%20current%20debate.pdf)). The evidence neither establishes the flood as Genesis tells it, nor points to a regional flood behind it.",
+        "description": "Rain pours down and the fountains of the deep burst open, and the waters rise over the earth. They cover the mountains, and every person and land animal outside the ark dies, while Noah, his family and the animals aboard survive. After 150 days the waters begin to go down, and the ark comes to rest on the mountains of Ararat. When the land is dry, Noah and his family come out of the ark.",
+        "basis": "Genesis 7:11 dates the start of the flood to the seventeenth day of the second month of Noah's 600th year, and Genesis 8:13–14 has the earth dry in his 601st. So it lasts about a year.\n\nUnder Evolutionary Creation and Old Earth, there's no agreed date: archaeology shows several great regional floods in Mesopotamia, but none is securely the flood of Genesis, and some read the account as a theological narrative. So it's undated, set out in the order of the text.\n\nUnder Young Earth, adding up the genealogies gives two well-known dates: Ussher's 2348 BC, from the Hebrew Masoretic Text, and William Hales's 3155 BC, from the Septuagint, whose patriarchs are older when their sons are born. It's counted here, with Ussher, 1,656 years from creation, so it moves with it. Neither is borne out by history or archaeology, and the dispute is as much over whether the flood was worldwide, regional or theological as over its date.",
+        "significance": "The flood shows God's judgement on widespread human wickedness, and his keeping of life through Noah and his family. It becomes the Bible's great pattern of judgement and rescue, and of a new beginning after destruction.",
+        "note": "Not settled: whether the flood happened, and whether over the world or a region; whether the waters covered the whole planet or the world the writer knew; whether any flood deposit, at Ur, Kish or Shuruppak, is the flood of Genesis; how Genesis relates to the older Mesopotamian flood stories, though no direct borrowing from any surviving text is shown; where on the mountains of Ararat the ark came to rest; what happened to sea life, which Genesis doesn't say; and any date for it.",
+        "people": ["noah-2210", "shem", "ham", "japheth"],
+        "places": ["ararat"],
+        "cite": [
+            "https://www.geosociety.org/gsa-today/november-2012/the-evolution-of-creationism",
+            "https://ncse.ngo/flood-mesopotamian-archaeological-evidence",
+            "https://tyndalehouse.com/2024/10/09/the-flood-tablet/",
+            "https://andrews.elsevierpure.com/ws/portalfiles/portal/40072131/The%20Genesis%20flood%20narrative_%20Crucial%20issues%20in%20the%20current%20debate.pdf"
+        ]
+    },
+    {
+        "id": "the-noahic-covenant",
+        "title": "The Noahic Covenant",
+        "dates": {
+            "origins/young-earth": {
+                "from": "creation",
+                "after": 1656,
+                "rough": true
+            }
+        },
+        "near": -99999,
+        "agreement": "disputed",
+        "verses": ["Gen 8:20-9:17", "Gen 6:18"],
+        "rank": 1,
+        "tags": ["covenantal/noahic"],
+        "historicity": "disputed",
+        "evidence": "No outside record or archaeology confirms that God made this covenant with Noah, or that it happened as Genesis tells it. It belongs to the Bible's flood account, and Mesopotamian writings, the Atrahasis Epic and the Epic of Gilgamesh among them, show flood stories were well known in the ancient Near East, but they don't confirm this covenant.\n\nThe Bible's account has a stress all its own: God's promise reaches past Noah and his family to every living creature and the earth itself ([Pontifical Biblical Commission (2008)](https://www.vatican.va/roman_curia/congregations/cfaith/pcb_documents/rc_con_cfaith_doc_20080511_bibbia-e-morale_en.html)). Scholars differ on its history and how it was written: some see a historical covenant after a real flood, others mainly a theological narrative. No outside evidence isn't evidence it didn't happen.",
+        "description": "Out of the ark, Noah builds an altar and offers sacrifices to God. God promises that the seasons and the earth's rhythms will go on, and that he will never again destroy every living creature with a flood. He makes a covenant with Noah, his sons, their descendants and every living creature, and sets the rainbow in the clouds as its sign.",
+        "basis": "Genesis 8:20–9:17 follows Noah out of the ark, and 9:8–17 records the covenant and the rainbow as its sign. Its date is the flood's.\n\nUnder Evolutionary Creation and Old Earth, there's no agreed date for Noah or the flood, and no flood found by archaeology is securely Noah's, so it's undated, set out in the order of the text.\n\nUnder Young Earth, Ussher has Noah leave the ark and the covenant made in the same year as the flood, 2348 BC, 1,656 years after creation; it's counted here from creation, so it moves with it. By William Hales's Septuagint reckoning, the flood is about 3155 BC and the covenant a year later, about 3154 BC. The gap between them comes from the Masoretic Text and the Septuagint's different figures, and neither is established independently.",
+        "significance": "The Noahic Covenant is God's promise to keep the earth and every living creature from another destruction by flood. It reaches past humanity to the whole living world, with the rainbow as its lasting sign ([Alexander](https://www.thegospelcoalition.org/commentary/genesis/); [Schade (2013)](https://rsc.byu.edu/creation-sinai/rainbow-token-genesis)).",
+        "note": "Not settled: whether the covenant was made historically; whether Genesis 9 makes, confirms or renews the covenant God announced before the flood (Gen 6:18); how its unconditional promise relates to the human duties of Genesis 9:1–7; what the rainbow signifies, since the Hebrew qeshet is also a war bow; how its reach to every creature and the earth relates to God's later covenants; and any date for it.",
+        "people": ["noah-2210", "shem", "ham", "japheth"],
+        "cite": [
+            "https://www.thegospelcoalition.org/commentary/genesis/",
+            "https://www.vatican.va/roman_curia/congregations/cfaith/pcb_documents/rc_con_cfaith_doc_20080511_bibbia-e-morale_en.html",
+            "https://rsc.byu.edu/creation-sinai/rainbow-token-genesis"
+        ]
     }
 ]
