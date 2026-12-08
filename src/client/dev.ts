@@ -439,7 +439,7 @@ const readDate = (): DateSpec | undefined | string => {
         if (!Number.isInteger(n) || n < 0)
             return 'Count a whole number of years.';
         if (!fromPick.value) return 'Pick what it counts from.';
-        // bounds and a day written in the file stay as they were
+        // bounds, a day and a month written in the file stay as they were
         const was = working[dating];
         return {
             ...(was?.from
@@ -451,6 +451,7 @@ const readDate = (): DateSpec | undefined | string => {
                   }
                 : {}),
             day: was?.day,
+            month: was?.month,
             from: fromPick.value,
             [direction.value === 'after' ? 'after' : 'before']: n,
             rough: rough.checked || undefined,
@@ -471,9 +472,10 @@ const readDate = (): DateSpec | undefined | string => {
         return "The earliest it could be can't come after its year.";
     if (high !== undefined && high < (end ?? year))
         return "The latest it could be can't come before it ends.";
-    // a day, if the file has one, stays as it was
+    // a day or month, if the file has one, stays as it was
     return {
         day: working[dating]?.day,
+        month: working[dating]?.month,
         at: year,
         until: end,
         earliest: low,

@@ -288,6 +288,8 @@ export type Timeline = {
     opened: (e: Event) => boolean;
     focus: (e: Event | undefined) => void;
     hover: (e: Event | undefined) => void;
+    /** where the pointer is across the screen, to light the era under it; none once it leaves */
+    point: (x: number | undefined) => void;
     /** the chosen lens's milestones, each at its entry; none to take them down */
     flag: (flags: { title: string; e: Event }[]) => void;
     /** the eras along the line, end to end */
@@ -332,7 +334,8 @@ type Slot = {
     /** the branches further out that show, at the zoom step laid out for */
     beyond: string;
     room: number;
-    /** below the line, room for collection titles, which sit under the years */
+    /** room for labels below the line to keep clear of what sits under the years: the eras'
+     * names on the main line, and collection titles where the slot keeps below */
     drop: number;
     /** the lesser entries let go at the zoom step laid out for, to keep the labels off the edge */
     hidden: Set<string>;
@@ -546,6 +549,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     let flags: { title: string; e: Event }[] = [];
     /** the Biblical-Historical eras along the line, in places on the axis */
     let eras: Era[] = [];
+    /** the era under the pointer, lit */
+    let pointed: Era | undefined;
     /** where each milestone flies now, easing towards a height clear of the labels */
     const flown = new Map<string, number>();
     let cards: Card[] = [];
@@ -803,7 +808,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 const old = s.shown.get(`${dir} ${stack(dir)[0]!.key}`);
                 if (!old?.to.a) continue;
                 const row = Math.round(
-                    (old.to.d - stemBase - s.room - s.drop) / rowGap,
+                    (old.to.d - stemBase - s.room - (dir > 0 ? s.drop : 0)) /
+                        rowGap,
                 );
                 const at = x + old.to.s;
                 const cost = row * rowGap + Math.abs(old.to.s) * shiftCost;
@@ -959,6 +965,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         );
     };
 
+    /** whether the eras' names sit under the years on a slot's line, in the way of its labels below */
+    const named = (s: Slot): boolean =>
+        s.track === -1 && eras.length > 0 && sidesOf(s).includes(1);
+
     /** lay a slot out for a zoom step. Within a step the years only spread,
      * so labels laid out at the step's start stay clear of each other */
     const relayout = (s: Slot, level: number): void => {
@@ -969,11 +979,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         s.open = s.shut ? new Set() : openAt(s, level);
         s.lanes = lanesOf(s);
         s.room = laneRoom * Math.max(0, ...s.lanes.values());
-        // a slot keeping below the line has its titles under the years, so its labels stand clear of them
         s.drop =
-            s.home > 0 && sidesOf(s).length === 1 && s.open.size
+            (named(s) ? laneTitle : 0) +
+            (s.home > 0 && sidesOf(s).length === 1 && s.open.size
                 ? laneTitle
-                : 0;
+                : 0);
         // while the labels would reach the screen's edge, lesser entries go, a few more each
         // step out: the least important first, and the most crowded of those
         const most = budget(s);
@@ -999,7 +1009,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             if (!placed.has(key)) n.to = { ...n.to, a: 0 };
         for (const [key, { m, spot }] of placed) {
             const to = {
-                d: stemBase + s.room + s.drop + spot.row * rowGap,
+                d:
+                    stemBase +
+                    s.room +
+                    (spot.dir > 0 ? s.drop : 0) +
+                    spot.row * rowGap,
                 s: spot.shift,
                 a: 1,
             };
@@ -1198,21 +1212,22 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
     const line = (): void => {
         const y = Math.round(middle()) + 0.5;
-        // the eras: a strip along the line in alternating shades, a tick where each begins
+        // the era under the pointer, tinted along the line; a tall tick where each begins
+        if (pointed) {
+            const a = Math.max(scale.x(pointed.from), startX());
+            const b = Math.min(scale.x(pointed.until), width);
+            ctx.fillStyle = alpha(ink.ink, 0.2);
+            if (b > a) ctx.fillRect(a, y - 4, b - a, 8);
+        }
         ctx.lineWidth = 1;
-        ctx.strokeStyle = ink.soft;
+        ctx.strokeStyle = ink.ink;
         ctx.beginPath();
-        eras.forEach((r, i) => {
-            const a = Math.max(scale.x(r.from), startX());
-            const b = Math.min(scale.x(r.until), width);
-            if (b <= a) return;
-            ctx.fillStyle = alpha(ink.ink, i % 2 ? 0.16 : 0.08);
-            ctx.fillRect(a, y - 3.5, b - a, 7);
-            if (scale.x(r.from) >= startX()) {
-                ctx.moveTo(Math.round(a) + 0.5, y - 7);
-                ctx.lineTo(Math.round(a) + 0.5, y + 7);
-            }
-        });
+        for (const r of eras) {
+            const x = scale.x(r.from);
+            if (x < startX() || x > width) continue;
+            ctx.moveTo(Math.round(x) + 0.5, y - 11);
+            ctx.lineTo(Math.round(x) + 0.5, y + 11);
+        }
         ctx.stroke();
         ctx.strokeStyle = ink.soft;
         ctx.lineWidth = 1.5;
@@ -1281,7 +1296,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             if (x < a || x > width) continue;
             ctx.fillStyle = veil;
             ctx.fillRect(x - 3, y + eraDrop - 7, w + 6, 14);
-            ctx.fillStyle = ink.soft;
+            ctx.fillStyle = r === pointed ? ink.scarlet : ink.soft;
             ctx.fillText(title, x, y + eraDrop);
         }
         ctx.textAlign = 'center';
@@ -1746,15 +1761,21 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const alone = sidesOf(s).length > 1;
         const [top, bottom] = alone ? [-3, 3] : s.home < 0 ? [-6, 0] : [0, 6];
         const down = s.home > 0 && !alone;
+        // below the line, the eras' names come first, under the years
+        const under = named(s) ? laneTitle : 0;
         // lanes stack out from the line, each title just past its own band; below it, the first
         // title sits under the years, and the second lane starts past it
         const shift = (lane: number): number =>
-            !lane ? 0 : down ? 36 + laneRoom * (lane - 1) : -laneRoom * lane;
+            !lane
+                ? 0
+                : down
+                  ? 36 + under + laneRoom * (lane - 1)
+                  : -laneRoom * lane;
         const ty = (lane: number): number =>
             down
                 ? lane
                     ? ly + shift(lane) + bottom + 8
-                    : ly + 28
+                    : ly + 28 + under
                 : ly + shift(lane) + top - 8;
         /** the band along the line in its lane, and its ends */
         const band = (
@@ -2142,6 +2163,20 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         },
         eras: (list) => {
             eras = list;
+            pointed = undefined;
+            // their names take room below the line, so the labels make way
+            for (const s of everything())
+                if (!Number.isNaN(s.level)) relayout(s, s.level);
+            draw(view);
+        },
+        point: (x) => {
+            const at = x === undefined ? undefined : scale.year(x);
+            const r =
+                at === undefined
+                    ? undefined
+                    : eras.find((r) => r.from <= at && at < r.until);
+            if (r === pointed) return;
+            pointed = r;
             draw(view);
         },
         hover: (e) => {

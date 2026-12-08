@@ -29,6 +29,7 @@ Dates hang on a few separate questions, each toggled on its own (`data/mine/dati
 - **Where time begins**: an answer can name the entry time starts with (`"start": "creation"` on Young Earth). Under it the line, the years and the view all stop there: nothing before creation.
 - **Undated under an answer**: leave that answer without a date (no `when`, or no key for it in `dates`). The entry is still reported as undated, but hovers at a rough year so the story keeps its shape: give it one in `near`. Without one, it takes the year of the next dated entry the text reaches. The year is only for placing it, very loosely: Adam and Eve near 150,000 BC, Noah near 3500 BC, Babel near 3100 BC.
 - **Plotting date** (`at`): the single year an event is drawn at. Marked `rough` when it is "c.".
+- **Month** (`month`, 1 to 12): the month of its year, counted the Bible's way from the Passover month, where the text gives one or the order needs it. The dot sits at that month instead of mid-year, so a run of entries in one year spreads out in order: the Passover in month 1, manna in month 2, Sinai in month 3. Labels still give the year only. Without one, the dot sits mid-year.
 - **Proposed setting** (`earliest` to `latest`): the span it could fall in. A counted date carries the range of what it counts from.
 - **Disputed date** (`disputed: true`): the date itself is seriously contested. Drawn with a dashed stem and a hollow dot. Any date that hangs on a question is marked disputed by itself. This is about *when*, not *whether*: see historicity.
 - **Agreement** (`agreement`): how far scholars agree on the date, shown as a chip beside The date in the panel.
@@ -101,7 +102,7 @@ These five for now. Differences between traditions come later as children, not n
 
 ### Biblical-Historical
 
-Drawn along the line as eras, in alternating shades, each named under the years. Those with a start so far: Primeval History from Creation, the Patriarchal Period from the Call of Abram, the Egyptian Sojourn from the Descent into Egypt, and Exodus & Wilderness from The Exodus.
+Drawn along the line as eras, a tick where each begins and each named under the years; the one under the pointer is tinted. Those with a start so far: Primeval History from Creation, the Patriarchal Period from the Call of Abram, the Egyptian Sojourn from the Descent into Egypt, and Exodus & Wilderness from The Exodus.
 
 - `biblical-historical/primeval`: Primeval History
 - `biblical-historical/patriarchal`: Patriarchal Period

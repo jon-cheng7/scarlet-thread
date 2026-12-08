@@ -1074,7 +1074,7 @@
         ],
         "historicity": "disputed",
         "evidence": "No Egyptian source mentions Moses before the 4th century BC. Most scholars see the Moses of the Bible as a figure of legend, while leaving room for a real Moses, or someone like him, in the 13th century BC ([Wikipedia](https://en.wikipedia.org/wiki/Moses)).\n\nThe story of the baby in the basket follows a familiar pattern in the ancient Near East: the ruler who rises from humble beginnings. A legend of Sargon of Akkad, from the 23rd century BC, has his mother bear him in secret, seal him in a basket of rushes with bitumen and set him on the river. The name is debated too. It may come from the Egyptian for \"child of\", as in Thutmose, or, as Exodus has it, from the Hebrew for \"draw out\", which Kenneth Kitchen thinks most likely ([Wikipedia](https://en.wikipedia.org/wiki/Moses)). His birth isn't confirmed independently.",
-        "description": "While Pharaoh orders every Hebrew boy thrown into the Nile, a Levite couple, Amram and Jochebed, have a son. His mother hides him for three months. When she can hide him no longer, she makes a basket of papyrus, coats it with tar and pitch, and sets him among the reeds by the Nile, while his sister watches. Pharaoh's daughter comes to bathe, finds the crying baby and takes pity on him. His sister offers to fetch a Hebrew nurse, and brings his own mother, who is paid to nurse him. When he is older, she takes him to Pharaoh's daughter, who adopts him and names him Moses, because she drew him out of the water.",
+        "description": "While Pharaoh has every Hebrew boy thrown into the Nile, a Levite woman hides her baby son for three months, then sets him in a papyrus basket among the reeds, his sister watching. Pharaoh's daughter finds him and takes pity on him. His own mother is fetched to nurse him, and when he is older Pharaoh's daughter adopts him and names him Moses, because she drew him out of the water.",
         "basis": "The text gives his age. Moses is 80 and Aaron 83 when they speak to Pharaoh (Exod 7:7), in the year of the Exodus. Stephen splits his life into three forties (Acts 7:23, 30), and he dies at 120 (Deut 34:7) at the end of forty years in the wilderness. So he's born 80 years before the Exodus, and moves with it: about 1340 BC with a late Exodus, 1526 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "In the middle of Pharaoh's slaughter, God keeps alive the one who will bring Israel out. Pharaoh's own daughter saves him and raises him in the palace, and his own mother nurses him. Hebrews counts his parents' hiding him as faith, since they weren't afraid of the king's order (Heb 11:23).",
         "thread": "A king orders the boys of God's people killed, and the child who will rescue them is kept safe. Matthew tells Jesus' birth the same way: Herod kills the boys of Bethlehem, and Jesus is kept safe in Egypt (Matt 2:13–16). Moses later promises a prophet like himself, and Peter says Jesus is that prophet (Deut 18:15; Acts 3:22).",
@@ -1113,7 +1113,7 @@
         ],
         "historicity": "disputed",
         "evidence": "Midian lay in the northwest of Arabia, east of the Gulf of Aqaba. Its painted pottery, Qurayyah ware, goes back as early as the 13th century BC, and turns up most at the copper mines of Timna, where Midianites made an Egyptian temple of Hathor into a tent shrine. The first mention of Midian outside the Bible is a Taymanitic inscription from before the 9th century BC ([Wikipedia](https://en.wikipedia.org/wiki/Midian)).\n\nSome scholars think the worship of Yahweh came north from Midian, through people like Jethro, priest of Midian. They point to early poems that bring God from the south, and to a 13th-century BC list of Rameses II naming the \"Shasu of Yhw\". Others reject the idea, and most see the Moses of the Bible as a figure of legend ([Wikipedia](https://en.wikipedia.org/wiki/Kenite_hypothesis)). His flight isn't confirmed independently.",
-        "description": "Grown up, Moses goes out to his own people and watches their hard labour. He sees an Egyptian beating a Hebrew, looks round, kills the Egyptian and hides him in the sand. The next day he finds two Hebrews fighting, and the one in the wrong asks who made him ruler and judge over them, and whether he means to kill him too. Moses is afraid the deed is known. Pharaoh hears of it and tries to kill him, so Moses flees to Midian. Sitting by a well, he drives off shepherds who chase away the seven daughters of Reuel, priest of Midian, and waters their flock. Reuel takes him in and gives him his daughter Zipporah, and she bears a son, Gershom: \"I have become a foreigner in a foreign land.\" Long after, the king of Egypt dies; Israel groans under its slavery, and God remembers His covenant with Abraham, Isaac and Jacob.",
+        "description": "Grown up, Moses sees an Egyptian beating a Hebrew, kills him and hides him in the sand. When the deed is known and Pharaoh seeks his life, Moses flees to Midian. There he defends the seven daughters of Reuel, priest of Midian, at a well, and Reuel gives him his daughter Zipporah. Long after, the king of Egypt dies, Israel groans under its slavery, and God remembers His covenant with Abraham, Isaac and Jacob.",
         "basis": "Exodus only says Moses had grown up (Exod 2:11). Stephen gives the age: Moses is 40 when he goes to visit his people (Acts 7:23), and the angel appears to him in the bush 40 years later (Acts 7:30), when he is 80 (Exod 7:7). So it's 40 years after the Birth of Moses, and moves with the Exodus: about 1300 BC with a late Exodus, 1486 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "Moses tries to rescue his people by his own hand, and they don't understand that God means to rescue them through him (Acts 7:25). He loses everything and spends forty years as a shepherd in the desert, until God sends him back. Hebrews sees faith in his choice to suffer with God's people rather than enjoy the treasures of Egypt (Heb 11:24–27).",
         "people": [
@@ -1139,6 +1139,7 @@
         "when": {
             "from": "moses-flees-to-midian",
             "after": 40,
+            "month": 1,
             "rough": true
         },
         "agreement": "disputed",
@@ -1152,7 +1153,7 @@
         ],
         "historicity": "disputed",
         "evidence": "Nothing outside the Bible records it, and where it happened is unknown. Horeb and Sinai are generally taken as the same mountain, but its place has never been found ([Wikipedia](https://en.wikipedia.org/wiki/Mount_Sinai_(Bible))). Popular tradition puts it at Jebel Musa in the south of the Sinai Peninsula, where St Catherine's Monastery was built in the 6th century AD at a spot believed to be the bush's; a bramble grows there that's shown as the bush itself. Some scholars favour places in the Hijaz in Arabia, the northern Arabah, or the middle or north of the Sinai instead ([Wikipedia](https://en.wikipedia.org/wiki/Burning_bush)).\n\nSome scholars think the account was spliced together from two older sources, the Yahwist and the Elohist ([Wikipedia](https://en.wikipedia.org/wiki/Burning_bush)). A voice from a fire is beyond what history can check, and the scene isn't confirmed independently.",
-        "description": "Moses is keeping the flock of his father-in-law Jethro, and leads it to Horeb, the mountain of God. The angel of the LORD appears to him in a flame of fire from within a bush, and the bush burns but isn't burnt up. When Moses turns aside to look, God calls to him from the bush: he must take off his sandals, for the ground is holy. God says He is the God of Abraham, Isaac and Jacob, that He has seen His people's misery in Egypt, and has come down to rescue them and bring them to a land flowing with milk and honey. He sends Moses to Pharaoh. When Moses asks His name, God answers, \"I AM WHO I AM\". Moses pleads that he isn't believed or eloquent, so God gives him signs, his staff turning into a snake and his hand made leprous and well again, and sends Aaron to speak for him. Moses goes back to Egypt, and the elders of Israel believe and worship.",
+        "description": "Keeping Jethro's flock at Horeb, the mountain of God, Moses sees a bush on fire that isn't burnt up. God calls to him from it: he must take off his sandals, for the ground is holy. God has seen His people's misery and come down to rescue them, and He sends Moses to Pharaoh. Asked His name, He answers, \"I AM WHO I AM\". When Moses pleads that he isn't eloquent, God gives him signs and sends Aaron to speak for him.",
         "basis": "Stephen puts it forty years after Moses fled to Midian (Acts 7:30), and Moses is 80 when he and Aaron speak to Pharaoh (Exod 7:7). So it's the year of the Exodus or just before, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "God reveals His name, and with it His faithfulness: He is the God of Abraham, Isaac and Jacob, and He remembers His promise. The rescue from Egypt begins here, with the call of the one who will lead it.",
         "thread": "The God who spoke from the bush is the God of the living: Jesus points to these words to show that the dead are raised (Mark 12:26–27). And He gives His name, I AM, which Jesus takes for Himself: \"before Abraham was born, I am\" (John 8:58).",
@@ -1178,6 +1179,7 @@
         "when": {
             "from": "the-burning-bush",
             "after": 0,
+            "month": 1,
             "rough": true
         },
         "agreement": "disputed",
@@ -1217,6 +1219,7 @@
         "when": {
             "from": "the-ten-plagues",
             "after": 0,
+            "month": 1,
             "rough": true
         },
         "agreement": "disputed",
@@ -1232,7 +1235,7 @@
         ],
         "historicity": "disputed",
         "evidence": "Nothing outside the Bible records the first Passover. Many scholars think the feast began before Israel, as a spring rite tied to the barley harvest ([Wikipedia](https://en.wikipedia.org/wiki/Passover)). The Bible tells of it being kept later, as in Josiah's reign (2 Kgs 23:21–23), when the lamb could be killed only at the one sanctuary in Jerusalem. Samaritans, Karaites and Beta Israel still keep the sacrifice ([Wikipedia](https://en.wikipedia.org/wiki/Passover_sacrifice)). The night in Egypt isn't confirmed independently.",
-        "description": "God tells Moses and Aaron that this month is to be the first of their year. On the tenth day each household takes a lamb, a year-old male without blemish, and on the evening of the fourteenth they kill it. They put its blood on the doorposts and lintel of the house, and eat its meat that night, roasted, with unleavened bread and bitter herbs, dressed to travel, in haste. That night the LORD passes through Egypt and strikes the firstborn, but where He sees the blood He passes over the house. The day is to be kept as a feast for ever, with seven days of unleavened bread, and the children taught what it means.",
+        "description": "On the fourteenth day of the first month, each household kills a year-old lamb without blemish. They put its blood on the doorposts and lintel, and eat it that night with unleavened bread and bitter herbs, dressed to travel. The LORD strikes the firstborn of Egypt, but where He sees the blood He passes over the house. The day is to be kept as a feast for ever.",
         "basis": "It's the night of the last plague, when Israel leaves Egypt (Exod 12:29–31): the fourteenth day of the first month (Exod 12:6). So it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "Israel is saved not because it is better than Egypt, but because of the blood of a lamb in its place. The feast is kept every year to remember it, and it marks the start of Israel's year and its life as a people freed by God.",
         "thread": "The lamb dies so the firstborn may live, and its blood turns judgement away. Jesus eats His last Passover with His disciples and gives them the bread and the cup as His body and blood (Luke 22:15–20). He dies at Passover, and John sees in it the lamb whose bones weren't to be broken (John 19:36; Exod 12:46). Paul says it plainly: \"Christ, our Passover lamb, has been sacrificed\" (1 Cor 5:7).",
@@ -1256,6 +1259,7 @@
         "when": {
             "from": "the-passover",
             "after": 0,
+            "month": 1,
             "rough": true
         },
         "agreement": "disputed",
@@ -1270,7 +1274,7 @@
         ],
         "historicity": "disputed",
         "evidence": "No clear find supports the story of the Exodus apart from the Bible's own account ([Wikipedia](https://en.wikipedia.org/wiki/Parting_of_the_Red_Sea)). Where it happened is unknown. The Hebrew is yam suph, which means \"sea of reeds\"; the Greek translation of the 3rd century BC made it the Red Sea. Proposals run from the reedy lakes between Suez and the Mediterranean, like Lake Timsah, the Ballah Lakes or Lake Bardawil, to the Gulf of Suez and the Gulf of Aqaba ([Wikipedia](https://en.wikipedia.org/wiki/Yam_Suph)).\n\nSome researchers think a strong wind could have pushed the water back and bared a path, as the text's east wind does (Exod 14:21). Others have tried a tsunami from the eruption of Thera, or a mirage. Scholars such as Hoffmeier warn against leaning on any of them to settle where it was ([Wikipedia](https://en.wikipedia.org/wiki/Parting_of_the_Red_Sea)). The crossing isn't confirmed independently.",
-        "description": "God leads Israel out of Egypt, not by the short road through Philistine land, but round by the desert towards the Red Sea, in a pillar of cloud by day and of fire by night. They camp by the sea near Pi-hahiroth. Pharaoh changes his mind and chases them with his chariots, and Israel, trapped, cries out in terror. Moses tells them to stand firm and see the LORD's salvation. The pillar moves behind them, between the two camps. Moses stretches out his hand, and all night a strong east wind drives the sea back, and Israel crosses on dry ground, the water a wall on either side. The Egyptians follow, their chariot wheels clog, and at dawn the sea comes back over them. Not one is left. Israel sees, fears the LORD and believes Him, and Moses and Miriam sing to the LORD who has thrown horse and rider into the sea.",
+        "description": "Pharaoh changes his mind and chases Israel with his chariots, trapping them by the sea. Moses tells the people to stand firm and see the LORD's salvation. He stretches out his hand, a strong east wind drives the sea back all night, and Israel crosses on dry ground, the water a wall on either side. The Egyptians follow, and at dawn the sea comes back over them. Moses and Miriam sing to the LORD, who has thrown horse and rider into the sea.",
         "basis": "Israel leaves the day after the Passover (Num 33:3) and comes to the sea a few camps on (Exod 13:20; 14:2). So it's days after the Passover, in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "The Exodus is complete: the army that held Israel is gone, and the people are free. It becomes the great saving act the rest of the Old Testament looks back to, the proof that the LORD rescues His people and judges their enemies (Ps 106:8–12).",
         "thread": "God saves His people through the water, and the water that saves them judges their enemies. Paul says Israel was baptised into Moses in the cloud and in the sea (1 Cor 10:1–2), and the saved in Revelation sing the song of Moses and of the Lamb beside a sea (Rev 15:2–3).",
@@ -1301,6 +1305,7 @@
             "from": "the-crossing-of-the-red-sea",
             "after": 0,
             "lasting": 40,
+            "month": 2,
             "rough": true
         },
         "agreement": "disputed",
@@ -1316,7 +1321,7 @@
         ],
         "historicity": "disputed",
         "evidence": "Nothing outside the Bible records it. The name comes from the people's question, man hu, taken as \"What is it?\"; it may also be linked to an Arabic word for aphids. The best-known natural candidate is the honeydew of a scale insect that feeds on tamarisk trees in the Sinai, which melts in the sun and tastes sweet; around 1900 the Arabs of the Sinai sold it as \"heavenly manna\". But being mostly sugar it couldn't feed people for long, and would be hard to press into cakes. Others have suggested an edible lichen ([Wikipedia](https://en.wikipedia.org/wiki/Manna)).\n\nForm critics see two traditions spliced together here, an older one in Numbers and a later, priestly one in Exodus, and read the part about the Sabbath as a story explaining where the Sabbath came from ([Wikipedia](https://en.wikipedia.org/wiki/Manna)). The manna isn't confirmed independently.",
-        "description": "A month after leaving Egypt, in the Desert of Sin, the people grumble that they'd rather have died in Egypt by the pots of meat. God promises bread from heaven. That evening quail cover the camp, and in the morning, when the dew lifts, fine flakes lie on the ground. \"What is it?\" they ask, and call it manna: white like coriander seed, tasting like wafers made with honey. Each gathers as much as they need, and none has too much or too little. Whatever is kept till morning rots, except on the sixth day, when they gather twice as much and it keeps through the Sabbath, when none falls. A jar of it is kept before the LORD for the generations to come. Israel eats manna for forty years, until the day after they first eat the produce of Canaan.",
+        "description": "A month out of Egypt, the people grumble that they'd rather have died there by the pots of meat. God sends quail that evening, and in the morning fine flakes lie on the ground. \"What is it?\" they ask, and call it manna. Each gathers as much as they need, twice as much on the sixth day, and none falls on the Sabbath. Israel eats manna for forty years, until they eat the produce of Canaan.",
         "basis": "Israel reaches the Desert of Sin on the fifteenth day of the second month after leaving Egypt (Exod 16:1), and the manna begins there. It lasts forty years (Exod 16:35), ending at Gilgal just after the first Passover in Canaan (Josh 5:10–12). So it runs from the year of the Exodus to forty years on, and moves with it: about 1260–1220 BC with a late Exodus, 1446–1406 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
         "significance": "God feeds His people every day in the desert, enough for each day and no more, so that they learn to trust Him and to rest on the Sabbath. Moses tells them what it was for: that man doesn't live on bread alone, but on every word from the mouth of the LORD (Deut 8:3).",
         "thread": "The crowd asks Jesus for a sign like the manna, and He tells them it was His Father who gave bread from heaven. \"I am the bread of life,\" He says; their fathers ate the manna and died, but whoever eats the living bread that came down from heaven will live forever, and that bread is His flesh, given for the life of the world (John 6:30–51).",
@@ -1369,6 +1374,162 @@
         ],
         "cite": [
             "https://en.wikipedia.org/wiki/The_Exodus"
+        ]
+    },
+    {
+        "id": "water-from-the-rock",
+        "title": "Water from the Rock",
+        "when": {
+            "from": "manna-in-the-wilderness",
+            "after": 0,
+            "month": 2,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 17:1-7",
+            "Ps 78:15-16",
+            "Ps 95:8-9",
+            "1 Cor 10:1-4"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Nothing outside the Bible records it, and Rephidim hasn't been found. Tradition places it in the Wadi Feiran, an oasis in the south of the Sinai near Jebel Musa; more recent scholars prefer the nearby Wadi Refayid for its name, and others look to northwest Arabia ([Wikipedia](https://en.wikipedia.org/wiki/Rephidim)).\n\nThe Bible tells two very like stories of water from a rock at a place called Meribah: this one, early in the wandering, and another at Kadesh near its end (Num 20:2–13). Textual scholars put the differences down to different sources, an older one here and a priestly one in Numbers ([Wikipedia](https://en.wikipedia.org/wiki/Massah_and_Meribah)). The event isn't confirmed independently.",
+        "description": "At Rephidim there's no water, and the people quarrel with Moses, asking why he brought them out of Egypt to die of thirst. God tells him to strike the rock at Horeb with his staff, and water comes out. Moses names the place Massah and Meribah, \"testing\" and \"quarrelling\", because the people tested the LORD, saying, \"Is the LORD among us or not?\"",
+        "basis": "It comes after the manna begins in the Desert of Sin, a month after leaving Egypt (Exod 16:1; 17:1), and before Israel reaches Sinai in the third month (Exod 19:1). So it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "Freed from Egypt, the people still doubt that God is with them, and the name of the place keeps the memory of it. Later scripture holds it up as a warning not to harden your heart as they did at Massah and Meribah (Ps 95:8–9).",
+        "thread": "The rock is struck, and life-giving water pours out for a dying people. Paul says Israel drank from a spiritual rock that went with them, \"and that rock was Christ\" (1 Cor 10:4). Jesus offers living water: whoever drinks the water He gives will never thirst again (John 4:13–14; 7:37–38).",
+        "people": [
+            "moses"
+        ],
+        "places": [
+            "rephidim",
+            "massah",
+            "meribah",
+            "mount-sinai",
+            "sin"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Rephidim",
+            "https://en.wikipedia.org/wiki/Massah_and_Meribah"
+        ]
+    },
+    {
+        "id": "the-battle-with-amalek",
+        "title": "The Battle with Amalek",
+        "when": {
+            "from": "water-from-the-rock",
+            "after": 0,
+            "month": 2,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 17:8-16",
+            "Deut 25:17-19",
+            "1 Sam 15:2-3"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Egyptian and Assyrian inscriptions name many peoples of the Levant but never Amalek, which led the archaeologist Hugo Winckler to call the Amalekites and their stories unhistorical. The Bible places them in the Negev and the Sinai, living as nomads or near-nomads on the edge of southern Canaan's farmland. Some scholars link them to sites in the Negev highlands, but no find has been tied to Amalek for certain ([Wikipedia](https://en.wikipedia.org/wiki/Amalek)). Rephidim itself hasn't been found ([Wikipedia](https://en.wikipedia.org/wiki/Rephidim)). The battle isn't confirmed independently.",
+        "description": "At Rephidim the Amalekites attack Israel. Joshua leads the fight while Moses stands on the hill with the staff of God. As long as Moses holds up his hands, Israel prevails. When they grow heavy, Aaron and Hur hold them up until sunset, and Joshua overwhelms Amalek. Moses builds an altar and names it The LORD Is My Banner.",
+        "basis": "It's at Rephidim, where the water came from the rock (Exod 17:1, 8), before Israel reaches Sinai in the third month (Exod 19:1). So it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "Israel's first battle as a free people, won not by its own strength but as Moses holds up his hands to God, with others to hold them when he tires. It's Joshua's first appearance, the start of his road to leading Israel into Canaan. And it begins a long enmity: Deuteronomy commands that Amalek be remembered for attacking the weak at the rear (Deut 25:17–19), and Saul's failure to carry out that judgement costs him his throne (1 Sam 15).",
+        "people": [
+            "moses",
+            "joshua-1727",
+            "aaron",
+            "hur-1572"
+        ],
+        "places": [
+            "rephidim"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Amalek",
+            "https://en.wikipedia.org/wiki/Rephidim"
+        ]
+    },
+    {
+        "id": "the-ten-commandments",
+        "title": "The Ten Commandments",
+        "when": {
+            "from": "the-battle-with-amalek",
+            "after": 0,
+            "month": 3,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 19:1-20:21",
+            "Deut 5:1-22",
+            "Exod 34:27-28",
+            "Matt 22:35-40",
+            "Rom 13:8-10"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "There's no direct evidence outside the Bible for any of the people or events of the Exodus, and most scholars date the writing of the Pentateuch to the 5th century BC ([Wikipedia](https://en.wikipedia.org/wiki/The_Exodus)). Where Mount Sinai stood has never been settled ([Wikipedia](https://en.wikipedia.org/wiki/Mount_Sinai_(Bible))).\n\nThe commandments themselves come down in three markedly different versions: Exodus 20, Deuteronomy 5, and a list about worship in Exodus 34. The Bible calls them \"the ten words\", but the passages hold more than ten commands, and Jewish and Christian traditions divide them into ten in different ways ([Wikipedia](https://en.wikipedia.org/wiki/Ten_Commandments)). Their giving at Sinai isn't confirmed independently.",
+        "description": "In the third month after leaving Egypt, Israel camps before Mount Sinai and agrees to keep God's covenant. On the third day thunder, lightning and a thick cloud cover the mountain, and it quakes as the LORD comes down on it in fire. God speaks all these words, beginning \"I am the LORD your God, who brought you out of the land of Egypt\":\n\n1. You shall have no other gods before Me\n2. You shall not make for yourself an idol\n3. You shall not take the name of the LORD your God in vain\n4. Remember the Sabbath day by keeping it holy\n5. Honour your father and your mother\n6. You shall not murder\n7. You shall not commit adultery\n8. You shall not steal\n9. You shall not bear false witness against your neighbour\n10. You shall not covet\n\nTerrified, the people beg Moses to speak to them instead. Traditions number the ten differently.",
+        "basis": "Israel reaches the Wilderness of Sinai in the third month after leaving Egypt (Exod 19:1), and God speaks the commandments a few days later, on the third day after the people are told to make ready (Exod 19:10–16). So it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "The heart of the covenant God makes with Israel at Sinai. The God who rescued them first, \"who brought you out of the land of Egypt\", now tells His people how to live: with Him alone as God, and with justice and faithfulness towards each other. The rest of the law grows out of these words.",
+        "thread": "The law shows what God is like and what His people should be, and that they fall short of it. Jesus didn't come to abolish the law but to fulfil it (Matt 5:17), and sums it up in two commands: love God, and love your neighbour (Matt 22:37–40). God promises a new covenant in which He writes His law on His people's hearts (Jer 31:33; Heb 8:10).",
+        "people": [
+            "moses",
+            "aaron"
+        ],
+        "places": [
+            "mount-sinai",
+            "sinai"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/The_Exodus",
+            "https://en.wikipedia.org/wiki/Mount_Sinai_(Bible)",
+            "https://en.wikipedia.org/wiki/Ten_Commandments"
+        ]
+    },
+    {
+        "id": "the-golden-calf",
+        "title": "The Golden Calf",
+        "when": {
+            "from": "the-ten-commandments",
+            "after": 0,
+            "month": 4,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 32:1-35",
+            "Exod 33:12-34:35",
+            "Deut 9:7-21",
+            "1 Kgs 12:28",
+            "Ps 106:19-23"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/mosaic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Bull imagery was common in Canaan before Israel. A bronze bull figurine was found at the so-called Bull Site east of Tel Dothan, which Amihai Mazar dated to about the 12th–11th century BC and took for an open-air cult place. It shows bulls were used in worship in the region, but not which god this one stood for, nor anything about the story in Exodus ([Wikipedia](https://en.wikipedia.org/wiki/Golden_calf)).\n\nThe story is closely tied to Jeroboam's two golden calves at Bethel and Dan, centuries later. Both have the same cry, \"These, O Israel, are your gods, who brought you up out of the land of Egypt\" (Exod 32:4; 1 Kgs 12:28), and \"gods\" is plural though Aaron makes only one calf. Many scholars think the Exodus account borrows from Jeroboam's story to criticise worship in the north, while others think the borrowing went the other way. There's no agreed date or purpose for the story ([Wikipedia](https://en.wikipedia.org/wiki/Golden_calf)). It isn't confirmed independently.",
+        "description": "While Moses is on the mountain for forty days, the people ask Aaron for gods to go before them. He makes a molten calf from their gold earrings, and they say, \"These, O Israel, are your gods, who brought you up out of the land of Egypt!\" God threatens to consume them, but Moses pleads for them and the LORD relents. Coming down, Moses smashes the tablets and burns the calf, and about three thousand fall that day. Later the LORD passes before Moses, proclaiming Himself \"compassionate and gracious, slow to anger\", and writes the commandments on new tablets.",
+        "basis": "Moses goes up the mountain for forty days and forty nights after the covenant is made (Exod 24:18), and the calf is made while he's away (Exod 32:1). The second tablets take another forty days (Exod 34:28). It's all before the tabernacle is raised on the first day of the second year (Exod 40:17), so it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "Barely weeks after hearing \"You shall have no other gods before Me\", Israel breaks the covenant at the foot of the mountain. Moses stands in the breach between God's anger and His people (Ps 106:23), and the covenant is renewed, not on Israel's faithfulness but on God's own name: compassionate, gracious and slow to anger. The Levites' loyalty here sets them apart for God's service (Exod 32:29).",
+        "people": [
+            "moses",
+            "aaron",
+            "joshua-1727"
+        ],
+        "places": [
+            "mount-sinai"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Golden_calf"
         ]
     }
 ]

@@ -487,6 +487,11 @@ for (const [source, list] of [
                 fail(
                     `${where}: ${label} needs a year in at, or a from, not both`,
                 );
+            if (
+                w.month !== undefined &&
+                !(Number.isInteger(w.month) && w.month >= 1 && w.month <= 12)
+            )
+                fail(`${where}: ${label} has a month that isn't 1 to 12`);
         };
         dated(e.when, 'when');
         for (const [key, w] of Object.entries(e.dates ?? {})) {
@@ -815,6 +820,8 @@ const countedFrom = (a: Event, b: Event): boolean => {
 events.sort(
     (a, b) =>
         (firstDate(a)?.at ?? 0) - (firstDate(b)?.at ?? 0) ||
+        // no month sits mid-year, as its dot does
+        (firstDate(a)?.month ?? 6.5) - (firstDate(b)?.month ?? 6.5) ||
         (firstDate(a)?.day ?? '').localeCompare(firstDate(b)?.day ?? '') ||
         Number(countedFrom(a, b)) - Number(countedFrom(b, a)) ||
         (a.verses[0]?.[0] ?? 0) - (b.verses[0]?.[0] ?? 0),

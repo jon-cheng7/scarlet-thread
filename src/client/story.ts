@@ -5,15 +5,20 @@
 import type { Dated, Event } from '../shared/data.ts';
 import { place } from './ticks.ts';
 
-/** where on the axis an event's dot sits: the middle of its year, or of its first year for one
- * that lasts, so it keeps its turn among others that year; a period's or a
+/** where on the axis an event's dot sits: the middle of its month if it has one, else of its year,
+ * or of its first year for one that lasts, so it keeps its turn among others that year; a period's or a
  * collection's at its middle */
 export const spot = (e: Dated): number =>
     e.back !== undefined
         ? place(e.when.at) - e.back
         : (e.period || e.collection) && e.when.until !== undefined
           ? (place(e.when.at) + place(e.when.until + 1)) / 2
-          : place(e.when.at + 0.5);
+          : place(
+                e.when.at +
+                    (e.when.month === undefined
+                        ? 0.5
+                        : (e.when.month - 0.5) / 12),
+            );
 
 /** the undated entries among `all`, each hovering at its rough year, those sharing one in the
  * order of the text */

@@ -93,6 +93,7 @@ export const steer = (
         if (!before) {
             const t = timeline.hit(...local(e));
             timeline.hover(eventOf(t));
+            timeline.point(local(e)[0]);
             canvas.style.cursor = t ? 'pointer' : '';
             return;
         }
@@ -157,7 +158,10 @@ export const steer = (
     };
     canvas.addEventListener('pointerup', lift);
     canvas.addEventListener('pointercancel', lift);
-    canvas.addEventListener('pointerleave', () => timeline.hover(undefined));
+    canvas.addEventListener('pointerleave', () => {
+        timeline.hover(undefined);
+        timeline.point(undefined);
+    });
 
     canvas.addEventListener('dblclick', (e) => {
         const t = timeline.hit(...local(e));

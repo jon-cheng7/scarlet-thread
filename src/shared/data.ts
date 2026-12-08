@@ -53,6 +53,8 @@ export type When = {
     disputed?: boolean;
     /** month and day, 'MM-DD', where the text fixes one */
     day?: string;
+    /** the month of its year, counted the Bible's way from the Passover month: 1 to 12 */
+    month?: number;
     /** the earliest and latest come along with what it's counted from, rather than being its own */
     carried?: boolean;
     /** the answers it hangs on, as a date names them: 'late Exodus' */
