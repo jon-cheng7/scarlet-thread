@@ -126,21 +126,29 @@ const rich = (text: string, verses: Verses): (Node | string)[] => {
     return nodes;
 };
 
-/** a block of text, its blank lines kept as paragraph breaks */
+/** a block of text, its blank lines kept as paragraph breaks, and a run of lines each
+ * starting '1. ' made a numbered list */
 const paragraphs = (
     text: string,
     className: string,
     verses: Verses,
 ): HTMLElement[] =>
-    text
-        .split(/\n\s*\n/)
-        .map((p) =>
-            el(
-                'p',
-                className,
-                ...rich(p.replace(/\s*\n\s*/g, ' ').trim(), verses),
-            ),
-        );
+    text.split(/\n\s*\n/).map((p) => {
+        const lines = p.trim().split(/\s*\n\s*/);
+        return lines.every((l) => /^\d+\.\s/.test(l))
+            ? el(
+                  'ol',
+                  `${className} st-panel-list`,
+                  ...lines.map((l) =>
+                      el('li', '', ...rich(l.replace(/^\d+\.\s+/, ''), verses)),
+                  ),
+              )
+            : el(
+                  'p',
+                  className,
+                  ...rich(p.replace(/\s*\n\s*/g, ' ').trim(), verses),
+              );
+    });
 
 const section = (label: string, ...body: (Node | string)[]): HTMLElement =>
     el('section', 'st-panel-part', el('h3', 'st-panel-label', label), ...body);

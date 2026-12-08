@@ -1169,5 +1169,125 @@
             "https://en.wikipedia.org/wiki/Midian",
             "https://en.wikipedia.org/wiki/Kenite_hypothesis"
         ]
+    },
+    {
+        "id": "the-burning-bush",
+        "title": "The Burning Bush",
+        "when": {
+            "from": "moses-flees-to-midian",
+            "after": 40,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 3:1-4:31",
+            "Acts 7:30-35",
+            "Mark 12:26"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic",
+            "biblical-historical/egyptian-sojourn"
+        ],
+        "historicity": "disputed",
+        "evidence": "Nothing outside the Bible records it, and where it happened is unknown. Horeb and Sinai are generally taken as the same mountain, but its place has never been found ([Wikipedia](https://en.wikipedia.org/wiki/Mount_Sinai_(Bible))). Popular tradition puts it at Jebel Musa in the south of the Sinai Peninsula, where St Catherine's Monastery was built in the 6th century AD at a spot believed to be the bush's; a bramble grows there that's shown as the bush itself. Some scholars favour places in the Hijaz in Arabia, the northern Arabah, or the middle or north of the Sinai instead ([Wikipedia](https://en.wikipedia.org/wiki/Burning_bush)).\n\nSome scholars think the account was spliced together from two older sources, the Yahwist and the Elohist ([Wikipedia](https://en.wikipedia.org/wiki/Burning_bush)). A voice from a fire is beyond what history can check, and the scene isn't confirmed independently.",
+        "description": "Moses is keeping the flock of his father-in-law Jethro, and leads it to Horeb, the mountain of God. The angel of the LORD appears to him in a flame of fire from within a bush, and the bush burns but isn't burnt up. When Moses turns aside to look, God calls to him from the bush: he must take off his sandals, for the ground is holy. God says He is the God of Abraham, Isaac and Jacob, that He has seen His people's misery in Egypt, and has come down to rescue them and bring them to a land flowing with milk and honey. He sends Moses to Pharaoh. When Moses asks His name, God answers, \"I AM WHO I AM\". Moses pleads that he isn't believed or eloquent, so God gives him signs, his staff turning into a snake and his hand made leprous and well again, and sends Aaron to speak for him. Moses goes back to Egypt, and the elders of Israel believe and worship.",
+        "basis": "Stephen puts it forty years after Moses fled to Midian (Acts 7:30), and Moses is 80 when he and Aaron speak to Pharaoh (Exod 7:7). So it's the year of the Exodus or just before, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "God reveals His name, and with it His faithfulness: He is the God of Abraham, Isaac and Jacob, and He remembers His promise. The rescue from Egypt begins here, with the call of the one who will lead it.",
+        "thread": "The God who spoke from the bush is the God of the living: Jesus points to these words to show that the dead are raised (Mark 12:26–27). And He gives His name, I AM, which Jesus takes for Himself: \"before Abraham was born, I am\" (John 8:58).",
+        "people": [
+            "moses",
+            "jethro",
+            "aaron"
+        ],
+        "places": [
+            "mount-sinai",
+            "midian-796",
+            "egypt"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Mount_Sinai_(Bible)",
+            "https://en.wikipedia.org/wiki/Burning_bush"
+        ]
+    },
+    {
+        "id": "the-ten-plagues",
+        "title": "The Ten Plagues",
+        "when": {
+            "from": "the-burning-bush",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 5:1-11:10",
+            "Exod 12:29-32",
+            "Ps 78:43-51",
+            "Ps 105:26-36"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic",
+            "biblical-historical/egyptian-sojourn"
+        ],
+        "historicity": "disputed",
+        "evidence": "No Egyptian record tells of the plagues, and most scholars don't take the Exodus as a historical account of Israel's beginnings. Exodus never gives the number ten, and Psalms 78 and 105 list only seven or eight, in another order, so some think the story first had seven. Natural causes have been put forward, like a volcanic eruption for the darkness, but biblical scholars have set them aside: the plagues' pattern, timing and quick succession, and above all Moses' control of them, mark them out as more than nature ([Wikipedia](https://en.wikipedia.org/wiki/Plagues_of_Egypt)).\n\nAn Egyptian poem, the Admonitions of Ipuwer, says \"the river is blood\" and tells of servants running off, and popular books have taken it as proof. It was written no earlier than the late 12th Dynasty, centuries before any date for the Exodus, and the line may be the red silt of the Nile's flood or a poetic picture of chaos. Most scholars see no link ([Wikipedia](https://en.wikipedia.org/wiki/Ipuwer_Papyrus)). The plagues aren't confirmed independently.",
+        "description": "Moses and Aaron ask Pharaoh to let Israel go to worship in the desert. He refuses, and makes their work harder: they must gather their own straw for the bricks. Then God strikes Egypt, sparing Goshen, where Israel lives:\n\n1. The Nile turns to blood (Exod 7:14–25)\n2. Frogs (Exod 8:1–15)\n3. Gnats (Exod 8:16–19)\n4. Flies (Exod 8:20–32)\n5. A disease on the livestock (Exod 9:1–7)\n6. Boils (Exod 9:8–12)\n7. Hail (Exod 9:13–35)\n8. Locusts (Exod 10:1–20)\n9. Three days of darkness (Exod 10:21–29)\n10. The death of every firstborn (Exod 11:1–10; 12:29–30)\n\nAgain and again Pharaoh promises to let the people go, then hardens his heart once the plague is lifted. After the last, he summons Moses and Aaron in the night and sends Israel out.",
+        "basis": "It runs from Moses' return from the bush to the night Israel leaves. Moses is 80 when he and Aaron first speak to Pharaoh (Exod 7:7), and the last plague falls on the night of the Exodus (Exod 12:29–31). So it's within the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The text doesn't say how long it took. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "God shows Pharaoh, Egypt and Israel that He is the LORD (Exod 7:5). The plagues are His judgement on Egypt and on all its gods (Exod 12:12), and they free His people as He promised Abraham: the nation that enslaved them would be judged, and they would come out with great possessions (Gen 15:14).",
+        "people": [
+            "moses",
+            "aaron",
+            "pharaoh-of-the-exodus"
+        ],
+        "places": [
+            "egypt",
+            "nile",
+            "goshen"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Plagues_of_Egypt",
+            "https://en.wikipedia.org/wiki/Ipuwer_Papyrus"
+        ]
+    },
+    {
+        "id": "the-passover",
+        "title": "The Passover",
+        "when": {
+            "from": "the-ten-plagues",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 12:1-28",
+            "Exod 12:43-50",
+            "Luke 22:7-20",
+            "John 19:36",
+            "1 Cor 5:7"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic",
+            "biblical-historical/egyptian-sojourn"
+        ],
+        "historicity": "disputed",
+        "evidence": "Nothing outside the Bible records the first Passover. Many scholars think the feast began before Israel, as a spring rite tied to the barley harvest ([Wikipedia](https://en.wikipedia.org/wiki/Passover)). The Bible tells of it being kept later, as in Josiah's reign (2 Kgs 23:21–23), when the lamb could be killed only at the one sanctuary in Jerusalem. Samaritans, Karaites and Beta Israel still keep the sacrifice ([Wikipedia](https://en.wikipedia.org/wiki/Passover_sacrifice)). The night in Egypt isn't confirmed independently.",
+        "description": "God tells Moses and Aaron that this month is to be the first of their year. On the tenth day each household takes a lamb, a year-old male without blemish, and on the evening of the fourteenth they kill it. They put its blood on the doorposts and lintel of the house, and eat its meat that night, roasted, with unleavened bread and bitter herbs, dressed to travel, in haste. That night the LORD passes through Egypt and strikes the firstborn, but where He sees the blood He passes over the house. The day is to be kept as a feast for ever, with seven days of unleavened bread, and the children taught what it means.",
+        "basis": "It's the night of the last plague, when Israel leaves Egypt (Exod 12:29–31): the fourteenth day of the first month (Exod 12:6). So it's in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "Israel is saved not because it is better than Egypt, but because of the blood of a lamb in its place. The feast is kept every year to remember it, and it marks the start of Israel's year and its life as a people freed by God.",
+        "thread": "The lamb dies so the firstborn may live, and its blood turns judgement away. Jesus eats His last Passover with His disciples and gives them the bread and the cup as His body and blood (Luke 22:15–20). He dies at Passover, and John sees in it the lamb whose bones weren't to be broken (John 19:36; Exod 12:46). Paul says it plainly: \"Christ, our Passover lamb, has been sacrificed\" (1 Cor 5:7).",
+        "people": [
+            "moses",
+            "aaron"
+        ],
+        "places": [
+            "egypt",
+            "goshen"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Passover",
+            "https://en.wikipedia.org/wiki/Passover_sacrifice"
+        ]
     }
 ]

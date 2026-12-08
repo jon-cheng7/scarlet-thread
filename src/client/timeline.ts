@@ -326,6 +326,8 @@ type Slot = {
     room: number;
     /** below the line, room for collection titles, which sit under the years */
     drop: number;
+    /** the lesser entries let go at the zoom step laid out for, to keep the labels off the edge */
+    hidden: Set<string>;
     /** the furthest a label reaches right of its year, and out from the line each way */
     widest: number;
     up: number;
@@ -358,6 +360,25 @@ const reach = (whole: Event, parts: Event[]): View => {
         from: Math.min(...ends.map((p) => p[0])),
         until: Math.max(...ends.map((p) => p[1])),
     };
+};
+
+/** the ids of the first k entries to let go when labels crowd: the least important first, and
+ * of those, the nearest to another entry. The same order at every zoom, so they go and come back
+ * one by one */
+const lesserOf = (events: Event[], k: number): string[] => {
+    const apart = (a: Event | undefined, b: Event | undefined): number =>
+        a && b ? Math.abs(dotYear(a) - dotYear(b)) : Infinity;
+    const gap = (i: number): number =>
+        Math.min(
+            apart(events[i - 1], events[i]),
+            apart(events[i], events[i + 1]),
+        );
+    return events
+        .map((e, i) => ({ e, gap: gap(i) }))
+        .filter(({ e }) => e.rank > 1)
+        .sort((a, b) => b.e.rank - a.e.rank || a.gap - b.gap)
+        .slice(0, k)
+        .map(({ e }) => e.id);
 };
 
 /** each collection's parts: those that name it, none yet for one that only says it's one, and
@@ -474,6 +495,7 @@ const emptySlot = (
     beyond: '',
     room: 0,
     drop: 0,
+    hidden: new Set(),
     widest: 0,
     up: 0,
     down: 0,
@@ -806,6 +828,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const shows = (e: Event): boolean =>
             (!s.shut || e === focused) &&
             !s.open.has(e.id) &&
+            (!s.hidden.has(e.id) || e === focused) &&
             wholes(s, e).every((w) => s.open.has(w.id));
         for (const e of s.events.filter(shows)) {
             const bunch = bunches[bunches.length - 1];
@@ -926,7 +949,27 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             s.home > 0 && sidesOf(s).length === 1 && s.open.size
                 ? laneTitle
                 : 0;
-        const placed = layout(s, perYear);
+        // while the labels would reach the screen's edge, lesser entries go, a few more each
+        // step out: the least important first, and the most crowded of those
+        const most = budget(s);
+        const full = (p: ReturnType<typeof layout>): boolean =>
+            [...p.values()].some(({ spot }) => spot.row >= most - 1);
+        const without = (k: number): Set<string> =>
+            new Set(lesserOf(s.events, k));
+        s.hidden = new Set();
+        let placed = layout(s, perYear);
+        if (full(placed)) {
+            let lo = 1;
+            let hi = s.events.filter((e) => e.rank > 1).length;
+            while (lo < hi) {
+                const mid = (lo + hi) >> 1;
+                s.hidden = without(mid);
+                if (full(layout(s, perYear))) lo = mid + 1;
+                else hi = mid;
+            }
+            s.hidden = without(lo);
+            placed = layout(s, perYear);
+        }
         for (const [key, n] of s.shown)
             if (!placed.has(key)) n.to = { ...n.to, a: 0 };
         for (const [key, { m, spot }] of placed) {

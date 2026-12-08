@@ -1568,6 +1568,10 @@ mark.st-verse {
     line-height: 1.55;
 }
 
+ol.st-panel-list {
+    padding-left: 1.6em;
+}
+
 .st-panel-rated {
     display: flex;
     align-items: center;

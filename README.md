@@ -19,7 +19,7 @@ pnpm build    # typecheck, build the data, then the site into dist/
 
 ## Getting around
 
-The timeline runs along the middle of the screen. Events grow from it on curved stems, above and below, and their labels may move forward in time, never back, to keep clear of each other: up to 80px, or 240px in the row nearest the line when nothing nearer is free. Stems never cross: overlapping labels step outwards to the left like a staircase, and events within a few pixels of each other share one stem. Only as many rows as fit on screen get labels; events packed too close to label become one "14 more", and every event leaves a small notch on the line. The years sit along the line, just beneath it.
+The timeline runs along the middle of the screen. Events grow from it on curved stems, above and below, and their labels may move forward in time, never back, to keep clear of each other: up to 80px, or 240px in the row nearest the line when nothing nearer is free. Stems never cross: overlapping labels step outwards to the left like a staircase, and events within a few pixels of each other share one stem. Only as many rows as fit on screen get labels. When the labels would reach the top or bottom of the screen, the less important events let go a few at a time as you zoom out, fading away and leaving only their notches: the least important first, and the most crowded of those. They come back the same way as you zoom in, and a picked event always stays. Events still packed too close to label become one "14 more", and every event leaves a small notch on the line. The years sit along the line, just beneath it.
 
 - **Choose what shows:** **Above** and **Below** each pick a dataset (The Bible, or none, for now). With only one chosen, it spreads over both sides of the line.
 - **Dating:** a toggle for each question the dates hang on: **Origins** (Evolutionary Creation, Old Earth or Young Earth), **Exodus** (late or early) and **Sojourn** (430 or 215 years in Egypt). They start on the Historical-Critical answers. Under Young Earth the timeline starts at creation, with nothing before it. Dates counted from the Exodus move with it, and anything that hangs on a question has a dashed stem and a hollow dot.
@@ -79,7 +79,7 @@ The pieces: `dev.html` and `src/client/dev.ts` for the page, and the save endpoi
 
 `STYLE.md` is the style guide: colour, type, space, shape, depth and motion. `UX.md` is the UI and UX guide: gestures over buttons, states, motion, responsive layout, accessibility, and a polish checklist.
 
-Verse refs can be written as `Gen.22.1-19`, `John 3:16`, `2 Kings 18` or `Obad 2`. In an entry's text, every reference names its book, like `(Gen 21:5; 25:26)`, so it can be linked: after a comma or a semicolon the same book carries on, and the build refuses a chapter and verse with no book before it.
+Verse refs can be written as `Gen.22.1-19`, `John 3:16`, `2 Kings 18` or `Obad 2`. In an entry's text, every reference names its book, like `(Gen 21:5; 25:26)`, so it can be linked: after a comma or a semicolon the same book carries on, and the build refuses a chapter and verse with no book before it. A blank line starts a new paragraph, and a paragraph whose every line starts with a number and a full stop, like `1. Frogs`, shows as a numbered list.
 
 An own event:
 
