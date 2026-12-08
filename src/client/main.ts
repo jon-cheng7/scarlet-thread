@@ -55,6 +55,50 @@ const entriesOf = (id: string): Event[] => {
     return source ? events.filter((e) => e.source === source) : [];
 };
 
+/** the views run as eras: each tag from the start of the entry it names to the next one's */
+const eraViews = tagViews.filter((v) => v.tags.some((t) => t.from));
+/** the eras drawn along the line, from the last time the slots were filled */
+let eras: Era[] = [];
+type Era = { id: string; title: string; from: number; until: number };
+
+/** the entries with their eras, each taking the one its year falls in, and the eras set for
+ * drawing: the last runs to the end of the last entry */
+const withEras = (told: Dated[]): Dated[] => {
+    const at = new Map(told.map((e) => [e.id, e.when.at]));
+    const last = Math.max(...told.map((e) => (e.when.until ?? e.when.at) + 1));
+    const runs = eraViews.map((v) => {
+        const starts = v.tags
+            .flatMap((t) => {
+                const year = t.from === undefined ? undefined : at.get(t.from);
+                return year === undefined ? [] : [{ t, year }];
+            })
+            .sort((a, b) => a.year - b.year);
+        return {
+            v,
+            list: starts.map(({ t, year }, i) => ({
+                id: `${v.id}/${t.id}`,
+                title: t.title,
+                from: year,
+                until: starts[i + 1]?.year ?? Math.max(last, year + 1),
+            })),
+        };
+    });
+    eras =
+        (runs.find((r) => r.v.id === 'biblical-historical') ?? runs[0])?.list ??
+        [];
+    return told.map((e) => {
+        const own = (e.tags ?? []).filter(
+            (t) => !eraViews.some((v) => t.startsWith(`${v.id}/`)),
+        );
+        const fallen = runs.flatMap(({ list }) =>
+            list
+                .filter((r) => r.from <= e.when.at && e.when.at < r.until)
+                .map((r) => r.id),
+        );
+        return { ...e, tags: [...own, ...fallen] };
+    });
+};
+
 /** what each slot shows under the chosen answers: its dated events, and the undated ones
  * hovering at their rough years, folding the long empty stretches between them */
 const slotted = (): Record<Side, Dated[]> => {
@@ -65,7 +109,7 @@ const slotted = (): Record<Side, Dated[]> => {
         ]),
     );
     const dated = under([...all.values()], questions, answers);
-    const told = [...dated, ...story([...all.values()], dated)];
+    const told = withEras([...dated, ...story([...all.values()], dated)]);
     fold(
         told.map((e) => ({
             from: e.when.earliest ?? e.when.at,
@@ -205,86 +249,51 @@ const bring = (e: Dated): void => {
         move.pan((x - open / 2) / view.scale().perYear);
 };
 
-/** the views the arrows went into collections from, to come back out to, by collection */
-const entered = new Map<string, View>();
-
-/** pick a collection from inside it and zoom back out until it shuts: to the view it was
- * entered from, or wide enough to close it, centred in the open part of the timeline */
-const leave = (whole: Dated): void => {
-    view.focus(whole);
-    pick(whole);
-    const back = entered.get(whole.id);
-    if (back) {
-        move.go(back);
-        entered.delete(whole.id);
-        return;
-    }
-    const r = view.reach(whole);
-    if (!r) return bring(whole);
-    const width = canvas.clientWidth;
-    const open = card.node.offsetLeft || width;
-    const now = move.aim();
-    // well past the quarter of the screen it opens at
-    const span = Math.max(now.until - now.from, (r.until - r.from) * 6);
-    const centre = (r.from + r.until) / 2 + span * (0.5 - open / width / 2);
-    move.go({ from: centre - span / 2, until: centre + span / 2 });
-};
-
 /** the arrows, with an event picked: left and right along its row, in time, with open
- * collections' parts after them and shut ones passed over whole; down into a collection and
- * up back out, zooming out until it shuts. Without a pick they pan as ever */
+ * collections' parts among them and shut ones passed over whole; down to a collection's first
+ * part, zooming in to open it if it's shut, and up back to its collection. Without a pick they
+ * pan as ever */
 const step = (way: Way): boolean => {
     const all = [...shown.above, ...shown.below];
     const e = picked ? all.find((x) => x.id === picked) : undefined;
     if (!e) return false;
     const side = shown.above.includes(e) ? shown.above : shown.below;
     const by = (a: Dated, b: Dated): number => spot(a) - spot(b);
-    const partsOf = (w: Dated): Dated[] =>
-        side.filter((x) => x.partOf === w.id).sort(by);
-    const whole = side.find((x) => x.id === e.partOf);
-    /** the collections the picked one sits in, nearest first */
-    const wholes: Dated[] = [];
-    for (let w = whole; w && !wholes.includes(w);) {
-        wholes.push(w);
-        const up = w.partOf;
-        w = side.find((x) => x.id === up);
-    }
-    if (way === 'down') {
-        const first = partsOf(e)[0];
-        // with nothing to go into, down crosses to the line below
-        if (!first) {
-            const next = view.beside(e, 'down');
-            if (next) bring(next);
-            return true;
-        }
-        // only a zoom in is remembered: coming out of one already open still zooms out to shut it
-        if (view.opened(e)) entered.delete(e.id);
-        else entered.set(e.id, move.aim());
-        (view.opened(e) ? bring : visit)(first);
-    } else if (way === 'up') {
-        if (whole) leave(whole);
+    if (way === 'down' || way === 'up') {
+        const next =
+            way === 'down'
+                ? side.filter((x) => x.partOf === e.id).sort(by)[0]
+                : side.find((x) => x.id === e.partOf);
+        if (next && way === 'down' && !view.opened(e)) visit(next);
+        // with nothing to go into or out to, it crosses to the line below or above
         else {
-            const next = view.beside(e, 'up');
-            if (next) bring(next);
+            const to = next ?? view.beside(e, way);
+            if (to) bring(to);
         }
-    } else {
-        // the one picked is always on its row, even inside a collection that has since shut
-        const unfold = (x: Dated): Dated[] =>
-            view.opened(x) || wholes.includes(x)
-                ? [x, ...partsOf(x).flatMap(unfold)]
-                : [x];
-        // along its own line only
-        const row = side
-            .filter(
-                (x) =>
-                    x.branch === e.branch &&
-                    !side.some((w) => w.id === x.partOf),
-            )
-            .sort(by)
-            .flatMap(unfold);
-        const next = row[row.indexOf(e) + (way === 'right' ? 1 : -1)];
-        if (next) bring(next);
+        return true;
     }
+    /** the collections an entry sits in, nearest first */
+    const wholesOf = (x: Dated): Dated[] => {
+        const out: Dated[] = [];
+        for (
+            let w = side.find((y) => y.id === x.partOf);
+            w && !out.includes(w);
+            w = side.find((y) => y.id === w!.partOf)
+        )
+            out.push(w);
+        return out;
+    };
+    // along its own line only, the one picked always on it, even inside a shut collection
+    const mine = wholesOf(e);
+    const row = side
+        .filter(
+            (x) =>
+                x.branch === e.branch &&
+                wholesOf(x).every((w) => view.opened(w) || mine.includes(w)),
+        )
+        .sort(by);
+    const next = row[row.indexOf(e) + (way === 'right' ? 1 : -1)];
+    if (next) bring(next);
     return true;
 };
 
@@ -346,6 +355,13 @@ const linesOf = (side: Side): Line[] => {
 const show = (side: Side): void => {
     shown[side] = slotted()[side];
     view.fill(side, shown[side], linesOf(side));
+    view.eras(
+        eras.map((r) => ({
+            title: r.title,
+            from: place(r.from),
+            until: place(r.until),
+        })),
+    );
     plant();
     const e = picked
         ? [...shown.above, ...shown.below].find((x) => x.id === picked)

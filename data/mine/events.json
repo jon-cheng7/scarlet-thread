@@ -1053,42 +1053,6 @@
         ]
     },
     {
-        "id": "bondage-in-egypt",
-        "title": "Bondage in Egypt",
-        "period": true,
-        "when": {
-            "from": "the-death-of-joseph",
-            "after": 0,
-            "lasting": 359,
-            "rough": true
-        },
-        "dates": {
-            "sojourn/short": {
-                "from": "the-death-of-joseph",
-                "after": 0,
-                "lasting": 144,
-                "rough": true
-            }
-        },
-        "agreement": "disputed",
-        "verses": ["Exod 1:1-2:25", "Gen 15:13-14", "Acts 7:17-19"],
-        "rank": 1,
-        "tags": [
-            "covenantal/abrahamic",
-            "biblical-historical/egyptian-sojourn"
-        ],
-        "historicity": "disputed",
-        "evidence": "No Egyptian record names Israel in Egypt or tells of its slavery. New Kingdom texts do mention Asiatics, people from Canaan and Syria, living in Egypt as slaves and workers, but they can't be tied to Israel, and no Egyptian text tells of a large flight of slaves ([Wikipedia](https://en.wikipedia.org/wiki/The_Exodus)).\n\nRameses, one of the store cities Israel builds (Exod 1:11), is usually taken to be Pi-Ramesses, the new capital Ramesses II built in the Delta in the 13th century BC, near old Avaris ([Wikipedia](https://en.wikipedia.org/wiki/Pi-Ramesses)). That fits a late Exodus; with an early one, the name would be a later one given to the place. The bondage isn't confirmed independently.",
-        "description": "After Joseph and his generation die, Israel's descendants grow so many that they fill the land. A new king of Egypt, who knows nothing of Joseph, fears them. He makes them slaves, setting taskmasters over them to build the store cities of Pithom and Rameses, and makes their lives bitter with hard work in brick and mortar and in the fields. When they still multiply, he orders the Hebrew midwives to kill every newborn boy, then commands that every son be thrown into the Nile. Israel groans under the slavery and cries out, and God hears and remembers His covenant with Abraham, Isaac and Jacob.",
-        "basis": "Exodus puts the bondage after Joseph and his generation die, when a new king who doesn't know Joseph comes to power (Exod 1:6–8), and runs it to the Exodus. It doesn't say how soon after Joseph's death it began, so the start is rough, and taken as his death. Joseph dies 71 years after the Descent into Egypt. With 430 years in Egypt (Exod 12:40), that leaves at most 359 years of bondage, about 1619–1260 BC with a late Exodus and 1805–1446 BC with an early one. With the shorter sojourn, at most 144: about 1404–1260 BC, or 1590–1446 BC. The origins answers don't change it. Genesis 15:13 speaks of 400 years of affliction, and how that fits the 430 years is debated.",
-        "significance": "The family that came down to Egypt as honoured guests become its slaves. Their bondage sets the stage for the Exodus, the great rescue the rest of the Old Testament looks back to, and keeps what God told Abraham: his offspring would be strangers in a land not theirs, enslaved and afflicted, and then come out with great possessions (Gen 15:13–14).",
-        "places": ["egypt", "goshen", "pithom", "raamses", "nile"],
-        "cite": [
-            "https://en.wikipedia.org/wiki/The_Exodus",
-            "https://en.wikipedia.org/wiki/Pi-Ramesses"
-        ]
-    },
-    {
         "id": "the-birth-of-moses",
         "title": "Birth of Moses",
         "when": {
@@ -1106,8 +1070,7 @@
         ],
         "rank": 1,
         "tags": [
-            "covenantal/abrahamic",
-            "biblical-historical/egyptian-sojourn"
+            "covenantal/abrahamic"
         ],
         "historicity": "disputed",
         "evidence": "No Egyptian source mentions Moses before the 4th century BC. Most scholars see the Moses of the Bible as a figure of legend, while leaving room for a real Moses, or someone like him, in the 13th century BC ([Wikipedia](https://en.wikipedia.org/wiki/Moses)).\n\nThe story of the baby in the basket follows a familiar pattern in the ancient Near East: the ruler who rises from humble beginnings. A legend of Sargon of Akkad, from the 23rd century BC, has his mother bear him in secret, seal him in a basket of rushes with bitumen and set him on the river. The name is debated too. It may come from the Egyptian for \"child of\", as in Thutmose, or, as Exodus has it, from the Hebrew for \"draw out\", which Kenneth Kitchen thinks most likely ([Wikipedia](https://en.wikipedia.org/wiki/Moses)). His birth isn't confirmed independently.",
@@ -1146,8 +1109,7 @@
             "Heb 11:24-27"
         ],
         "tags": [
-            "covenantal/abrahamic",
-            "biblical-historical/egyptian-sojourn"
+            "covenantal/abrahamic"
         ],
         "historicity": "disputed",
         "evidence": "Midian lay in the northwest of Arabia, east of the Gulf of Aqaba. Its painted pottery, Qurayyah ware, goes back as early as the 13th century BC, and turns up most at the copper mines of Timna, where Midianites made an Egyptian temple of Hathor into a tent shrine. The first mention of Midian outside the Bible is a Taymanitic inscription from before the 9th century BC ([Wikipedia](https://en.wikipedia.org/wiki/Midian)).\n\nSome scholars think the worship of Yahweh came north from Midian, through people like Jethro, priest of Midian. They point to early poems that bring God from the south, and to a 13th-century BC list of Rameses II naming the \"Shasu of Yhw\". Others reject the idea, and most see the Moses of the Bible as a figure of legend ([Wikipedia](https://en.wikipedia.org/wiki/Kenite_hypothesis)). His flight isn't confirmed independently.",
@@ -1173,6 +1135,7 @@
     {
         "id": "the-burning-bush",
         "title": "The Burning Bush",
+        "partOf": "the-exodus",
         "when": {
             "from": "moses-flees-to-midian",
             "after": 40,
@@ -1184,10 +1147,8 @@
             "Acts 7:30-35",
             "Mark 12:26"
         ],
-        "rank": 1,
         "tags": [
-            "covenantal/abrahamic",
-            "biblical-historical/egyptian-sojourn"
+            "covenantal/abrahamic"
         ],
         "historicity": "disputed",
         "evidence": "Nothing outside the Bible records it, and where it happened is unknown. Horeb and Sinai are generally taken as the same mountain, but its place has never been found ([Wikipedia](https://en.wikipedia.org/wiki/Mount_Sinai_(Bible))). Popular tradition puts it at Jebel Musa in the south of the Sinai Peninsula, where St Catherine's Monastery was built in the 6th century AD at a spot believed to be the bush's; a bramble grows there that's shown as the bush itself. Some scholars favour places in the Hijaz in Arabia, the northern Arabah, or the middle or north of the Sinai instead ([Wikipedia](https://en.wikipedia.org/wiki/Burning_bush)).\n\nSome scholars think the account was spliced together from two older sources, the Yahwist and the Elohist ([Wikipedia](https://en.wikipedia.org/wiki/Burning_bush)). A voice from a fire is beyond what history can check, and the scene isn't confirmed independently.",
@@ -1213,6 +1174,7 @@
     {
         "id": "the-ten-plagues",
         "title": "The Ten Plagues",
+        "partOf": "the-exodus",
         "when": {
             "from": "the-burning-bush",
             "after": 0,
@@ -1225,10 +1187,8 @@
             "Ps 78:43-51",
             "Ps 105:26-36"
         ],
-        "rank": 1,
         "tags": [
-            "covenantal/abrahamic",
-            "biblical-historical/egyptian-sojourn"
+            "covenantal/abrahamic"
         ],
         "historicity": "disputed",
         "evidence": "No Egyptian record tells of the plagues, and most scholars don't take the Exodus as a historical account of Israel's beginnings. Exodus never gives the number ten, and Psalms 78 and 105 list only seven or eight, in another order, so some think the story first had seven. Natural causes have been put forward, like a volcanic eruption for the darkness, but biblical scholars have set them aside: the plagues' pattern, timing and quick succession, and above all Moses' control of them, mark them out as more than nature ([Wikipedia](https://en.wikipedia.org/wiki/Plagues_of_Egypt)).\n\nAn Egyptian poem, the Admonitions of Ipuwer, says \"the river is blood\" and tells of servants running off, and popular books have taken it as proof. It was written no earlier than the late 12th Dynasty, centuries before any date for the Exodus, and the line may be the red silt of the Nile's flood or a poetic picture of chaos. Most scholars see no link ([Wikipedia](https://en.wikipedia.org/wiki/Ipuwer_Papyrus)). The plagues aren't confirmed independently.",
@@ -1253,6 +1213,7 @@
     {
         "id": "the-passover",
         "title": "The Passover",
+        "partOf": "the-exodus",
         "when": {
             "from": "the-ten-plagues",
             "after": 0,
@@ -1266,10 +1227,8 @@
             "John 19:36",
             "1 Cor 5:7"
         ],
-        "rank": 1,
         "tags": [
-            "covenantal/abrahamic",
-            "biblical-historical/egyptian-sojourn"
+            "covenantal/abrahamic"
         ],
         "historicity": "disputed",
         "evidence": "Nothing outside the Bible records the first Passover. Many scholars think the feast began before Israel, as a spring rite tied to the barley harvest ([Wikipedia](https://en.wikipedia.org/wiki/Passover)). The Bible tells of it being kept later, as in Josiah's reign (2 Kgs 23:21–23), when the lamb could be killed only at the one sanctuary in Jerusalem. Samaritans, Karaites and Beta Israel still keep the sacrifice ([Wikipedia](https://en.wikipedia.org/wiki/Passover_sacrifice)). The night in Egypt isn't confirmed independently.",
@@ -1288,6 +1247,128 @@
         "cite": [
             "https://en.wikipedia.org/wiki/Passover",
             "https://en.wikipedia.org/wiki/Passover_sacrifice"
+        ]
+    },
+    {
+        "id": "the-crossing-of-the-red-sea",
+        "title": "The Crossing of the Red Sea",
+        "partOf": "the-exodus",
+        "when": {
+            "from": "the-passover",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 13:17-15:21",
+            "Ps 106:7-12",
+            "1 Cor 10:1-2",
+            "Heb 11:29"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
+        "historicity": "disputed",
+        "evidence": "No clear find supports the story of the Exodus apart from the Bible's own account ([Wikipedia](https://en.wikipedia.org/wiki/Parting_of_the_Red_Sea)). Where it happened is unknown. The Hebrew is yam suph, which means \"sea of reeds\"; the Greek translation of the 3rd century BC made it the Red Sea. Proposals run from the reedy lakes between Suez and the Mediterranean, like Lake Timsah, the Ballah Lakes or Lake Bardawil, to the Gulf of Suez and the Gulf of Aqaba ([Wikipedia](https://en.wikipedia.org/wiki/Yam_Suph)).\n\nSome researchers think a strong wind could have pushed the water back and bared a path, as the text's east wind does (Exod 14:21). Others have tried a tsunami from the eruption of Thera, or a mirage. Scholars such as Hoffmeier warn against leaning on any of them to settle where it was ([Wikipedia](https://en.wikipedia.org/wiki/Parting_of_the_Red_Sea)). The crossing isn't confirmed independently.",
+        "description": "God leads Israel out of Egypt, not by the short road through Philistine land, but round by the desert towards the Red Sea, in a pillar of cloud by day and of fire by night. They camp by the sea near Pi-hahiroth. Pharaoh changes his mind and chases them with his chariots, and Israel, trapped, cries out in terror. Moses tells them to stand firm and see the LORD's salvation. The pillar moves behind them, between the two camps. Moses stretches out his hand, and all night a strong east wind drives the sea back, and Israel crosses on dry ground, the water a wall on either side. The Egyptians follow, their chariot wheels clog, and at dawn the sea comes back over them. Not one is left. Israel sees, fears the LORD and believes Him, and Moses and Miriam sing to the LORD who has thrown horse and rider into the sea.",
+        "basis": "Israel leaves the day after the Passover (Num 33:3) and comes to the sea a few camps on (Exod 13:20; 14:2). So it's days after the Passover, in the year of the Exodus, and moves with it: about 1260 BC with a late Exodus, 1446 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "The Exodus is complete: the army that held Israel is gone, and the people are free. It becomes the great saving act the rest of the Old Testament looks back to, the proof that the LORD rescues His people and judges their enemies (Ps 106:8–12).",
+        "thread": "God saves His people through the water, and the water that saves them judges their enemies. Paul says Israel was baptised into Moses in the cloud and in the sea (1 Cor 10:1–2), and the saved in Revelation sing the song of Moses and of the Lamb beside a sea (Rev 15:2–3).",
+        "people": [
+            "moses",
+            "aaron",
+            "miriam-2087",
+            "pharaoh-of-the-exodus"
+        ],
+        "places": [
+            "red-sea",
+            "pi-hahiroth",
+            "migdol",
+            "baal-zephon",
+            "succoth",
+            "etham",
+            "egypt"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Parting_of_the_Red_Sea",
+            "https://en.wikipedia.org/wiki/Yam_Suph"
+        ]
+    },
+    {
+        "id": "manna-in-the-wilderness",
+        "title": "Manna in the Wilderness",
+        "when": {
+            "from": "the-crossing-of-the-red-sea",
+            "after": 0,
+            "lasting": 40,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Exod 16:1-36",
+            "Num 11:4-9",
+            "Deut 8:3",
+            "Josh 5:10-12",
+            "John 6:30-51"
+        ],
+        "tags": [
+            "covenantal/abrahamic"
+        ],
+        "historicity": "disputed",
+        "evidence": "Nothing outside the Bible records it. The name comes from the people's question, man hu, taken as \"What is it?\"; it may also be linked to an Arabic word for aphids. The best-known natural candidate is the honeydew of a scale insect that feeds on tamarisk trees in the Sinai, which melts in the sun and tastes sweet; around 1900 the Arabs of the Sinai sold it as \"heavenly manna\". But being mostly sugar it couldn't feed people for long, and would be hard to press into cakes. Others have suggested an edible lichen ([Wikipedia](https://en.wikipedia.org/wiki/Manna)).\n\nForm critics see two traditions spliced together here, an older one in Numbers and a later, priestly one in Exodus, and read the part about the Sabbath as a story explaining where the Sabbath came from ([Wikipedia](https://en.wikipedia.org/wiki/Manna)). The manna isn't confirmed independently.",
+        "description": "A month after leaving Egypt, in the Desert of Sin, the people grumble that they'd rather have died in Egypt by the pots of meat. God promises bread from heaven. That evening quail cover the camp, and in the morning, when the dew lifts, fine flakes lie on the ground. \"What is it?\" they ask, and call it manna: white like coriander seed, tasting like wafers made with honey. Each gathers as much as they need, and none has too much or too little. Whatever is kept till morning rots, except on the sixth day, when they gather twice as much and it keeps through the Sabbath, when none falls. A jar of it is kept before the LORD for the generations to come. Israel eats manna for forty years, until the day after they first eat the produce of Canaan.",
+        "basis": "Israel reaches the Desert of Sin on the fifteenth day of the second month after leaving Egypt (Exod 16:1), and the manna begins there. It lasts forty years (Exod 16:35), ending at Gilgal just after the first Passover in Canaan (Josh 5:10–12). So it runs from the year of the Exodus to forty years on, and moves with it: about 1260–1220 BC with a late Exodus, 1446–1406 BC with an early one. The sojourn and origins answers don't change it. No independent record dates it.",
+        "significance": "God feeds His people every day in the desert, enough for each day and no more, so that they learn to trust Him and to rest on the Sabbath. Moses tells them what it was for: that man doesn't live on bread alone, but on every word from the mouth of the LORD (Deut 8:3).",
+        "thread": "The crowd asks Jesus for a sign like the manna, and He tells them it was His Father who gave bread from heaven. \"I am the bread of life,\" He says; their fathers ate the manna and died, but whoever eats the living bread that came down from heaven will live forever, and that bread is His flesh, given for the life of the world (John 6:30–51).",
+        "people": [
+            "moses",
+            "aaron"
+        ],
+        "places": [
+            "sin",
+            "elim",
+            "mount-sinai",
+            "gilgal",
+            "canaan-272"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Manna"
+        ]
+    },
+    {
+        "id": "the-exodus",
+        "title": "The Exodus",
+        "collection": true,
+        "agreement": "disputed",
+        "verses": [
+            "Exod 3:1-15:21",
+            "Deut 26:5-9",
+            "Acts 7:30-36"
+        ],
+        "rank": 1,
+        "tags": [
+            "covenantal/abrahamic"
+        ],
+        "historicity": "disputed",
+        "evidence": "There's no direct evidence for any of the people or events of the Exodus, in ancient texts outside the Bible or in the ground, and most scholars leave it out of their histories of Israel. Most date the writing of the Pentateuch to the 5th century BC, though the prophets Amos and Hosea already allude to the Exodus in the 8th. Some, like Israel Finkelstein, see in it a long cultural memory reaching back to the second millennium BC ([Wikipedia](https://en.wikipedia.org/wiki/The_Exodus)).",
+        "description": "God calls Moses at the burning bush and sends him back to Egypt to bring His people out. Pharaoh refuses, and God strikes Egypt with ten plagues. On the night of the last, Israel keeps the first Passover, and the firstborn of Egypt die while the houses marked with the lamb's blood are passed over. Pharaoh sends Israel away, then chases them to the sea, where God parts the water for Israel and brings it back over the Egyptian army.",
+        "basis": "Its parts set its dates: from the burning bush to the crossing of the Red Sea, all in the year of the Exodus. Moses is 80 when he and Aaron speak to Pharaoh (Exod 7:7). With a late Exodus it's about 1260 BC, in the reign of Ramesses II; with an early one, 1446 BC, 480 years before Solomon began the temple (1 Kgs 6:1).",
+        "significance": "The great rescue of the Old Testament. God keeps His promise to Abraham, judges Egypt and its gods, and makes Israel His own people, free to serve Him. The rest of the Bible looks back to it again and again as the pattern of how God saves.",
+        "people": [
+            "moses",
+            "aaron",
+            "miriam-2087",
+            "pharaoh-of-the-exodus"
+        ],
+        "places": [
+            "egypt",
+            "goshen",
+            "raamses",
+            "red-sea",
+            "mount-sinai"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/The_Exodus"
         ]
     }
 ]

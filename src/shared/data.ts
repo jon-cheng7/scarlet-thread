@@ -142,7 +142,14 @@ export type TagView = {
     id: string;
     title: string;
     note?: string;
-    tags: { id: string; title: string; note?: string }[];
+    tags: {
+        id: string;
+        title: string;
+        note?: string;
+        /** the entry an era starts at: a view whose tags have these is a run of eras along the
+         * timeline, each to the next one's start, and entries take theirs from where they fall */
+        from?: string;
+    }[];
 };
 
 export type Event = Was & {
@@ -178,7 +185,7 @@ export type Event = Was & {
     places: string[];
     /** the larger event this sits inside */
     partOf?: string;
-    /** a collection before any parts name it: drawn as one, a band and a title, all the same */
+    /** a collection: written by hand before any parts name it, and set by the build once they do */
     collection?: boolean;
     /** a stretch of time that holds nothing, like the Bondage in Egypt: tinted along the line, its
      * stem at its middle, opening into a band and a title once its title fits */

@@ -516,6 +516,11 @@ for (const [source, list] of [
             people: e.people ?? [],
             places: e.places ?? [],
             rank: e.rank ?? 2,
+            // one others name in partOf is a collection, whether or not it says so
+            collection:
+                e.collection ||
+                list.some((x) => x.partOf === e.id) ||
+                undefined,
         });
     }
 
@@ -679,6 +684,19 @@ const tagged = new Set(
 for (const l of lenses)
     if (l.over === 'text')
         for (const r of l.ranges) tagged.add(`${l.id}/${r.id}`);
+/** the views run as eras, each tag from an entry */
+const eraViews = new Set(
+    tagViews.filter((v) => v.tags.some((t) => t.from)).map((v) => v.id),
+);
+for (const v of tagViews)
+    for (const t of v.tags)
+        if (
+            t.from !== undefined &&
+            !events.some((e) => e.id === t.from && e.source !== 'theographic')
+        )
+            fail(
+                `data/mine/tags.json '${v.id}/${t.id}': from '${t.from}' isn't an own entry`,
+            );
 for (const e of events) {
     if (e.source === 'theographic') continue;
     const where = `${dirs[e.source]}/events.json '${e.id}'`;
@@ -713,7 +731,11 @@ for (const e of events) {
         }
     }
     for (const t of e.tags ?? [])
-        if (!tagged.has(t))
+        if (eraViews.has(t.split('/')[0] ?? ''))
+            fail(
+                `${where}: '${t}' comes from where it falls, so it isn't typed`,
+            );
+        else if (!tagged.has(t))
             fail(
                 t.startsWith('archaeological/')
                     ? `${where}: '${t}' comes from the date, so it isn't typed`

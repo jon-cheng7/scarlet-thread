@@ -1,9 +1,9 @@
 // The timeline on one canvas: a single line across the middle, with two slots of events
 // sprouting from it on curved stems, one above and one below. What fits gets a label,
 // crowds too close to label become one "14 more", and every event leaves a notch on the line.
-// A collection shows as one event until there's room to open it into its parts, held in a band.
-// Collections can sit in collections, each opening only inside its open whole. A period is
-// tinted along the line, a short bar when it's too short to see, and opens once its title fits
+// A collection or a period is tinted along the line, a short bar when it's too short to see,
+// and grows into a band with its title once there's room; a collection's parts show only then.
+// Collections can sit in collections, each opening only inside its open whole
 
 import type { Dated as Event } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
@@ -57,10 +57,14 @@ const crowdReach = 120;
 /** how long the zoom must rest before labels spread out for a closer view, in ms */
 const rest = 150;
 const margin = 48;
-/** how much of the screen's width a collection must take before it opens into its parts */
+/** how much of the screen's width a branch must take before its entries show */
 const opens = 1 / 4;
-/** the width of a period too short to see, drawn as a bar instead */
+/** how far below the width it opened at an open collection must shrink before it shuts */
+const stays = 2 / 3;
+/** the width of a period or collection too short to see, drawn as a bar instead */
 const bar = 14;
+/** how long a collection's band takes to grow or fade, in ms */
+const growth = 240;
 const headFont = `500 11px ${sans}`;
 /** a lens's milestones: their titles, the room they keep from the screen's edge, the step
  * between the heights they try, and how faint they are */
@@ -93,6 +97,8 @@ const bandRows = Math.floor((branchGap - stemBase - 30) / rowGap) + 1;
 const edge = 16;
 /** how far below the line the years sit */
 const yearDrop = 15;
+/** how far under the years the eras' names sit */
+const eraDrop = 15;
 /** room kept left of a stem, from the stem to its text, and after the text */
 const before = 6;
 const textGap = 10;
@@ -187,8 +193,8 @@ export const dateText = (e: Event): string => {
     return w.by ? `${text} · ${w.by.join(', ')}` : text;
 };
 
-/** where an event's dot sits: the middle of its year, the start of something that lasted,
- * or its turn in a stretch of undated story */
+/** where an event's dot sits: the middle of its year, or of the first year of something that
+ * lasted, or its turn in a stretch of undated story */
 const dotYear = spot;
 
 /** where a year falls in a list sorted by year: the first item at it, or past it */
@@ -284,6 +290,8 @@ export type Timeline = {
     hover: (e: Event | undefined) => void;
     /** the chosen lens's milestones, each at its entry; none to take them down */
     flag: (flags: { title: string; e: Event }[]) => void;
+    /** the eras along the line, end to end */
+    eras: (list: Era[]) => void;
     /** the entry nearest in time on the line just above or below an entry's own, if one shows */
     beside: (e: Event, way: 'up' | 'down') => Event | undefined;
 };
@@ -328,6 +336,8 @@ type Slot = {
     drop: number;
     /** the lesser entries let go at the zoom step laid out for, to keep the labels off the edge */
     hidden: Set<string>;
+    /** how far each collection's band has grown, 0 to 1, while it's open or fading out */
+    grown: Map<string, number>;
     /** the furthest a label reaches right of its year, and out from the line each way */
     widest: number;
     up: number;
@@ -348,6 +358,8 @@ type Frame = {
 /** a card to draw once all else is drawn: its label, how far it's open, and where */
 type Card = { it: Item; e: Event; k: number; f: Frame };
 type Hit = { t: Target; x0: number; y0: number; x1: number; y1: number };
+/** an era on the line: its name, and where it runs, in places on the axis */
+export type Era = { title: string; from: number; until: number };
 
 /** where a collection reaches on the axis, its parts and all: never less than a year */
 const reach = (whole: Event, parts: Event[]): View => {
@@ -413,10 +425,11 @@ const wholes = (s: Slot, e: Event): Event[] => {
 const same = (a: Set<string>, b: Set<string>): boolean =>
     a.size === b.size && [...a].every((id) => b.has(id));
 
-/** each open collection's lane: one inside another shares its lane, while ones side by side
- * in time that don't hold each other go in lanes of their own */
+/** each collection's and period's lane, shut or open, so opening never moves one: one inside
+ * another shares its lane, while ones side by side in time that don't hold each other go in
+ * lanes of their own */
 const lanesOf = (s: Slot): Map<string, number> => {
-    const list = [...s.open]
+    const list = (s.shut ? [] : [...s.parts.keys()])
         .map((id) => {
             const w = s.events.find((e) => e.id === id)!;
             return { w, r: reach(w, within(s, id)), up: wholes(s, w) };
@@ -426,11 +439,19 @@ const lanesOf = (s: Slot): Map<string, number> => {
     const placed: { w: Event; r: View; lane: number }[] = [];
     for (const { w, r, up } of list) {
         let lane = Math.max(0, ...up.map((u) => lanes.get(u.id) ?? 0));
-        // a year's touch, one ending as the next begins, isn't side by side
-        const beside = (p: { w: Event; r: View; lane: number }): boolean =>
-            p.lane === lane &&
-            !up.includes(p.w) &&
-            Math.min(p.r.until, r.until) - Math.max(p.r.from, r.from) > 1;
+        // a year's touch, one ending as the next begins, isn't side by side, unless that year
+        // is all of one of them
+        const beside = (p: { w: Event; r: View; lane: number }): boolean => {
+            const shared =
+                Math.min(p.r.until, r.until) - Math.max(p.r.from, r.from);
+            return (
+                p.lane === lane &&
+                !up.includes(p.w) &&
+                shared > 0 &&
+                (shared > 1 ||
+                    shared >= Math.min(p.r.until - p.r.from, r.until - r.from))
+            );
+        };
         while (placed.some(beside)) lane++;
         lanes.set(w.id, lane);
         placed.push({ w, r, lane });
@@ -496,6 +517,7 @@ const emptySlot = (
     room: 0,
     drop: 0,
     hidden: new Set(),
+    grown: new Map(),
     widest: 0,
     up: 0,
     down: 0,
@@ -522,6 +544,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     /** where the milestones are drawn before they're slipped under */
     const back = document.createElement('canvas');
     let flags: { title: string; e: Event }[] = [];
+    /** the Biblical-Historical eras along the line, in places on the axis */
+    let eras: Era[] = [];
     /** where each milestone flies now, easing towards a height clear of the labels */
     const flown = new Map<string, number>();
     let cards: Card[] = [];
@@ -823,13 +847,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
         // events a few pixels apart share a stem, at the first
         const bunches: Event[][] = [];
-        // an open collection gives way to its parts; a shut one hides them, all the way down
+        // an open collection gives way to its band and its parts; a shut one hides them, all the
+        // way down, but for the one picked
         // a shut branch shows nothing but the one picked
         const shows = (e: Event): boolean =>
             (!s.shut || e === focused) &&
             !s.open.has(e.id) &&
             (!s.hidden.has(e.id) || e === focused) &&
-            wholes(s, e).every((w) => s.open.has(w.id));
+            (wholes(s, e).every((w) => s.open.has(w.id)) || e === focused);
         for (const e of s.events.filter(shows)) {
             const bunch = bunches[bunches.length - 1];
             if (bunch && (dotYear(e) - dotYear(bunch[0]!)) * perYear < bunchGap)
@@ -901,8 +926,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             .map((o) => o.line!.id)
             .join(' ');
 
-    /** whether a branch is too narrow at a zoom step to show its entries: like a collection,
-     * it opens once it takes a quarter of the screen's width */
+    /** whether a branch is too narrow at a zoom step to show its entries: it opens once it
+     * takes a quarter of the screen's width */
     const shutAt = (s: Slot, level: number): boolean => {
         const l = s.line;
         if (!l) return false;
@@ -916,11 +941,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             [...s.parts.keys()].filter((id) => {
                 const w = s.events.find((e) => e.id === id)!;
                 const r = reach(w, within(s, id));
+                // one open shuts only well below where it opened, so a little zoom doesn't flicker
                 return (
                     (r.until - r.from) * perYear >=
-                    (w.period
-                        ? measure(w.title.toUpperCase(), headFont) + 2 * headGap
-                        : width * opens)
+                    (measure(w.title.toUpperCase(), headFont) + 2 * headGap) *
+                        (s.open.has(id) ? stays : 1)
                 );
             }),
         );
@@ -1173,6 +1198,22 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
     const line = (): void => {
         const y = Math.round(middle()) + 0.5;
+        // the eras: a strip along the line in alternating shades, a tick where each begins
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = ink.soft;
+        ctx.beginPath();
+        eras.forEach((r, i) => {
+            const a = Math.max(scale.x(r.from), startX());
+            const b = Math.min(scale.x(r.until), width);
+            if (b <= a) return;
+            ctx.fillStyle = alpha(ink.ink, i % 2 ? 0.16 : 0.08);
+            ctx.fillRect(a, y - 3.5, b - a, 7);
+            if (scale.x(r.from) >= startX()) {
+                ctx.moveTo(Math.round(a) + 0.5, y - 7);
+                ctx.lineTo(Math.round(a) + 0.5, y + 7);
+            }
+        });
+        ctx.stroke();
         ctx.strokeStyle = ink.soft;
         ctx.lineWidth = 1.5;
         // solid where time runs to scale, dotted where deep time is squeezed
@@ -1228,6 +1269,23 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.fillStyle = t.major ? ink.ink : ink.soft;
             ctx.fillText(t.label, x, y);
         }
+        // each era's name under the years, at its left, kept in sight while it's on screen
+        ctx.textAlign = 'left';
+        ctx.font = headFont;
+        for (const r of eras) {
+            const a = scale.x(r.from);
+            const b = scale.x(r.until);
+            const title = r.title.toUpperCase();
+            const w = measure(title, headFont);
+            const x = Math.min(Math.max(a + 6, startX() + edge), b - w - 6);
+            if (x < a || x > width) continue;
+            ctx.fillStyle = veil;
+            ctx.fillRect(x - 3, y + eraDrop - 7, w + 6, 14);
+            ctx.fillStyle = ink.soft;
+            ctx.fillText(title, x, y + eraDrop);
+        }
+        ctx.textAlign = 'center';
+        ctx.font = `400 11px ${sans}`;
         for (const { from, until, years } of folded()) {
             const x = (scale.x(from) + scale.x(until)) / 2;
             if (
@@ -1432,13 +1490,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.quadraticCurveTo(it.tx, end, it.tx + side * 6, end);
     };
 
-    /** a period too short on screen to see */
+    /** a period or collection too short on screen to see */
     const short = (e: Event | undefined): boolean => {
-        if (!e?.period) return false;
+        if (!e || !everything().some((s) => s.parts.has(e.id))) return false;
         const r = reach(e, []);
         return (r.until - r.from) * scale.perYear < bar;
     };
-    /** an event's dot, or a short period's bar */
+    /** an event's dot, or a short period's or collection's bar */
     const dotPath = (x: number, y0: number, m?: Mark): void => {
         if (short(m?.e)) {
             ctx.roundRect(x - bar / 2, y0 - 3, bar, 6, 3);
@@ -1447,14 +1505,6 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.moveTo(x + 3, y0);
         ctx.arc(x, y0, 3, 0, Math.PI * 2);
     };
-    /** the ring round a shut collection's dot */
-    const ringPath = (x: number, y0: number): void => {
-        ctx.moveTo(x + 6, y0);
-        ctx.arc(x, y0, 6, 0, Math.PI * 2);
-    };
-    /** a collection, which shows as a mark only while it's shut; a period isn't ringed */
-    const ringed = (m: Mark): boolean =>
-        !!m.e && !m.e.period && everything().some((s) => s.parts.has(m.e!.id));
 
     const hollow = (m: Mark): boolean =>
         !m.e ||
@@ -1665,12 +1715,6 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.fillStyle = colour;
             ctx.fill();
         }
-        if (ringed(n.m)) {
-            ctx.strokeStyle = colour;
-            ctx.beginPath();
-            ringPath(px, py);
-            ctx.stroke();
-        }
         // a ripple from the dot as it's picked
         if (strong && k < 1) {
             ctx.strokeStyle = ink.scarlet;
@@ -1692,8 +1736,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (n.a > 0.5) hitOf(it);
     };
 
-    /** each open collection: a band along the line over its reach, or, drawn last like the years,
-     * its title at the left, kept in sight while the band is. Bands nested in bands go paler with
+    /** each collection and period in its lane: a band over its reach, a plain tint while shut, its
+     * ends coming in as it opens; or, drawn last like the years, an open one's
+     * title at the left, kept in sight while the band is. Bands nested in bands go paler with
      * depth; lit when it or anything in it is picked, the nearest in full and those round it
      * fading. A title gives way to the titles of open collections within it */
     const brackets = (s: Slot, y0: number, titles: boolean): void => {
@@ -1701,19 +1746,16 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const alone = sidesOf(s).length > 1;
         const [top, bottom] = alone ? [-3, 3] : s.home < 0 ? [-6, 0] : [0, 6];
         const down = s.home > 0 && !alone;
-        const past = s.room / laneRoom;
-        // lanes stack out from the line; below it, the second lane starts past the years
+        // lanes stack out from the line, each title just past its own band; below it, the first
+        // title sits under the years, and the second lane starts past it
         const shift = (lane: number): number =>
-            !lane
-                ? 0
-                : down
-                  ? laneRoom + laneBand * (lane - 1)
-                  : -laneBand * lane;
-        // titles sit past every band: above the line, or below the years when the slot keeps below it
+            !lane ? 0 : down ? 36 + laneRoom * (lane - 1) : -laneRoom * lane;
         const ty = (lane: number): number =>
             down
-                ? ly + 28 + laneBand * past + laneTitle * lane
-                : ly - 13 - laneBand * past - laneTitle * lane;
+                ? lane
+                    ? ly + shift(lane) + bottom + 8
+                    : ly + 28
+                : ly + shift(lane) + top - 8;
         /** the band along the line in its lane, and its ends */
         const band = (
             a: number,
@@ -1722,18 +1764,16 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             colour: string,
             lit: boolean,
             lane: number,
-            period: boolean,
+            k: number,
         ): void => {
             const y = ly + shift(lane);
-            // a period's band is its only mark, so it's stronger
-            ctx.fillStyle = alpha(
-                colour,
-                period ? (lit ? 0.35 : 0.25) : lit ? 0.18 : 0.08,
-            );
+            ctx.fillStyle = alpha(colour, lit ? 0.35 : 0.25);
             ctx.beginPath();
             ctx.roundRect(a, y + top, b - a, bottom - top, (bottom - top) / 2);
             ctx.fill();
-            ctx.strokeStyle = alpha(colour, lit ? 0.7 : 0.35);
+            // its ends come in as it opens
+            if (!k) return;
+            ctx.strokeStyle = alpha(colour, (lit ? 0.7 : 0.35) * k);
             ctx.beginPath();
             for (const x of [scale.x(r.from), scale.x(r.until)])
                 if (x >= a && x <= b) {
@@ -1744,23 +1784,27 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         };
         /** the open collections an entry is in, itself too if it's one, nearest first */
         const chain = (e: Event | undefined): Event[] =>
-            e ? [e, ...wholes(s, e)].filter((w) => s.open.has(w.id)) : [];
+            e ? [e, ...wholes(s, e)].filter((w) => s.parts.has(w.id)) : [];
         const lit = [chain(focused), chain(hovered)];
         const shade = (c: string, steps: number): string =>
             blend(c, ink.soft, Math.min(steps * 0.4, 0.8));
-        const open = [...s.open].flatMap((id) => {
-            const whole = s.events.find((e) => e.id === id)!;
+        // every one in sight, shut ones as a tint in their lane; how far open each is
+        const open = (s.shut ? [] : [...s.parts.keys()]).flatMap((id) => {
+            const k = s.grown.get(id) ?? 0;
+            const whole = s.events.find((e) => e.id === id);
+            if (!whole) return [];
             const r = reach(whole, within(s, id));
             const a = Math.max(scale.x(r.from), startX());
             const b = Math.min(scale.x(r.until), width);
             return b > a
-                ? [{ whole, r, a, b, depth: wholes(s, whole).length }]
+                ? [{ whole, r, a, b, k, depth: wholes(s, whole).length }]
                 : [];
         });
+        const fade = ctx.globalAlpha;
         open.sort((p, q) => p.depth - q.depth);
         ctx.font = headFont;
         ctx.textBaseline = 'middle';
-        for (const { whole, r, a, b, depth } of open) {
+        for (const { whole, r, a, b, k, depth } of open) {
             const steps = Math.min(
                 ...lit.map((c) =>
                     c.includes(whole) ? c.indexOf(whole) : Infinity,
@@ -1772,9 +1816,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 : shade(ink.ink, depth);
             const lane = s.lanes.get(whole.id) ?? 0;
             if (!titles) {
-                band(a, b, r, colour, on, lane, !!whole.period);
+                band(a, b, r, colour, on, lane, k);
                 continue;
             }
+            if (!k) continue;
+            ctx.globalAlpha = fade * k;
             const title = whole.title.toUpperCase();
             const w = measure(title, headFont);
             const x = Math.min(
@@ -1787,6 +1833,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 open.some(
                     (o) =>
                         o.whole.partOf === whole.id &&
+                        o.k > 0 &&
                         o.a < x + w + headGap &&
                         o.b > x - headGap,
                 )
@@ -1797,14 +1844,16 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.fillRect(x - 3, y - 7, w + 6, 14);
             ctx.fillStyle = on ? colour : ink.soft;
             ctx.fillText(title, x, y);
-            hits.push({
-                t: { e: whole },
-                x0: x - 3,
-                y0: y - 8,
-                x1: x + w + 3,
-                y1: y + 8,
-            });
+            if (s.open.has(whole.id))
+                hits.push({
+                    t: { e: whole },
+                    x0: x - 3,
+                    y0: y - 8,
+                    x1: x + w + 3,
+                    y1: y + 8,
+                });
         }
+        ctx.globalAlpha = fade;
     };
 
     /** draw a slot; true while its labels are still moving */
@@ -1836,19 +1885,19 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.lineTo(x, ly + bottom);
         }
         ctx.stroke();
-        // a shut period's span, tinted along the line whether its label shows or not
-        ctx.fillStyle = alpha(ink.ink, 0.25);
-        ctx.beginPath();
-        if (!s.shut)
-            for (const e of s.events) {
-                if (!e.period || s.open.has(e.id)) continue;
-                const r = reach(e, []);
-                const a = scale.x(r.from);
-                const b = scale.x(r.until);
-                if (b > 0 && a < width)
-                    ctx.roundRect(a, ly + top, b - a, bottom - top, 3);
-            }
-        ctx.fill();
+        // each collection's band grows as it opens and fades as it shuts
+        let growing = false;
+        for (const id of new Set([...s.open, ...s.grown.keys()])) {
+            const to = s.open.has(id) ? 1 : 0;
+            const was = s.grown.get(id) ?? 0;
+            const now =
+                to > was
+                    ? Math.min(1, was + dt / growth)
+                    : Math.max(0, was - dt / growth);
+            if (!now && !to) s.grown.delete(id);
+            else s.grown.set(id, now);
+            if (now !== to) growing = true;
+        }
         brackets(s, y0, false);
         ctx.globalAlpha = 1;
 
@@ -1910,14 +1959,6 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         for (const it of quiet) if (hollow(it.n.m)) dotPath(it.x, y0, it.n.m);
         ctx.fill();
         ctx.stroke();
-        for (const strong of [false, true]) {
-            ctx.strokeStyle = strong ? ink.ink : ink.soft;
-            ctx.beginPath();
-            for (const it of quiet)
-                if (ringed(it.n.m) && bold(it.n.m) === strong)
-                    ringPath(it.x, y0);
-            ctx.stroke();
-        }
 
         ctx.textBaseline = 'middle';
         for (const font of new Set(quiet.map((it) => it.n.m.font))) {
@@ -1933,7 +1974,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             it.n.m.e === focused ? 2 : it.n.m.e === hovered ? 1 : 0;
         loud.sort((a, b) => weight(a) - weight(b));
         for (const it of loud) drawOne(it, y0, faint(it.n.m));
-        return moving;
+        return moving || growing;
     };
 
     const draw = (v: View): void => {
@@ -2099,6 +2140,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             flags = list;
             draw(view);
         },
+        eras: (list) => {
+            eras = list;
+            draw(view);
+        },
         hover: (e) => {
             if (e === hovered) return;
             hovered = e;
@@ -2128,6 +2173,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 (x) =>
                     x.back === undefined &&
                     !next.open.has(x.id) &&
+                    !next.hidden.has(x.id) &&
                     wholes(next, x).every((w) => next.open.has(w.id)),
             );
             return showing.reduce<Event | undefined>(

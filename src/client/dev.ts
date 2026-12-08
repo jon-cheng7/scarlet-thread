@@ -320,24 +320,27 @@ branch.options[0]!.value = '';
 /** a box per tag, by its full name: 'covenantal/abrahamic' */
 const tagBoxes = new Map<string, HTMLInputElement>();
 // a div, not a label: each box has a label of its own
-const tagFields = tagViews.map((v) =>
-    el(
-        'div',
-        'st-field',
-        el('span', 'st-pick-label', v.title),
+// eras come from where an entry falls, so they aren't ticked
+const tagFields = tagViews
+    .filter((v) => !v.tags.some((t) => t.from))
+    .map((v) =>
         el(
-            'span',
-            'st-tags',
-            ...v.tags.map((t) => {
-                const box = input('checkbox', '');
-                tagBoxes.set(`${v.id}/${t.id}`, box);
-                const label = el('label', 'st-check', box, t.title);
-                if (t.note) label.title = t.note;
-                return label;
-            }),
+            'div',
+            'st-field',
+            el('span', 'st-pick-label', v.title),
+            el(
+                'span',
+                'st-tags',
+                ...v.tags.map((t) => {
+                    const box = input('checkbox', '');
+                    tagBoxes.set(`${v.id}/${t.id}`, box);
+                    const label = el('label', 'st-check', box, t.title);
+                    if (t.note) label.title = t.note;
+                    return label;
+                }),
+            ),
         ),
-    ),
-);
+    );
 
 /** for each lens over the text, a section that overrides the one its passages give */
 const overrides = lenses

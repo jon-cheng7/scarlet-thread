@@ -71,11 +71,11 @@ So the scale reads one honest step at a time: it fits what can be checked; there
 | --- | --- | --- | --- |
 | Redemptive | The passages the event cites | No | Only to override, such as a church-age event in Rev 4–18 |
 | Covenantal | Tags | No | Yes |
-| Biblical-Historical | Tags, one main period per event | Its drawn span does | Yes |
+| Biblical-Historical | Where its year falls among the eras | Its drawn span does | No |
 | Archaeological | The date, against fixed conventional spans | The event does | No |
 | Geopolitical | The date, against the spans of the powers | The event does | No |
 
-- **Biblical-Historical** follows the order of the story, which a change of framework stretches but almost never reorders. A period is drawn from its first tagged event to its last under the chosen framework, so it has no years of its own.
+- **Biblical-Historical** follows the order of the story, which a change of framework stretches but almost never reorders. Each era names the entry it starts at with `from` in `data/mine/tags.json`, and runs to the next era's start; the last runs to the end of the last entry. So it has no years of its own and moves with the chosen answers, and every entry takes the era its year falls in. Eras are never typed on entries; the build refuses one. An era with no `from` yet isn't drawn.
 - **Archaeological** means *when it happened*: Abraham at c. 2000 BC falls in the Bronze Age. What the text's details reflect (camels, Philistines) belongs to the Literary view, not here. The spans keep their conventional dates under every framework.
 
 ## Vocabulary
@@ -100,6 +100,8 @@ So the scale reads one honest step at a time: it fits what can be checked; there
 These five for now. Differences between traditions come later as children, not new top-level tags.
 
 ### Biblical-Historical
+
+Drawn along the line as eras, in alternating shades, each named under the years. Those with a start so far: Primeval History from Creation, the Patriarchal Period from the Call of Abram, the Egyptian Sojourn from the Descent into Egypt, and Exodus & Wilderness from The Exodus.
 
 - `biblical-historical/primeval`: Primeval History
 - `biblical-historical/patriarchal`: Patriarchal Period
@@ -182,8 +184,9 @@ People, places, a description, historicity and its evidence, dating basis, theol
 
 ## Collections
 
-A collection is an entry that holds others: from Egypt to Canaan, the Judges, David's rise, Elijah and Elisha. Its parts name it in `partOf`. One whose parts aren't written yet says so with `collection: true`, and is drawn as a collection all the same: a ringed dot zoomed out, then a band and a title.
+A collection is an entry that holds others: from Egypt to Canaan, the Judges, David's rise, Elijah and Elisha. Its parts name it in `partOf`. One whose parts aren't written yet says so with `collection: true`, and is drawn as a collection all the same: a tint along the line zoomed out, then a band and a title once its title fits. Its parts show only once it's open, so a short one packed with parts stays one mark to click.
 
+- **Sparingly.** Only for a story known by name, with several parts close together: the Exodus, Joseph, David's rise. Not for a long era whose entries are spread out; that's a period, or left as it is. Two levels deep at most.
 - **Usually one thread of the story.** A period can be one too when it gathers the stories told in it, like The Judges, though the Biblical-Historical view also draws it.
 - **Nesting.** A collection can be part of another, as each king sits in the Monarchy. It opens only once the one holding it is open, and a part's panel names only the collection nearest it.
 - **One line.** A collection and all its parts sit on the same line: the main line, or one branch (`BRANCHES.md`).

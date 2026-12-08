@@ -32,19 +32,23 @@
         "tags": [
             {
                 "id": "primeval",
-                "title": "Primeval History"
+                "title": "Primeval History",
+                "from": "creation"
             },
             {
                 "id": "patriarchal",
-                "title": "Patriarchal Period"
+                "title": "Patriarchal Period",
+                "from": "the-call-of-abram"
             },
             {
                 "id": "egyptian-sojourn",
-                "title": "Egyptian Sojourn"
+                "title": "Egyptian Sojourn",
+                "from": "descent-into-egypt"
             },
             {
                 "id": "exodus-and-wilderness",
-                "title": "Exodus & Wilderness"
+                "title": "Exodus & Wilderness",
+                "from": "the-exodus"
             },
             {
                 "id": "conquest-and-settlement",
