@@ -298,7 +298,9 @@ export type Flag = {
     id: string;
     title: string;
     /** the entry it flies from */
-    at: string;
+    at?: string;
+    /** flies from the dotted stretch past today, still to come, instead of from an entry */
+    yet?: boolean;
 };
 
 /** years for a time lens; verse refs when hand-written, verse numbers once built, for a text lens */

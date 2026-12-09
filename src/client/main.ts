@@ -22,7 +22,7 @@ import { steer, type Way } from './input.ts';
 import { load } from './load.ts';
 import { panel } from './panel.ts';
 import { spot, story } from './story.ts';
-import { fold, place } from './ticks.ts';
+import { fold, place, today } from './ticks.ts';
 import { timeline, type Line, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
@@ -174,14 +174,24 @@ for (const q of questions) {
     if (a && q.answers.some((x) => x.id === a)) answers[q.id] = a;
 }
 
-const worldOf = (): View => {
+/** the years the shown events cover, where the view opens */
+const eventsSpan = (): View => {
     const { above, below } = slotted();
     return spanOf([...above, ...below]);
 };
 
+/** all there is to see: the events, and on to today with room past it for what's still to come */
+const worldOf = (): View => {
+    const w = eventsSpan();
+    return {
+        from: w.from,
+        until: Math.max(w.until, place(today) + (w.until - w.from) * 0.06),
+    };
+};
+
 const canvas = el('canvas', 'st-timeline');
 const view = timeline(canvas);
-const move = mover(worldOf(), fromUrl() ?? worldOf(), view.draw);
+const move = mover(worldOf(), fromUrl() ?? eventsSpan(), view.draw);
 
 const remember = (): void => {
     const url = new URL(location.href);
@@ -332,6 +342,7 @@ const plant = (): void => {
     const lens = flagLenses.find((l) => l.id === chosen.flags);
     view.flag(
         (lens?.flags ?? []).flatMap((f) => {
+            if (f.yet) return [{ title: f.title }];
             const e = all.find((x) => x.id === f.at);
             return e ? [{ title: f.title, e }] : [];
         }),

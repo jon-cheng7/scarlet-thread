@@ -4131,6 +4131,39 @@
         ]
     },
     {
+        "id": "isaiahs-call",
+        "title": "Isaiah's Call",
+        "when": {
+            "at": -742,
+            "rough": true,
+            "earliest": -742,
+            "latest": -739
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Isa 6:1-13",
+            "John 12:41"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Isaiah son of Amoz was a prophet in Jerusalem from about 740 to 700 BC, consulted by the kings Ahaz and Hezekiah while Assyria swallowed up the region; scholars agree that some of the book's words go back to the historical prophet ([Bible Odyssey (J. Blake Couey)](https://www.bibleodyssey.org/articles/isaiah/)). Britannica calls his call the earliest recorded event in his life, a vision probably in the Jerusalem temple, told in the first person ([Britannica](https://www.britannica.com/biography/Isaiah)). The vision itself, by its nature, can't be confirmed independently.",
+        "description": "In the year King Uzziah dies, Isaiah sees the Lord seated on a throne, high and exalted, the train of His robe filling the temple. Above Him seraphim, each with six wings, call to one another: \"Holy, holy, holy is the LORD of Hosts; all the earth is full of His glory.\" Isaiah is undone: \"Woe is me… I am a man of unclean lips… for my eyes have seen the King.\" A seraph touches his lips with a burning coal from the altar: his guilt is taken away, his sin atoned for. Then the Lord asks, \"Whom shall I send? Who will go for Us?\" \"Here am I. Send me!\" The message he is sent with is hard: the people will hear and not understand, until the land lies waste and only a stump remains, a holy seed.",
+        "basis": "\"In the year that King Uzziah died\" (Isa 6:1). Britannica dates the call about 742 BCE ([Britannica](https://www.britannica.com/biography/Isaiah)), and Bible Odyssey dates Isaiah's work from about 740 BC ([Bible Odyssey (J. Blake Couey)](https://www.bibleodyssey.org/articles/isaiah/)).",
+        "significance": "Isaiah begins by seeing the King. His first word is not a message but a confession, and before he is sent his sin is atoned for by fire from the altar.",
+        "thread": "John says that Isaiah \"saw Jesus' glory and spoke about Him\" (John 12:41). The Lord whose glory filled the temple is the same One who would come as Immanuel, and as the servant \"pierced for our transgressions\" whom Isaiah would also see.",
+        "people": [
+            "isaiah",
+            "uzziah-375"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Isaiah",
+            "https://www.bibleodyssey.org/articles/isaiah/"
+        ]
+    },
+    {
         "id": "isaiahs-immanuel",
         "title": "Isaiah's Immanuel",
         "when": {
@@ -4893,6 +4926,41 @@
         ]
     },
     {
+        "id": "the-birth-of-christ",
+        "title": "The Birth of Christ",
+        "collection": true,
+        "hides": true,
+        "agreement": "accepted",
+        "verses": [
+            "Matt 1:18-2:23",
+            "Luke 1:5-2:40"
+        ],
+        "rank": 0,
+        "historicity": "probable",
+        "evidence": "Jesus is a figure of history: the little that Josephus, Tacitus, Suetonius and the Talmud say of Him is enough to refute the notion that He never existed ([Britannica](https://www.britannica.com/topic/Christianity/The-relation-of-the-early-church-to-the-career-and-intentions-of-Jesus)). Britannica dates His birth to the last years of Herod the Great ([Britannica](https://www.britannica.com/biography/Jesus)). The details are told only in Matthew and Luke, two very different accounts, likely from different sources, which still agree on much: Bethlehem, Herod's reign, Mary pledged to Joseph ([Psephizo (Ian Paul, 2018)](https://www.psephizo.com/biblical-studies/did-luke-get-his-nativity-history-wrong/)).",
+        "description": "In the last years of King Herod, the angel Gabriel promises the old priest Zechariah a son, John, who will prepare the way for the Lord. Six months later he comes to Mary, a young woman of Nazareth pledged to Joseph: she will bear the Son of the Most High. Jesus is born in Bethlehem, the town of David, and angels announce Him to shepherds in the fields. Magi from the east follow a star to worship Him with gifts of gold, frankincense and myrrh. But Herod, hearing of a newborn king, orders the boys of Bethlehem killed, and Joseph flees with Mary and the child to Egypt, coming back after Herod's death to settle in Nazareth.",
+        "basis": "Its parts set its dates, all in the time of King Herod (Matt 2:1; Luke 1:5): from John's birth foretold to the return from Egypt after Herod died. Britannica dates Jesus' birth between 6 BCE and shortly before Herod's death in 4 BCE ([Britannica](https://www.britannica.com/biography/Jesus)).",
+        "significance": "God's promises come true in an ordinary family in an occupied land. The child is given the name Jesus, \"because He will save His people from their sins\" (Matt 1:21), and from the first, both shepherds of Israel and Gentiles from the east come to worship Him.",
+        "people": [
+            "jesus-christ",
+            "mary-mother-of-jesus",
+            "joseph-marys-husband",
+            "john-the-baptist",
+            "herod"
+        ],
+        "places": [
+            "bethlehem",
+            "nazareth",
+            "jerusalem",
+            "egypt"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Christianity/The-relation-of-the-early-church-to-the-career-and-intentions-of-Jesus",
+            "https://www.britannica.com/biography/Jesus",
+            "https://www.psephizo.com/biblical-studies/did-luke-get-his-nativity-history-wrong/"
+        ]
+    },
+    {
         "id": "the-birth-of-john-the-baptist",
         "title": "The Birth of John the Baptist",
         "when": {
@@ -4927,7 +4995,8 @@
             "https://www.britannica.com/biography/Saint-John-the-Baptist",
             "https://www.bibleodyssey.org/articles/john-the-baptist/",
             "https://www.britannica.com/biography/Herod-king-of-Judaea"
-        ]
+        ],
+        "partOf": "the-birth-of-christ"
     },
     {
         "id": "the-birth-of-jesus",
@@ -4952,7 +5021,7 @@
         "description": "In Nazareth, in Galilee, the angel Gabriel comes to a young woman named Mary, who is engaged to Joseph, a descendant of King David. She will have a son, he tells her, and call Him Jesus; He will be called the Son of God, and God will give Him David's throne, to reign forever. \"How can this be,\" she asks, being a virgin, and Gabriel answers that the Holy Spirit will come upon her. \"I am the Lord's servant,\" Mary says. Joseph, finding her pregnant, plans to quietly end the engagement until an angel tells him in a dream to take her as his wife. When a Roman census sends them to Bethlehem, David's town, Mary gives birth there and lays her baby in a manger, for there is no room for them in the inn. That night angels announce to shepherds in the fields: \"Today in the city of David a Savior has been born to you. He is Christ the Lord!\"",
         "basis": "Matthew and Luke both place it in the time of King Herod (Matt 2:1; Luke 1:5), about six months after John's birth was foretold (Luke 1:26, 36). Britannica dates it sometime between 6 BCE and shortly before Herod's death in 4 BCE ([Britannica](https://www.britannica.com/biography/Jesus)); it's placed about 5 BC.",
         "significance": "Christians believe God Himself took on human flesh: \"The Word became flesh and made His dwelling among us\" (John 1:14). He is laid not in a palace but in a manger, and His birth is told first to shepherds. Matthew gives His name its meaning: \"you are to give Him the name Jesus, because He will save His people from their sins\" (Matt 1:21).",
-        "thread": "Here the thread comes to its centre. The offspring of the woman promised in Eden (Gen 3:15) is born of a woman, \"when the time had fully come\" (Gal 4:4). He is \"the son of David, the son of Abraham\" (Matt 1:1), given David's throne forever as God promised (Luke 1:32–33; 2 Sam 7:16). Matthew sees Isaiah's sign fulfilled: \"the virgin will be with child and will give birth to a son, and they will call Him Immanuel\", God with us (Matt 1:23; Isa 7:14). And He is born in Bethlehem, as Micah foretold: \"out of you will come forth for Me One to be ruler over Israel\" (Mic 5:2; Matt 2:6).",
+        "thread": "Here the thread comes to its centre. The offspring of the woman promised in Eden (Gen 3:15) is born of a woman, \"when the time had fully come\" (Gal 4:4). He is \"the son of David, the son of Abraham\" (Matt 1:1), given the throne of His father David, to reign forever (Luke 1:32–33). Matthew sees Isaiah's sign fulfilled: \"the virgin will be with child and will give birth to a son, and they will call Him Immanuel\", God with us (Matt 1:23; Isa 7:14). And He is born in Bethlehem, as Micah foretold: \"out of you will come forth for Me One to be ruler over Israel\" (Mic 5:2; Matt 2:6).",
         "people": [
             "jesus-christ",
             "mary-mother-of-jesus",
@@ -4968,7 +5037,8 @@
             "https://www.psephizo.com/biblical-studies/did-luke-get-his-nativity-history-wrong/",
             "https://www.britannica.com/biography/Jesus",
             "https://www.britannica.com/topic/Christianity/The-relation-of-the-early-church-to-the-career-and-intentions-of-Jesus"
-        ]
+        ],
+        "partOf": "the-birth-of-christ"
     },
     {
         "id": "the-visit-of-the-magi",
@@ -5005,7 +5075,8 @@
             "https://www.britannica.com/topic/Magi",
             "https://www.bibleodyssey.org/articles/magic-in-the-first-century-world/",
             "https://www.britannica.com/biography/Herod-king-of-Judaea"
-        ]
+        ],
+        "partOf": "the-birth-of-christ"
     },
     {
         "id": "the-flight-to-egypt",
@@ -5042,7 +5113,8 @@
         "cite": [
             "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/jesus-was-a-refugee/",
             "https://www.britannica.com/biography/Herod-king-of-Judaea"
-        ]
+        ],
+        "partOf": "the-birth-of-christ"
     },
     {
         "id": "the-boy-jesus-in-the-temple",
@@ -5075,6 +5147,42 @@
         "cite": [
             "https://www.britannica.com/biography/Jesus",
             "https://www.biblicalarchaeology.org/daily/biblical-sites-places/jerusalem/jewish-pilgrimage-second-temple-jerusalem/"
+        ]
+    },
+    {
+        "id": "the-ministry-of-christ",
+        "title": "The Ministry of Christ",
+        "collection": true,
+        "hides": true,
+        "agreement": "conventional",
+        "verses": [
+            "Matt 3:13-20:34",
+            "Mark 1:9-10:52",
+            "Luke 3:21-19:27",
+            "John 1:29-11:57"
+        ],
+        "rank": 0,
+        "historicity": "probable",
+        "evidence": "That Jesus lived, taught and was executed is recorded outside the Bible: the Roman historian Tacitus, no friend of Christians, writes that Christus \"had been executed in the reign of Tiberius by the procurator Pontius Pilate\" ([BAS (Lawrence Mykytiuk)](https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/did-jesus-exist/)). His work began with John the Baptist, whose baptizing Josephus records and among whose followers Britannica counts Jesus ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). The miracles, by their nature, are beyond what history can confirm.",
+        "description": "After His baptism by John and forty days of temptation in the wilderness, Jesus begins to preach: \"Repent, for the kingdom of heaven is near.\" He calls fishermen to follow Him and chooses twelve apostles. Over three Passovers He travels through Galilee and Judea, teaching on hillsides and in synagogues, eating with tax collectors and sinners, healing the sick, casting out demons, calming a storm and feeding thousands. Crowds follow Him and the religious leaders grow hostile. At Caesarea Philippi Peter confesses Him the Christ, and from then on Jesus tells His disciples plainly that He must go to Jerusalem to suffer, die and rise again.",
+        "basis": "Its parts set its dates: from His baptism, about AD 28, when John's preaching began in Tiberius's fifteenth year (Luke 3:1) ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)), to the last journey to Jerusalem, for the Passover of about AD 30 ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)). John's Gospel names three Passovers in it (John 2:13; 6:4; 11:55).",
+        "significance": "In His words and works the kingdom of God draws near. Who He is comes slowly into the open, until Peter says it: \"You are the Christ, the Son of the living God\" (Matt 16:16).",
+        "people": [
+            "jesus-christ",
+            "john-the-baptist",
+            "simon-peter"
+        ],
+        "places": [
+            "galilee",
+            "judea",
+            "capernaum",
+            "nazareth",
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/did-jesus-exist/",
+            "https://www.britannica.com/biography/Saint-John-the-Baptist",
+            "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees"
         ]
     },
     {
@@ -5113,7 +5221,8 @@
             "https://www.britannica.com/biography/Saint-John-the-Baptist",
             "https://www.bibleodyssey.org/articles/john-the-baptist/",
             "https://www.britannica.com/biography/Tiberius"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "the-temptation-in-the-wilderness",
@@ -5144,7 +5253,8 @@
         "cite": [
             "https://library.biblicalarchaeology.org/article/triumph-over-temptation/",
             "https://www.britannica.com/biography/Saint-John-the-Baptist"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "the-calling-of-the-first-disciples",
@@ -5183,7 +5293,8 @@
         "cite": [
             "https://www.britannica.com/biography/Saint-Peter-the-Apostle",
             "https://www.bibleodyssey.org/articles/peter/"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "water-to-wine-at-cana",
@@ -5203,7 +5314,7 @@
         "description": "Jesus, His mother Mary and His new disciples are guests at a wedding in Cana, in Galilee, when the wine runs out. Mary tells Jesus, and then tells the servants, \"Do whatever He tells you.\" Six large stone jars stand nearby, kept for Jewish washing rituals, each holding twenty to thirty gallons. Jesus has the servants fill them to the brim with water, then draw some out and take it to the master of the banquet. He tastes it, and it is wine. Not knowing where it came from, he calls the bridegroom over: everyone serves the good wine first, \"But you have saved the fine wine until now!\" It is the first of Jesus' signs, and His disciples believe in Him.",
         "basis": "John places it \"on the third day\" after Jesus calls Philip and Nathanael (John 1:43, 2:1), early in the ministry that began around John's rise in 27/28 or 28/29 ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). It's placed in the same year as the baptism.",
         "significance": "Jesus' first miracle in John's Gospel, done not in the Temple but at a wedding feast. John calls His miracles \"signs\": each points beyond itself to who He is. Here, He \"revealed His glory, and His disciples believed in Him\" (John 2:11).",
-        "thread": "The prophets pictured God's coming day as a feast overflowing with wine: \"The mountains will drip with sweet wine\" (Amos 9:13), and the LORD will prepare \"a lavish banquet for all the peoples, a feast of aged wine\" (Isa 25:6). Jesus' first sign gives a wedding between 120 and 180 gallons of the finest wine: a sign that the promised day has begun.",
+        "thread": "The prophets pictured God's coming day as a feast: \"a lavish banquet for all the peoples, a feast of aged wine\" (Isa 25:6), when \"the mountains will drip with sweet wine\" (Amos 9:13). Jesus' first sign fills a wedding with the finest wine, and by it, John says, He \"revealed His glory\" (John 2:11).",
         "people": [
             "jesus-christ",
             "mary-mother-of-jesus"
@@ -5214,7 +5325,8 @@
         "cite": [
             "https://www.biblicalarchaeology.org/daily/news/jewish-purification-stone-vessel-workshop-galilee/",
             "https://www.britannica.com/biography/Saint-John-the-Baptist"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "nicodemus-comes-by-night",
@@ -5250,7 +5362,8 @@
             "https://www.bartehrman.com/nicodemus-in-the-bible/",
             "https://www.britannica.com/biography/Nicodemus",
             "https://www.britannica.com/biography/Saint-John-the-Baptist"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "the-woman-at-the-well",
@@ -5272,7 +5385,7 @@
         "description": "On His way north to Galilee, Jesus passes through Samaria. Jews and Samaritans have long been at odds over where God should be worshipped. Tired from the journey, He sits down by Jacob's well. A Samaritan woman comes to draw water, and He asks her for a drink. She is amazed: \"You are a Jew. How can You ask for a drink from me?\" He offers her \"living water\": whoever drinks it \"will never thirst.\" He tells her she has had five husbands and lives now with a man who is not her husband. She raises the old quarrel: \"Our fathers worshiped on this mountain.\" When she says the Messiah is coming, He answers, \"I who speak to you am He.\" She goes back to tell her town, and many Samaritans believe.",
         "basis": "John sets it on Jesus' journey from Judea back to Galilee, just after the Passover where He met Nicodemus (John 4:3–4). It's placed about AD 28.",
         "significance": "The first person in John to whom Jesus plainly says He is the Messiah is a Samaritan, a woman, and someone with a troubled past: an outsider three times over. The time is coming, He says, when true worshippers will worship the Father \"neither on this mountain nor in Jerusalem\" but \"in spirit and in truth\" (John 4:21–23).",
-        "thread": "Through Jeremiah, God called Himself \"the fountain of living water\" whom His people had forsaken (Jer 2:13). Now Jesus offers that living water Himself. And the Samaritans who believe call Him \"the Savior of the world\" (John 4:42): the blessing promised to Abraham for \"all the families of the earth\" (Gen 12:3) is reaching beyond Israel.",
+        "thread": "Through Jeremiah, God called Himself \"the fountain of living water\" whom His people had forsaken (Jer 2:13). At a well in Samaria Jesus offers that living water Himself: \"whoever drinks the water I give him will never thirst\" (John 4:14). And the Samaritans, with whom Jews did not associate (John 4:9), call Him \"the Savior of the world\" (John 4:42).",
         "people": [
             "jesus-christ"
         ],
@@ -5284,7 +5397,8 @@
         "cite": [
             "https://www.britannica.com/topic/Samaritan",
             "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/dating-of-samaritan-temple-on-mt-gerizim/"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "rejected-at-nazareth",
@@ -5319,7 +5433,8 @@
         "cite": [
             "https://bibleinterp.arizona.edu/articles/how-much-did-they-really-know-long-term-memory-archaeology-and-topography-nazareth",
             "https://www.britannica.com/biography/Saint-John-the-Baptist"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "the-sermon-on-the-mount",
@@ -5342,7 +5457,7 @@
         "description": "Large crowds follow Jesus from all over Galilee, Judea and beyond. Seeing them, He goes up on a mountain, sits down, and begins to teach. \"Blessed are the poor in spirit, for theirs is the kingdom of heaven… Blessed are the peacemakers.\" Again and again He says, \"You have heard that it was said… But I tell you\": not just do not murder, but do not even nurse anger; not just love your neighbour, but \"love your enemies and pray for those who persecute you.\" He teaches them to pray, \"Our Father in heaven\", and sums it up: \"Do to others as you would have them do to you.\" When He finishes, the crowds are astonished, because He teaches as one who has authority.",
         "basis": "Matthew sets it early in Jesus' ministry in Galilee, after the first disciples are called (Matt 4:18–5:1). Matthew has no internal dates ([World History Encyclopedia](https://www.worldhistory.org/article/2547/sermon-on-the-mount/)), so it's placed in the year of His baptism, about AD 28.",
         "significance": "The best-known teaching of Jesus, holding the Beatitudes, the Lord's Prayer and the Golden Rule. It sets out a life based on love, even for enemies, rather than retaliation.",
-        "thread": "Moses promised that God would raise up \"a prophet like me\" (Deut 18:15), and Matthew presents Jesus as this new Moses. Moses brought God's law down from a mountain; Jesus goes up a mountain and teaches with His own authority: \"But I tell you.\" He has not come to abolish the Law and the Prophets, \"but to fulfill them\" (Matt 5:17).",
+        "thread": "At Sinai the LORD called Moses to the top of the mountain (Exod 19:20) and gave Israel His law. Jesus goes up a mountain and sits down to teach (Matt 5:1), and speaks with His own authority: \"But I tell you.\" He has not come to abolish the Law or the Prophets, \"but to fulfill them\" (Matt 5:17).",
         "people": [
             "jesus-christ"
         ],
@@ -5352,7 +5467,8 @@
         "cite": [
             "https://www.worldhistory.org/article/2547/sermon-on-the-mount/",
             "https://www.britannica.com/topic/Sermon-on-the-Mount"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "calming-the-storm",
@@ -5374,7 +5490,7 @@
         "description": "One evening Jesus tells His disciples, \"Let us cross to the other side,\" and they set out across the Sea of Galilee. A violent windstorm comes up, and the waves break over the boat until it is being swamped. Jesus is asleep in the stern on a cushion. They wake Him: \"Teacher, don't You care that we are perishing?\" He gets up and rebukes the wind and the sea: \"Silence! Be still!\" The wind dies down, and it is perfectly calm. \"Why are you so afraid?\" He asks them. \"Do you still have no faith?\" Overwhelmed with fear, they ask one another, \"Who is this, that even the wind and the sea obey Him?\"",
         "basis": "Mark sets it during Jesus' ministry in Galilee, before His last Passover about AD 30 ([Britannica](https://www.britannica.com/biography/Jesus)). It's placed in the Galilean ministry, after the Sermon on the Mount.",
         "significance": "It leaves the disciples asking, \"Who is this?\" Jesus has commanded the wind and the sea, as the psalms say the LORD does.",
-        "thread": "The psalm tells of sailors caught in a storm who cry out to the LORD, and \"He calmed the storm to a whisper, and the waves of the sea were hushed\" (Ps 107:28–29). In the boat the disciples cry out to Jesus, and with a word the sea is still.",
+        "thread": "The psalm praises the LORD who rescues sailors from the storm: \"He calmed the storm to a whisper, and the waves of the sea were hushed\" (Ps 107:29). In the boat Jesus rebukes the wind and the sea, and they obey. The disciples are left asking the question the psalm already answers: \"Who is this, that even the wind and the sea obey Him?\" (Mark 4:41).",
         "people": [
             "jesus-christ"
         ],
@@ -5386,7 +5502,8 @@
             "https://en.wikipedia.org/wiki/Sea_of_Galilee_Boat",
             "https://www.britannica.com/place/Sea-of-Galilee",
             "https://www.britannica.com/biography/Jesus"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "the-raising-of-lazarus",
@@ -5408,7 +5525,7 @@
         "description": "Lazarus of Bethany, the brother of Martha and Mary, falls ill, and the sisters send word to Jesus. He waits two days before setting out, and by the time He arrives Lazarus has been in the tomb four days. \"Lord, if You had been here, my brother would not have died,\" says Martha. Jesus answers, \"I am the resurrection and the life. Whoever believes in Me will live, even though he dies.\" At the tomb Jesus weeps. He has the stone taken away, though Martha warns of the smell, and calls out, \"Lazarus, come out!\" The dead man walks out, still wrapped in his grave clothes. Many who see it believe, but some go and tell the Pharisees.",
         "basis": "John sets it shortly before the last Passover of Jesus' life (John 11:55, 12:1), which fell sometime between 29 and 33 CE, possibly 30 ([Britannica](https://www.britannica.com/biography/Jesus)). It's placed in the spring of AD 30, some weeks before His death on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
         "significance": "In John, this is the sign that seals Jesus' fate. The council fears that if everyone believes in Him, \"the Romans will come and take away both our place and our nation,\" and from that day they plot to kill Him (John 11:48–53), and Lazarus too (John 12:10).",
-        "thread": "Through Ezekiel God promised, \"I will open your graves and bring you up from them\" (Ezek 37:12). At Bethany Jesus opens a grave with a word. And the high priest Caiaphas, arguing that \"one man die for the people\", unknowingly prophesies the heart of the gospel: Jesus would die for the nation, and for God's scattered children, to gather them into one (John 11:50–52).",
+        "thread": "Through Ezekiel God promised to gather His scattered people from the nations and make them \"one nation\" under \"one king\" (Ezek 37:21–22). After Lazarus is raised, the high priest Caiaphas argues that \"one man die for the people\", and unknowingly prophesies how that gathering will come: Jesus would die for the nation, \"and not only for the nation, but also for the scattered children of God, to gather them together into one\" (John 11:50–52).",
         "people": [
             "jesus-christ",
             "lazarus-1812",
@@ -5423,6 +5540,44 @@
             "https://www.bibleodyssey.org/articles/bethany/",
             "https://www.britannica.com/biography/Jesus",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ],
+        "partOf": "the-ministry-of-christ"
+    },
+    {
+        "id": "the-passion-of-christ",
+        "title": "The Passion of Christ",
+        "collection": true,
+        "hides": true,
+        "agreement": "conventional",
+        "verses": [
+            "Matt 21:1-27:66",
+            "Mark 11:1-15:47",
+            "Luke 19:28-23:56",
+            "John 12:12-19:42"
+        ],
+        "rank": 0,
+        "historicity": "established",
+        "evidence": "Its end is one of the best-attested events in the Gospels: Tacitus writes that Christus was executed under Pontius Pilate in the reign of Tiberius ([BAS (Lawrence Mykytiuk)](https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/did-jesus-exist/)). Britannica treats the last week as history, from the entry into Jerusalem at Passover to the charge that He claimed to be \"king of the Jews\", enough to account for His execution ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)).",
+        "description": "Jesus rides into Jerusalem on a donkey as crowds wave palm branches and cry \"Hosanna!\" He drives the traders from the temple. At a last Passover meal with the Twelve He breaks bread and shares the cup: \"This is My body… This is My blood of the covenant.\" In Gethsemane He prays in anguish, \"not My will, but Yours\", and Judas comes with soldiers to arrest Him. Through the night He is tried by the high priest Caiaphas and the council, and at dawn handed over to the Roman governor, Pontius Pilate. Pilate finds \"no basis for a charge against Him\", yet gives in to the crowd. Jesus is flogged, mocked and crucified at Golgotha, and dies there that afternoon.",
+        "basis": "From the entry into Jerusalem, on the Sunday before Passover, to His death on the Friday: 2 to 7 April AD 30, if He died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)). Britannica gives the Passover of His death as between 29 and 33 CE, possibly 30 ([Britannica](https://www.britannica.com/biography/Jesus)).",
+        "significance": "All four Gospels give a large share of their pages to this one week. In it Jesus goes knowingly to His death, giving His life \"as a ransom for many\" (Mark 10:45).",
+        "people": [
+            "jesus-christ",
+            "judas-iscariot",
+            "caiaphas",
+            "simon-peter"
+        ],
+        "places": [
+            "jerusalem",
+            "mount-of-olives",
+            "gethsemane",
+            "golgotha"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/did-jesus-exist/",
+            "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died",
+            "https://www.britannica.com/biography/Jesus"
         ]
     },
     {
@@ -5460,7 +5615,8 @@
             "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
             "https://www.bibleodyssey.org/articles/bethany/",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
-        ]
+        ],
+        "partOf": "the-passion-of-christ"
     },
     {
         "id": "jesus-clears-the-temple",
@@ -5498,7 +5654,8 @@
             "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
             "https://www.britannica.com/biography/Jesus",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
-        ]
+        ],
+        "partOf": "the-passion-of-christ"
     },
     {
         "id": "last-supper-with-the-twelve",
@@ -5536,7 +5693,8 @@
             "https://www.bibleodyssey.org/articles/last-supper/",
             "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
-        ]
+        ],
+        "partOf": "the-passion-of-christ"
     },
     {
         "id": "jesus-in-gethsemane",
@@ -5577,7 +5735,8 @@
             "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
             "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Gethsemane",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
-        ]
+        ],
+        "partOf": "the-passion-of-christ"
     },
     {
         "id": "jesus-before-pilate",
@@ -5617,7 +5776,8 @@
             "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/did-jesus-exist/",
             "https://www.britannica.com/biography/Pontius-Pilate",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
-        ]
+        ],
+        "partOf": "the-passion-of-christ"
     },
     {
         "id": "jesus-is-crucified",
@@ -5658,6 +5818,47 @@
             "https://www.biblicalarchaeology.org/daily/biblical-topics/crucifixion/a-tomb-in-jerusalem-reveals-the-history-of-crucifixion-and-roman-crucifixion-methods/",
             "https://www.britannica.com/biography/Jesus",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ],
+        "partOf": "the-passion-of-christ"
+    },
+    {
+        "id": "the-risen-christ",
+        "title": "The Risen Christ",
+        "collection": true,
+        "hides": true,
+        "agreement": "conventional",
+        "verses": [
+            "Matt 28:1-20",
+            "Mark 16:1-20",
+            "Luke 24:1-53",
+            "John 20:1-21:25",
+            "Acts 1:1-11",
+            "1 Cor 15:3-8"
+        ],
+        "rank": 0,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Christian writings records it. Britannica's account of Jesus accepts that some of His followers claimed to have seen Him after His death, though the sources disagree on who saw Him and where ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)), and the New Testament scholar Bart Ehrman judges the evidence \"really pretty solid\" that some of the disciples saw Him, or thought they did ([Bart Ehrman](https://ehrmanblog.org/did-the-disciples-see-jesus-raised-from-the-dead/)). Whether He truly rose from the dead is beyond what history can confirm.",
+        "description": "On the third day, women coming to the tomb find it empty, and the risen Jesus meets Mary Magdalene in the garden. That same day He walks unrecognised with two disciples on the road to Emmaus, and appears to the others behind locked doors in Jerusalem. Thomas doubts until he sees the wounds: \"My Lord and my God!\" Over forty days Jesus shows Himself alive many times, by the lake in Galilee and on a mountain, where He sends the disciples to make disciples of all nations. Then, on the Mount of Olives, He is taken up into heaven before their eyes.",
+        "basis": "From the resurrection on Sunday 9 April AD 30, if Jesus died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)), to the Ascension forty days later (Acts 1:3), counting Easter as the first day ([Britannica](https://www.britannica.com/topic/Ascension-Christianity)).",
+        "significance": "The first Christians staked everything on it. Paul hands on what he received: Christ \"was raised on the third day\" and appeared to Peter, to the Twelve, to more than five hundred at once, to James, and last of all to Paul himself (1 Cor 15:4–8).",
+        "people": [
+            "jesus-christ",
+            "mary-magdalene",
+            "simon-peter",
+            "thomas",
+            "cleophas"
+        ],
+        "places": [
+            "jerusalem",
+            "emmaus",
+            "galilee",
+            "mount-of-olives"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
+            "https://ehrmanblog.org/did-the-disciples-see-jesus-raised-from-the-dead/",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died",
+            "https://www.britannica.com/topic/Ascension-Christianity"
         ]
     },
     {
@@ -5698,7 +5899,42 @@
             "https://ehrmanblog.org/did-the-disciples-see-jesus-raised-from-the-dead/",
             "https://www.britannica.com/biography/Jesus",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
-        ]
+        ],
+        "partOf": "the-risen-christ"
+    },
+    {
+        "id": "the-road-to-emmaus",
+        "title": "The Road to Emmaus",
+        "when": {
+            "from": "jesus-is-risen",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Luke 24:13-35",
+            "Mark 16:12-13"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Only the Gospels tell it, and as an appearance of the risen Jesus it is beyond what history can confirm. The village is real: Josephus names an Emmaus \"distant from Jerusalem threescore furlongs\", sixty stadia, the same distance Luke gives, where Vespasian settled 800 discharged soldiers after the war ([Josephus, Jewish War 7.217 (Whiston)](https://lexundria.com/j_bj/7.216-7.218/wst)). Which modern site it was is still argued over.",
+        "description": "On the day of the resurrection, two followers of Jesus walk from Jerusalem to Emmaus, a village about seven miles away. One of them is named Cleopas. Jesus himself comes up and walks with them, but they don't recognise him. Sad-faced, they tell him how their hopes died with him: \"we were hoping He was the One who would redeem Israel.\" \"Was it not necessary for the Christ to suffer these things and then to enter His glory?\" he asks, and beginning with Moses and all the Prophets, he explains what all the Scriptures say about himself. At the table he takes bread, blesses it and breaks it, and their eyes are opened; then he is gone. They hurry back to Jerusalem that same hour to tell the Eleven.",
+        "basis": "The same day as the resurrection (Luke 24:13): Sunday 9 April AD 30, if Jesus died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
+        "significance": "\"Were not our hearts burning within us as He spoke with us on the road and opened the Scriptures to us?\" (Luke 24:32). The risen Jesus is first made known not by sight but through the Scriptures, and then in the breaking of bread.",
+        "thread": "This is the thread drawn by Jesus himself. \"Beginning with Moses and all the Prophets, He explained to them what was written in all the Scriptures about Himself\" (Luke 24:27): the promises the whole Old Testament carried, from the serpent-crusher of Eden to the suffering servant, were about Him, and had to come true in His suffering and glory.",
+        "people": [
+            "jesus-christ",
+            "cleophas"
+        ],
+        "places": [
+            "emmaus",
+            "jerusalem"
+        ],
+        "cite": [
+            "https://lexundria.com/j_bj/7.216-7.218/wst",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ],
+        "partOf": "the-risen-christ"
     },
     {
         "id": "the-great-commission",
@@ -5721,7 +5957,7 @@
         "description": "After the resurrection the eleven disciples go to Galilee, to the mountain Jesus had named. When they see Him they worship Him, though some still doubt. Jesus comes to them and says, \"All authority in heaven and on earth has been given to Me. Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, and teaching them to obey all that I have commanded you. And surely I am with you always, even to the end of the age.\" In Luke and Acts He tells them to wait in Jerusalem for power from on high, then be His witnesses \"to the ends of the earth\".",
         "basis": "In the 40 days between the resurrection and the ascension (Matt 28:7, 16; Acts 1:3): between Sunday 9 April and Thursday 18 May AD 30, if Jesus died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
         "significance": "The last words of Matthew's Gospel. Earlier Jesus had sent the Twelve only \"to the lost sheep of Israel\" (Matt 10:6); now He sends them to \"all nations\". The Gospel that opened with Immanuel, \"God with us\" (Matt 1:23), ends with \"I am with you always\".",
-        "thread": "God promised Abraham that \"all the families of the earth will be blessed through you\" (Gen 12:3). Daniel saw One like the Son of Man given authority \"that the people of every nation and language should serve Him\" (Dan 7:14), and Isaiah's servant would be \"a light for the nations, to bring My salvation to the ends of the earth\" (Isa 49:6). Now the risen Jesus, with \"all authority\", sends His disciples to every nation.",
+        "thread": "God promised Abraham that \"all the families of the earth will be blessed through you\" (Gen 12:3). Daniel saw One like the Son of Man given dominion, \"that the people of every nation and language should serve Him\" (Dan 7:14). Now the risen Jesus says, \"All authority in heaven and on earth has been given to Me,\" and sends His disciples to \"make disciples of all nations\" (Matt 28:18–19).",
         "people": [
             "jesus-christ"
         ],
@@ -5733,7 +5969,8 @@
             "https://en.wikipedia.org/wiki/Great_Commission",
             "https://www.britannica.com/biography/Jesus",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
-        ]
+        ],
+        "partOf": "the-risen-christ"
     },
     {
         "id": "the-ascension",
@@ -5754,7 +5991,7 @@
         "description": "For forty days after His suffering, Jesus appears to the apostles, speaking about the kingdom of God. He tells them to wait in Jerusalem for the gift the Father promised: \"you will receive power when the Holy Spirit comes upon you, and you will be My witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.\" Then, on the Mount of Olives, as they watch, He is taken up, and a cloud hides Him from their sight. While they stand staring into the sky, two men in white appear beside them: \"Men of Galilee, why do you stand here looking into the sky? This same Jesus… will come back in the same way you have seen Him go.\" They return to Jerusalem with great joy.",
         "basis": "The 40th day after the resurrection, counting Easter as the first ([Britannica](https://www.britannica.com/topic/Ascension-Christianity)): Thursday 18 May AD 30, if Jesus died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
         "significance": "The end of Jesus' appearances on earth. The disciples are left waiting in Jerusalem for the promised Spirit (Acts 1:4), with the angels' promise that He \"will come back in the same way\" (Acts 1:11).",
-        "thread": "Daniel saw \"One like the Son of Man coming with the clouds of heaven\" to the Ancient of Days, to be given an everlasting kingdom (Dan 7:13–14), and a cloud takes Jesus from sight. David wrote, \"The LORD said to my Lord: 'Sit at My right hand'\" (Ps 110:1), and Peter preaches that Jesus is now \"exalted… to the right hand of God\" (Acts 2:33–34).",
+        "thread": "Daniel saw \"One like the Son of Man coming with the clouds of heaven\", brought before the Ancient of Days (Dan 7:13), and a cloud takes Jesus from sight. David wrote, \"The LORD said to my Lord: 'Sit at My right hand'\" (Ps 110:1), and Peter preaches that Jesus is now \"exalted… to the right hand of God\" (Acts 2:33–34).",
         "people": [
             "jesus-christ"
         ],
@@ -5767,6 +6004,42 @@
             "https://dig.corps-cmhl.huji.ac.il/node/19908",
             "https://www.britannica.com/biography/Jesus",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ],
+        "partOf": "the-risen-christ"
+    },
+    {
+        "id": "peters-ministry",
+        "title": "Peter's Ministry",
+        "collection": true,
+        "hides": true,
+        "agreement": "conventional",
+        "verses": [
+            "Acts 2:1-12:25"
+        ],
+        "rank": 0,
+        "historicity": "probable",
+        "evidence": "In Acts, Peter plays a major role in the early spread of the faith, from his sermon at Pentecost on, and leads the believers in Jerusalem alongside James, the brother of Jesus ([Bible Odyssey (Paul Dilley)](https://www.bibleodyssey.org/articles/peter/)). Paul's own letters, the earliest Christian writings, name Peter (Cephas) as a pillar of the Jerusalem church (Gal 1:18; 2:9). Britannica records that Herod Agrippa I, king of Judea from 41 to 44 CE, repressed the Jewish Christians, and that Acts has him imprison Peter ([Britannica](https://www.britannica.com/biography/Herod-Agrippa-I)).",
+        "description": "The first half of Acts, with Peter at its head. At Pentecost the Spirit comes and Peter preaches to the crowds in Jerusalem; about three thousand believe, and the church begins. It grows under pressure. Stephen is stoned, and the believers scatter: Philip takes the good news to Samaria and to an Ethiopian official on the Gaza road. Peter is sent to the house of Cornelius, a Roman centurion, and sees the Spirit fall on Gentiles. In Antioch, Jews and Greeks believe together, and the disciples are first called Christians. King Herod Agrippa kills James and imprisons Peter, but an angel sets Peter free, and the king who persecuted the church soon dies.",
+        "basis": "Its parts set its dates: from Pentecost, fifty days after the resurrection in AD 30, to the death of Herod Agrippa in the spring of 44 CE ([Britannica](https://www.britannica.com/biography/Herod-Agrippa-I)).",
+        "significance": "Jesus told His disciples they would be His witnesses \"in Jerusalem, and in all Judea and Samaria, and to the ends of the earth\" (Acts 1:8). In these years the witness moves from Jerusalem out through Judea and Samaria, and the door opens to the Gentiles.",
+        "people": [
+            "simon-peter",
+            "stephen",
+            "philip-the-evangelist",
+            "cornelius",
+            "barnabas",
+            "herod-agrippa-i"
+        ],
+        "places": [
+            "jerusalem",
+            "samaria",
+            "joppa",
+            "caesarea",
+            "antioch"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/peter/",
+            "https://www.britannica.com/biography/Herod-Agrippa-I"
         ]
     },
     {
@@ -5799,6 +6072,120 @@
             "https://www.bibleodyssey.org/articles/pentecost/",
             "https://www.britannica.com/biography/Jesus",
             "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ],
+        "partOf": "peters-ministry"
+    },
+    {
+        "id": "the-stoning-of-stephen",
+        "title": "The Stoning of Stephen",
+        "when": {
+            "at": 32,
+            "rough": true,
+            "earliest": 31,
+            "latest": 34
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 6:1-8:3",
+            "Acts 22:20"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Only Acts tells it, and nothing outside the Christian writings mentions Stephen. Its setting fits: the law of Moses commanded stoning for blasphemy (Lev 24:16), and Josephus records that the high priest Ananus had the Sanhedrin try James, \"the brother of Jesus, who was called Christ\", and some others as breakers of the law, and handed them over to be stoned, while Judea was between Roman governors ([Josephus, Antiquities 20.200 (Whiston)](https://lexundria.com/j_aj/20.197-20.203/wst)). Paul's own letters confirm that he \"persecuted the church of God\" before his conversion (Gal 1:13), though they do not name Stephen. Church tradition holds him to be the first Christian martyr ([Britannica](https://www.britannica.com/biography/Saint-Stephen)).",
+        "description": "As the church in Jerusalem grows, its Greek-speaking Jews complain that their widows are overlooked in the daily sharing of food. Seven men are chosen to serve, among them Stephen, \"a man full of faith and of the Holy Spirit.\" When men from a synagogue of Jews from abroad cannot out-argue him, they bring him before the Sanhedrin, the Jewish ruling council, on false charges of speaking against the Temple and the law of Moses. In a long speech he retells Israel's story from Abraham to Moses, and ends by calling his judges the murderers of \"the Righteous One\". Enraged, they drag him out of the city and stone him, laying their cloaks at the feet of a young man named Saul. He dies praying, \"Lord, do not hold this sin against them.\"",
+        "basis": "Acts gives no year. If Jesus died in AD 30, Stephen's death may fall as early as AD 31/32, or between 32 and 34; if he died in AD 33, about 34 ([Lexham Bible Dictionary](https://biblia.com/books/lbd/offset/4826206)). Britannica gives 36 CE ([Britannica](https://www.britannica.com/biography/Saint-Stephen)). It comes before Paul's conversion, since Saul is at the stoning (Acts 7:58).",
+        "significance": "Church tradition remembers Stephen as the first Christian martyr, and he dies as Jesus did, praying for his killers (Luke 23:34). His death sets off a great persecution that scatters the believers through Judea and Samaria, and \"those who had been scattered preached the word wherever they went\" (Acts 8:4). It is also where Saul, the future apostle Paul, first appears, later recalling that he stood there \"giving my approval\" (Acts 22:20).",
+        "thread": "Stephen tells Israel's story as one of deliverers rejected. When Moses tried to help his people, they pushed him aside: \"Who made you ruler and judge over us?\" (Exod 2:14), yet God sent him as their redeemer (Acts 7:35). The prophets were persecuted too, and now the Righteous One they foretold has been killed (Acts 7:52). And God, who asks, \"Heaven is My throne, and earth is My footstool. What kind of house will you build for Me?\" (Isa 66:1), \"does not dwell in houses made by human hands\" (Acts 7:48–49). As he dies, Stephen sees Jesus where the Ascension left Him, \"standing at the right hand of God\" (Acts 7:56).",
+        "people": [
+            "stephen",
+            "paul"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://biblia.com/books/lbd/offset/4826206",
+            "https://lexundria.com/j_aj/20.197-20.203/wst",
+            "https://www.britannica.com/biography/Saint-Stephen"
+        ],
+        "partOf": "peters-ministry"
+    },
+    {
+        "id": "philip-and-the-ethiopian-eunuch",
+        "title": "Philip and the Ethiopian Eunuch",
+        "when": {
+            "at": 33,
+            "rough": true,
+            "earliest": 31,
+            "latest": 34
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 8:26-40"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "The meeting is told only in Acts, but its setting is real. \"Ethiopia\" here is the kingdom of Nubia, with its capital at Meroë, and Candace was not a name but the title of its queens: classical writers name several of them in the first centuries BC and AD, and the queen of Acts 8 was probably Amantitere, who ruled about AD 25–41 and whose pyramid has been found at Meroë ([Encyclopedia of the Bible](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Candace)). Pliny the Elder, writing a generation later, reports Roman scouts' word that a woman named Candace ruled at Meroë, \"that name having passed from queen to queen for many years\" ([Pliny, Natural History 6.35 (Bostock and Riley)](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=6:chapter=35)).",
+        "description": "After Stephen's death the believers scatter, and Philip, one of the seven chosen to serve the church, preaches in Samaria. Then an angel sends him south to the desert road from Jerusalem to Gaza. There he meets an Ethiopian official, a eunuch in charge of the whole treasury of Candace, queen of the Ethiopians, going home from worship in Jerusalem. He is reading aloud from Isaiah: \"He was led like a sheep to the slaughter.\" \"Do you understand what you are reading?\" Philip asks. \"How can I, unless someone guides me?\" Starting from that passage, Philip tells him the good news about Jesus. When they come to some water the Ethiopian asks to be baptised, and goes on his way rejoicing.",
+        "basis": "Acts tells it in the scattering that followed Stephen's death and before Saul's conversion, which is dated about 33 CE ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)).",
+        "significance": "The Law kept a eunuch out of the assembly of the LORD (Deut 23:1), but Isaiah promised eunuchs who hold fast to God's covenant \"an everlasting name that will not be cut off\" (Isa 56:4–5). One such man, a foreigner from far to the south, is baptised and goes home rejoicing.",
+        "thread": "The Psalms looked for a day when \"Cush will stretch out her hands to God\" (Ps 68:31). Here a man of Cush, the Bible's name for the lands south of Egypt, comes up to Jerusalem to worship, and goes home baptised.",
+        "people": [
+            "philip-the-evangelist",
+            "candace"
+        ],
+        "places": [
+            "jerusalem",
+            "gaza",
+            "azotus",
+            "caesarea",
+            "ethiopia"
+        ],
+        "cite": [
+            "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Candace",
+            "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=6:chapter=35",
+            "https://www.britannica.com/biography/Saint-Paul-the-Apostle"
+        ],
+        "partOf": "peters-ministry"
+    },
+    {
+        "id": "pauls-ministry",
+        "title": "Paul's Ministry",
+        "collection": true,
+        "hides": true,
+        "agreement": "conventional",
+        "verses": [
+            "Acts 9:1-31",
+            "Acts 13:1-28:31"
+        ],
+        "rank": 0,
+        "historicity": "probable",
+        "evidence": "Paul is known from his own letters as well as from Acts. Britannica records that he was converted about 33 CE, was active as a missionary in the 40s and 50s, was arrested in Jerusalem and, after a series of trials, sent to Rome, where he died, probably about 62–64 CE ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)). The places of his journeys are real cities of the Roman east, and the route Acts gives can be followed on the map ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)).",
+        "description": "The second half of Acts, with Paul at its head. On the road to Damascus the persecutor Saul meets the risen Jesus and becomes His apostle to the Gentiles. Sent out from Antioch with Barnabas, he makes three long journeys, through Cyprus and the cities of Galatia, into Macedonia and Greece, and to Ephesus, founding churches as he goes; between the first and second, the council at Jerusalem agrees that Gentiles need not be circumcised. At last he goes up to Jerusalem, is seized in the temple and held for two years at Caesarea. He appeals to Caesar, survives a shipwreck on Malta, and reaches Rome, where Acts leaves him preaching boldly under guard.",
+        "basis": "Its parts set its dates: from his conversion, about 33 CE, to his two years under guard in Rome, about 60–62 CE ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle); [World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)).",
+        "significance": "Through Paul the witness reaches \"the ends of the earth\" (Acts 1:8): city by city across the Roman world, until the gospel is preached in the empire's capital. His letters to the churches he founded make up much of the New Testament.",
+        "people": [
+            "paul",
+            "barnabas",
+            "silas",
+            "timotheus",
+            "luke"
+        ],
+        "places": [
+            "damascus",
+            "antioch",
+            "cyprus",
+            "galatia",
+            "macedonia",
+            "achaia",
+            "ephesus",
+            "jerusalem",
+            "caesarea",
+            "rome"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Saint-Paul-the-Apostle",
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
         ]
     },
     {
@@ -5822,7 +6209,7 @@
         "description": "Saul, a zealous Pharisee from Tarsus, is hunting down Jesus' followers. With letters from the high priest, he sets out for Damascus to arrest any he finds there. Near the city a light from heaven flashes around him. He falls to the ground and hears a voice: \"Saul, Saul, why do you persecute Me?\" \"Who are You, Lord?\" \"I am Jesus, whom you are persecuting.\" He gets up blind, and is led by the hand into Damascus, where for three days he neither eats nor drinks. Then a disciple named Ananias comes, lays hands on him, and something like scales falls from his eyes. He is baptised, and at once begins preaching in the synagogues that Jesus is the Son of God, to the astonishment of all who knew him.",
         "basis": "Paul was converted to faith in Jesus about 33 CE ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)). Three years later he went up to Jerusalem to meet Peter (Gal 1:18).",
         "significance": "The man who persecuted the church becomes its apostle to the Gentiles, the non-Jews: \"The man who formerly persecuted us is now preaching the faith he once tried to destroy\" (Gal 1:23). Thirteen of the New Testament's 27 books are letters under his name.",
-        "thread": "God told Ananias that Saul was \"My chosen instrument to carry My name before the Gentiles\" (Acts 9:15). Paul says God \"set me apart from my mother's womb\" to preach Christ among the Gentiles (Gal 1:15–16), as the servant in Isaiah was called \"from the womb\" (Isa 49:1) to be \"a light for the nations, to bring My salvation to the ends of the earth\" (Isa 49:6), the words Paul later takes as his own commission (Acts 13:47).",
+        "thread": "Through Jeremiah God said, \"before you were born I set you apart and appointed you as a prophet to the nations\" (Jer 1:5). Paul says the same of himself: God \"set me apart from my mother's womb\" to preach His Son \"among the Gentiles\" (Gal 1:15–16). The man hunting down Jesus' followers is, in the Lord's words, \"My chosen instrument to carry My name before the Gentiles\" (Acts 9:15).",
         "people": [
             "paul",
             "ananias-disciple-at-damascus"
@@ -5833,6 +6220,970 @@
         "cite": [
             "https://www.bibleodyssey.org/articles/paul/",
             "https://www.britannica.com/biography/Saint-Paul-the-Apostle"
+        ],
+        "partOf": "pauls-ministry"
+    },
+    {
+        "id": "peter-and-cornelius",
+        "title": "Peter and Cornelius",
+        "when": {
+            "at": 40,
+            "rough": true,
+            "earliest": 36,
+            "latest": 44
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 10:1-11:18"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "The story is told only in Acts. Caesarea was the seat of Judea's Roman governor ([Bible Odyssey (Fred L. Horton)](https://www.bibleodyssey.org/articles/caesarea-maritima/)), and Acts shows Peter as a leader of the believers in Jerusalem and in the early spread of the faith ([Bible Odyssey (Paul Dilley)](https://www.bibleodyssey.org/articles/peter/)). Cornelius's unit, the \"Italian Regiment\", is debated. A Cohors II Italica of Roman citizens is known in Caesarea only from 69 CE, though Ramsay found it in Syria by 69, and a centurion could have served in Caesarea while his cohort was elsewhere ([Encyclopedia of the Bible](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Italian-Band-Italian-Cohort)). Others hold that no Italian unit is attested in Judea before or after the war of 66–70, only in Syria ([Army of Roman Palestine](https://armyofromanpalestine.com/0147)).",
+        "description": "Cornelius, a Roman centurion at Caesarea, is a Gentile who worships Israel's God, gives to the poor and prays. An angel tells him to send for Simon Peter at Joppa. The next day, on a rooftop in Joppa, Peter sees a sheet let down from heaven full of animals that the Law calls unclean, and a voice says, \"Get up, Peter, kill and eat!\" He refuses; the voice answers, \"Do not call anything impure that God has made clean.\" Cornelius's men arrive, and Peter goes with them into a Gentile's house: \"God does not show favoritism, but welcomes those from every nation who fear Him.\" While he is still speaking, the Holy Spirit falls on all who hear, and they are baptised. Back in Jerusalem, the believers hear him out and praise God.",
+        "basis": "Acts tells it after Paul's conversion and before the death of Herod Agrippa I (Acts 12:20–23) in 44 CE; the story is usually set in the early 40s ([Encyclopedia of the Bible](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Italian-Band-Italian-Cohort)).",
+        "significance": "The Law had marked Israel off from the nations by clean and unclean food (Lev 20:25–26). Now God shows Peter that the wall is down, and the believers in Jerusalem agree: \"God has granted even the Gentiles repentance unto life\" (Acts 11:18).",
+        "thread": "Through Isaiah God said, \"Let no foreigner who has joined himself to the LORD say, 'The LORD will utterly exclude me from His people'\" (Isa 56:3). Cornelius is such a foreigner, and when the Spirit falls on him just as on the apostles, Peter asks who could refuse to baptise him (Acts 10:47).",
+        "people": [
+            "simon-peter",
+            "cornelius",
+            "simon-the-tanner"
+        ],
+        "places": [
+            "caesarea",
+            "joppa",
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/caesarea-maritima/",
+            "https://www.bibleodyssey.org/articles/peter/",
+            "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Italian-Band-Italian-Cohort",
+            "https://armyofromanpalestine.com/0147"
+        ],
+        "partOf": "peters-ministry"
+    },
+    {
+        "id": "the-church-at-antioch",
+        "title": "The Church at Antioch",
+        "when": {
+            "at": 42,
+            "rough": true,
+            "earliest": 40,
+            "latest": 45
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 11:19-30",
+            "Gal 2:11-13"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Paul's own letters place him in Syrian Antioch, where he lived and taught for years (Gal 1:21–2:1) ([Bible Odyssey (Julia Lambert Fogg)](https://www.bibleodyssey.org/articles/antioch/)), and Barnabas with him there (Gal 2:11–13); Barnabas linked Jerusalem with Antioch and is remembered alongside Paul as a teacher in the city ([Bible Odyssey (Jonathon Lookadoo)](https://www.bibleodyssey.org/articles/barnabas/)). Josephus records a great famine in Judea under the Roman governors who followed Agrippa, in Claudius's reign ([Josephus, Antiquities 20.101 (Whiston)](https://lexundria.com/j_aj/20.101/wst)). The name \"Christian\" is less certain: every text that uses it, Acts included, dates from the early second century ([Bible Odyssey (Paula Fredriksen)](https://www.bibleodyssey.org/articles/christian/)).",
+        "description": "Believers scattered by the persecution after Stephen's death travel as far as Antioch, the great city of Syria, telling the message only to Jews. But some of them, men from Cyprus and Cyrene, begin to speak to the Greeks as well, and a great number turn to the Lord. The church in Jerusalem sends Barnabas, who rejoices at what he finds, then goes to Tarsus to look for Saul and brings him back. For a whole year the two teach large numbers of people, and in Antioch the disciples are first called Christians. When a prophet named Agabus foretells a great famine, the believers each give what they can and send relief to the brothers in Judea by the hands of Barnabas and Saul.",
+        "basis": "Acts tells it after Cornelius and before Herod Agrippa's death in 44 CE, and ascribes the name \"Christian\" to Antioch in the early 40s ([Bible Odyssey (Paula Fredriksen)](https://www.bibleodyssey.org/articles/christian/)). The famine it foretells came under Claudius (Acts 11:28), in the years after Agrippa ([Josephus, Antiquities 20.101 (Whiston)](https://lexundria.com/j_aj/20.101/wst)).",
+        "significance": "Antioch becomes a church of Jews and Greeks together, and the base from which Barnabas and Saul are later sent out (Acts 13:1–3). Its first act of giving goes back to the believers in Judea, where the faith began.",
+        "people": [
+            "barnabas",
+            "paul",
+            "agabus"
+        ],
+        "places": [
+            "antioch",
+            "tarsus",
+            "phenice",
+            "cyprus",
+            "cyrene",
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/antioch/",
+            "https://www.bibleodyssey.org/articles/barnabas/",
+            "https://www.bibleodyssey.org/articles/christian/",
+            "https://lexundria.com/j_aj/20.101/wst"
+        ],
+        "partOf": "peters-ministry"
+    },
+    {
+        "id": "peters-escape-from-prison",
+        "title": "Peter's Escape from Prison",
+        "when": {
+            "at": 43,
+            "rough": true,
+            "earliest": 41,
+            "latest": 44
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 12:1-19"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "The king Acts calls Herod is Herod Agrippa I, grandson of Herod the Great. Britannica records that he ruled Judea from 41 to 44 CE, pursued strict Jewish policies, and vigorously repressed the Jewish Christians; it notes that Acts has him imprison Peter and execute James, son of Zebedee ([Britannica](https://www.britannica.com/biography/Herod-Agrippa-I)). His rule over Judea in those years is also given by Bible Odyssey ([Bible Odyssey (Meron M. Piotrkowski)](https://www.bibleodyssey.org/articles/agrippa-ii/)), and Josephus tells of his death at Caesarea after reigning three years over all Judea ([Josephus, Antiquities 19.343 (Whiston)](https://lexundria.com/j_aj/19.343-19.350/wst)). The escape itself is told only in Acts.",
+        "description": "King Herod Agrippa, wanting to please the Jews of Jerusalem, has the apostle James, brother of John, put to death with the sword. At the Feast of Unleavened Bread he arrests Peter too and sets four squads of soldiers to guard him until the Passover is over; the church prays hard for him. On the night before his trial, Peter sleeps chained between two soldiers. An angel wakes him, the chains fall from his wrists, and he follows past the guards to the iron gate of the city, which opens by itself. He goes to the house of Mary, mother of John Mark, where many are praying. The servant girl Rhoda knows his voice and is so overjoyed that she runs to tell them, leaving him knocking at the gate.",
+        "basis": "Herod Agrippa I ruled Judea from 41 CE until his death at Caesarea in the spring of 44 ([Britannica](https://www.britannica.com/biography/Herod-Agrippa-I)). Acts sets the arrest at a Passover in his reign, shortly before he went down to Caesarea (Acts 12:19), so 41–44, most likely 43 or 44.",
+        "significance": "The church's answer to the sword is prayer, and Peter walks out of the king's prison while they are still praying for him. He sends word \"to James and to the brothers\" and leaves Jerusalem for another place (Acts 12:17); from here Acts turns to Paul.",
+        "thread": "\"The angel of the LORD encamps around those who fear Him, and he delivers them\" (Ps 34:7). Peter, out in the street, says the same of himself: \"the Lord has sent His angel and rescued me from Herod's grasp\" (Acts 12:11).",
+        "people": [
+            "simon-peter",
+            "herod-agrippa-i",
+            "james-son-of-zebedee",
+            "mary-mother-of-john-mark",
+            "rhoda",
+            "john-mark"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Herod-Agrippa-I",
+            "https://www.bibleodyssey.org/articles/agrippa-ii/",
+            "https://lexundria.com/j_aj/19.343-19.350/wst"
+        ],
+        "partOf": "peters-ministry"
+    },
+    {
+        "id": "the-death-of-herod-agrippa",
+        "title": "The Death of Herod Agrippa",
+        "when": {
+            "at": 44,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Acts 12:20-24"
+        ],
+        "rank": 1,
+        "historicity": "established",
+        "evidence": "Josephus tells the same death on his own. At games in Caesarea held in honour of the emperor, Agrippa came into the theatre in a robe of silver that shone in the morning sun; his flatterers cried out that he was a god, and he did not rebuke them. A violent pain struck his belly at once, and after five days he died ([Josephus, Antiquities 19.343–350 (Whiston)](https://lexundria.com/j_aj/19.343-19.350/wst)). Britannica dates the games at Caesarea, and his death there, to the spring of 44 CE ([Britannica](https://www.britannica.com/biography/Herod-Agrippa-I)), and his rule over Judea from 41 to 44 is given by Bible Odyssey ([Bible Odyssey (Meron M. Piotrkowski)](https://www.bibleodyssey.org/articles/agrippa-ii/)).",
+        "description": "After Peter's escape, King Herod Agrippa goes down to Caesarea. The cities of Tyre and Sidon, which depend on his land for their food, are in a bitter quarrel with him, and they win over his chamberlain, Blastus, to ask for peace. On the appointed day Herod puts on his royal robes, sits on his throne and makes a speech, and the crowd shouts, \"This is the voice of a god, not a man!\" At once an angel of the Lord strikes him down, \"because Herod did not give glory to God\", and he is eaten by worms and dies. The king who killed James and meant to kill Peter is gone; \"but the word of God continued to spread and multiply.\"",
+        "basis": "Herod Agrippa I died at Caesarea in the spring of 44 CE, after games there in honour of Claudius ([Britannica](https://www.britannica.com/biography/Herod-Agrippa-I)). Josephus places it in the seventh year of his reign ([Josephus, Antiquities 19.350 (Whiston)](https://lexundria.com/j_aj/19.343-19.350/wst)).",
+        "significance": "Two accounts written apart, Acts and Josephus, tell of a king hailed as a god at Caesarea who did not refuse it and died within days. With the persecutor gone, the church grows, and Barnabas and Saul, their mission to Jerusalem done, return with John Mark (Acts 12:25).",
+        "thread": "Through Ezekiel God rebuked the ruler of Tyre: \"you have said, 'I am a god' … Yet you are a man and not a god\" (Ezek 28:2). Before the envoys of Tyre, Herod takes the same praise. Only One is to be called God, and it is His word, not the king's, that lasts.",
+        "people": [
+            "herod-agrippa-i",
+            "blastus"
+        ],
+        "places": [
+            "caesarea",
+            "tyre",
+            "sidon"
+        ],
+        "cite": [
+            "https://lexundria.com/j_aj/19.343-19.350/wst",
+            "https://www.britannica.com/biography/Herod-Agrippa-I",
+            "https://www.bibleodyssey.org/articles/agrippa-ii/"
+        ],
+        "partOf": "peters-ministry"
+    },
+    {
+        "id": "pauls-first-missionary-journey",
+        "title": "Paul's First Missionary Journey",
+        "when": {
+            "at": 46,
+            "until": 48,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 13:1-14:28"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Only Acts tells the journey. Paul's own letters fit it without naming its towns: he worked alongside Barnabas (Gal 2:1, 1 Cor 9:6) and writes that \"once I was stoned\" (2 Cor 11:25). A stone found near Paphos on Cyprus bears the name of Sergius Paulus with the title proconsul, the Roman governor Acts says Paul met there ([BAS Library](https://library.biblicalarchaeology.org/images/bsba280603700ljpg/)), though how far such inscriptions can be tied to him is debated ([Wikipedia](https://en.wikipedia.org/wiki/Sergius_Paulus)).",
+        "description": "In Antioch in Syria, the Holy Spirit tells the church, \"Set apart for Me Barnabas and Saul,\" Saul, also called Paul, and Barnabas sail to Cyprus with Barnabas' cousin John Mark. At Paphos the Roman governor, Sergius Paulus, believes. Crossing to what is now Turkey, they preach at Pisidian Antioch, where many Gentiles believe but they are driven out; they move on to Iconium, then Lystra. There Paul heals a man lame from birth, and the crowd hails them as the gods Zeus and Hermes. Then opponents stir the crowd to stone Paul and leave him for dead, but he gets up and goes on to Derbe. They retrace their steps, appointing elders in each new church, and sail home to report how God \"had opened the door of faith to the Gentiles.\"",
+        "basis": "The journey is dated about 46–48 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)). It comes before the Council of Jerusalem, which it led to (Acts 14:26–15:2).",
+        "significance": "Barnabas and Paul plant churches of Jews and Gentiles in what is now southern Turkey, and appoint elders to lead them (Acts 14:23). Their report that God had opened the door of faith to the Gentiles (Acts 14:27) is followed by the dispute over the law of Moses that takes them to Jerusalem (Acts 15:1–2).",
+        "people": [
+            "paul",
+            "barnabas",
+            "john-mark",
+            "sergius",
+            "elymas"
+        ],
+        "places": [
+            "antioch",
+            "seleucia",
+            "cyprus",
+            "salamis",
+            "paphos",
+            "perga",
+            "antioch-pisidia",
+            "iconium",
+            "lystra",
+            "derbe",
+            "attalia"
+        ],
+        "cite": [
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/",
+            "https://library.biblicalarchaeology.org/images/bsba280603700ljpg/",
+            "https://en.wikipedia.org/wiki/Sergius_Paulus"
+        ],
+        "collection": true,
+        "partOf": "pauls-ministry"
+    },
+    {
+        "id": "barnabas-and-saul-are-sent-out",
+        "title": "Barnabas and Saul Sent Out",
+        "partOf": "pauls-first-missionary-journey",
+        "when": {
+            "at": 46,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 13:1-3",
+            "Acts 11:19-26"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Only Acts tells how they were sent. Paul's own letters place him and Barnabas together at Antioch, where Paul says that \"even Barnabas was led astray\" when Peter stopped eating with Gentiles (Gal 2:11–13).",
+        "description": "Antioch in Syria, one of the great cities of the Roman East, has a growing church of Jews and Gentiles; it is there that the disciples were first called Christians. Among its prophets and teachers are Barnabas, a Jewish believer from Cyprus, and Saul, the former persecutor, with Simeon called Niger, Lucius of Cyrene and Manaen, who was brought up with Herod the tetrarch. While they are worshipping the Lord and fasting, the Holy Spirit says, \"Set apart for Me Barnabas and Saul for the work to which I have called them.\" After more fasting and prayer they lay their hands on the two, a sign of blessing and commissioning, and send them off.",
+        "basis": "The journey this begins is dated about 46–48 CE, and it set out from Antioch ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)).",
+        "significance": "The church at Antioch sends them, and it is to Antioch that they return to report \"all that God had done through them, and how He had opened the door of faith to the Gentiles\" (Acts 14:27).",
+        "people": [
+            "barnabas",
+            "paul",
+            "simeon-2744",
+            "lucius",
+            "manaen",
+            "holy-spirit"
+        ],
+        "places": [
+            "antioch"
+        ],
+        "cite": [
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
+        ]
+    },
+    {
+        "id": "paul-on-cyprus",
+        "title": "Paul on Cyprus",
+        "partOf": "pauls-first-missionary-journey",
+        "when": {
+            "from": "barnabas-and-saul-are-sent-out",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 13:4-12"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Only Acts tells it. A stone found near Paphos bears the name of Sergius Paulus and his title, proconsul ([BAS Library](https://library.biblicalarchaeology.org/images/bsba280603700ljpg/)). Its link to the man in Acts is not settled: a boundary stone of AD 47 in Rome names a Lucius Sergius Paulus among the curators of the Tiber, and the epigraphist Terence Mitford called identifying him with the proconsul of Cyprus \"at best a conjecture\"; Mitford also dated another inscription from Cyprus naming a proconsul Paulus, at Soli, no earlier than the middle of the first century, and probably considerably later ([Wikipedia](https://en.wikipedia.org/wiki/Sergius_Paulus)).",
+        "description": "Barnabas and Saul sail from Seleucia, the port of Antioch, to Cyprus, taking John Mark as their helper. They preach in the synagogues at Salamis, then cross the island to Paphos. There the Roman governor, the proconsul Sergius Paulus, \"a man of intelligence\", sends for them to hear the word of God. But a Jewish sorcerer in his court, Bar-Jesus, also called Elymas, tries to turn him from the faith. Saul, also called Paul, filled with the Holy Spirit, looks straight at him and says that the hand of the Lord is against him: he will be blind for a time. At once mist and darkness come over Elymas, and he gropes about for someone to lead him. The proconsul believes, astonished at the teaching about the Lord.",
+        "basis": "The journey is dated about 46–48 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)), and Cyprus was its first stop (Acts 13:4).",
+        "significance": "From here Acts calls him Paul instead of Saul (Acts 13:9), and he takes the lead: the next verse speaks of \"Paul and his companions\" (Acts 13:13), where before it was \"Barnabas and Saul\".",
+        "people": [
+            "paul",
+            "barnabas",
+            "john-mark",
+            "sergius",
+            "elymas"
+        ],
+        "places": [
+            "seleucia",
+            "cyprus",
+            "salamis",
+            "paphos"
+        ],
+        "cite": [
+            "https://library.biblicalarchaeology.org/images/bsba280603700ljpg/",
+            "https://en.wikipedia.org/wiki/Sergius_Paulus",
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
+        ]
+    },
+    {
+        "id": "paul-at-pisidian-antioch",
+        "title": "Paul at Pisidian Antioch",
+        "partOf": "pauls-first-missionary-journey",
+        "when": {
+            "from": "paul-on-cyprus",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 13:13-52"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Only Acts tells it, and scholars have debated how far its accounts of Paul are historical ([Bible Odyssey (Olivia Stewart Lester)](https://www.bibleodyssey.org/articles/thessalonica/)). Its pattern fits Paul's own letters, which give the gospel \"first to the Jew, then to the Greek\" (Rom 1:16).",
+        "description": "From Paphos they sail to Perga, on the south coast of what is now Turkey, where John Mark leaves them and goes home to Jerusalem. Paul and Barnabas travel inland to Antioch in Pisidia, a different city from the Antioch they started from. On the Sabbath the synagogue leaders invite them to speak. Paul retells Israel's story from Egypt to King David, and says that from David's descendants God has brought Israel the Saviour, Jesus, whom God raised from the dead. Through Him, he says, \"the forgiveness of sins is proclaimed to you.\" The next Sabbath nearly the whole city gathers. Some of the Jewish leaders, jealous of the crowds, contradict him, and Paul and Barnabas answer: \"we now turn to the Gentiles.\" The Gentiles rejoice, but the two are driven out.",
+        "basis": "The journey is dated about 46–48 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)).",
+        "significance": "It sets the pattern of Paul's journeys in Acts: the synagogue first, then the Gentiles when he is rejected (Acts 13:46, 18:6, 28:28).",
+        "thread": "God promised His servant, \"I will also make You a light for the nations, to bring My salvation to the ends of the earth\" (Isa 49:6). When the synagogue turns against them, Paul and Barnabas take those words as the Lord's command to them, and turn to the Gentiles (Acts 13:46–47).",
+        "people": [
+            "paul",
+            "barnabas",
+            "john-mark"
+        ],
+        "places": [
+            "perga",
+            "antioch-pisidia"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/thessalonica/",
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
+        ]
+    },
+    {
+        "id": "paul-is-stoned-at-lystra",
+        "title": "Paul Is Stoned at Lystra",
+        "partOf": "pauls-first-missionary-journey",
+        "when": {
+            "from": "paul-at-pisidian-antioch",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 14:1-23",
+            "2 Cor 11:25",
+            "2 Tim 3:11"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Paul writes in his own letters that \"once I was stoned\" (2 Cor 11:25), without saying where. Second Timothy names his sufferings \"in Antioch, Iconium, and Lystra\" (2 Tim 3:11), but it is widely viewed as not written by Paul himself ([Bible Odyssey (Olivia Stewart Lester)](https://www.bibleodyssey.org/articles/thessalonica/)).",
+        "description": "At Lystra, after fleeing a plot in Iconium, Paul sees that a man lame from birth has faith to be healed, and calls out, \"Stand up on your feet!\" The man jumps up and walks. The crowd shouts in their own language that the gods have come down in human form: they call Barnabas Zeus, and Paul Hermes, because he does the speaking. The priest of Zeus brings bulls and wreaths to sacrifice to them. The two tear their clothes and rush into the crowd: \"We too are only men,\" they cry, bringing news of \"the living God, who made heaven and earth.\" Then opponents from Antioch and Iconium win the crowd over. They stone Paul and drag him out of the city, thinking him dead. But as the disciples gather round, he gets up.",
+        "basis": "The journey is dated about 46–48 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)).",
+        "significance": "The next day Paul goes on to Derbe, then back through Lystra, Iconium and Antioch, telling the new believers, \"We must endure many hardships to enter the kingdom of God\" (Acts 14:22). At Lystra he later finds Timothy, who becomes his companion (Acts 16:1–3).",
+        "people": [
+            "paul",
+            "barnabas"
+        ],
+        "places": [
+            "iconium",
+            "lystra",
+            "derbe"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/thessalonica/",
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
+        ]
+    },
+    {
+        "id": "the-council-of-jerusalem",
+        "title": "The Council of Jerusalem",
+        "when": {
+            "at": 49,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 15:1-35",
+            "Gal 2:1-10"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Paul gives his own account of a meeting in Jerusalem: he went up with Barnabas and Titus, a Greek who \"was not compelled to be circumcised\", and James, Peter and John agreed that he should go to the Gentiles and they to the Jews (Gal 2:1–10). Britannica reads this as a deal struck in Jerusalem that let Paul keep his message ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)). Paul's letters also confirm James as a leading authority of the Jerusalem church, as Acts shows him at the council ([Bible Odyssey (Matt Jackson-McCabe)](https://www.bibleodyssey.org/articles/james/)). The two accounts differ: Paul says he spoke privately with the leaders (Gal 2:2) and that they asked only that he \"remember the poor\" (Gal 2:10), with no mention of the letter of rules in Acts.",
+        "description": "At Antioch in Syria, many Gentiles, people who are not Jews, now believe in Jesus. Men from Judea arrive teaching, \"Unless you are circumcised according to the custom of Moses, you cannot be saved.\" After sharp debate, Paul and Barnabas are sent to put the question to the apostles and elders in Jerusalem. Some believing Pharisees insist that Gentiles must keep the law of Moses. Peter answers that God gave the Gentiles the Holy Spirit too: \"it is through the grace of the Lord Jesus that we are saved, just as they are.\" James, the brother of Jesus, rules that they should not trouble the Gentiles, only ask them to avoid food offered to idols, sexual immorality, strangled meat and blood. A letter takes the ruling to Antioch, and the believers rejoice.",
+        "basis": "The council met in Jerusalem about 50 CE ([Britannica](https://www.britannica.com/event/Council-of-Jerusalem)). It is placed at 49, since Paul's next journey brought him to Philippi about 49 ([Bible Odyssey (Peter Oakes)](https://www.bibleodyssey.org/articles/philippi/)) and to Corinth late in 49 or early in 50 ([BAS Library](https://library.biblicalarchaeology.org/endnote/endnote-2-corinth-ephesus/)). Paul went up \"fourteen years later\" (Gal 2:1), counting from his conversion or from his first visit three years after it (Gal 1:18).",
+        "significance": "It settles that Gentiles may follow Jesus without first becoming Jews and keeping the law of Moses, asked only to keep a few essentials (Acts 15:28–29). Paul and Barnabas carry the letter back to the Gentile believers in Antioch (Acts 15:30–31).",
+        "thread": "Through Amos God promised, \"I will restore the fallen tent of David,\" for \"all the nations that bear My name\" (Amos 9:11–12). James quotes it to the council (Acts 15:16–17): the prophets agree with what God is now doing, taking from the Gentiles \"a people to be His own\" (Acts 15:14).",
+        "people": [
+            "paul",
+            "barnabas",
+            "simon-peter",
+            "james-brother-of-jesus",
+            "titus"
+        ],
+        "places": [
+            "jerusalem",
+            "antioch"
+        ],
+        "cite": [
+            "https://www.britannica.com/event/Council-of-Jerusalem",
+            "https://www.britannica.com/biography/Saint-Paul-the-Apostle",
+            "https://www.bibleodyssey.org/articles/james/",
+            "https://www.bibleodyssey.org/articles/philippi/",
+            "https://library.biblicalarchaeology.org/endnote/endnote-2-corinth-ephesus/"
+        ],
+        "partOf": "pauls-ministry"
+    },
+    {
+        "id": "pauls-second-missionary-journey",
+        "title": "Paul's Second Missionary Journey",
+        "collection": true,
+        "when": {
+            "from": "the-council-of-jerusalem",
+            "after": 0,
+            "lasting": 3,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 15:36-18:22",
+            "1 Thess 2:1-3:6",
+            "Phil 4:15-16"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Paul's own letters trace much of the route. He writes to the Thessalonians that he came to them after being shamefully treated at Philippi (1 Thess 2:2), and was then left alone in Athens (1 Thess 3:1); 1 Thessalonians is generally viewed as his earliest surviving letter, though scholars have debated how far Acts' accounts of Paul are historical ([Bible Odyssey (Olivia Stewart Lester)](https://www.bibleodyssey.org/articles/thessalonica/)). He founded the church at Philippi, his first in Europe ([Bible Odyssey (Peter Oakes)](https://www.bibleodyssey.org/articles/philippi/)), and the church at Corinth, which he later wrote to ([Bible Odyssey (David G. Horrell)](https://www.bibleodyssey.org/articles/corinth/)). An inscription at Delphi dates Gallio's arrival as governor in Corinth, where Acts says Paul stood before him ([BAS Library](https://library.biblicalarchaeology.org/endnote/endnote-2-corinth-ephesus/)).",
+        "description": "After the council, Paul and Barnabas fall out over whether to take John Mark again, and part ways. Paul takes Silas through Syria and Cilicia, and at Lystra a young disciple named Timothy joins them. Kept by the Spirit from preaching in Asia, they come to Troas, where a vision calls Paul across the sea to Macedonia in Greece. At Philippi they are beaten and jailed; at Thessalonica a mob accuses them of turning \"the world upside down\"; at Berea the Jews search the Scriptures daily. Paul goes on alone to Athens and speaks before its council, then spends a year and a half at Corinth. He sails home by way of Ephesus, greets the church in Jerusalem, and returns to Antioch.",
+        "basis": "The journey is dated about 49–52 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)). It follows the Council of Jerusalem (Acts 15:30–41).",
+        "significance": "The gospel crosses from Asia into Europe. The churches founded on it, at Philippi, Thessalonica and Corinth, receive Paul's letters: \"no church but you partnered with me,\" he tells the Philippians, \"even while I was in Thessalonica\" (Phil 4:15–16).",
+        "people": [
+            "paul",
+            "silas",
+            "timotheus",
+            "lydia",
+            "priscilla",
+            "aquila",
+            "gallio"
+        ],
+        "places": [
+            "antioch",
+            "lystra",
+            "troas",
+            "philippi",
+            "thessalonica",
+            "berea",
+            "athens",
+            "corinth",
+            "ephesus",
+            "caesarea",
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/",
+            "https://www.bibleodyssey.org/articles/thessalonica/",
+            "https://www.bibleodyssey.org/articles/philippi/",
+            "https://www.bibleodyssey.org/articles/corinth/",
+            "https://library.biblicalarchaeology.org/endnote/endnote-2-corinth-ephesus/"
+        ],
+        "partOf": "pauls-ministry"
+    },
+    {
+        "id": "the-macedonian-call",
+        "title": "The Macedonian Call",
+        "partOf": "pauls-second-missionary-journey",
+        "when": {
+            "from": "the-council-of-jerusalem",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 15:36-16:10"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Only Acts tells of the vision, which is beyond what history can test. Paul's own letters confirm where it led: he writes of \"the early days of the gospel\" in Macedonia (Phil 4:15), and of his suffering at Philippi before coming to Thessalonica (1 Thess 2:2). Philippi lay on the main road from Asia into Europe, the route that brought Paul there ([Bible Odyssey (Peter Oakes)](https://www.bibleodyssey.org/articles/philippi/)).",
+        "description": "Paul and Barnabas disagree so sharply over taking John Mark, who had left them on their first journey, that they part ways. Paul sets out with Silas instead. At Lystra they meet Timothy, the son of a Jewish believer and a Greek father, and he joins them. The Holy Spirit prevents them from preaching in the province of Asia, and when they try to enter Bithynia, \"the Spirit of Jesus would not permit them.\" So they come down to Troas, on the coast facing Greece. That night Paul has a vision of a man of Macedonia standing and pleading with him, \"Come over to Macedonia and help us.\" At once they get ready to leave, \"concluding that God had called us to preach the gospel to them.\"",
+        "basis": "Paul founded the church at Philippi, just across the sea, about 49 CE ([Bible Odyssey (Peter Oakes)](https://www.bibleodyssey.org/articles/philippi/)).",
+        "significance": "It takes the gospel from Asia into Europe. Here the story in Acts begins to say \"we\" instead of \"they\" (Acts 16:10).",
+        "people": [
+            "paul",
+            "silas",
+            "timotheus",
+            "barnabas",
+            "john-mark"
+        ],
+        "places": [
+            "lystra",
+            "troas",
+            "macedonia"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/philippi/"
+        ]
+    },
+    {
+        "id": "lydia-and-the-philippian-jailer",
+        "title": "Lydia and the Philippian Jailer",
+        "partOf": "pauls-second-missionary-journey",
+        "when": {
+            "from": "the-macedonian-call",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 16:11-40",
+            "1 Thess 2:2",
+            "Phil 4:15-16"
+        ],
+        "rank": 2,
+        "historicity": "probable",
+        "evidence": "Paul writes of the \"suffering and shameful treatment\" he endured at Philippi (1 Thess 2:2), and later wrote to the church there. The city fits Acts' picture: a Roman colony, as Acts calls it (Acts 16:12), where veteran soldiers had been settled, and where Paul founded his first congregation in Europe about 49 CE ([Bible Odyssey (Peter Oakes)](https://www.bibleodyssey.org/articles/philippi/)). Lydia is traditionally regarded as the first convert in Europe ([Bible Odyssey (Kennedy Thedford)](https://www.bibleodyssey.org/articles/lydia/)).",
+        "description": "At Philippi, a Roman colony in Macedonia, Paul and his companions go on the Sabbath to a place of prayer by the river. There Lydia, a dealer in purple cloth who worships God, listens, and \"the Lord opened her heart.\" She and her household are baptised, and she takes them in. Later Paul drives a spirit out of a slave girl who earns her owners money by fortune-telling. Furious, the owners drag Paul and Silas before the magistrates, who have them beaten and jailed with their feet in the stocks. At midnight they are praying and singing hymns when an earthquake throws open the doors. The jailer, about to kill himself, asks, \"Sirs, what must I do to be saved?\" \"Believe in the Lord Jesus,\" they reply, and that night he and his household are baptised.",
+        "basis": "Paul founded the church at Philippi about 49 CE ([Bible Odyssey (Peter Oakes)](https://www.bibleodyssey.org/articles/philippi/)).",
+        "significance": "The church begun in Lydia's house becomes Paul's faithful partner: \"no church but you partnered with me,\" he later writes to the Philippians (Phil 4:15). Released the next day, Paul and Silas reveal that they are Roman citizens, beaten without trial (Acts 16:37).",
+        "people": [
+            "paul",
+            "silas",
+            "lydia"
+        ],
+        "places": [
+            "neapolis",
+            "philippi"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/philippi/",
+            "https://www.bibleodyssey.org/articles/lydia/"
+        ]
+    },
+    {
+        "id": "paul-in-athens",
+        "title": "Paul in Athens",
+        "partOf": "pauls-second-missionary-journey",
+        "when": {
+            "from": "lydia-and-the-philippian-jailer",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 17:16-34",
+            "1 Thess 3:1"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Paul's own letter confirms he stayed in Athens, \"left on our own\" while Timothy went back to Thessalonica (1 Thess 3:1–2); only Acts tells of his speech. Its setting fits: the Areopagus, Athens' ancient council, was again carrying out important administrative, religious and educational duties under Roman rule ([Britannica](https://www.britannica.com/topic/Areopagus-Greek-council)), and the second-century traveller Pausanias saw \"altars of the gods named Unknown\" at Phalerum, the old harbour of Athens ([Pausanias 1.1.4 (Fordham)](https://sourcebooks.web.fordham.edu/ancient/pausanias-bk1.asp)).",
+        "description": "Waiting in Athens for Silas and Timothy, Paul is deeply troubled to see the city full of idols. He reasons every day in the synagogue and the marketplace, where Epicurean and Stoic philosophers, followers of two leading Greek schools, debate with him: \"What is this babbler trying to say?\" They bring him before the Areopagus, the city's ancient council. \"Men of Athens,\" he begins, \"I see that in every way you are very religious.\" He has found an altar \"TO AN UNKNOWN GOD\", and now proclaims Him: the God who made the world does not live in temples made by human hands, for \"in Him we live and move and have our being.\" God now commands all people to repent, and has proved it by raising a man from the dead. At the resurrection some mock; a few believe.",
+        "basis": "Paul came on from Athens to Corinth late in 49 or early in 50 ([BAS Library](https://library.biblicalarchaeology.org/endnote/endnote-2-corinth-ephesus/)).",
+        "significance": "Paul meets the Greeks on their own ground, quoting their own poets: \"We are His offspring\" (Acts 17:28). Among those who believe are Dionysius, a member of the council, and a woman named Damaris (Acts 17:34).",
+        "people": [
+            "paul",
+            "dionysius",
+            "damaris"
+        ],
+        "places": [
+            "athens"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Areopagus-Greek-council",
+            "https://sourcebooks.web.fordham.edu/ancient/pausanias-bk1.asp",
+            "https://library.biblicalarchaeology.org/endnote/endnote-2-corinth-ephesus/"
+        ]
+    },
+    {
+        "id": "paul-in-corinth",
+        "title": "Paul in Corinth",
+        "partOf": "pauls-second-missionary-journey",
+        "when": {
+            "at": 50,
+            "rough": true,
+            "earliest": 49,
+            "latest": 51
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 18:1-22",
+            "1 Cor 2:1-5",
+            "1 Cor 3:6"
+        ],
+        "rank": 2,
+        "historicity": "probable",
+        "evidence": "Paul founded the churches at Corinth and wrote them at least four letters ([Bible Odyssey (David G. Horrell)](https://www.bibleodyssey.org/articles/corinth/)), recalling that he came to them \"in weakness and fear\" (1 Cor 2:3). His letters also name Priscilla and Aquila as his co-workers (Rom 16:3, 1 Cor 16:19), and the Roman writer Suetonius records that the emperor Claudius expelled Jews from Rome in 49 CE, as Acts says brought the couple to Corinth ([Bible Odyssey (Lynn H. Cohick)](https://www.bibleodyssey.org/articles/priscilla-and-aquila/)). An inscription at Delphi dates Gallio's arrival as proconsul ([BAS Library](https://library.biblicalarchaeology.org/endnote/endnote-2-corinth-ephesus/)).",
+        "description": "From Athens Paul goes on to Corinth, a busy Roman city in southern Greece. There he meets Aquila and his wife Priscilla, Jews lately come from Italy because the emperor Claudius had ordered all Jews to leave Rome. They are tentmakers like Paul, and he stays and works with them. Every Sabbath he reasons in the synagogue, until opposition turns him to the Gentiles; yet Crispus, the synagogue leader, believes with his whole household. One night the Lord tells him in a vision, \"Do not be afraid; keep on speaking,\" for \"I have many people in this city.\" Paul stays a year and a half. Then some of the Jews bring him before Gallio, the Roman governor, who throws the case out: \"it is a dispute about words and names and your own law.\"",
+        "basis": "An inscription at Delphi dates Gallio's arrival in Corinth to the summer or autumn of 51 CE. Since Paul was brought before him near the end of his 18 months there, he must have arrived late in 49 or early in 50 and stayed through the summer of 51 ([BAS Library](https://library.biblicalarchaeology.org/endnote/endnote-2-corinth-ephesus/)).",
+        "significance": "Paul later writes to the church he plants here: \"I planted the seed and Apollos watered it, but God made it grow\" (1 Cor 3:6). Priscilla and Aquila sail with him to Ephesus, where they stay on (Acts 18:18–19), and Paul returns to Antioch (Acts 18:22).",
+        "people": [
+            "paul",
+            "priscilla",
+            "aquila",
+            "silas",
+            "timotheus",
+            "crispus",
+            "gallio"
+        ],
+        "places": [
+            "corinth",
+            "cenchreae",
+            "ephesus"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/corinth/",
+            "https://www.bibleodyssey.org/articles/priscilla-and-aquila/",
+            "https://library.biblicalarchaeology.org/endnote/endnote-2-corinth-ephesus/"
+        ]
+    },
+    {
+        "id": "pauls-third-missionary-journey",
+        "title": "Paul's Third Missionary Journey",
+        "collection": true,
+        "when": {
+            "at": 53,
+            "until": 57,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 18:23-21:16",
+            "Rom 15:25-31",
+            "1 Cor 16:1-9",
+            "2 Cor 8:1-9:15"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Paul's own letters confirm its main lines. He lived in Ephesus about 52–55 CE and wrote letters there, most likely including 1 Corinthians ([Bible Odyssey (Sarah F. Porter)](https://www.bibleodyssey.org/articles/ephesus/)), where he says he will stay \"until Pentecost\" (1 Cor 16:8). He gathered a collection from his Gentile churches for the poor believers in Jerusalem (Rom 15:25–26; 2 Cor 8–9), and in the late 50s returned to Jerusalem with the money he had raised and a few of his Gentile converts ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)). Writing ahead, he asked for prayer to be \"delivered from the unbelievers in Judea\" (Rom 15:31).",
+        "description": "Paul sets out again from Antioch and comes to Ephesus, the great city of the goddess Artemis on the coast of what is now Turkey. He stays there over two years, teaching daily, until a riot of silversmiths drives him on. He travels through Macedonia to Greece, gathering a gift from the Gentile churches for the poor believers in Jerusalem. At Troas a young man falls from a window and is taken up alive. At Miletus Paul says farewell to the elders of Ephesus, telling them they will not see him again. In town after town the Spirit warns that chains await him in Jerusalem, but he will not turn back: \"I am ready not only to be bound, but also to die in Jerusalem for the name of the Lord Jesus.\"",
+        "basis": "The journey is dated about 53–57 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)).",
+        "significance": "Paul's long stay makes Ephesus a centre from which \"everyone who lived in the province of Asia, Jews and Greeks alike, heard the word of the Lord\" (Acts 19:10). The journey ends with the gift of the Gentile churches carried to Jerusalem, and with Paul walking towards arrest (Acts 21:11–13).",
+        "thread": "Isaiah promised Jerusalem that \"the wealth of the nations will come to you\" (Isa 60:5). As the Magi once brought gold to the newborn King, now the Gentile churches send their gift to Jerusalem, and Paul calls his own work a priestly service, \"so that the Gentiles might become an offering acceptable to God\" (Rom 15:16).",
+        "people": [
+            "paul",
+            "timotheus",
+            "aristarchus",
+            "gaius-of-macedonia",
+            "sopater",
+            "tychicus",
+            "trophimus"
+        ],
+        "places": [
+            "antioch",
+            "galatia",
+            "phrygia",
+            "ephesus",
+            "macedonia",
+            "greece",
+            "troas",
+            "miletus",
+            "tyre",
+            "caesarea"
+        ],
+        "cite": [
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/",
+            "https://www.bibleodyssey.org/articles/ephesus/",
+            "https://www.britannica.com/biography/Saint-Paul-the-Apostle"
+        ],
+        "partOf": "pauls-ministry"
+    },
+    {
+        "id": "paul-in-ephesus",
+        "title": "Paul in Ephesus",
+        "partOf": "pauls-third-missionary-journey",
+        "when": {
+            "at": 53,
+            "rough": true,
+            "earliest": 52,
+            "latest": 55
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 19:1-20",
+            "1 Cor 16:8-9",
+            "1 Cor 15:32"
+        ],
+        "rank": 2,
+        "historicity": "probable",
+        "evidence": "Paul's own letters place him in Ephesus: he will stay \"until Pentecost, because a great door for effective work has opened to me, even though many oppose me\" (1 Cor 16:8–9), and he writes of having \"fought wild beasts in Ephesus\" (1 Cor 15:32). He lived there about 52–55 CE, and a church met in the home of Prisca and Aquila (1 Cor 16:19) ([Bible Odyssey (Sarah F. Porter)](https://www.bibleodyssey.org/articles/ephesus/)). The healings, the sons of Sceva and the burning of the books are told only in Acts.",
+        "description": "At Ephesus, a major port and the capital of the Roman province of Asia, Paul finds some disciples who have never heard of the Holy Spirit; he lays his hands on them, and the Spirit comes on them. For three months he argues in the synagogue, then moves his daily discussions to the lecture hall of Tyrannus, and for two years everyone in the province hears the word. God does extraordinary miracles through him: even handkerchiefs that have touched him are taken to the sick. Seven sons of Sceva, a Jewish chief priest, try to drive out a spirit \"by Jesus, whom Paul proclaims\", but the spirit answers, \"Jesus I know, and I know about Paul, but who are you?\" Many who practised magic bring their books and burn them, worth fifty thousand drachmas.",
+        "basis": "Paul lived in Ephesus from about 52 to 55 CE ([Bible Odyssey (Sarah F. Porter)](https://www.bibleodyssey.org/articles/ephesus/)). He spoke in the synagogue three months, then two years in the hall of Tyrannus (Acts 19:8–10); he later told the elders he had been with them three years (Acts 20:31).",
+        "significance": "From his base in Ephesus the word spreads through the whole province of Asia (Acts 19:10), and he writes from there to the church he had founded at Corinth.",
+        "people": [
+            "paul",
+            "sceva",
+            "tyrannus",
+            "priscilla",
+            "aquila"
+        ],
+        "places": [
+            "ephesus"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/ephesus/"
+        ]
+    },
+    {
+        "id": "the-riot-at-ephesus",
+        "title": "The Riot at Ephesus",
+        "partOf": "pauls-third-missionary-journey",
+        "when": {
+            "from": "paul-in-ephesus",
+            "after": 2,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 19:23-20:1",
+            "2 Cor 1:8-10"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Only Acts tells it, and scholars disagree about whether it happened ([Bible Odyssey (Sarah F. Porter)](https://www.bibleodyssey.org/articles/ephesus/)). Its setting fits: Artemis of the Ephesians was renowned throughout the Roman Empire, her temple was one of the Seven Wonders of the Ancient World, and her image and emblems appear on the city's coins (same source). Paul's own letters speak of hardships \"in the province of Asia\" so great that \"we despaired even of life\" (2 Cor 1:8).",
+        "description": "Ephesus is proud to be the guardian of the temple of Artemis, a goddess worshipped across the Roman world. A silversmith named Demetrius, who makes little silver shrines of her, gathers the craftsmen: this Paul says \"that man-made gods are no gods at all\", and their trade and the goddess's honour are in danger. Enraged, they shout, \"Great is Artemis of the Ephesians!\" The whole city rushes into the theatre, dragging two of Paul's companions, Gaius and Aristarchus. Paul wants to go in, but his friends hold him back. Most of the crowd do not even know why they are there, and for two hours they chant the goddess's name. At last the city clerk quiets them: these men have not robbed the temple, and the city risks being charged with rioting.",
+        "basis": "It comes near the end of Paul's stay in Ephesus, about 52–55 CE ([Bible Odyssey (Sarah F. Porter)](https://www.bibleodyssey.org/articles/ephesus/)): \"after the uproar had ended\", he left for Macedonia (Acts 20:1).",
+        "significance": "It shows what turning from idols cost a city that lived by them: a trade, a temple and a civic pride. Soon after, Paul leaves Ephesus for Macedonia (Acts 20:1).",
+        "people": [
+            "paul",
+            "demetrius",
+            "gaius-of-macedonia",
+            "aristarchus",
+            "alexander-jew-of-ephesus",
+            "diana"
+        ],
+        "places": [
+            "ephesus"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/ephesus/"
+        ]
+    },
+    {
+        "id": "eutychus-falls-from-a-window",
+        "title": "Eutychus Falls from a Window",
+        "partOf": "pauls-third-missionary-journey",
+        "when": {
+            "at": 57,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 20:1-12"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Only Acts tells it, in the first person: \"we came together to break bread\" (Acts 20:7). Paul's own letters confirm that he went from Ephesus to Macedonia and Greece and was about to take a gift to Jerusalem (Rom 15:25–26), the journey this falls on.",
+        "description": "After three months in Greece, Paul turns back through Macedonia to avoid a plot, and sails from Philippi to Troas, on the coast of what is now Turkey. On the first day of the week the believers gather in an upper room to break bread, lit by many lamps. Paul is leaving the next day, so he talks on and on until midnight. A young man named Eutychus, sitting in the window, sinks into a deep sleep and falls from the third storey. He is picked up dead. Paul goes down, throws himself on him and holds him: \"Do not be alarmed! He is still alive!\" Then he goes back upstairs, breaks bread and eats, and talks until daybreak before he leaves. The people take the boy home alive, greatly relieved.",
+        "basis": "The journey ends about 57 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)). Paul sailed from Philippi after the Feast of Unleavened Bread (Acts 20:6), in the spring, hurrying to reach Jerusalem by Pentecost (Acts 20:16).",
+        "significance": "Acts shows the believers gathered \"on the first day of the week\" to \"break bread\" (Acts 20:7), as the first believers in Jerusalem devoted themselves \"to the breaking of bread\" (Acts 2:42).",
+        "people": [
+            "paul",
+            "eutychus"
+        ],
+        "places": [
+            "macedonia",
+            "greece",
+            "troas"
+        ],
+        "cite": [
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
+        ]
+    },
+    {
+        "id": "pauls-farewell-at-miletus",
+        "title": "Paul's Farewell at Miletus",
+        "partOf": "pauls-third-missionary-journey",
+        "when": {
+            "from": "eutychus-falls-from-a-window",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 20:13-38",
+            "Rom 15:30-31"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Only Acts tells of the farewell. Paul's own letter, written before the journey, shares its foreboding: he asks the Romans to pray \"that I may be delivered from the unbelievers in Judea\" and that his service in Jerusalem may be accepted (Rom 15:30–31).",
+        "description": "In a hurry to reach Jerusalem by Pentecost, Paul sails past Ephesus and stops at Miletus, a port to the south, sending for the elders of the Ephesian church. He reminds them how he lived among them, warning them \"night and day with tears\". Now, \"compelled by the Spirit\", he is going to Jerusalem, warned in town after town that chains and afflictions await him. \"But I consider my life of no value to me, if only I may finish my course.\" He charges them to shepherd \"the church of God, which He purchased with His own blood\", for savage wolves will come. Then he kneels and prays with them; they weep and embrace him, grieved that they will never see his face again.",
+        "basis": "The journey ends about 57 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)). Paul was hurrying to reach Jerusalem by the day of Pentecost (Acts 20:16).",
+        "significance": "Paul hands on the care of the church he founded, charging its leaders to guard the flock after he is gone (Acts 20:28–31). It also keeps a saying of Jesus found in none of the Gospels: \"It is more blessed to give than to receive\" (Acts 20:35).",
+        "people": [
+            "paul"
+        ],
+        "places": [
+            "miletus",
+            "ephesus"
+        ],
+        "cite": [
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
+        ]
+    },
+    {
+        "id": "pauls-arrest-in-jerusalem",
+        "title": "Paul's Arrest in Jerusalem",
+        "when": {
+            "at": 57,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 21:17-23:35",
+            "Rom 15:30-31"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Britannica records that Paul was arrested in Jerusalem for taking a Gentile too far into the Temple precincts, and was sent to Rome after a series of trials ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)). The charge fits what is known of the Temple: an inscription found there warns that no foreigner may enter the enclosure around it, and that anyone caught \"shall have himself to blame for his consequent death\" ([BAS Library](https://library.biblicalarchaeology.org/images/bsba250506002ljpg/)), and Josephus describes such warnings, in Greek and Latin, set at intervals along its stone barrier ([Josephus, Jewish War 5.193–194 (Whiston)](https://lexundria.com/j_bj/5.193-5.194/wst)). Josephus also tells of an Egyptian false prophet who led a crowd from the wilderness against Jerusalem, was routed by Felix and escaped ([Josephus, Jewish War 2.261–263 (Whiston)](https://lexundria.com/j_bj/2.261-2.263/wst)): the man the commander takes Paul for, though Josephus gives his following as thirty thousand, and Acts as four thousand (Acts 21:38).",
+        "description": "In Jerusalem, James, the brother of Jesus, and the elders welcome Paul. To answer rumours that he teaches Jews to abandon the law of Moses, they ask him to join four men in a rite of purification at the Temple. Near its end, Jews from Asia see him there and cry out that he has brought Greeks into the holy place. The crowd is beating him to death when Roman soldiers seize him and bind him in chains. From the steps of the barracks Paul tells the crowd of his conversion, until at the word \"Gentiles\" they roar, \"Rid the earth of him!\" Before the Sanhedrin, the Jewish council, he sets Pharisees and Sadducees arguing over the resurrection. When forty men swear to kill him, the Roman commander sends him by night, under heavy guard, to the governor, Felix, at Caesarea.",
+        "basis": "Paul's third journey ended about 57 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)), arriving in Jerusalem soon after Pentecost (Acts 20:16). Felix held him two years before Festus succeeded him (Acts 24:27), and the voyage to Rome followed, about 60 CE (same source).",
+        "significance": "Paul's years of free travel end here: for the rest of Acts he is a prisoner. The night after the council, the Lord stands by him: \"As you have testified about Me in Jerusalem, so also you must testify in Rome\" (Acts 23:11).",
+        "people": [
+            "paul",
+            "james-brother-of-jesus",
+            "trophimus",
+            "claudius-lysias",
+            "ananias-high-priest",
+            "felix"
+        ],
+        "places": [
+            "jerusalem",
+            "antipatris",
+            "caesarea"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Saint-Paul-the-Apostle",
+            "https://library.biblicalarchaeology.org/images/bsba250506002ljpg/",
+            "https://lexundria.com/j_bj/5.193-5.194/wst",
+            "https://lexundria.com/j_bj/2.261-2.263/wst",
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
+        ],
+        "partOf": "pauls-ministry"
+    },
+    {
+        "id": "pauls-trials-at-caesarea",
+        "title": "Paul's Trials at Caesarea",
+        "when": {
+            "from": "pauls-arrest-in-jerusalem",
+            "after": 0,
+            "lasting": 2,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 24:1-26:32"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Britannica records that after a series of trials Paul was sent to Rome ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)). Everyone he stands before is known outside the Bible. Josephus tells how Felix, while governor of Judea, married Drusilla, a Jewish princess ([Josephus, Antiquities 20.141–143 (Whiston)](https://lexundria.com/j_aj/20.141-20.144/wst)), and how Nero sent Porcius Festus to succeed him ([Josephus, Antiquities 20.182 (Whiston)](https://lexundria.com/j_aj/20.182/wst)). Agrippa II, the last ruler of Herod's house, was brother to both Drusilla and Bernice, and is remembered in part for his role in Paul's trial ([Bible Odyssey (Meron M. Piotrkowski)](https://www.bibleodyssey.org/articles/agrippa-ii/)). Caesarea, the city Herod built on the coast, was the residence of the Roman governor ([Bible Odyssey (Fred L. Horton)](https://www.bibleodyssey.org/articles/caesarea-maritima/)).",
+        "description": "At Caesarea, the seat of Judea's Roman governor, the high priest's lawyer accuses Paul before the governor, Felix: he is \"a pestilence\", \"a ringleader of the sect of the Nazarenes\". Paul answers that he worships the God of his fathers and believes all that the Law and the Prophets say. Felix puts off a ruling; with his Jewish wife Drusilla, he hears Paul speak of righteousness, self-control and the coming judgement, and grows afraid; yet he keeps Paul in prison for two years, hoping for a bribe. When the new governor, Festus, offers to try him in Jerusalem, where an ambush awaits, Paul answers, \"I appeal to Caesar!\" Before King Agrippa and his sister Bernice he tells his story again. \"Can you persuade me in such a short time to become a Christian?\" asks the king.",
+        "basis": "Felix held Paul two years before Porcius Festus succeeded him (Acts 24:27), counting from the arrest about 57 CE; the voyage to Rome followed, about 60 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)). The year Festus arrived is not known for certain.",
+        "significance": "Paul's appeal to the emperor sends him to Rome, as the Lord had told him he must (Acts 23:11). Festus finds nothing in him worthy of death (Acts 25:25), and Agrippa agrees: \"This man could have been released if he had not appealed to Caesar\" (Acts 26:32).",
+        "thread": "Before King Agrippa, Paul sums up the whole thread himself: he says nothing \"beyond what the prophets and Moses said would happen: that the Christ would suffer, and as the first to rise from the dead, would proclaim light to our people and to the Gentiles\" (Acts 26:22–23). The servant whom God would make \"a light to the nations\" (Isa 42:6) is, for Paul, the Christ who suffered and rose.",
+        "people": [
+            "paul",
+            "felix",
+            "drusilla",
+            "tertullus",
+            "ananias-high-priest",
+            "agrippa",
+            "bernice"
+        ],
+        "places": [
+            "caesarea"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Saint-Paul-the-Apostle",
+            "https://lexundria.com/j_aj/20.141-20.144/wst",
+            "https://lexundria.com/j_aj/20.182/wst",
+            "https://www.bibleodyssey.org/articles/agrippa-ii/",
+            "https://www.bibleodyssey.org/articles/caesarea-maritima/",
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
+        ],
+        "partOf": "pauls-ministry"
+    },
+    {
+        "id": "pauls-voyage-to-rome",
+        "title": "Paul's Voyage to Rome",
+        "when": {
+            "from": "pauls-trials-at-caesarea",
+            "after": 2,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 27:1-28:15",
+            "2 Cor 11:25"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "That Paul was sent to Rome after his trials is recorded by Britannica ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)); the voyage and shipwreck are told only in Acts, in the first person: \"we\". The story fits what is known of sailing then. Sea travel on the Mediterranean was avoided between November and March, storms were frequent, and over a thousand ancient shipwreck sites are known; Paul himself writes of three earlier shipwrecks (2 Cor 11:25). Ancient storm stories borrowed language from earlier literature, but that does not make them unhistorical, and Acts 27 gives more nautical detail than many stories from antiquity ([Bible Odyssey (Troy M. Troftgruben)](https://www.bibleodyssey.org/articles/sea-travel-and-shipwrecks-in-the-ancient-world/)).",
+        "description": "Paul and other prisoners are handed to a centurion named Julius and put aboard ship for Italy. By the time they reach Crete, on a ship from Alexandria, it is late in the year and dangerous to sail. Paul warns of disaster; the owner and the pilot press on. A storm called the Northeaster drives them helpless for two weeks until they abandon all hope. Then Paul stands up: an angel has told him, \"you must stand before Caesar\", and not one life will be lost. On the fourteenth night they near land, and the ship runs aground and breaks up, but all 276 aboard reach the shore of Malta. There a viper fastens on Paul's hand and he shakes it off unharmed, and he heals the father of Publius, the island's chief official.",
+        "basis": "Festus succeeded Felix two years after Paul's arrest (Acts 24:27), and Paul sailed soon after. Acts says sailing had become dangerous because it was \"after the Fast\" (Acts 27:9), the Day of Atonement in the autumn (Lev 23:27); they wintered three months on Malta (Acts 28:11) and reached Rome in the spring. The journey to Rome is dated about 60 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)).",
+        "significance": "God's word to Paul holds through the storm: he must stand before Caesar (Acts 27:24), and he does reach Rome. Believers come out along the road to meet him, and \"when Paul saw them, he was encouraged and gave thanks to God\" (Acts 28:15).",
+        "people": [
+            "paul",
+            "julius",
+            "aristarchus",
+            "publius"
+        ],
+        "places": [
+            "caesarea",
+            "sidon",
+            "myra",
+            "fair-havens",
+            "crete",
+            "melita",
+            "syracuse",
+            "rhegium",
+            "puteoli",
+            "rome"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Saint-Paul-the-Apostle",
+            "https://www.bibleodyssey.org/articles/sea-travel-and-shipwrecks-in-the-ancient-world/",
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
+        ],
+        "partOf": "pauls-ministry"
+    },
+    {
+        "id": "paul-in-rome",
+        "title": "Paul in Rome",
+        "when": {
+            "from": "pauls-voyage-to-rome",
+            "after": 1,
+            "lasting": 2,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 28:16-31",
+            "Phil 1:12-13"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Britannica records that after his trials Paul was sent to Rome, and that he died, probably in Rome, about 62–64 CE; later Christian tradition, from the letter known as 1 Clement on, holds that he was executed there ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)). A community of Christians was already in Rome before Paul came, and early Christian tradition places his death in the city ([Bible Odyssey (Nicola Denzey Lewis)](https://www.bibleodyssey.org/articles/rome/)). Paul's own letter to the Philippians, written in chains, tells of the gospel becoming known \"throughout the whole palace guard\" (Phil 1:13).",
+        "description": "At Rome, Paul is allowed to live on his own, with a soldier to guard him. Three days after arriving he calls the leaders of the city's Jews together: \"It is because of the hope of Israel that I am bound with this chain.\" On a set day many come, and from morning to evening he argues from the Law of Moses and the Prophets about Jesus. Some are convinced and others are not, and as they leave he quotes Isaiah on a people \"ever hearing but never understanding\". For two whole years he stays in a house he rents, welcoming all who come. Here the book of Acts ends, with Paul still a prisoner: \"Boldly and freely he proclaimed the kingdom of God and taught about the Lord Jesus Christ.\"",
+        "basis": "Paul reached Rome in the spring after wintering on Malta (Acts 28:11), the journey dated about 60 CE ([World History Encyclopedia (Patrick Scott Smith)](https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/)), and Acts says he stayed two full years (Acts 28:30). His death is dated about 62–64 CE ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)).",
+        "significance": "The gospel that began in Jerusalem now reaches the capital of the empire. Acts ends with Paul in chains, yet preaching without hindrance; what happened to him next it does not say.",
+        "thread": "Paul's last recorded words in Acts quote the call of Isaiah, who was told he would speak to a people \"ever hearing, but never understanding\" (Isa 6:9–10). Many in Israel have not listened; yet \"God's salvation has been sent to the Gentiles, and they will listen!\" (Acts 28:28).",
+        "people": [
+            "paul"
+        ],
+        "places": [
+            "rome"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Saint-Paul-the-Apostle",
+            "https://www.bibleodyssey.org/articles/rome/",
+            "https://www.worldhistory.org/article/2515/the-journeys-of-paul-the-apostle/"
+        ],
+        "partOf": "pauls-ministry"
+    },
+    {
+        "id": "john-on-patmos",
+        "title": "John on Patmos",
+        "when": {
+            "at": 95,
+            "rough": true,
+            "earliest": 75,
+            "latest": 100
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Rev 1:9-20",
+            "Rev 21:1-5",
+            "Rev 22:1-5",
+            "Rev 22:20-21"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Patmos is a real island in the eastern Aegean, under the mainland city of Miletus; inscriptions show it had a gymnasium and a cult of Artemis. John says he was there \"because of the word of God and my testimony about Jesus\" (Rev 1:9), and early Christians read this as exile; exile is plausible, though the claim that Rome sent convicts there has no firm basis ([Bible Odyssey (Ian Boxall)](https://www.bibleodyssey.org/articles/patmos/)). Eusebius records the tradition that the apostle John was condemned to the island under Domitian and later returned to Ephesus ([Eusebius, Church History 3.18, 3.23 (New Advent)](https://www.newadvent.org/fathers/250103.htm)). Britannica notes that the text does not itself say John of Patmos is the apostle ([Britannica](https://www.britannica.com/topic/Revelation-to-John)). The visions, by their nature, can't be confirmed independently.",
+        "description": "John, a servant of Jesus, is on the island of Patmos \"because of the word of God and my testimony about Jesus\". On the Lord's day he hears a voice like a trumpet and turns to see the risen Christ in glory: \"I am the First and the Last, the Living One. I was dead, and behold, now I am alive forever and ever!\" He is told to write what he sees to seven churches in Asia. Vision follows vision: the throne of God, the Lamb who was slain, judgement on the powers of evil, and at the last a new heaven and a new earth, where God lives with His people, wipes away every tear, and \"there will be no more death\". The Bible closes with a promise and a prayer: \"Yes, I am coming soon.\" \"Amen. Come, Lord Jesus!\"",
+        "basis": "Irenaeus, quoted by Eusebius, says the revelation was seen \"at the end of the reign of Domitian\" ([Eusebius, Church History 3.18 (New Advent)](https://www.newadvent.org/fathers/250103.htm)), about AD 95. Britannica places the book in the last quarter of the first century ([Britannica](https://www.britannica.com/topic/Revelation-to-John)).",
+        "significance": "The last book of the Bible, and its last narrated event. Written to churches under pressure, it shows the end of the story: the Lamb on the throne, evil judged, and God making all things new.",
+        "thread": "The thread ends where it began. Through Isaiah God promised, \"I will create new heavens and a new earth\" (Isa 65:17), and John sees it come. The tree of life, barred to Adam and Eve in Eden (Gen 3:22–24), stands again by the river of life, its leaves \"for the healing of the nations\", and \"no longer will there be any curse\" (Rev 22:2–3).",
+        "people": [
+            "john-the-apostle",
+            "jesus-christ"
+        ],
+        "places": [
+            "patmos",
+            "ephesus",
+            "smyrna",
+            "pergamum",
+            "thyatira",
+            "sardis",
+            "philadelphia",
+            "laodicea"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/patmos/",
+            "https://www.newadvent.org/fathers/250103.htm",
+            "https://www.britannica.com/topic/Revelation-to-John"
         ]
     },
     {
@@ -5858,7 +7209,7 @@
         "description": "John the Baptist has told Herod Antipas, the ruler of Galilee, \"It is not lawful for you to have your brother's wife!\" Herod has married Herodias, his brother Philip's wife, so he locks John in prison. Herodias wants him dead, but Herod fears John, knowing he is a righteous and holy man. From prison John sends his disciples to ask Jesus, \"Are You the One who was to come?\" Then on Herod's birthday, Herodias' daughter dances for his guests, and the delighted king promises her anything she asks. Prompted by her mother, she asks for John's head on a platter. Herod is sorry, but won't go back on his oath in front of his guests. John is beheaded in prison, and his disciples bury his body.",
         "basis": "John's execution certainly came before the Nabataean king Aretas IV defeated Antipas in 35–36, and Britannica dates his death to 28–36 CE ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). The Gospels place it early in Jesus' ministry, so it's placed about AD 29.",
         "significance": "The last and greatest of the prophets dies for telling a king the truth. Jesus withdraws to a solitary place when He hears the news, and Herod, hearing of Jesus' miracles, fears that John has risen from the dead.",
-        "thread": "Malachi promised that God would send \"Elijah the prophet\" before the Day of the LORD (Mal 4:5). Jesus says John was that Elijah: \"all the Prophets and the Law prophesied until John\" (Matt 11:13–14). And John's death points ahead to His own: \"Elijah has already come, and they did not recognize him, but have done to him whatever they wished. In the same way, the Son of Man will suffer at their hands\" (Matt 17:12).",
+        "thread": "Jesus says that John is \"the Elijah who was to come\" (Matt 11:14), the forerunner promised at his birth. And John's death points ahead to His own: \"Elijah has already come, and they did not recognize him, but have done to him whatever they wished. In the same way, the Son of Man will suffer at their hands\" (Matt 17:12).",
         "people": [
             "john-the-baptist",
             "herod-antipas",
@@ -5869,7 +7220,8 @@
         "cite": [
             "https://www.britannica.com/biography/Saint-John-the-Baptist",
             "https://www.bibleodyssey.org/articles/john-the-baptist/"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "feeding-the-five-thousand",
@@ -5907,7 +7259,8 @@
             "https://www.esv.org/resources/esv-global-study-bible/facts-john-7/",
             "https://www.britannica.com/biography/Jesus/The-relation-of-Jesus-teaching-to-the-Jewish-law",
             "https://www.britannica.com/biography/Saint-John-the-Baptist"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "walking-on-water",
@@ -5929,7 +7282,7 @@
         "description": "After feeding the five thousand, Jesus sends His disciples ahead by boat and goes up the mountain alone to pray. By night the boat is out in the middle of the sea, and the disciples are straining at the oars against the wind. In the fourth watch of the night, Jesus comes to them, walking on the water. Seeing Him, they cry out in terror, thinking He is a ghost. \"Take courage! It is I. Do not be afraid.\" In Matthew, Peter asks to come to Him, steps out and walks on the water, but seeing the wind he begins to sink and cries, \"Lord, save me!\" Jesus catches him. When He climbs into the boat the wind dies down, and the disciples worship Him: \"Truly You are the Son of God!\"",
         "basis": "The same night as the feeding of the five thousand (Mark 6:45–48), when the Passover was near (John 6:4). It's placed in the spring of AD 29.",
         "significance": "The disciples, who had \"not understood about the loaves\" (Mark 6:52), now see Him master the sea itself. In Matthew it ends with them worshipping Him as \"the Son of God\".",
-        "thread": "Job says of God, \"He alone stretches out the heavens and treads on the waves of the sea\" (Job 9:8). On the Sea of Galilee Jesus walks on the waves.",
+        "thread": "Job says of God, \"He alone stretches out the heavens and treads on the waves of the sea\" (Job 9:8). Now Jesus walks on the waves, and the question the storm raised has its first answer: those in the boat worship Him, saying, \"Truly You are the Son of God!\" (Matt 14:33).",
         "people": [
             "jesus-christ",
             "simon-peter"
@@ -5944,7 +7297,8 @@
             "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/the-miracles-of-jesus/",
             "https://en.wikipedia.org/wiki/Sea_of_Galilee_Boat",
             "https://www.britannica.com/place/Sea-of-Galilee"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "peters-confession",
@@ -5966,7 +7320,7 @@
         "description": "Jesus takes His disciples to the villages around Caesarea Philippi, at the foot of Mount Hermon. On the way He asks them, \"Who do people say I am?\" Some say John the Baptist, they answer, others Elijah, or one of the prophets. \"But what about you? Who do you say I am?\" Simon Peter answers: \"You are the Christ, the Son of the living God.\" Jesus tells him that this was revealed to him by the Father, and that \"on this rock I will build My church.\" But from then on Jesus starts telling them plainly that He must go to Jerusalem, suffer, be killed, and rise on the third day. Peter rebukes Him, and Jesus rebukes Peter: \"Get behind Me, Satan!\"",
         "basis": "The Gospels place it after the feeding of the crowds in Galilee and before Jesus sets out for Jerusalem. It's placed between the spring Passover and the autumn Feast of Tabernacles of AD 29.",
         "significance": "A turning point: \"from that time on\" (Matt 16:21) Jesus heads towards the cross. The disciples finally say who Jesus is, and at once He tells them what kind of Messiah He will be: not a conqueror, but one who must suffer and die. Peter, named the rock the church will be built on, still cannot accept it.",
-        "thread": "God promised David a descendant whose kingdom would last forever: \"I will be his Father, and he will be My son\" (2 Sam 7:12–16). The Christ, the Anointed King, the Son of God: Peter's words name Jesus as that promised Son of David. But Jesus adds what no one expected: the King must suffer and die before He reigns.",
+        "thread": "God promised David a descendant whose kingdom would last forever: \"I will be his Father, and he will be My son\" (2 Sam 7:12–16). Peter answers, \"You are the Christ, the Son of the living God\" (Matt 16:16): the Anointed King, David's promised son. But from then on Jesus shows them what no one expected: He must suffer, be killed, and on the third day be raised (Matt 16:21).",
         "people": [
             "jesus-christ",
             "simon-peter"
@@ -5977,7 +7331,8 @@
         "cite": [
             "https://www.britannica.com/biography/Saint-Peter-the-Apostle",
             "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/excavating-banias/"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "jesus-is-transfigured",
@@ -6000,7 +7355,7 @@
         "description": "About a week after Peter's confession, Jesus takes Peter, James and John up a high mountain by themselves. There He is transfigured before them: His face shines like the sun, and His clothes become dazzling white. Moses and Elijah appear and talk with Him about His coming departure at Jerusalem. Peter, not knowing what to say, offers to put up three shelters. Then a bright cloud covers them, and a voice from the cloud says, \"This is My beloved Son, in whom I am well pleased. Listen to Him!\" The disciples fall face down in terror. Jesus touches them: \"Get up. Do not be afraid.\" Coming down, He tells them to tell no one until He has risen from the dead.",
         "basis": "Mark and Matthew place it \"after six days\" (Mark 9:2), Luke \"about eight days\" (Luke 9:28), after Peter's confession, near the start of Jesus' journey to Jerusalem ([Bible Odyssey](https://www.bibleodyssey.org/articles/the-transfiguration-of-jesus/)). It's placed soon after the confession, between the spring Passover and the autumn Feast of Tabernacles of AD 29.",
         "significance": "Christians rank it alongside the baptism, the crucifixion, the resurrection and the ascension as a key milestone of Jesus' life. Just as He has told the disciples He must die, they glimpse His glory, a foretaste of the resurrection.",
-        "thread": "Moses and Elijah stand for the Law and the Prophets, and their presence is often taken to mean that Jesus fulfils them. Moses had promised that God would raise up a prophet like him: \"You must listen to him\" (Deut 18:15). Now God Himself points to Jesus: \"Listen to Him!\" Moses' face shone after he met God on Sinai (Exod 34:29); Jesus' face shines with His own glory.",
+        "thread": "Moses promised that God would raise up a prophet like him: \"You must listen to him\" (Deut 18:15). On the mountain Moses himself appears, with Elijah, and the voice from the cloud points past them both to Jesus: \"This is My beloved Son, in whom I am well pleased. Listen to Him!\" (Matt 17:5). Moses' face shone after he met God on Sinai (Exod 34:29); here the disciples see Jesus' own glory (Luke 9:32).",
         "people": [
             "jesus-christ",
             "simon-peter",
@@ -6012,7 +7367,8 @@
         "places": [],
         "cite": [
             "https://www.bibleodyssey.org/articles/the-transfiguration-of-jesus/"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     },
     {
         "id": "healing-the-man-born-blind",
@@ -6043,6 +7399,7 @@
         "cite": [
             "https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/the-siloam-pool-where-jesus-healed-the-blind-man/",
             "https://www.britannica.com/biography/Jesus"
-        ]
+        ],
+        "partOf": "the-ministry-of-christ"
     }
 ]

@@ -8,8 +8,6 @@ Events I want on a timeline but haven't got to yet. Full drafts, where there are
 
 The entries are being rewritten from the start, single events first, with groupings and lenses built around them afterwards. The first round, with its groupings and lens drafts, is in `data/drafts/archive/` to reuse. The lists below are ideas for single events, by the era they fall in.
 
-- **Redemptive's milestones** (`data/drafts/archive/redemptive-flags.json`), once their entries are back: Creation is, the rest aren't yet.
-
 - **Groupings still to write:**
   - for Biblical-Historical: Primeval History, the Patriarchs, the Life & Ministry of Christ, the Apostolic Church, the Post-Apostolic Church;
   - for Geopolitical: Alexander and his successors, the Ptolemies, the Seleucids, Rome through the Hasmoneans, Herod the Great, Archelaus, the Roman province of Judaea, which have a note and a link each, and the empires before Babylon.

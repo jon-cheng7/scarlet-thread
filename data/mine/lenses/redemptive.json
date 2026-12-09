@@ -42,5 +42,37 @@
             "until": "Rev.22",
             "note": "Still to come, though Revelation 5–18 still has the church in view too."
         }
+    ],
+    "flags": [
+        {
+            "id": "creation",
+            "title": "Creation",
+            "at": "creation"
+        },
+        {
+            "id": "crisis",
+            "title": "Crisis",
+            "at": "adam-and-eve"
+        },
+        {
+            "id": "covenants-and-cycles",
+            "title": "Covenants & Cycles",
+            "at": "the-noahic-covenant"
+        },
+        {
+            "id": "christ",
+            "title": "Christ",
+            "at": "the-birth-of-jesus"
+        },
+        {
+            "id": "church",
+            "title": "Church",
+            "at": "the-day-of-pentecost"
+        },
+        {
+            "id": "consummation",
+            "title": "Consummation",
+            "yet": true
+        }
     ]
 }

@@ -92,11 +92,8 @@
             },
             {
                 "id": "apostolic",
-                "title": "Apostolic Period"
-            },
-            {
-                "id": "post-apostolic",
-                "title": "Post-Apostolic Church"
+                "title": "Apostolic Period",
+                "from": "the-day-of-pentecost"
             }
         ]
     }

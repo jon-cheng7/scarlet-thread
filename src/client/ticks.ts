@@ -16,6 +16,9 @@ export const yearLabel = (year: Year): string => {
     return bc >= 10_000 ? `${bc.toLocaleString('en-GB')} BC` : `${bc} BC`;
 };
 
+/** the year it is now: past it the line runs dotted, with no years, into what's still to come */
+export const today: Year = new Date().getFullYear();
+
 /** before this year the axis is compressed: each tenfold step further back takes the same room */
 export const deepFrom = -10_000;
 /** the room one tenfold step takes, in years' worth of axis */
@@ -147,7 +150,7 @@ const plain = (view: View, perYear: number, gap: number): Tick[] => {
             });
     for (
         let ad = Math.max(step, Math.ceil(view.from / step) * step);
-        ad <= view.until;
+        ad <= Math.min(view.until, today);
         ad += step
     )
         out.push({ year: ad, label: `AD ${ad}`, major: ad % major === 0 });

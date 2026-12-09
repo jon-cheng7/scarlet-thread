@@ -102,7 +102,7 @@ These five for now. Differences between traditions come later as children, not n
 
 ### Biblical-Historical
 
-Drawn along the line as eras, a tick where each begins and each named under the years; the one under the pointer is tinted. Those with a start so far: Primeval History from Creation, the Patriarchal Period from the Call of Abram, the Egyptian Sojourn from the Descent into Egypt, Exodus & Wilderness from The Exodus, Conquest & Settlement from Crossing the Jordan, Judges from the Death of Joshua, the United Monarchy from King Saul, the Divided Monarchy from The Kingdom Divides, the Exile from The Fall of Jerusalem, the Restoration from The Return from Exile, and the Intertestamental Period from The Silent Years, start to end.
+Drawn along the line as eras, a tick where each begins and each named under the years; the one under the pointer is tinted. Those with a start so far: Primeval History from Creation, the Patriarchal Period from the Call of Abram, the Egyptian Sojourn from the Descent into Egypt, Exodus & Wilderness from The Exodus, Conquest & Settlement from Crossing the Jordan, Judges from the Death of Joshua, the United Monarchy from King Saul, the Divided Monarchy from The Kingdom Divides, the Exile from The Fall of Jerusalem, the Restoration from The Return from Exile, the Intertestamental Period from The Silent Years, the Life & Ministry of Christ from the Birth of John the Baptist, and the Apostolic Period from Pentecost, start to end.
 
 - `biblical-historical/primeval`: Primeval History
 - `biblical-historical/patriarchal`: Patriarchal Period
@@ -117,9 +117,10 @@ Drawn along the line as eras, a tick where each begins and each named under the 
 - `biblical-historical/intertestamental`: Intertestamental Period
 - `biblical-historical/life-and-ministry-of-christ`: Life & Ministry of Christ
 - `biblical-historical/apostolic`: Apostolic Period
-- `biblical-historical/post-apostolic`: Post-Apostolic Church
 
-These are narrative classifications; they do not imply independent historical corroboration. Church history after the post-apostolic period comes later.
+These are narrative classifications; they do not imply independent historical corroboration.
+
+The timeline holds only what happens in the Bible: it ends with the Apostolic Period. Church history after it belongs to a separate church timeline, not here.
 
 ### Archaeological
 
@@ -185,7 +186,7 @@ People, places, a description, historicity and its evidence, dating basis, theol
 
 ## Collections
 
-A collection is an entry that holds others: from Egypt to Canaan, the Judges, David's rise, Elijah and Elisha. Its parts name it in `partOf`. One whose parts aren't written yet says so with `collection: true`, and is drawn as a collection all the same: a line in its own rail with a title once its title fits, and nothing while shut. Its parts show only once it's open, so a short one packed with parts stays one mark to click.
+A collection is an entry that holds others: from Egypt to Canaan, the Judges, David's rise, Elijah and Elisha. Its parts name it in `partOf`. One whose parts aren't written yet says so with `collection: true`, and is drawn as a collection all the same: a line in its own rail with a title once its title fits, and nothing while shut. Its parts show only once it's open, so a short one packed with parts stays one mark to click. It opens only once one of its parts has room to show: while crowded labels would let them all go, it stays shut, its own label kept.
 
 - **Sparingly.** Only for a story known by name, with several parts close together: the Exodus, Joseph, David's rise. Not for a long era whose entries are spread out; that's a period, or left as it is. Two levels deep at most.
 - **Usually one thread of the story.** A period can be one too when it gathers the stories told in it, like The Judges, though the Biblical-Historical view also draws it.
