@@ -62,7 +62,8 @@
             },
             {
                 "id": "united-monarchy",
-                "title": "United Monarchy"
+                "title": "United Monarchy",
+                "from": "king-saul"
             },
             {
                 "id": "divided-monarchy",
