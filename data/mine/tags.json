@@ -67,7 +67,8 @@
             },
             {
                 "id": "divided-monarchy",
-                "title": "Divided Monarchy"
+                "title": "Divided Monarchy",
+                "from": "the-kingdom-divides"
             },
             {
                 "id": "exile",

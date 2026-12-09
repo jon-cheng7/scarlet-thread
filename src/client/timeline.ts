@@ -405,7 +405,7 @@ const lesserOf = (events: Event[], k: number): string[] => {
         );
     return events
         .map((e, i) => ({ e, gap: gap(i) }))
-        .filter(({ e }) => e.rank > 1)
+        .filter(({ e }) => e.rank > 0)
         .sort((a, b) => b.e.rank - a.e.rank || a.gap - b.gap)
         .slice(0, k)
         .map(({ e }) => e.id);
@@ -640,14 +640,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         return w;
     };
 
-    const bold = (m: Mark): boolean => m.e?.rank === 1;
+    const bold = (m: Mark): boolean => (m.e?.rank ?? 2) <= 1;
 
     /** an event's label, on a stem from its own year or from the point it shares */
     const markOf = (e: Event, year = dotYear(e)): Mark => ({
         key: e.id,
         year,
         title: e.title,
-        font: `${e.rank === 1 ? 600 : 400} ${nameSize}px ${serif}`,
+        font: `${e.rank <= 1 ? 600 : 400} ${nameSize}px ${serif}`,
         e,
     });
 
@@ -1013,7 +1013,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         let placed = layout(s, perYear);
         if (full(placed)) {
             let lo = 1;
-            let hi = s.events.filter((e) => e.rank > 1).length;
+            let hi = s.events.filter((e) => e.rank > 0).length;
             while (lo < hi) {
                 const mid = (lo + hi) >> 1;
                 s.hidden = without(mid);

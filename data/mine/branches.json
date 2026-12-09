@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "id": "northern-israel",
+        "title": "Northern Israel",
+        "from": "the-kingdom-divides",
+        "until": -721,
+        "splits": true,
+        "main": "Judah"
+    }
+]

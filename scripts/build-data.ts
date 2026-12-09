@@ -858,7 +858,7 @@ await Promise.all([
 ]);
 
 const ranks = (items: { rank: number }[]): string =>
-    [1, 2, 3].map((r) => items.filter((i) => i.rank === r).length).join(' / ');
+    [0, 1, 2, 3].map((r) => items.filter((i) => i.rank === r).length).join(' / ');
 console.log(`books ${books.length}, verses ${order.size}`);
 console.log(
     `events ${placed.length} (ranks ${ranks(placed)}; ${events.length - placed.length} shelved)`,

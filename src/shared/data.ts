@@ -196,7 +196,7 @@ export type Event = Was & {
     period?: boolean;
     /** the branch it's on: none for the main line */
     branch?: string;
-    /** 1 shows zoomed out, 3 only up close */
+    /** 0 always shows, 1 zoomed out, 3 only up close */
     rank: number;
     note?: string;
     /** pages to check it against, or one */

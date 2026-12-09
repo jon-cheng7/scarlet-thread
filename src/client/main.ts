@@ -55,32 +55,46 @@ const entriesOf = (id: string): Event[] => {
     return source ? events.filter((e) => e.source === source) : [];
 };
 
-/** the views run as eras: each tag from the start of the entry it names to the next one's */
+/** the views run as eras: each tag from the year of the entry it names to the next one's, drawn
+ * from that entry's dot so it stands right at the tick */
 const eraViews = tagViews.filter((v) => v.tags.some((t) => t.from));
 /** the eras drawn along the line, from the last time the slots were filled */
 let eras: Era[] = [];
-type Era = { id: string; title: string; from: number; until: number };
+type Era = {
+    id: string;
+    title: string;
+    from: number;
+    until: number;
+    /** where it's drawn, in places on the axis */
+    start: number;
+    end: number;
+};
 
 /** the entries with their eras, each taking the one its year falls in, and the eras set for
  * drawing: the last runs to the end of the last entry */
 const withEras = (told: Dated[]): Dated[] => {
-    const at = new Map(told.map((e) => [e.id, e.when.at]));
+    const byId = new Map(told.map((e) => [e.id, e]));
     const last = Math.max(...told.map((e) => (e.when.until ?? e.when.at) + 1));
     const runs = eraViews.map((v) => {
         const starts = v.tags
             .flatMap((t) => {
-                const year = t.from === undefined ? undefined : at.get(t.from);
-                return year === undefined ? [] : [{ t, year }];
+                const e = t.from === undefined ? undefined : byId.get(t.from);
+                return e ? [{ t, year: e.when.at, x: spot(e) }] : [];
             })
-            .sort((a, b) => a.year - b.year);
+            .sort((a, b) => a.x - b.x);
         return {
             v,
-            list: starts.map(({ t, year }, i) => ({
-                id: `${v.id}/${t.id}`,
-                title: t.title,
-                from: year,
-                until: starts[i + 1]?.year ?? Math.max(last, year + 1),
-            })),
+            list: starts.map(({ t, year, x }, i) => {
+                const until = starts[i + 1]?.year ?? Math.max(last, year + 1);
+                return {
+                    id: `${v.id}/${t.id}`,
+                    title: t.title,
+                    from: year,
+                    until,
+                    start: x,
+                    end: starts[i + 1]?.x ?? place(until),
+                };
+            }),
         };
     });
     eras =
@@ -312,12 +326,11 @@ const plant = (): void => {
     );
 };
 
-/** a slot's branches, their ends placed under the chosen answers: a year, an entry's start or
- * end, or else its own first and last entries */
+/** a slot's branches, their ends placed under the chosen answers: a year, an entry's dot (for
+ * `from`) or end, or else its own first and last entries */
 const linesOf = (side: Side): Line[] => {
     const source = datasets.find((d) => d.id === chosen[side])?.source;
     const told = shown[side].filter((e) => e.back === undefined);
-    const start = (e: Dated): number => place(e.when.at);
     const end = (e: Dated): number => place((e.when.until ?? e.when.at) + 1);
     return branches
         .filter((b) => b.source === source)
@@ -336,7 +349,7 @@ const linesOf = (side: Side): Line[] => {
                 }
                 return own.length ? most(...own.map(of)) : undefined;
             };
-            const from = at(b.from, start, Math.min, place);
+            const from = at(b.from, spot, Math.min, place);
             if (from === undefined) return [];
             return [
                 {
@@ -358,8 +371,8 @@ const show = (side: Side): void => {
     view.eras(
         eras.map((r) => ({
             title: r.title,
-            from: place(r.from),
-            until: place(r.until),
+            from: r.start,
+            until: r.end,
         })),
     );
     plant();

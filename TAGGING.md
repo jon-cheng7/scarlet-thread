@@ -102,7 +102,7 @@ These five for now. Differences between traditions come later as children, not n
 
 ### Biblical-Historical
 
-Drawn along the line as eras, a tick where each begins and each named under the years; the one under the pointer is tinted. Those with a start so far: Primeval History from Creation, the Patriarchal Period from the Call of Abram, the Egyptian Sojourn from the Descent into Egypt, and Exodus & Wilderness from The Exodus.
+Drawn along the line as eras, a tick where each begins and each named under the years; the one under the pointer is tinted. Those with a start so far: Primeval History from Creation, the Patriarchal Period from the Call of Abram, the Egyptian Sojourn from the Descent into Egypt, Exodus & Wilderness from The Exodus, Conquest & Settlement from Crossing the Jordan, Judges from the Death of Joshua, the United Monarchy from King Saul, and the Divided Monarchy from The Kingdom Divides.
 
 - `biblical-historical/primeval`: Primeval History
 - `biblical-historical/patriarchal`: Patriarchal Period

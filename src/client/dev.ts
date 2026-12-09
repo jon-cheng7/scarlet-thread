@@ -50,6 +50,7 @@ const api = '/dev/api/events';
 const mostVerses = 300;
 
 const ranks: [number, string][] = [
+    [0, 'Key'],
     [1, 'Most important'],
     [2, 'Normal'],
     [3, 'Minor'],
