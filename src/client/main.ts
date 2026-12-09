@@ -21,9 +21,15 @@ import { button, el } from './dom.ts';
 import { steer, type Way } from './input.ts';
 import { load } from './load.ts';
 import { panel } from './panel.ts';
+import { reader } from './reader.ts';
 import { spot, story } from './story.ts';
 import { fold, place, today } from './ticks.ts';
-import { timeline, type Line, type Side } from './timeline.ts';
+import {
+    timeline,
+    type Line,
+    type Milestone,
+    type Side,
+} from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
 const [events, books, lenses, questions, tagViews, branches] =
@@ -150,7 +156,7 @@ const slotted = (): Record<Side, Dated[]> => {
 };
 
 const views = [
-    { id: 'timeline', title: 'Timeline' },
+    { id: 'timeline', title: 'Events' },
     { id: 'books', title: 'Books' },
 ];
 /** the lenses the books view can show: those over the text */
@@ -341,8 +347,16 @@ const plant = (): void => {
     const all = [...shown.above, ...shown.below];
     const lens = flagLenses.find((l) => l.id === chosen.flags);
     view.flag(
-        (lens?.flags ?? []).flatMap((f) => {
-            if (f.yet) return [{ title: f.title }];
+        (lens?.flags ?? []).flatMap((f): Milestone[] => {
+            // one still to come reads its section of the lens, if it has one
+            if (f.yet) {
+                const r = lens?.ranges.find((x) => x.id === f.id);
+                return [
+                    r?.from !== undefined && r.until !== undefined
+                        ? { title: f.title, span: [r.from, r.until] }
+                        : { title: f.title },
+                ];
+            }
             const e = all.find((x) => x.id === f.at);
             return e ? [{ title: f.title, e }] : [];
         }),
@@ -430,10 +444,16 @@ const pickSlot =
         rebuildWorld();
     };
 
+/** the reader the books view opens a chapter in */
+const leaf = reader(books, card.motion, () => {});
+
 let shelf = canon(
     books,
     textLenses.find((l) => l.id === chosen.lens),
+    leaf.read,
 );
+/** the books and their reader */
+const library = el('div', 'st-library', shelf, leaf.node);
 
 const picks = el('div', 'st-picks');
 const zoom = el(
@@ -466,7 +486,8 @@ const lay = (): void => {
     );
     stage.hidden = !onTimeline;
     zoom.hidden = !onTimeline;
-    shelf.hidden = onTimeline;
+    library.hidden = onTimeline;
+    if (onTimeline) leaf.shut();
 };
 
 const pickAnswer =
@@ -497,6 +518,7 @@ const pickLens = (id: string): void => {
     const next = canon(
         books,
         textLenses.find((l) => l.id === id),
+        leaf.read,
     );
     shelf.replaceWith(next);
     shelf = next;
@@ -545,11 +567,11 @@ app.append(
         zoom,
     ),
     stage,
-    shelf,
+    library,
 );
 lay();
 
-steer(canvas, view, move, { pick: choose, step });
+steer(canvas, view, move, { pick: choose, step, read: card.read });
 rebuildWorld();
 
 show('above');

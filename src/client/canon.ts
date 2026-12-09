@@ -1,7 +1,8 @@
 // The books view: all 66 books in order, gathered under the sections of a lens over the text.
-// Each chapter is a small cell, and a book split between sections shows its chapters in each
+// Each chapter is a small cell that opens it to read, and a book split between sections shows its
+// chapters in each
 
-import type { Book, Lens, LensRange } from '../shared/data.ts';
+import type { Book, Lens, LensRange, Span } from '../shared/data.ts';
 import { verse } from '../shared/refs.ts';
 import { el } from './dom.ts';
 
@@ -45,11 +46,19 @@ const covers = (pieces: Piece[]): string => {
     return `${start} – ${end}`;
 };
 
-const piece = (p: Piece): HTMLElement => {
+const piece = (p: Piece, read: (span: Span) => void): HTMLElement => {
     const cells: HTMLElement[] = [];
     for (let c = p.first; c <= p.last; c++) {
-        const cell = el('span', 'st-chapter');
+        const cell = el('button', 'st-chapter');
+        cell.type = 'button';
         cell.title = `${p.book.name} ${c}`;
+        cell.setAttribute('aria-label', cell.title);
+        cell.addEventListener('click', () =>
+            read([
+                verse(p.book.order, c, 1),
+                verse(p.book.order, c, p.book.chapters[c - 1] ?? 1),
+            ]),
+        );
         cells.push(cell);
     }
     return el(
@@ -65,19 +74,28 @@ const piece = (p: Piece): HTMLElement => {
     );
 };
 
-const section = (title: string, pieces: Piece[], note?: string): HTMLElement =>
+const section = (
+    title: string,
+    pieces: Piece[],
+    read: (span: Span) => void,
+    note?: string,
+): HTMLElement =>
     el(
         'section',
         'st-sect',
         el('h2', 'st-sect-name', title),
         pieces.length ? el('p', 'st-sect-span', covers(pieces)) : '',
         note ? el('p', 'st-sect-note', note) : '',
-        pieces.length ? el('div', 'st-sect-books', ...pieces.map(piece)) : '',
+        pieces.length
+            ? el('div', 'st-sect-books', ...pieces.map((p) => piece(p, read)))
+            : '',
     );
 
 export const canon = (
     books: Book[],
     lens: Lens<number> | undefined,
+    /** open a chapter to read */
+    read: (span: Span) => void,
 ): HTMLElement => {
     const ranges = lens?.ranges ?? [];
     const pieces = new Map<LensRange<number> | undefined, Piece[]>();
@@ -94,9 +112,11 @@ export const canon = (
     return el(
         'div',
         'st-canon',
-        ...ranges.map((r) => section(r.title, pieces.get(r) ?? [], r.note)),
+        ...ranges.map((r) =>
+            section(r.title, pieces.get(r) ?? [], read, r.note),
+        ),
         unplaced.length
-            ? section(lens ? 'Not yet placed' : 'The books', unplaced)
+            ? section(lens ? 'Not yet placed' : 'The books', unplaced, read)
             : '',
     );
 };

@@ -305,6 +305,42 @@
         ]
     },
     {
+        "id": "the-life-of-abraham",
+        "title": "Abraham",
+        "collection": true,
+        "hides": true,
+        "agreement": "disputed",
+        "verses": [
+            "Gen 11:27-25:11"
+        ],
+        "rank": 0,
+        "historicity": "plausible",
+        "evidence": "The cities of Abraham's early life are real: Ur was a great city of southern Mesopotamia, and Haran a settled trading town in the north. No inscription, document or find from the time names Abraham or his family. Some scholars think the stories of the patriarchs keep real memories, fitting the world of the second millennium BC ([Gordon (1975)](https://www.thegospelcoalition.org/themelios/issue/1-1/)); others that the likenesses to ancient customs are too loose to fix who Abraham was or when he lived ([Selman (1977)](https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/)); and more critical readings see the traditions growing in stages ([Finkelstein and Römer (2014)](https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23)).",
+        "description": "God calls Abram to leave his country and his father's house for a land He will show him, and promises to make him a great nation through whom all the families of the earth will be blessed. Abram goes, and wanders Canaan as a stranger. God binds Himself to the promise by covenant, and Abram believes Him. Years pass with no son; Hagar bears Ishmael, and God renames Abram Abraham, \"father of many nations\", giving circumcision as the sign of the covenant. Sodom and Gomorrah are destroyed. At last, when Abraham is a hundred, Sarah bears Isaac. God tests Abraham by asking for Isaac on Mount Moriah, and provides a ram in his place. Abraham buries Sarah, finds Isaac a wife, and dies \"old and contented\".",
+        "basis": "Its parts set its dates: from the call of Abram, when he is 75 (Gen 12:4), to his death at 175 (Gen 25:7), a hundred years counted from the Exodus by the ages Genesis gives. No independent record dates it.",
+        "significance": "\"Abram believed the LORD, and it was credited to him as righteousness\" (Gen 15:6). The promise to bless all the families of the earth through one man's family is where the story of the nations' rescue begins.",
+        "people": [
+            "abraham",
+            "sarah",
+            "isaac",
+            "ishmael-son-of-hagar",
+            "hagar",
+            "lot"
+        ],
+        "places": [
+            "ur-of-the-chaldees",
+            "haran",
+            "canaan-272",
+            "hebron",
+            "mount-moriah"
+        ],
+        "cite": [
+            "https://www.thegospelcoalition.org/themelios/issue/1-1/",
+            "https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/",
+            "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23"
+        ]
+    },
+    {
         "id": "the-call-of-abram",
         "title": "The Call of Abram",
         "when": {
@@ -357,7 +393,8 @@
             "https://www.thegospelcoalition.org/themelios/issue/1-1/",
             "https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/",
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23"
-        ]
+        ],
+        "partOf": "the-life-of-abraham"
     },
     {
         "id": "jobs-trials",
@@ -434,7 +471,8 @@
         "cite": [
             "https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR63178.PDF",
             "https://www.thegospelcoalition.org/themelios/article/preaching-from-the-patriarchs-background-to-the-exposition-of-genesis-15/"
-        ]
+        ],
+        "partOf": "the-life-of-abraham"
     },
     {
         "id": "the-birth-of-ishmael",
@@ -476,7 +514,8 @@
         ],
         "cite": [
             "https://wit-resources.s3.amazonaws.com/The-Problem-of-Childlessness-in-near-Eastern-Law-Patriarchs-of-Israel.pdf"
-        ]
+        ],
+        "partOf": "the-life-of-abraham"
     },
     {
         "id": "the-covenant-of-circumcision",
@@ -516,7 +555,8 @@
             "https://www.saet.ac.uk/Judaism/PatriarchsandMatriarchs",
             "https://doi.org/10.1515/9783111618517-003",
             "https://www.iranicaonline.org/articles/circumcision/"
-        ]
+        ],
+        "partOf": "the-life-of-abraham"
     },
     {
         "id": "sodom-and-gomorrah",
@@ -561,7 +601,8 @@
             "https://etsjets.org/wp-content/uploads/2010/08/files_JETS-PDFs_27_27-4_27-4-pp385-400_JETS.pdf",
             "https://hts.org.za/index.php/hts/article/download/2347/4161",
             "https://pmc.ncbi.nlm.nih.gov/articles/PMC12022329/"
-        ]
+        ],
+        "partOf": "the-life-of-abraham"
     },
     {
         "id": "the-birth-of-isaac",
@@ -600,7 +641,8 @@
         ],
         "cite": [
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23"
-        ]
+        ],
+        "partOf": "the-life-of-abraham"
     },
     {
         "id": "the-binding-of-isaac",
@@ -638,7 +680,8 @@
             "https://penelope.uchicago.edu/Josephus/ant-1.html",
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23",
             "https://escholarship.mcgill.ca/downloads/1r66j465d"
-        ]
+        ],
+        "partOf": "the-life-of-abraham"
     },
     {
         "id": "the-death-of-sarah",
@@ -676,7 +719,8 @@
         "cite": [
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23",
             "https://library.biblicalarchaeology.org/article/patriarchal-burial-site-explored-for-first-time-in-700-years/"
-        ]
+        ],
+        "partOf": "the-life-of-abraham"
     },
     {
         "id": "isaac-and-rebekah",
@@ -716,7 +760,8 @@
         "cite": [
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23",
             "https://english.tau.ac.il/node/1415"
-        ]
+        ],
+        "partOf": "the-life-of-abraham"
     },
     {
         "id": "the-death-of-abraham",
@@ -752,6 +797,45 @@
         "cite": [
             "https://www.academia.edu/29972948/I_Finkelstein_et_T_R%C3%B6mer_2014_Comments_on_the_Historical_Background_of_the_Abraham_Narrative_Between_Realia_and_Exegetica_HeBAI_3_1_2014_p_3_23",
             "https://library.biblicalarchaeology.org/article/patriarchal-burial-site-explored-for-first-time-in-700-years/"
+        ],
+        "partOf": "the-life-of-abraham"
+    },
+    {
+        "id": "the-life-of-israel",
+        "title": "Israel",
+        "collection": true,
+        "hides": true,
+        "agreement": "disputed",
+        "verses": [
+            "Gen 25:19-50:14"
+        ],
+        "rank": 0,
+        "historicity": "plausible",
+        "evidence": "No inscription, document or find from the time names Jacob. The name Israel is first found outside the Bible on the Merneptah Stele, about 1208 BC, where an Egyptian king lists Israel among the peoples he defeated in Canaan ([Britannica](https://www.britannica.com/topic/Israel-Stela)); that shows a people called Israel by then, not the man the name was first given to. Many scholars read the stories of Jacob as tales of how the tribes and their holy places began; others take them as memories of the man himself ([Britannica](https://www.britannica.com/EBchecked/topic/298924/Jacob)).",
+        "description": "Isaac's twins fight from the womb. Jacob, the younger, buys Esau's birthright for a bowl of stew and tricks their blind father into blessing him, then flees to his uncle Laban. On the way God meets him in a dream at Bethel and renews the promise made to Abraham. Jacob serves Laban twenty years for Leah and Rachel, and twelve sons are born to him. Coming home he wrestles through the night with God, who names him Israel, and he makes peace with Esau. His favourite son Joseph is sold into Egypt by his brothers, rises to rule under Pharaoh, and saves the family from famine. The aged Israel goes down to Egypt, blesses his sons and dies there.",
+        "basis": "Its parts set its dates: from the twins' birth, when Isaac is 60 (Gen 25:26), to Israel's death in Egypt at 147 (Gen 47:28), counted from the Exodus by the ages Genesis gives. No independent record dates it.",
+        "significance": "The family becomes a people: Jacob's twelve sons are the fathers of Israel's twelve tribes. Through all their scheming God keeps His promise, and Joseph sees it: \"what you intended against me for evil, God intended for good\" (Gen 50:20).",
+        "people": [
+            "israel",
+            "esau",
+            "isaac",
+            "rebekah",
+            "laban",
+            "leah",
+            "rachel",
+            "joseph-son-of-jacob",
+            "judah-patriarch"
+        ],
+        "places": [
+            "beersheba",
+            "bethel",
+            "haran",
+            "peniel",
+            "egypt"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Israel-Stela",
+            "https://www.britannica.com/EBchecked/topic/298924/Jacob"
         ]
     },
     {
@@ -790,7 +874,8 @@
         "cite": [
             "https://www.britannica.com/EBchecked/topic/298924/Jacob",
             "https://www.pentateuch.uzh.ch/en/Subprojects/Subproject-A.html"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "esau-sells-his-birthright",
@@ -820,7 +905,8 @@
         "cite": [
             "https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/",
             "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/the-nuzi-tablets/"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "isaac-blesses-jacob",
@@ -859,7 +945,8 @@
             "https://www.chabad.org/library/bible_cdo/aid/8223/showrashi/true",
             "https://www.britannica.com/EBchecked/topic/298924/Jacob",
             "https://www.pentateuch.uzh.ch/en/Subprojects/Subproject-A.html"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "jacobs-ladder",
@@ -897,7 +984,8 @@
         "cite": [
             "https://cris.haifa.ac.il/en/publications/reevaluating-bethel-5/",
             "https://cris.tau.ac.il/en/publications/bethel-revisited/"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "leah-and-rachel",
@@ -935,7 +1023,8 @@
         "cite": [
             "https://www.thegospelcoalition.org/themelios/article/comparative-methods-and-the-patriarchal-narratives/",
             "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/the-nuzi-tablets/"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "jacobs-sons",
@@ -989,7 +1078,8 @@
         "cite": [
             "https://www.britannica.com/topic/Twelve-Tribes-of-Israel",
             "https://bibleodyssey.org/people/main-articles/the-twelve-tribes-of-israel"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "jacob-becomes-israel",
@@ -1024,7 +1114,8 @@
         "cite": [
             "https://www.britannica.com/topic/Israel-Stela",
             "https://www.britannica.com/EBchecked/topic/298924/Jacob"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "israel-and-esau-reconcile",
@@ -1059,7 +1150,8 @@
         "cite": [
             "https://www.britannica.com/EBchecked/topic/298924/Jacob",
             "https://www.pentateuch.uzh.ch/en/Subprojects/Subproject-A.html"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "israels-covenant-at-bethel",
@@ -1095,7 +1187,8 @@
         "cite": [
             "https://cris.haifa.ac.il/en/publications/reevaluating-bethel-5/",
             "https://cris.tau.ac.il/en/publications/bethel-revisited/"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "the-death-of-rachel",
@@ -1133,7 +1226,8 @@
         "cite": [
             "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Rachels-Tomb",
             "https://www.bibleplaces.com/blog/2010/11/rachels-tomb-bible-vs-tradition/"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "joseph-sold-into-slavery",
@@ -1169,7 +1263,8 @@
         ],
         "cite": [
             "https://library.biblicalarchaeology.org/sidebar/dating-the-patriarchal-age-where-kitchen-erred/"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "judah-and-tamar",
@@ -1211,7 +1306,8 @@
         ],
         "cite": [
             "https://www.degruyterbrill.com/document/doi/10.1515/9781614512639-016/pdf"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "josephs-rise",
@@ -1246,7 +1342,8 @@
         "cite": [
             "https://en.wikipedia.org/wiki/Zaphnath-Paaneah",
             "https://en.wikipedia.org/wiki/Famine_Stela"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "descent-into-egypt",
@@ -1287,7 +1384,8 @@
         ],
         "cite": [
             "https://4dpuzzle.acdh.oeaw.ac.at/site"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "israel-blesses-his-sons",
@@ -1338,7 +1436,8 @@
         "cite": [
             "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/jacob-blessing",
             "https://biblehub.com/commentaries/cambridge/genesis/49.htm"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "the-death-of-israel",
@@ -1377,7 +1476,8 @@
         "cite": [
             "https://biblehub.com/commentaries/cambridge/genesis/50.htm",
             "https://library.biblicalarchaeology.org/article/patriarchal-burial-site-explored-for-first-time-in-700-years/"
-        ]
+        ],
+        "partOf": "the-life-of-israel"
     },
     {
         "id": "the-death-of-joseph",
@@ -2512,6 +2612,43 @@
         ]
     },
     {
+        "id": "the-judges",
+        "title": "The Judges",
+        "collection": true,
+        "hides": true,
+        "agreement": "disputed",
+        "verses": [
+            "Judg 2:6-21:25",
+            "Ruth 1:1-4:22",
+            "1 Sam 1:1-7:17"
+        ],
+        "rank": 0,
+        "historicity": "plausible",
+        "evidence": "Judges belongs to the Deuteronomic history, first written down about 550 BC in the Exile. Its historian sets the stories of single tribes' heroes in a repeated pattern of apostasy and deliverance, and gives them an all-Israel scope ([Britannica](https://www.britannica.com/topic/Book-of-Judges)). Some of it is very old: the Song of Deborah is thought to be one of the oldest parts of the Old Testament, giving a glimpse of Israelite life around the 12th century BC ([Britannica](https://www.britannica.com/biography/Deborah-biblical-figure)). None of the judges is named outside the Bible.",
+        "description": "After Joshua's death Israel lives among the Canaanites and turns to their gods. Again and again the same thing happens: the people do evil, God gives them over to their enemies, they cry out, and He raises up a judge to save them. Deborah and Barak defeat Sisera's chariots; Gideon routs Midian with three hundred men; Jephthah keeps a terrible vow; Samson fights the Philistines alone. The land sinks into violence, ending in civil war against Benjamin. Yet the faithfulness of Ruth, a Moabite, leads to King David's line. Samuel, the last of the judges, is born in answer to Hannah's prayer, and leads Israel back to the LORD.",
+        "basis": "Its parts set its dates: from Joshua's death to Samuel's victory at Mizpah, before Israel asks for a king, roughly the 12th and 11th centuries BC with a late Exodus. Adding up the years Judges gives makes too long a period, and the judges may have overlapped. No independent record dates it.",
+        "significance": "\"In those days there was no king in Israel; everyone did what was right in his own eyes\" (Judg 21:25). Each deliverance shows God's mercy, and each relapse shows that Israel needs more than a judge to save it.",
+        "people": [
+            "deborah-997",
+            "barak",
+            "gideon",
+            "jephthah",
+            "samson",
+            "ruth",
+            "samuel",
+            "hannah"
+        ],
+        "places": [
+            "canaan-272",
+            "shiloh",
+            "mizpah"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Book-of-Judges",
+            "https://www.britannica.com/biography/Deborah-biblical-figure"
+        ]
+    },
+    {
         "id": "the-cycle-of-sin",
         "title": "The Cycle of Sin",
         "when": {
@@ -2540,7 +2677,8 @@
         "cite": [
             "https://www.britannica.com/topic/Book-of-Judges",
             "https://www.britannica.com/topic/Baal-ancient-deity"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "deborah-and-barak",
@@ -2579,7 +2717,8 @@
         ],
         "cite": [
             "https://www.britannica.com/biography/Deborah-biblical-figure"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "the-gideon",
@@ -2614,7 +2753,8 @@
         "cite": [
             "https://www.britannica.com/topic/Midianites",
             "https://www.britannica.com/biography/Gideon-biblical-figure"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "the-samson",
@@ -2653,7 +2793,8 @@
         "cite": [
             "https://www.britannica.com/topic/Philistine-people",
             "https://www.britannica.com/biography/Samson"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "the-ruth",
@@ -2692,7 +2833,8 @@
         "cite": [
             "https://www.britannica.com/topic/Book-of-Ruth",
             "https://www.britannica.com/biography/David"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "jephthahs-vow",
@@ -2725,7 +2867,8 @@
         ],
         "cite": [
             "https://www.jewishencyclopedia.com/articles/8584-jephthah"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "the-levites-concubine",
@@ -2753,7 +2896,8 @@
         ],
         "cite": [
             "https://www.britannica.com/place/Gibeah"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "the-war-with-benjamin",
@@ -2782,7 +2926,8 @@
             "rimmon-1003",
             "jabesh-gilead",
             "shiloh"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "hannahs-prayer",
@@ -2818,7 +2963,8 @@
         "cite": [
             "https://www.britannica.com/biography/Hannah-Old-Testament-figure",
             "https://www.jewishencyclopedia.com/articles/13080-samuel-books-of"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "the-call-of-samuel",
@@ -2833,7 +2979,7 @@
             "1 Sam 3:1-21",
             "Acts 3:24"
         ],
-        "rank": 1,
+        "rank": 0,
         "historicity": "plausible",
         "evidence": "Critics count the story of Samuel's birth and calling as legend, for features plainly not historical, and doubt that the prophet had yet emerged in Israel as a distinct figure. Britannica adds that none of the material about Samuel in its present form dates from his own time ([Britannica](https://www.britannica.com/biography/Samuel-Hebrew-prophet)). The Jewish Encyclopedia (1905) calls the account of his life a compilation of sources of differing age and reliability, and reads ch. 3 as a play on his name, \"heard by God\" ([Jewish Encyclopedia (1905)](https://www.jewishencyclopedia.com/articles/13079-samuel)).",
         "description": "In days when the word of the LORD is rare, the boy Samuel sleeps in the temple at Shiloh, near the ark. A voice calls his name, and he runs to the old, half-blind priest Eli: \"Here I am.\" Eli sends him back to bed. On the third call Eli understands, and tells him to answer, \"Speak, LORD, for Your servant is listening.\" The LORD tells Samuel He will judge Eli's house for his sons' sins. In the morning Samuel fears to tell, but Eli makes him, and accepts it.",
@@ -2849,7 +2995,8 @@
         "cite": [
             "https://www.britannica.com/biography/Samuel-Hebrew-prophet",
             "https://www.jewishencyclopedia.com/articles/13079-samuel"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "abimelech",
@@ -2888,7 +3035,8 @@
         "cite": [
             "https://www.britannica.com/place/Shechem-ancient-Canaanite-city",
             "https://www.jewishencyclopedia.com/articles/305-abimelech"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "the-ark-captured-by-the-philistines",
@@ -2926,7 +3074,8 @@
         ],
         "cite": [
             "https://www.britannica.com/place/Shiloh-ancient-city-Palestine"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "the-ark-returned",
@@ -2958,7 +3107,8 @@
         "cite": [
             "https://www.britannica.com/topic/biblical-literature/Samuel-Israel-under-Samuel-and-Saul",
             "https://repository.up.ac.za/items/72fbd018-9079-49dd-9b84-a9190092dc52"
-        ]
+        ],
+        "partOf": "the-judges"
     },
     {
         "id": "samuels-victory-at-mizpah",
@@ -2993,6 +3143,45 @@
             "https://www.britannica.com/topic/biblical-literature/Samuel-Israel-under-Samuel-and-Saul",
             "https://www.britannica.com/biography/Samuel-Hebrew-prophet",
             "https://www.jewishencyclopedia.com/articles/13079-samuel"
+        ],
+        "partOf": "the-judges"
+    },
+    {
+        "id": "the-kings",
+        "title": "The Kings",
+        "collection": true,
+        "hides": true,
+        "agreement": "conventional",
+        "verses": [
+            "1 Sam 8:1-31:13",
+            "2 Sam 1:1-24:25",
+            "1 Kgs 1:1-22:53",
+            "2 Kgs 1:1-25:30"
+        ],
+        "rank": 0,
+        "historicity": "probable",
+        "evidence": "The early kings rest mainly on 1 and 2 Samuel: material evidence for David's reign is scant and fiercely debated, and a stela naming the \"house of David\" was carved more than a century after him ([Britannica](https://www.britannica.com/biography/David)). The later kings stand in the records of the empires around them. Babylon's own chronicle tells how Nebuchadnezzar took Jerusalem and its king in 597 BC ([COJS](https://cojs.org/the_babylonian_chronicle_-chronicle_5-_nebuchadnezzar_besieges_jerusalem-_597_bce/)), and historians agree that Babylon conquered Judah in 598/7 and 587/6 BC and deported its leaders ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)).",
+        "description": "Israel asks Samuel for a king like the nations. Saul is anointed, but disobeys and is rejected, and God chooses David, the shepherd who kills Goliath. David takes Jerusalem, brings the ark there, and God promises him a son whose throne will last for ever. Solomon builds the temple, but his heart turns to other gods, and after him the kingdom splits in two: Israel in the north and Judah in the south. Prophets warn king after king. Isaiah promises Immanuel; Hezekiah trusts God against Assyria; Josiah finds the Law and reforms the land. But Judah will not turn back, and at last Babylon burns Jerusalem and the temple and carries its people away.",
+        "basis": "Its parts set its dates: from Israel asking for a king, about 1020 BC, to the fall of Jerusalem in 586 BC ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)). Here it holds Judah's line; the northern kingdom's runs on its own branch.",
+        "significance": "The kings were meant to lead Israel in God's ways, and most did not: \"So Judah was taken into exile, away from its own land\" (2 Kgs 25:21). Yet God's promise to David stands, and the hope of a true son of David runs on through the prophets.",
+        "people": [
+            "saul",
+            "david",
+            "solomon",
+            "hezekiah-1512",
+            "josiah-1730",
+            "isaiah",
+            "nebuchadnezzar"
+        ],
+        "places": [
+            "jerusalem",
+            "gibeah",
+            "hebron"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/David",
+            "https://cojs.org/the_babylonian_chronicle_-chronicle_5-_nebuchadnezzar_besieges_jerusalem-_597_bce/",
+            "https://www.britannica.com/event/Babylonian-Captivity"
         ]
     },
     {
@@ -3029,7 +3218,8 @@
             "https://www.britannica.com/biography/Saul-king-of-Israel",
             "https://www.britannica.com/biography/Samuel-Hebrew-prophet",
             "https://www.britannica.com/topic/biblical-literature/Samuel-Israel-under-Samuel-and-Saul"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "king-saul",
@@ -3067,7 +3257,8 @@
         "cite": [
             "https://www.britannica.com/biography/Saul-king-of-Israel",
             "https://www.britannica.com/biography/Samuel-Hebrew-prophet"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "sauls-unlawful-sacrifice",
@@ -3101,7 +3292,8 @@
         "cite": [
             "https://www.britannica.com/biography/Saul-king-of-Israel",
             "https://www.britannica.com/biography/Samuel-Hebrew-prophet"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "saul-rejected",
@@ -3137,7 +3329,8 @@
         "cite": [
             "https://www.britannica.com/biography/Saul-king-of-Israel",
             "https://www.britannica.com/biography/Samuel-Hebrew-prophet"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "david-anointed",
@@ -3174,7 +3367,8 @@
         ],
         "cite": [
             "https://www.britannica.com/biography/David"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "david-and-goliath",
@@ -3216,7 +3410,8 @@
             "https://www.britannica.com/topic/Philistine-people",
             "https://www.britannica.com/biography/Goliath-biblical-figure",
             "https://www.britannica.com/topic/How-Tall-Was-Goliath-in-the-Bible"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "david-and-jonathan",
@@ -3247,7 +3442,8 @@
         "places": [
             "gibeah",
             "horesh"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "david-flees-from-saul",
@@ -3284,7 +3480,8 @@
             "nob",
             "gath",
             "adullam"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "david-spares-sauls-life",
@@ -3319,7 +3516,8 @@
         "cite": [
             "https://www.jewishencyclopedia.com/articles/13080-samuel-books-of",
             "https://www.britannica.com/place/En-Gedi"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "the-death-of-saul",
@@ -3356,7 +3554,8 @@
         "cite": [
             "https://www.britannica.com/biography/Saul-king-of-Israel",
             "https://www.britannica.com/place/Beit-Shean"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "king-david",
@@ -3392,7 +3591,8 @@
         ],
         "cite": [
             "https://www.britannica.com/biography/David"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "the-capture-of-jerusalem",
@@ -3424,7 +3624,8 @@
         "cite": [
             "https://www.britannica.com/place/Jerusalem/History",
             "https://www.britannica.com/biography/David"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "the-ark-comes-to-jerusalem",
@@ -3462,7 +3663,8 @@
             "https://www.britannica.com/topic/Ark-of-the-Covenant",
             "https://www.britannica.com/topic/Temple-of-Jerusalem",
             "https://repository.up.ac.za/items/72fbd018-9079-49dd-9b84-a9190092dc52"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "the-davidic-covenant",
@@ -3499,7 +3701,8 @@
             "https://www.britannica.com/topic/biblical-literature/Samuel-Israel-under-Samuel-and-Saul",
             "https://www.britannica.com/biography/David",
             "https://www.jewishencyclopedia.com/articles/4922-david"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "david-and-bathsheba",
@@ -3537,7 +3740,8 @@
         "cite": [
             "https://www.britannica.com/place/Amman",
             "https://www.britannica.com/topic/biblical-literature/Samuel-Israel-under-Samuel-and-Saul"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "absaloms-rebellion",
@@ -3582,7 +3786,8 @@
         "cite": [
             "https://www.jewishencyclopedia.com/articles/638-absaloms-tomb",
             "https://www.britannica.com/topic/biblical-literature/Samuel-Israel-under-Samuel-and-Saul"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "davids-census",
@@ -3617,7 +3822,8 @@
         "cite": [
             "https://www.jewishencyclopedia.com/articles/4171-census",
             "https://www.britannica.com/place/Jerusalem/History"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "king-solomon",
@@ -3658,7 +3864,8 @@
         ],
         "cite": [
             "https://www.britannica.com/biography/Solomon"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "solomons-wisdom",
@@ -3688,7 +3895,8 @@
         "cite": [
             "https://www.britannica.com/place/Gibeon",
             "https://www.jewishencyclopedia.com/articles/13842-solomon"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "building-the-temple",
@@ -3729,7 +3937,8 @@
             "https://www.biblicalarchaeology.org/daily/biblical-sites-places/temple-at-jerusalem/searching-for-the-temple-of-king-solomon/",
             "https://www.britannica.com/biography/Solomon",
             "https://www.britannica.com/topic/Temple-of-Jerusalem"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "the-temple-dedication",
@@ -3764,7 +3973,8 @@
         "cite": [
             "https://www.jewishencyclopedia.com/articles/13842-solomon",
             "https://www.nbcnews.com/id/wbna47373473"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "the-queen-of-sheba",
@@ -3795,7 +4005,8 @@
         "cite": [
             "https://www.britannica.com/place/Saba-ancient-kingdom-Arabia",
             "https://cris.bgu.ac.il/en/publications/incense-from-sheba-for-the-jerusalem-temple/"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "solomons-fall",
@@ -3834,7 +4045,8 @@
             "https://www.britannica.com/biography/Sheshonk-I",
             "https://pmc.ncbi.nlm.nih.gov/articles/PMC2575442/",
             "https://www.britannica.com/biography/Solomon"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "the-kingdom-divides",
@@ -3872,7 +4084,8 @@
         "cite": [
             "https://cojs.org/bamah_at_tel_dan-_10th_century_bce/",
             "https://www.britannica.com/topic/biblical-literature/Kings-Solomons-successors"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "the-man-of-god-from-judah",
@@ -3937,7 +4150,8 @@
         "cite": [
             "https://www.britannica.com/biography/Sheshonk-I",
             "https://digitalkarnak.ucsc.edu/bubastite-portal/"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "elijah-and-the-prophets-of-baal",
@@ -4023,7 +4237,7 @@
             "2 Chr 22:10-12",
             "2 Chr 23:1-21"
         ],
-        "rank": 1,
+        "rank": 2,
         "historicity": "plausible",
         "evidence": "Nothing outside the Bible records Athaliah or Joash. But the deaths that set it off are known: the Tel Dan stele, a 9th-century BCE victory monument now in the Israel Museum, boasts that its author, believed to be King Hazael of Aram (reigned about 842–806 BCE), defeated King Jehoram of Israel and King Ahaziah of Judah, \"king of the House of David\" ([Jewish Museum](https://thejewishmuseum.org/exhibitions/tel-dan-stele/)). The Bible has Jehu kill both kings (2 Kgs 9:24, 27).",
         "description": "Judah's king Ahaziah is killed in the north, in the uprising that wipes out Ahab's family there. His mother Athaliah, Ahab's own daughter married into David's family, seizes power in Jerusalem by murdering every heir to the throne, her own grandsons. But one baby escapes: Ahaziah's sister Jehosheba, wife of the priest Jehoiada, hides the infant Joash, and for six years he grows up secretly in the Temple while Athaliah rules. In the seventh year Jehoiada gathers the palace guard, brings out the seven-year-old, crowns and anoints him, and the people shout \"Long live the king!\" Athaliah is put to death, and Jehoiada leads king and people in renewing their covenant to be the LORD's people.",
@@ -4042,7 +4256,8 @@
         ],
         "cite": [
             "https://thejewishmuseum.org/exhibitions/tel-dan-stele/"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "jonah-and-nineveh",
@@ -4161,7 +4376,8 @@
         "cite": [
             "https://www.britannica.com/biography/Isaiah",
             "https://www.bibleodyssey.org/articles/isaiah/"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "isaiahs-immanuel",
@@ -4199,7 +4415,8 @@
         "cite": [
             "https://cojs.org/tiglath-pileser_iii_and_the_syro-ephraimite_war-_kalah_palace_summary_inscription-_729_bce/",
             "https://www.britannica.com/biography/Ahaz"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "the-fall-of-samaria",
@@ -4253,7 +4470,7 @@
             "Isa 37:1-38",
             "2 Chr 32:1-23"
         ],
-        "rank": 1,
+        "rank": 2,
         "historicity": "established",
         "evidence": "Assyria's side survives in detail. Sennacherib's prism, a six-sided inscribed pillar from about 701 BCE, tells of his campaign into Judah; his palace reliefs at Nineveh show the storming of Lachish, Judah's second city. Of Jerusalem he claims no capture: he kept Hezekiah shut up in \"his royal residence, like a bird in a cage\", and took a heavy payment from him ([COJS](https://cojs.org/the_assyrian_attack_on_judea-_rina_abrams-_cojs/)). Historians date the campaign to 701 BC: Sennacherib overran Judah, took 46 of its walled cities and was paid a heavy tribute of gold and silver, while Jerusalem was spared; and Hezekiah's Siloam tunnel brought the Gihon spring's water to a reservoir inside the city wall ([Britannica](https://www.britannica.com/biography/Hezekiah)).",
         "description": "Hezekiah is one of Judah's few good kings: he trusts the LORD, tears down the idols, and stops paying tribute to Assyria, the empire that has just swallowed northern Israel. He cuts a tunnel through the rock to bring a spring's water inside Jerusalem's walls. Then the Assyrian king Sennacherib invades, takes Judah's walled towns one by one, and sends his commander to the walls of Jerusalem to mock: no god has saved any nation from Assyria, so don't let Hezekiah make you trust in the LORD. Hezekiah takes the threatening letter into the Temple, spreads it out before God, and prays. The prophet Isaiah answers: the king of Assyria will not enter this city or shoot an arrow into it. That night the angel of the LORD strikes down the Assyrian camp, and Sennacherib goes home to Nineveh.",
@@ -4274,7 +4491,8 @@
         "cite": [
             "https://cojs.org/the_assyrian_attack_on_judea-_rina_abrams-_cojs/",
             "https://www.britannica.com/biography/Hezekiah"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "josiahs-reform",
@@ -4290,7 +4508,7 @@
             "2 Chr 34:1-33",
             "2 Chr 35:1-27"
         ],
-        "rank": 1,
+        "rank": 2,
         "historicity": "plausible",
         "evidence": "Historians accept the reform: with Assyria in chaos after the death of Ashurbanipal, Judah had unusual freedom, and about 621 BCE Josiah purged the Temple of foreign cults and ended worship at local shrines, a book found there giving the reform its decisive turn ([Britannica](https://www.britannica.com/biography/Josiah)). A seal impression found in Jerusalem's City of David reads \"(Belonging) to Nathan-Melek, Servant of the King\", a name borne by one of Josiah's officials in the reform (2 Kgs 23:11). Dated by its script to the mid-7th to early 6th century BCE, it lay in a building burned when the Babylonians sacked Jerusalem; there's no way to be sure it's the same man ([BAS (2019)](https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/)).",
         "description": "Josiah becomes king of Judah at eight, after his grandfather Manasseh's long reign full of idols. In his eighteenth year, workmen repairing the Temple find the Book of the Law, the law God gave through Moses, long lost and forgotten. When it's read to him, Josiah tears his clothes in grief: Judah has broken it all, and it warns of disaster for that. The prophetess Huldah confirms the disaster will come, but not in his lifetime, because he humbled himself. Josiah reads the book to all the people and leads them in a covenant to keep it. He clears the idols out of the Temple, destroys the shrines across the land, including Jeroboam's altar at Bethel, and keeps a Passover like none since the judges. Years later he is killed at Megiddo trying to stop Egypt's pharaoh Neco.",
@@ -4311,7 +4529,8 @@
         "cite": [
             "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/",
             "https://www.britannica.com/biography/Josiah"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "daniel-in-babylon",
@@ -4460,7 +4679,8 @@
         "cite": [
             "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/jeremiah-prophet-of-the-bible-brought-back-to-life/",
             "https://www.britannica.com/biography/Jeremiah-Hebrew-prophet"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "the-fall-of-jerusalem",
@@ -4499,7 +4719,8 @@
             "https://cojs.org/the_babylonian_chronicle_-chronicle_5-_nebuchadnezzar_besieges_jerusalem-_597_bce/",
             "https://www.britannica.com/event/Babylonian-Captivity",
             "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/"
-        ]
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "ezekiels-visions",
@@ -4843,7 +5064,7 @@
             "Matt 11:10-14",
             "Luke 1:17"
         ],
-        "rank": 1,
+        "rank": 2,
         "historicity": "plausible",
         "evidence": "Nothing outside the Bible records Malachi. Many think the name is not his own but taken from \"my messenger\" in Mal 3:1, so the author's real name is unknown ([USCCB](https://bible.usccb.org/bible/malachi/0)); Britannica likewise calls him an anonymous writer ([Britannica](https://www.britannica.com/topic/Malachi)).",
         "description": "A few generations after the exiles came home, the Temple stands again but the people's hearts have gone cold. The last of the Old Testament prophets, whose name means \"my messenger\", brings God's complaint. \"I have loved you,\" God says, and they ask, \"How have You loved us?\" The priests offer blind, lame and sick animals on the altar. People hold back their tithes, divorce their wives and marry worshippers of other gods, cheat workers and the poor, and grumble, \"Where is the God of justice?\" God answers that He is coming. First He will send a messenger to prepare the way, and then the Lord they are looking for will suddenly come to His temple, like a refiner's fire. Before that great day, He will send Elijah the prophet. Then the prophets fall silent.",

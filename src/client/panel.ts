@@ -15,7 +15,7 @@ import {
 } from '../shared/data.ts';
 import { bookFinder, findRefs, spanLabel } from '../shared/refs.ts';
 import { button, el } from './dom.ts';
-import { reader } from './reader.ts';
+import { reader, type Motion } from './reader.ts';
 import { dateText } from './timeline.ts';
 
 /** what each date rating means, as TAGGING.md puts it */
@@ -70,6 +70,10 @@ export type Panel = {
     reader: HTMLElement;
     /** show an event, or hide the panel */
     show: (e: Dated | undefined) => void;
+    /** open a passage in the reader, with no entry needed */
+    read: (span: Span) => void;
+    /** how boxes slide and fade, for a reader elsewhere */
+    motion: Motion;
 };
 
 /** the Scarlet Thread's mark, as drawn: one thread, looping and running on */
@@ -522,5 +526,13 @@ export const panel = (
         if (!same) node.scrollTop = 0;
     };
 
-    return { node, thread, tab, reader: passage.node, show };
+    return {
+        node,
+        thread,
+        tab,
+        reader: passage.node,
+        show,
+        read,
+        motion: { slideIn, slideOut, fade },
+    };
 };

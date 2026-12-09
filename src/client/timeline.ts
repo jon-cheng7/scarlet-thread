@@ -5,7 +5,7 @@
 // and grows into a band with its title once there's room; a collection's parts show only then.
 // Collections can sit in collections, each opening only inside its open whole
 
-import type { Dated as Event } from '../shared/data.ts';
+import type { Dated as Event, Span } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
 import { spot } from './story.ts';
 import { deepFrom, folded, place, ticks, today, yearLabel } from './ticks.ts';
@@ -71,18 +71,19 @@ const headFont = `500 11px ${sans}`;
 const flagFont = `italic 500 15px ${serif}`;
 const flagInset = 20;
 const flagRow = 22;
-const flagFade = 0.32;
+const flagFade = 0.85;
 /** how faint the poles are, the least height a flag flies at, and how much of one a label it
  * can't escape hides */
-const poleFade = 0.16;
+const poleFade = 0.45;
 const flagNear = 132;
 const flagHidden = 0.7;
 /** how far the dotted stretch still to come runs past today, and where on it a milestone
  * still to come flies, in pixels: it has no years, so it's the same at every zoom */
 const toCome = 180;
 const yetAt = 120;
-/** a milestone: flown from an entry, or with none from the stretch still to come */
-export type Milestone = { title: string; e?: Event };
+/** a milestone: flown from an entry, or with none from the stretch still to come, where a
+ * click reads its passage */
+export type Milestone = { title: string; e?: Event; span?: Span };
 /** how much of a branch's line a label over it hides */
 const branchHidden = 0.85;
 /** how much of the stems passing under a hovering label it hides */
@@ -262,8 +263,8 @@ type Mark = {
     crowd?: View;
 };
 
-/** what a click can land on: an event, or a crowd to zoom into */
-export type Target = { e: Event } | { years: View };
+/** what a click can land on: an event, a crowd to zoom into, or a passage to read */
+export type Target = { e: Event } | { years: View } | { span: Span };
 
 export type Side = 'above' | 'below';
 
@@ -296,8 +297,9 @@ export type Timeline = {
     opened: (e: Event) => boolean;
     focus: (e: Event | undefined) => void;
     hover: (e: Event | undefined) => void;
-    /** where the pointer is across the screen, to light the era under it; none once it leaves */
-    point: (x: number | undefined) => void;
+    /** where the pointer is, to light the era under it and any milestone it's on; none once it
+     * leaves */
+    point: (x: number | undefined, y?: number) => void;
     /** the chosen lens's milestones, each at its entry; none to take them down. Today always
      * flies */
     flag: (flags: Milestone[]) => void;
@@ -402,6 +404,9 @@ const reach = (whole: Event, parts: Event[]): View => {
         until: Math.max(...ends.map((p) => p[1])),
     };
 };
+
+/** across more years than this, entries of the least importance stay off, room or not */
+const wideYears = 1500;
 
 /** the ids of the first k entries to let go when labels crowd: the least important first, and
  * of those, the nearest to another entry. The same order at every zoom, so they go and come back
@@ -572,6 +577,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     /** where the milestones are drawn before they're slipped under */
     const back = document.createElement('canvas');
     let flags: Milestone[] = [];
+    /** where each milestone that opens something was drawn, and the one the pointer is on */
+    let flagHits: (Hit & { key: string })[] = [];
+    let lit: string | undefined;
     /** the Biblical-Historical eras along the line, in places on the axis */
     let eras: Era[] = [];
     /** the era under the pointer, lit */
@@ -1059,14 +1067,20 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                     .filter(({ spot }) => spot.row >= most - 1)
                     .map(({ m }) => stretch(m.year)),
             );
+        // zoomed far out, the least of them go whatever the room
+        const minor =
+            width / perYear >= wideYears
+                ? s.events.filter((e) => e.rank > 1).map((e) => e.id)
+                : [];
         /** the first so many lesser entries of each stretch */
         const without = (counts: Map<number, number>): Set<string> =>
-            new Set(
-                [...counts].flatMap(([k, n]) =>
+            new Set([
+                ...minor,
+                ...[...counts].flatMap(([k, n]) =>
                     lesserOf(stretches.get(k) ?? [], n),
                 ),
-            );
-        s.hidden = new Set();
+            ]);
+        s.hidden = new Set(minor);
         let placed = layout(s, perYear);
         const crowded = full(placed);
         if (crowded.size) {
@@ -1544,31 +1558,53 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
     /** every milestone and where it stands across the screen: the lens's, and today. Keys have
      * a space, so none matches an entry's id */
-    const poles = (): { key: string; title: string; x: number }[] => {
+    const poles = (): {
+        key: string;
+        title: string;
+        x: number;
+        t?: Target;
+        e?: Event;
+    }[] => {
         const now = scale.x(place(today));
         return [
             ...flags.map((f) => ({
                 key: f.e?.id ?? ' yet',
                 title: f.title,
                 x: f.e ? scale.x(spot(f.e)) : now + yetAt,
+                t: f.e ? { e: f.e } : f.span && { span: f.span },
+                e: f.e,
             })),
             { key: ' today', title: 'Today', x: now },
         ].map((f) => ({ ...f, x: Math.round(f.x) + 0.5 }));
     };
 
-    /** the lens's milestones: dashed poles up from the line, each flying a pennant and its title
-     * at its height. Faint, the lowest of all, and not for clicking */
+    /** the lens's milestones: dashed scarlet poles up from the line, each flying a pennant and
+     * its title at its height, the lowest of all. One that opens something glows under the
+     * pointer */
     const milestones = (c: CanvasRenderingContext2D): void => {
         const y0 = Math.round(middle());
         c.font = flagFont;
         c.textBaseline = 'middle';
+        flagHits = [];
         for (const f of poles()) {
             const w = measure(f.title, flagFont) + 16;
             const y = flown.get(f.key) ?? y0 - flagNear;
             if (f.x < -w || f.x > width + w) continue;
+            const glow = !!f.t && (lit === f.key || (!!f.e && hovered === f.e));
+            if (f.t)
+                flagHits.push({
+                    t: f.t,
+                    key: f.key,
+                    x0: f.x - 4,
+                    y0: y - 12,
+                    x1: f.x + w,
+                    y1: y + 4,
+                });
+            c.shadowColor = ink.scarlet;
+            c.shadowBlur = glow ? 12 : 0;
 
-            c.globalAlpha = poleFade;
-            c.strokeStyle = ink.soft;
+            c.globalAlpha = glow ? 0.9 : poleFade;
+            c.strokeStyle = ink.scarlet;
             c.lineWidth = 1;
             c.setLineDash([3, 4]);
             c.beginPath();
@@ -1579,8 +1615,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             c.lineTo(f.x, far);
             c.stroke();
             c.setLineDash([]);
-            c.globalAlpha = flagFade;
-            c.fillStyle = ink.soft;
+            c.globalAlpha = glow ? 1 : flagFade;
+            c.fillStyle = ink.scarlet;
             c.beginPath();
             c.moveTo(f.x, far);
             c.lineTo(f.x + 9, mid);
@@ -1589,6 +1625,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             c.fill();
             c.fillText(f.title, f.x + 14, mid);
         }
+        c.shadowBlur = 0;
         c.globalAlpha = 1;
     };
 
@@ -1631,8 +1668,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.restore();
     };
 
+    /** the milestone at a point that opens something, if any */
+    const flagAt = (
+        x: number,
+        y: number,
+    ): (Hit & { key: string }) | undefined =>
+        flagHits.find((h) => x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1);
+
     /** the milestones, placed and slipped under everything; true while any still eases */
     const under = (): boolean => {
+        // nothing to paint until the canvas has a size
+        if (!canvas.width || !canvas.height) return false;
         const moving = fly();
         beneath(milestones, flagHidden);
         return moving;
@@ -2384,7 +2430,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 if (x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1)
                     return h.t;
             }
-            return undefined;
+            // milestones lie under everything else
+            return flagAt(x, y)?.t;
         },
         focus: (e) => {
             if (e !== focused) {
@@ -2422,7 +2469,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 if (!Number.isNaN(s.level)) relayout(s, s.level);
             draw(view);
         },
-        point: (x) => {
+        point: (x, y) => {
+            const on =
+                x === undefined || y === undefined ? undefined : flagAt(x, y)?.key;
+            if (on !== lit) {
+                lit = on;
+                draw(view);
+            }
             const at = x === undefined ? undefined : scale.year(x);
             const r =
                 at === undefined

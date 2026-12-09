@@ -1,7 +1,7 @@
 // Moving around: dragging pans both ways, scrolling of any kind only ever zooms, about the pointer,
 // pinches zoom about the fingers, and the keys do both. A click picks an event or opens a crowd
 
-import type { Dated as Event } from '../shared/data.ts';
+import type { Dated as Event, Span } from '../shared/data.ts';
 import type { Target, Timeline } from './timeline.ts';
 import type { Mover } from './view.ts';
 
@@ -22,6 +22,8 @@ export type Hooks = {
     pick?: (e: Event | undefined) => void;
     empty?: (year: number) => void;
     step?: (way: Way) => boolean;
+    /** read a passage, from a milestone with no entry of its own */
+    read?: (span: Span) => void;
 };
 
 export const steer = (
@@ -46,6 +48,7 @@ export const steer = (
             if (!t) hooks.empty?.(yearAt(x));
             return;
         }
+        if ('span' in t) return void hooks.read?.(t.span);
         const { from, until } = t.years;
         const room = Math.max((until - from) * 0.4, 2);
         mover.go({ from: from - room, until: until + room });
@@ -93,7 +96,7 @@ export const steer = (
         if (!before) {
             const t = timeline.hit(...local(e));
             timeline.hover(eventOf(t));
-            timeline.point(local(e)[0]);
+            timeline.point(...local(e));
             canvas.style.cursor = t ? 'pointer' : '';
             return;
         }

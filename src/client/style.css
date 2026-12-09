@@ -403,6 +403,19 @@ textarea.st-input {
 
 /* the books view: a lens's sections, each with its books as rows of chapter cells */
 
+/* the books, with the reader a chapter opens in over them on the right */
+.st-library {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.st-library .st-reader {
+    right: 24px;
+}
+
 .st-canon {
     flex: 1;
     min-height: 0;
@@ -431,6 +444,8 @@ textarea.st-input {
     margin: 0;
     color: var(--st-ink-soft);
     font: var(--st-display);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .st-sect:hover .st-sect-name {
@@ -481,6 +496,9 @@ textarea.st-input {
 .st-chapter {
     width: 7px;
     height: 7px;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
     border-radius: 2px;
     background: var(--st-rule);
     opacity: 0.5;
