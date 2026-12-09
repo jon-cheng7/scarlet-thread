@@ -360,6 +360,42 @@
         ]
     },
     {
+        "id": "jobs-trials",
+        "title": "Job's Trials",
+        "near": -1999,
+        "agreement": "disputed",
+        "verses": [
+            "Job 1:1-22",
+            "Job 2:1-13",
+            "Job 19:25-27",
+            "Job 38:1-41",
+            "Job 42:1-17",
+            "Ezek 14:14",
+            "Jas 5:11"
+        ],
+        "rank": 1,
+        "historicity": "disputed",
+        "evidence": "Nothing outside the Bible records Job. Many scholars read the book as poetry set in the frame of an old story: Britannica dates the prose before the 6th century BCE and the poetry to the 6th–4th centuries BCE, and takes the tale as a legend from outside Israel ([Britannica](https://www.britannica.com/topic/The-Book-of-Job)). Others read Job as a real man: Ezekiel names him alongside Noah and Daniel (Ezek 14:14), and James points to his perseverance (Jas 5:11).",
+        "description": "Job is a rich and good man in the land of Uz, east of Canaan, who fears God and keeps away from evil. Satan, the accuser, claims Job only serves God because God has blessed him, so God lets him be tested. In one day Job loses his herds, his servants and all ten of his children; then his body breaks out in painful sores. He still won't curse God: \"The LORD gave, and the LORD has taken away. Blessed be the name of the LORD.\" Three friends come to comfort him, but they insist he must be suffering for some sin. Job knows he isn't, and pleads to put his case before God. At last God answers out of a storm, not with reasons but with the wonders of creation: \"Where were you when I laid the foundations of the earth?\" Job bows before Him, and God restores him with twice what he had before.",
+        "basis": "The book gives no date. Its world looks like the patriarchs': Job's wealth is counted in herds and servants, he offers sacrifices for his family himself, and he lives another 140 years (Job 42:16). Many scholars place him in the time of Abraham, about 2100–1800 BC, or even before Abraham's covenant ([Ligonier](https://learn.ligonier.org/articles/3-things-job)). It hovers near 2000 BC, without a date of its own.",
+        "significance": "The Bible's great book on suffering: the righteous suffer too, and suffering isn't always punishment for sin ([Ligonier]({L})). God never tells Job why, but shows him who He is, and that is enough: \"My ears had heard of You, but now my eyes have seen You\" (Job 42:5).",
+        "thread": "In his suffering Job longs for someone to stand between him and God: \"Nor is there a mediator between us, to lay his hand upon us both\" (Job 9:33). Yet he holds on in hope: \"I know that my Redeemer lives, and in the end He will stand upon the earth\" (Job 19:25). The New Testament names that mediator: \"there is one mediator between God and men, the man Christ Jesus\" (1 Tim 2:5).",
+        "people": [
+            "job",
+            "satan",
+            "eliphaz-1145",
+            "bildad",
+            "zophar"
+        ],
+        "places": [
+            "uz"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/The-Book-of-Job",
+            "https://learn.ligonier.org/articles/3-things-job"
+        ]
+    },
+    {
         "id": "the-abrahamic-covenant",
         "title": "Abrahamic Covenant",
         "when": {
@@ -3808,6 +3844,752 @@
         "cite": [
             "https://cojs.org/bamah_at_tel_dan-_10th_century_bce/",
             "https://www.britannica.com/topic/biblical-literature/Kings-Solomons-successors"
+        ]
+    },
+    {
+        "id": "the-man-of-god-from-judah",
+        "title": "The Man of God from Judah",
+        "when": {
+            "from": "the-kingdom-divides",
+            "after": 1,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "1 Kgs 13:1-34"
+        ],
+        "branch": "northern-israel",
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records the man of God. Jeroboam I made Bethel the chief sanctuary of the northern kingdom, and Josiah of Judah (reigned about 640–609 BCE) later took the city ([Britannica](https://www.britannica.com/place/Bethel-ancient-city-Palestine)). Israel Finkelstein and Lily Singer-Avitz, reassessing the digs at Bethel, find it prospered in the Iron Age I and IIB but was weakly settled in the late Iron Age IIA, and possibly almost deserted in the early Iron Age IIA, and say the Bible's mentions of Bethel should be read in that light ([Finkelstein & Singer-Avitz (2009)](https://cris.haifa.ac.il/en/publications/reevaluating-bethel-5/)).",
+        "description": "Jeroboam stands at his new altar in Bethel, one of the two places he set up golden calves so his people would stop worshipping at the Temple in Jerusalem. A prophet, called only \"a man of God\", arrives from Judah and cries out against the altar: one day a king of David's line named Josiah will burn its priests' bones on it. As a sign, the altar splits and its ashes spill. Jeroboam points at him, shouting \"Seize him!\", and his arm withers until the prophet prays for him. God had told the prophet not to eat or drink in Bethel, nor go home the way he came. But an old prophet of Bethel lies to him, claiming an angel said he could, and he goes home to eat with him. On his way back to Judah a lion kills him. The old prophet buries him in his own tomb, saying his word against Bethel will surely come true.",
+        "basis": "It happens at the feast Jeroboam set up at Bethel in the eighth month (1 Kgs 12:32–33), soon after the kingdom divides. It's placed about a year after.",
+        "significance": "About three hundred years later, King Josiah pulls down the altar at Bethel and burns bones on it \"according to the word of the LORD proclaimed by the man of God\", but leaves the prophet's own tomb alone (2 Kgs 23:15–18). The story also shows that God's word must be obeyed as given, even against another prophet's claim. Jeroboam still doesn't turn back, and \"this was the sin of the house of Jeroboam\" (1 Kgs 13:33–34).",
+        "people": [
+            "jeroboam-872",
+            "josiah-1730"
+        ],
+        "places": [
+            "bethel",
+            "judah"
+        ],
+        "cite": [
+            "https://www.britannica.com/place/Bethel-ancient-city-Palestine",
+            "https://cris.haifa.ac.il/en/publications/reevaluating-bethel-5/"
+        ]
+    },
+    {
+        "id": "shishak-invades-judah",
+        "title": "Shishak Invades Judah",
+        "when": {
+            "from": "the-kingdom-divides",
+            "after": 5,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "1 Kgs 14:25-28",
+            "2 Chr 12:1-12"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Shishak is Sheshonk I, first king of Egypt's 22nd dynasty (about 943–923 BCE). His victories in Palestine are celebrated in reliefs and inscriptions at Karnak, and a fragment bearing his name was found at Megiddo; the name Jerusalem, though, does not survive in the Egyptian record ([Britannica](https://www.britannica.com/biography/Sheshonk-I)). The reliefs are on the Bubastite Portal, a doorway he built in the great temple of Amun at Karnak: he smites his enemies, and 156 \"name rings\", each a bound captive with a town's or people's name inside, list the places he claims to have defeated ([Digital Karnak, UC Santa Cruz](https://digitalkarnak.ucsc.edu/bubastite-portal/)).",
+        "description": "Five years after the kingdom splits, Shishak, king of Egypt, marches north with a huge army of chariots, horsemen and foot soldiers. He takes the walled towns of Judah, Rehoboam's southern kingdom, and comes up to Jerusalem. The prophet Shemaiah tells Rehoboam and his leaders why: they have abandoned God's law, so God has abandoned them to Shishak. They humble themselves and admit \"The LORD is righteous\", and God spares the city from destruction, but they must serve Shishak to learn the difference between serving God and serving foreign kings. Shishak strips the Temple and the palace of their treasures, even the gold shields Solomon made, and Rehoboam replaces them with bronze ones.",
+        "basis": "It happens \"in the fifth year of Rehoboam's reign\" (1 Kgs 14:25), so about 925 BC. Britannica places it about 930 BCE ([Britannica](https://www.britannica.com/biography/Sheshonk-I)), and Digital Karnak dates Sheshonk's reign 945–924 BCE ([Digital Karnak](https://digitalkarnak.ucsc.edu/bubastite-portal/)).",
+        "significance": "Solomon's gold goes within five years of his death, and bronze stands in its place. God spares Judah when its leaders humble themselves, but lets them feel \"the difference between serving Me and serving the kings of other lands\" (2 Chr 12:8).",
+        "people": [
+            "shishak",
+            "rehoboam",
+            "shemaiah-2619"
+        ],
+        "places": [
+            "egypt",
+            "judah",
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Sheshonk-I",
+            "https://digitalkarnak.ucsc.edu/bubastite-portal/"
+        ]
+    },
+    {
+        "id": "elijah-and-the-prophets-of-baal",
+        "title": "Elijah and the Prophets of Baal",
+        "when": {
+            "at": -859,
+            "earliest": -873,
+            "latest": -853,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "1 Kgs 16:29-33",
+            "1 Kgs 17:1",
+            "1 Kgs 18:1-46"
+        ],
+        "rank": 1,
+        "branch": "northern-israel",
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records Elijah. Ahab himself is known from Assyrian records: the Kurkh stele of the Assyrian king Shalmaneser III, now in the British Museum, lists \"2,000 chariots, 10,000 soldiers of Ahab of Israel\" among the allies he fought at Qarqar in 853 BCE, a glimpse of the northern kingdom's power that fits the Bible's picture of Ahab and his marriage to Jezebel, a princess of Tyre ([COJS](https://cojs.org/kurkh_stele-_853_bce/)). Historians see Jezebel as trying to set up the worship of Baal in the capital, Samaria, against the party loyal to the LORD alone, whose voice was Elijah ([Britannica](https://www.britannica.com/biography/Ahab)).",
+        "description": "The northern kings have all followed Jeroboam's golden calves, but Ahab goes further. He marries Jezebel, a princess from Sidon on the coast, builds a temple to her god Baal, a Canaanite god of fertility, and does more evil than any king before him. The prophet Elijah tells Ahab there will be no rain until he says so, and into a third year there is none. Then he calls all Israel to Mount Carmel with 450 prophets of Baal for a test: each side prepares a bull on an altar, and the God who answers by sending fire is God. Baal's prophets shout and cut themselves all day; nothing happens. Elijah soaks his altar with water three times, prays once, and fire falls and burns it all up. The people fall down crying \"The LORD, He is God!\", and the rain returns.",
+        "basis": "It happens in Ahab's reign, 874 to about 853 BCE ([Britannica](https://www.britannica.com/biography/Ahab)); the drought breaks \"in the third year\" (1 Kgs 18:1). Placed in the middle of his reign, about 860 BC.",
+        "significance": "Ahab \"did evil in the sight of the LORD, more than all who were before him\" (1 Kgs 16:30): the low point of the northern kings. Elijah puts the choice plainly: \"How long will you waver between two opinions? If the LORD is God, follow Him\" (1 Kgs 18:21). James holds up Elijah's prayer as one any believer can pray: he \"was a man just like us\" (Jas 5:17–18).",
+        "people": [
+            "elijah-1131",
+            "ahab-113",
+            "jezebel"
+        ],
+        "places": [
+            "carmel",
+            "samaria"
+        ],
+        "cite": [
+            "https://cojs.org/kurkh_stele-_853_bce/",
+            "https://www.britannica.com/biography/Ahab"
+        ]
+    },
+    {
+        "id": "elijah-taken-up",
+        "title": "Elijah Taken Up",
+        "when": {
+            "at": -851,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "2 Kgs 2:1-18"
+        ],
+        "rank": 1,
+        "branch": "northern-israel",
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records Elijah or his going.",
+        "description": "Elijah knows his time is up, and his younger follower Elisha refuses to leave his side. At the Jordan river Elijah strikes the water with his rolled-up cloak, it parts, and they cross on dry ground. Elijah asks what Elisha wants before he goes. Elisha asks for a \"double portion\" of his spirit: the share an eldest son inherits from his father, so he is asking to be Elijah's true heir. Suddenly a chariot and horses of fire come between them, and Elijah is carried up to heaven in a whirlwind; he never dies. Elisha picks up the fallen cloak, strikes the Jordan, and it parts for him too: the other prophets watching say \"The spirit of Elijah rests on Elisha.\"",
+        "basis": "It follows the death of Ahab's son Ahaziah, who reigned two years (1 Kgs 22:51; 2 Kgs 1:17). Ahab was still alive in 853 BCE, when the Assyrian king Shalmaneser III records him among his enemies at Qarqar ([COJS](https://cojs.org/kurkh_stele-_853_bce/)). So it's placed about 852 BC.",
+        "significance": "Like Enoch, Elijah is taken by God without dying (Gen 5:24). His work goes on in Elisha, who inherits his cloak and the \"double portion\" a firstborn son receives (Deut 21:17). Centuries later the last of the prophets ends with a promise: \"I will send you Elijah the prophet before the coming of the great and awesome Day of the LORD\" (Mal 4:5).",
+        "thread": "Because Elijah never died, Israel waited for him to come back, as Malachi promised, before the great Day of the LORD, to turn the people's hearts (Mal 4:5–6). The New Testament says the promise was kept in John the Baptist, who came \"in the spirit and power of Elijah\" to \"make ready a people prepared for the Lord\" (Luke 1:17). Jesus says of John, \"he is the Elijah who was to come\" (Matt 11:14). John goes \"before the Lord\", and the Lord who comes after him is Jesus. And on the mountain where Jesus is transfigured, Elijah himself appears, talking with Him (Matt 17:3).",
+        "people": [
+            "elijah-1131",
+            "elisha"
+        ],
+        "places": [
+            "gilgal",
+            "bethel",
+            "jericho",
+            "jordan"
+        ],
+        "cite": [
+            "https://cojs.org/kurkh_stele-_853_bce/"
+        ]
+    },
+    {
+        "id": "athaliah-and-the-hidden-king",
+        "title": "Athaliah and the Hidden King",
+        "when": {
+            "from": "elijah-taken-up",
+            "after": 11,
+            "lasting": 6,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "2 Kgs 11:1-21",
+            "2 Chr 22:10-12",
+            "2 Chr 23:1-21"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records Athaliah or Joash. But the deaths that set it off are known: the Tel Dan stele, a 9th-century BCE victory monument now in the Israel Museum, boasts that its author, believed to be King Hazael of Aram (reigned about 842–806 BCE), defeated King Jehoram of Israel and King Ahaziah of Judah, \"king of the House of David\" ([Jewish Museum](https://thejewishmuseum.org/exhibitions/tel-dan-stele/)). The Bible has Jehu kill both kings (2 Kgs 9:24, 27).",
+        "description": "Judah's king Ahaziah is killed in the north, in the uprising that wipes out Ahab's family there. His mother Athaliah, Ahab's own daughter married into David's family, seizes power in Jerusalem by murdering every heir to the throne, her own grandsons. But one baby escapes: Ahaziah's sister Jehosheba, wife of the priest Jehoiada, hides the infant Joash, and for six years he grows up secretly in the Temple while Athaliah rules. In the seventh year Jehoiada gathers the palace guard, brings out the seven-year-old, crowns and anoints him, and the people shout \"Long live the king!\" Athaliah is put to death, and Jehoiada leads king and people in renewing their covenant to be the LORD's people.",
+        "basis": "Ahaziah dies with Jehoram of Israel, at the end of Jehoram's twelve years (2 Kgs 3:1), which began about 852 BC; so about 841 BC. Joash is hidden \"for six years while Athaliah ruled\" and crowned \"in the seventh year\" (2 Kgs 11:3–4), about 835 BC.",
+        "significance": "For six years a daughter of Ahab rules in Jerusalem, and the Baal worship of the north comes south with her (2 Kgs 11:18). Yet a seven-year-old hidden in the Temple is all that stands between David's line and its end, and he is enough.",
+        "thread": "God promised David: \"Your house and kingdom will endure forever before Me, and your throne will be established forever\" (2 Sam 7:16). Here that promise hangs on a single baby. Had Athaliah found Joash, there would be no more sons of David to reign, and no son of David to come as the Messiah. Hidden in God's own house, the line survives, and runs on through Joash's descendants to Jesus, \"the son of David\" (Matt 1:1).",
+        "people": [
+            "athaliah-359",
+            "joash-1632",
+            "jehoshabeath",
+            "jehoiada-793",
+            "ahaziah-121"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://thejewishmuseum.org/exhibitions/tel-dan-stele/"
+        ]
+    },
+    {
+        "id": "jonah-and-nineveh",
+        "title": "Jonah and Nineveh",
+        "when": {
+            "at": -784,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Jonah 1:1-17",
+            "Jonah 2:1-10",
+            "Jonah 3:1-10",
+            "Jonah 4:1-11",
+            "2 Kgs 14:25"
+        ],
+        "rank": 1,
+        "branch": "northern-israel",
+        "historicity": "disputed",
+        "evidence": "Nothing outside the Bible records Jonah's mission or Nineveh's repentance. Nineveh was a real and very old city in northern Mesopotamia, settled by 3000 BC; it became the Assyrian capital only under Sennacherib (reigned 704–681 BC), after Ashur, Nimrud and Khorsabad ([Met Museum](https://www.metmuseum.org/essays/nineveh)). Britannica's scholars hold that the book, though it may take over early traditions about Jonah, was written after the Exile, probably in the 5th or 4th century BCE, as a story against narrow nationalism, with the great fish standing for the nation's exile and return ([Britannica](https://www.britannica.com/topic/Book-of-Jonah)).",
+        "description": "God tells Jonah, a prophet from northern Israel, to go and preach against Nineveh, a great city of Assyria, the empire to the north-east. Jonah sails the opposite way. God sends a violent storm; the sailors find Jonah is the cause, and at his own word they throw him overboard. A great fish swallows him, and after three days and nights inside it, where he prays, it spits him onto dry land. This time Jonah goes. He walks into Nineveh announcing \"Forty more days and Nineveh will be overturned!\" and the whole city, from the king down, fasts and turns from its evil, so God spares it. Jonah is furious: he ran because he knew God is \"gracious and compassionate\" and would forgive his enemies. God answers: should He not care about such a city?",
+        "basis": "Jonah son of Amittai prophesied in the reign of Jeroboam II of Israel (2 Kgs 14:25), about 785 BCE ([Britannica](https://www.britannica.com/topic/Book-of-Jonah)).",
+        "significance": "God's mercy reaches even Israel's enemies, and the book ends on His question to His own prophet: \"Should I not care about the great city of Nineveh?\" (Jonah 4:11). Jesus holds up Nineveh against His own hearers: \"they repented at the preaching of Jonah, and now One greater than Jonah is here\" (Matt 12:41).",
+        "thread": "When people demand a sign from Jesus, He gives one: \"as Jonah was three days and three nights in the belly of the great fish, so the Son of Man will be three days and three nights in the heart of the earth\" (Matt 12:40). Jonah goes down into death's grip and comes back up, and then a city of foreigners is saved. Jesus would be buried and rise on the third day, and then send His followers to \"make disciples of all nations\" (Matt 28:19).",
+        "people": [
+            "jonah",
+            "jeroboam-873"
+        ],
+        "places": [
+            "nineveh",
+            "joppa",
+            "tarshish",
+            "gath-hepher"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Book-of-Jonah",
+            "https://www.metmuseum.org/essays/nineveh"
+        ]
+    },
+    {
+        "id": "isaiahs-immanuel",
+        "title": "Isaiah's Immanuel",
+        "when": {
+            "at": -734,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Isa 7:1-17",
+            "Isa 9:1-7",
+            "2 Kgs 16:5-9"
+        ],
+        "rank": 0,
+        "historicity": "plausible",
+        "evidence": "The war behind the prophecy is well attested. The Assyrian king Tiglath-pileser III lists \"Jehoahaz of Judah\", Ahaz's full name, among the kings of the west who paid him tribute of gold, silver, tin, iron and fine linen; his inscription, dated 729 BCE and now in the British Museum, belongs to the war that ended when he defeated and dethroned Pekah of Israel and Rezin of Damascus ([COJS](https://cojs.org/tiglath-pileser_iii_and_the_syro-ephraimite_war-_kalah_palace_summary_inscription-_729_bce/)). Historians agree that Ahaz, against Isaiah's counsel, called on Assyria for help and became its vassal ([Britannica](https://www.britannica.com/biography/Ahaz)).",
+        "description": "Ahaz, a king of David's line in Jerusalem, is terrified. The kings of Aram (Syria) and of northern Israel have joined forces to attack him, to force Judah into their alliance against the rising empire of Assyria. The prophet Isaiah meets him and tells him not to fear these \"two smoldering stubs of firewood\": their plot will fail, but only faith will keep him standing. God even offers Ahaz a sign of his choosing. Ahaz refuses, saying he won't test the LORD, and sends to the king of Assyria for help instead. So God gives a sign anyway, to the whole \"house of David\": a virgin will bear a son and name him Immanuel, which means \"God with us\". Two chapters on, Isaiah sees the light dawning in Galilee and a child born to sit on David's throne for ever.",
+        "basis": "It happens early in Ahaz's reign, about 735–720 BC ([Britannica](https://www.britannica.com/biography/Ahaz)), during the war Tiglath-pileser III ended; his record of Ahaz's tribute dates from 729 BCE ([COJS](https://cojs.org/tiglath-pileser_iii_and_the_syro-ephraimite_war-_kalah_palace_summary_inscription-_729_bce/)). It's placed about 734 BC.",
+        "significance": "Ahaz trusts the king of Assyria rather than God (2 Kgs 16:7) and becomes his servant. Isaiah's warning sums up the age: \"If you do not stand firm in your faith, then you will not stand at all\" (Isa 7:9). Into that failure comes the promise of a better son of David.",
+        "messianic": "\"Behold, the virgin will be with child and give birth to a son, and will call Him Immanuel\" (Isa 7:14). \"For unto us a child is born, unto us a son is given… And He will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace… He will reign on the throne of David… forevermore\" (Isa 9:6–7).",
+        "thread": "David's line has sunk to a frightened king who won't trust God. Isaiah looks past him to a son of David who is more than a man: born of a virgin, named \"God with us\", called \"Mighty God\", reigning for ever. Matthew says Jesus' birth to the virgin Mary fulfils the sign: \"they will call Him Immanuel (which means, 'God with us')\" (Matt 1:22–23). The angel tells Mary that God \"will give Him the throne of His father David\" and \"His kingdom will never end\" (Luke 1:32–33), and Jesus begins His work in Galilee, where Isaiah saw the great light dawn (Matt 4:15–16).",
+        "people": [
+            "isaiah",
+            "ahaz-118",
+            "rezin-2435",
+            "pekah",
+            "shear-jashub"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://cojs.org/tiglath-pileser_iii_and_the_syro-ephraimite_war-_kalah_palace_summary_inscription-_729_bce/",
+            "https://www.britannica.com/biography/Ahaz"
+        ]
+    },
+    {
+        "id": "the-fall-of-samaria",
+        "title": "The Fall of Samaria",
+        "when": {
+            "at": -721,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "verses": [
+            "2 Kgs 17:1-41",
+            "2 Kgs 18:9-12"
+        ],
+        "rank": 0,
+        "branch": "northern-israel",
+        "historicity": "probable",
+        "evidence": "Assyria's own records tell of it. Sargon II's annals from his palace at Khorsabad say: \"I besieged and conquered Samaria and led away as booty 27,290 inhabitants of it,\" and he tells of settling Arab tribes in Samaria in their place. Sargon came to the throne during or just after the siege, which his predecessor Shalmaneser V began, yet took the credit for ending the northern kingdom ([COJS](https://cojs.org/the_annals_of_sargon_ii-_c-_722_bce/)).",
+        "description": "Northern Israel's last king, Hoshea, is a vassal of Assyria, the great empire to the north-east, paying it yearly tribute. He stops paying and looks to Egypt for help instead. The Assyrian king Shalmaneser invades, besieges the capital, Samaria, for three years and takes it. The Israelites are marched away and resettled across the Assyrian empire, as far as the land of the Medes, and Assyria brings in foreign peoples to live in their towns. The ten northern tribes never come back as a nation. The Bible stops to explain why: from Jeroboam's golden calves on they worshipped other gods, and they would not listen to the prophets God sent to warn them.",
+        "basis": "Samaria falls \"in the ninth year of Hoshea\" (2 Kgs 17:6), the sixth year of Hezekiah of Judah (2 Kgs 18:10). Britannica dates it 721 BCE ([Britannica](https://www.britannica.com/place/Bethel-ancient-city-Palestine)), and Sargon's annals about 722 BCE ([COJS](https://cojs.org/the_annals_of_sargon_ii-_c-_722_bce/)). It's placed in 722 BC.",
+        "significance": "The end of the northern kingdom, about two hundred years after it broke away. \"Through all His prophets and seers, the LORD warned Israel and Judah… But they would not listen\" (2 Kgs 17:13–14). Only Judah is left (2 Kgs 17:18), with the same warning hanging over it.",
+        "people": [
+            "hoshea-1559",
+            "shalmaneser"
+        ],
+        "places": [
+            "samaria",
+            "assyria",
+            "halah",
+            "habor",
+            "gozan",
+            "media"
+        ],
+        "cite": [
+            "https://cojs.org/the_annals_of_sargon_ii-_c-_722_bce/",
+            "https://www.britannica.com/place/Bethel-ancient-city-Palestine"
+        ]
+    },
+    {
+        "id": "hezekiah",
+        "title": "Hezekiah",
+        "when": {
+            "at": -700,
+            "rough": false
+        },
+        "agreement": "accepted",
+        "verses": [
+            "2 Kgs 18:1-37",
+            "2 Kgs 19:1-37",
+            "2 Kgs 20:20",
+            "Isa 36:1-22",
+            "Isa 37:1-38",
+            "2 Chr 32:1-23"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Assyria's side survives in detail. Sennacherib's prism, a six-sided inscribed pillar from about 701 BCE, tells of his campaign into Judah; his palace reliefs at Nineveh show the storming of Lachish, Judah's second city. Of Jerusalem he claims no capture: he kept Hezekiah shut up in \"his royal residence, like a bird in a cage\", and took a heavy payment from him ([COJS](https://cojs.org/the_assyrian_attack_on_judea-_rina_abrams-_cojs/)). Historians date the campaign to 701 BC: Sennacherib overran Judah, took 46 of its walled cities and was paid a heavy tribute of gold and silver, while Jerusalem was spared; and Hezekiah's Siloam tunnel brought the Gihon spring's water to a reservoir inside the city wall ([Britannica](https://www.britannica.com/biography/Hezekiah)).",
+        "description": "Hezekiah is one of Judah's few good kings: he trusts the LORD, tears down the idols, and stops paying tribute to Assyria, the empire that has just swallowed northern Israel. He cuts a tunnel through the rock to bring a spring's water inside Jerusalem's walls. Then the Assyrian king Sennacherib invades, takes Judah's walled towns one by one, and sends his commander to the walls of Jerusalem to mock: no god has saved any nation from Assyria, so don't let Hezekiah make you trust in the LORD. Hezekiah takes the threatening letter into the Temple, spreads it out before God, and prays. The prophet Isaiah answers: the king of Assyria will not enter this city or shoot an arrow into it. That night the angel of the LORD strikes down the Assyrian camp, and Sennacherib goes home to Nineveh.",
+        "basis": "\"In the fourteenth year of Hezekiah's reign\" (2 Kgs 18:13). The campaign is dated 701 BC from Assyria's records ([Britannica](https://www.britannica.com/biography/Hezekiah); [COJS](https://cojs.org/the_assyrian_attack_on_judea-_rina_abrams-_cojs/)).",
+        "significance": "\"Hezekiah trusted in the LORD… No king of Judah was like him\" (2 Kgs 18:5): the good king set against the bad ones. Where his father Ahaz bought Assyria's help, Hezekiah prays \"so that all the kingdoms of the earth may know that You alone, O LORD, are God\" (2 Kgs 19:19). God saves the city \"for My own sake and for the sake of My servant David\" (2 Kgs 19:34).",
+        "people": [
+            "hezekiah-1512",
+            "sennacherib",
+            "isaiah",
+            "rabshakeh"
+        ],
+        "places": [
+            "jerusalem",
+            "lachish",
+            "gihon",
+            "nineveh"
+        ],
+        "cite": [
+            "https://cojs.org/the_assyrian_attack_on_judea-_rina_abrams-_cojs/",
+            "https://www.britannica.com/biography/Hezekiah"
+        ]
+    },
+    {
+        "id": "josiahs-reform",
+        "title": "Josiah's Reform",
+        "when": {
+            "at": -621,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "2 Kgs 22:1-20",
+            "2 Kgs 23:1-30",
+            "2 Chr 34:1-33",
+            "2 Chr 35:1-27"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Historians accept the reform: with Assyria in chaos after the death of Ashurbanipal, Judah had unusual freedom, and about 621 BCE Josiah purged the Temple of foreign cults and ended worship at local shrines, a book found there giving the reform its decisive turn ([Britannica](https://www.britannica.com/biography/Josiah)). A seal impression found in Jerusalem's City of David reads \"(Belonging) to Nathan-Melek, Servant of the King\", a name borne by one of Josiah's officials in the reform (2 Kgs 23:11). Dated by its script to the mid-7th to early 6th century BCE, it lay in a building burned when the Babylonians sacked Jerusalem; there's no way to be sure it's the same man ([BAS (2019)](https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/)).",
+        "description": "Josiah becomes king of Judah at eight, after his grandfather Manasseh's long reign full of idols. In his eighteenth year, workmen repairing the Temple find the Book of the Law, the law God gave through Moses, long lost and forgotten. When it's read to him, Josiah tears his clothes in grief: Judah has broken it all, and it warns of disaster for that. The prophetess Huldah confirms the disaster will come, but not in his lifetime, because he humbled himself. Josiah reads the book to all the people and leads them in a covenant to keep it. He clears the idols out of the Temple, destroys the shrines across the land, including Jeroboam's altar at Bethel, and keeps a Passover like none since the judges. Years later he is killed at Megiddo trying to stop Egypt's pharaoh Neco.",
+        "basis": "\"In the eighteenth year of his reign\" (2 Kgs 22:3). Britannica dates his reign about 640–609 BCE and the reform about 621 ([Britannica](https://www.britannica.com/biography/Josiah)).",
+        "significance": "\"Neither before nor after Josiah was there any king like him, who turned to the LORD with all his heart\" (2 Kgs 23:25). At Bethel he does exactly what the man of God from Judah foretold by name three centuries before (1 Kgs 13:2; 2 Kgs 23:15–16). Yet even this reform can't turn aside the judgement Judah has earned (2 Kgs 23:26): the best of kings can't change his people's hearts.",
+        "people": [
+            "josiah-1730",
+            "hilkiah-1524",
+            "shaphan-2550",
+            "huldah",
+            "nathan-melech"
+        ],
+        "places": [
+            "jerusalem",
+            "bethel",
+            "megiddo"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/",
+            "https://www.britannica.com/biography/Josiah"
+        ]
+    },
+    {
+        "id": "daniel-in-babylon",
+        "title": "Daniel in Babylon",
+        "collection": true,
+        "when": {
+            "at": -604,
+            "until": -538,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Dan 1:1-21",
+            "Dan 2:1-49",
+            "Dan 3:1-30",
+            "Dan 5:1-31",
+            "Dan 6:1-28",
+            "Dan 7:13-14"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Belshazzar, the king at the feast, was long known only from Daniel and the Greek writer Xenophon, until Babylonian inscriptions naming him were found in 1854: he was King Nabonidus' eldest son and coregent ([Britannica](https://www.britannica.com/biography/Belshazzar)), and the Nabonidus Cylinder in the British Museum names him as Nabonidus' son ([COJS](https://cojs.org/nabonidus_cylinder-_555-540_bce/)). Many scholars date the book itself to the 2nd century BC, citing its language and details such as Darius coming before Cyrus ([Britannica](https://www.britannica.com/biography/Belshazzar)); others defend it as written in Daniel's own day.",
+        "description": "Daniel is a young noble from Judah, carried off to Babylon with three friends when Nebuchadnezzar first takes Jerusalem, and trained to serve the king. He stays there the whole exile, through the fall of Babylon itself, serving Babylonian and then Persian kings. Again and again the four are pressed to give up their God: the three friends are thrown into a furnace for refusing to bow to a golden statue, and Daniel into a den of lions for praying. Each time God brings them through, and the kings who tried them end up praising Him. Daniel also reads God's verdict on Babylon written on a palace wall, and sees visions of the empires to come and of God's kingdom that will outlast them all.",
+        "basis": "Daniel is taken \"in the third year of the reign of Jehoiakim\" (Dan 1:1), about 605 BC, and stays \"until the first year of King Cyrus\" (Dan 1:21), after Babylon fell to the Persians in 539 BC ([Britannica](https://www.britannica.com/biography/Belshazzar)).",
+        "significance": "How to stay faithful far from home, with no Temple and a foreign king. Daniel serves the empire well without giving up his God, and its kings learn that \"His kingdom will never be destroyed\" (Dan 6:26).",
+        "messianic": "\"I saw One like the Son of Man coming with the clouds of heaven… And He was given dominion, glory, and kingship, that the people of every nation and language should serve Him… His kingdom is one that will never be destroyed\" (Dan 7:13–14).",
+        "thread": "In exile, with no king of David's line on the throne, Daniel sees a vision of an everlasting kingdom given to \"One like the Son of Man\". On trial before the high priest, Jesus claims Daniel's vision for Himself: \"you will see the Son of Man sitting at the right hand of Power and coming with the clouds of heaven\" (Mark 14:62).",
+        "people": [
+            "daniel-975",
+            "shadrach",
+            "meshach",
+            "nebuchadnezzar",
+            "belshazzar",
+            "darius-980"
+        ],
+        "places": [
+            "babylon"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Belshazzar",
+            "https://cojs.org/nabonidus_cylinder-_555-540_bce/"
+        ]
+    },
+    {
+        "id": "the-fiery-furnace",
+        "title": "The Fiery Furnace",
+        "when": {
+            "at": -590,
+            "earliest": -603,
+            "latest": -561,
+            "rough": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Dan 1:1-21",
+            "Dan 3:1-30"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nebuchadnezzar II is well known from his own cuneiform inscriptions as well as the Bible ([Britannica](https://www.britannica.com/biography/Nebuchadnezzar-II)). Nothing outside the Bible records the golden statue or the furnace. Many scholars date the book of Daniel to the 2nd century BC, citing its language and details such as Darius coming before Cyrus ([Britannica](https://www.britannica.com/biography/Belshazzar)); others defend it as written in Daniel's own day.",
+        "description": "When Babylon's king Nebuchadnezzar first takes Jerusalem, he carries off young nobles from Judah to train for his service. Among them are Daniel and three friends, whom Babylon renames Shadrach, Meshach and Abednego. Years later Nebuchadnezzar sets up a golden statue ninety feet high on the plain of Dura and orders everyone to bow down to it when the music plays; anyone who won't is to be thrown into a blazing furnace. The three friends refuse: their God can save them, they tell the king, but even if He doesn't, they won't worship his gods. In a fury the king has the furnace heated seven times hotter and throws them in. Then he sees four men walking unharmed in the fire. The three come out without even the smell of smoke on them, and the king praises their God.",
+        "basis": "The book doesn't date it. It falls in Nebuchadnezzar's reign, about 605–561 BC ([Britannica](https://www.britannica.com/biography/Nebuchadnezzar-II)), after the dream of his second year (Dan 2:1); it's placed about 591 BC.",
+        "significance": "How to stay faithful in exile, under a king who demands worship. \"If the God whom we serve exists, then He is able to deliver us… But even if He does not… we will not serve your gods\" (Dan 3:17–18).",
+        "people": [
+            "shadrach",
+            "meshach",
+            "nebuchadnezzar",
+            "daniel-975"
+        ],
+        "places": [
+            "babylon",
+            "dura"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Nebuchadnezzar-II",
+            "https://www.britannica.com/biography/Belshazzar"
+        ],
+        "partOf": "daniel-in-babylon"
+    },
+    {
+        "id": "the-fall-of-jerusalem",
+        "title": "The Fall of Jerusalem",
+        "when": {
+            "at": -585,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "2 Kgs 24:10-20",
+            "2 Kgs 25:1-30",
+            "2 Chr 36:11-21",
+            "Jer 39:1-10",
+            "Jer 52:1-34"
+        ],
+        "rank": 0,
+        "historicity": "probable",
+        "evidence": "Babylon's own record of the first capture survives: the Babylonian Chronicle, now in the British Museum, says Nebuchadnezzar \"encamped against the city of Judah and on the second day of Adar, he seized the city and seized the king. He appointed a king of his own pleasure over it\" in 597 BCE, as 2 Kings 24 tells ([COJS](https://cojs.org/the_babylonian_chronicle_-chronicle_5-_nebuchadnezzar_besieges_jerusalem-_597_bce/)). Historians agree that Babylon conquered Judah in 598/7 and 587/6 BCE, that Jerusalem and other towns were destroyed, and that its rulers, soldiers and skilled workers were deported, though how many stayed in the countryside is debated ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)). In Jerusalem's City of David, excavators found a public building destroyed and burned in the 6th century BCE, when the Babylonians sacked the city ([BAS (2019)](https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/)).",
+        "description": "Judah keeps rebelling against Babylon, the new empire that has replaced Assyria. In 597 BC Nebuchadnezzar, king of Babylon, takes Jerusalem, carries off the young king Jehoiachin with thousands of leading people, and puts Jehoiachin's uncle Zedekiah on the throne. When Zedekiah rebels too, the Babylonian army surrounds the city for a year and a half until famine sets in and the walls are broken. Zedekiah flees, is caught, watches his sons killed, and is blinded and taken to Babylon in chains. Then the Babylonians burn the Temple, the palace and the houses, pull down the walls, and lead most of the people away into exile. The prophet Jeremiah had warned of this for forty years. Judah has no king and no Temple.",
+        "basis": "The Temple burns \"in the nineteenth year of Nebuchadnezzar's reign\" (2 Kgs 25:8), Zedekiah's eleventh (2 Kgs 25:2). Britannica dates Babylon's conquests 598/7 and 587/6 BCE ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)); it's placed in 586 BC, the usual date, with 587 also argued.",
+        "significance": "What the prophets warned of for centuries comes true: \"So Judah was taken into exile, away from its own land\" (2 Kgs 25:21). Yet God's word through Jeremiah points past it: \"When Babylon's seventy years are complete, I will attend to you and confirm My promise to restore you to this place\" (Jer 29:10).",
+        "thread": "David's throne seems finished: the last king is blinded and his sons are killed. But the book of Kings ends on a small sign of hope: decades later in Babylon, David's descendant Jehoiachin is let out of prison and eats at the king's table (2 Kgs 25:27–30). The line goes on. Matthew traces it straight through the exile, \"Jeconiah was the father of Shealtiel, Shealtiel the father of Zerubbabel\", down to Jesus (Matt 1:11–12, 16).",
+        "people": [
+            "nebuchadnezzar",
+            "zedekiah-1950",
+            "jehoiachin",
+            "jeremiah-853"
+        ],
+        "places": [
+            "jerusalem",
+            "babylon",
+            "riblah"
+        ],
+        "cite": [
+            "https://cojs.org/the_babylonian_chronicle_-chronicle_5-_nebuchadnezzar_besieges_jerusalem-_597_bce/",
+            "https://www.britannica.com/event/Babylonian-Captivity",
+            "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/"
+        ]
+    },
+    {
+        "id": "the-writing-on-the-wall",
+        "title": "The Writing on the Wall",
+        "when": {
+            "at": -538,
+            "rough": false
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Dan 5:1-31"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Belshazzar was long known only from Daniel and the Greek writer Xenophon, until Babylonian inscriptions naming him were found in 1854. He was the eldest son of King Nabonidus and ruled Babylon as his coregent, and he died when the Persians took the city in 539 BC ([Britannica](https://www.britannica.com/biography/Belshazzar)). One of them, the Nabonidus Cylinder in the British Museum, names Belshazzar as Nabonidus' son ([COJS](https://cojs.org/nabonidus_cylinder-_555-540_bce/)). Daniel calls him Nebuchadnezzar's son ([Britannica](https://www.britannica.com/biography/Belshazzar)). Many scholars date the book of Daniel to the 2nd century BC, citing its language and details such as Darius coming before Cyrus ([Britannica](https://www.britannica.com/biography/Belshazzar)); others defend it as written in Daniel's own day.",
+        "description": "Belshazzar, ruling Babylon in his father's place, throws a great feast for a thousand nobles. Drunk, he sends for the gold and silver cups Nebuchadnezzar took from the Temple in Jerusalem, and they drink from them in praise of their idols. Suddenly the fingers of a human hand appear and write on the palace wall. The king goes pale and his knees knock together; none of his wise men can read the words. The queen remembers Daniel, who reads them as God's verdict: MENE, God has numbered the days of your kingdom; TEKEL, you have been weighed on the scales and found wanting; PERES, your kingdom is divided and given to the Medes and Persians. That very night Belshazzar is killed, and the kingdom passes to Darius the Mede.",
+        "basis": "Belshazzar died when Babylon fell to the Persians on 12 October 539 BC ([Britannica](https://www.britannica.com/biography/Belshazzar)).",
+        "significance": "Babylon, the empire that burned the Temple, falls in a single night, as the prophets said it would. The sacred cups it mocked God with are the same ones Cyrus will soon send home (Ezra 1:7).",
+        "people": [
+            "belshazzar",
+            "daniel-975",
+            "darius-980"
+        ],
+        "places": [
+            "babylon"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Belshazzar",
+            "https://cojs.org/nabonidus_cylinder-_555-540_bce/"
+        ],
+        "partOf": "daniel-in-babylon"
+    },
+    {
+        "id": "daniel-in-the-lions-den",
+        "title": "Daniel in the Lions' Den",
+        "when": {
+            "from": "the-writing-on-the-wall",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Dan 6:1-28"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records Darius the Mede or the lions' den. Many scholars date the book of Daniel to the 2nd century BC, citing its language and details such as Darius coming before Cyrus ([Britannica](https://www.britannica.com/biography/Belshazzar)); others defend it as written in Daniel's own day.",
+        "description": "Under Darius the Mede, the new ruler of Babylon, Daniel rises so high that the king plans to put him over the whole kingdom. His jealous rivals can find nothing against him except his faith, so they talk the king into signing a law: for thirty days, anyone who prays to any god or man except the king is to be thrown to the lions. Daniel goes home and kneels to pray three times a day at his window facing Jerusalem, just as he always has. The rivals report him, and the king, who can't undo his own law, has Daniel thrown into the den and the mouth sealed with a stone. After a sleepless night the king rushes back at dawn, and Daniel answers him: God sent His angel and shut the lions' mouths. The king has Daniel's accusers thrown in instead, and orders the whole empire to fear Daniel's God.",
+        "basis": "Darius the Mede receives the kingdom the night Babylon falls (Dan 5:30–31); Daniel goes on to prosper \"during the reign of Darius and the reign of Cyrus the Persian\" (Dan 6:28), so it's placed in 539 BC, before Cyrus's first year and the return.",
+        "significance": "Daniel stays faithful to the end of the exile, even when prayer itself is against the law. The pagan king ends up declaring of Daniel's God: \"His kingdom will never be destroyed, and His dominion will never end\" (Dan 6:26).",
+        "people": [
+            "daniel-975",
+            "darius-980"
+        ],
+        "places": [
+            "babylon"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Belshazzar"
+        ],
+        "partOf": "daniel-in-babylon"
+    },
+    {
+        "id": "the-return-from-exile",
+        "title": "The Return from Exile",
+        "when": {
+            "at": -537,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Ezra 1:1-11",
+            "Ezra 2:1-70",
+            "Ezra 3:1-13",
+            "2 Chr 36:22-23",
+            "Isa 44:28",
+            "Isa 45:1-7"
+        ],
+        "rank": 0,
+        "historicity": "probable",
+        "evidence": "Historians agree the captivity formally ended in 538 BCE, when Cyrus the Great of Persia, the new master of Babylon, gave the Jews permission to return to Judaea, and that they went back at various times, while some chose to stay ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)). The Cyrus Cylinder, a Babylonian account of his conquest of Babylon in 539 BC now in the British Museum, shows the same policy at work elsewhere. It doesn't mention the Jews, but Cyrus says of the peoples of other conquered cities: \"I collected together all of their people and returned them to their settlements\", and he sent their gods back to their shrines ([British Museum](https://www.britishmuseum.org/collection/object/W_1880-0617-1941)).",
+        "description": "About fifty years after Jerusalem fell, Cyrus, king of Persia, conquers Babylon. In his first year as its ruler he makes a proclamation: the God of heaven has appointed him to build a house for Him in Jerusalem, so any of His people who wish may go home and rebuild it. Cyrus even hands back the gold and silver Temple vessels that Nebuchadnezzar had carried off. Over forty thousand exiles from Judah and Benjamin make the long journey back, led by Zerubbabel, a descendant of King David, and Jeshua the priest. They rebuild the altar first, then lay the new Temple's foundation. The people shout for joy, but the old men who remember Solomon's Temple weep aloud. The Bible says this happened to fulfil God's word through Jeremiah, and Isaiah had named Cyrus as the one who would say of Jerusalem, \"She will be rebuilt.\"",
+        "basis": "\"In the first year of Cyrus king of Persia\" (Ezra 1:1), his first year over Babylon, which he took in 539 BC ([British Museum](https://www.britishmuseum.org/collection/object/W_1880-0617-1941)). Britannica dates the end of the captivity 538 BCE ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)).",
+        "significance": "The exile ends as the prophets promised: Cyrus acts \"to fulfill the word of the LORD spoken through Jeremiah\" (Ezra 1:1), who said God would bring them back \"when Babylon's seventy years are complete\" (Jer 29:10). Isaiah calls him God's \"shepherd\" and \"anointed\" (Isa 44:28; 45:1), a pagan king doing God's work. But the people come back to a small province under Persia, with no king of their own.",
+        "thread": "David's line comes home. Zerubbabel, who leads the return, is Jehoiachin's grandson, and Matthew names him in Jesus' family tree: \"Shealtiel the father of Zerubbabel\" (Matt 1:12). And the prophet Haggai, urging the builders on, promises more for this humble new Temple: \"The latter glory of this house will be greater than the former\" (Hag 2:9). Jesus will one day teach in its courts.",
+        "people": [
+            "cyrus",
+            "zerubbabel"
+        ],
+        "places": [
+            "jerusalem",
+            "babylon",
+            "persia"
+        ],
+        "cite": [
+            "https://www.britannica.com/event/Babylonian-Captivity",
+            "https://www.britishmuseum.org/collection/object/W_1880-0617-1941"
+        ]
+    },
+    {
+        "id": "queen-esther",
+        "title": "Esther",
+        "collection": true,
+        "hides": true,
+        "agreement": "conventional",
+        "verses": [
+            "Esth 1:1-10:3"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "King Xerxes is the only person in Esther recorded outside the Bible, and the court life the book describes fits his reign ([Jerusalem Post (2022)](https://www.jpost.com/archaeology/article-701492)). The festival of Purim commemorates the rescue, but there is no consensus on what history lies behind the story ([Britannica](https://www.britannica.com/topic/Book-of-Esther)).",
+        "description": "Many Jews stay on in Persia after the exile rather than going home. There a Jewish orphan, Esther, raised by her cousin Mordecai, is chosen as queen by King Xerxes, the book's Ahasuerus, without his knowing her people. When the king's chief minister Haman plots to destroy every Jew in the empire, Esther risks her life by going to the king uninvited, exposes Haman, and turns the day set for their death into a day of deliverance. The Jews still celebrate it every year as Purim.",
+        "basis": "Its parts set its dates: from Xerxes' seventh year (Esth 2:16) to his twelfth (Esth 3:7). Xerxes ruled from about 485 BCE ([Jerusalem Post (2022)](https://www.jpost.com/archaeology/article-701492)).",
+        "significance": "God is never named in the book of Esther, yet His care for His people runs through every turn of it: \"who knows if perhaps you have come to the kingdom for such a time as this?\" (Esth 4:14).",
+        "people": [
+            "esther",
+            "mordecai-2107",
+            "haman",
+            "ahasuerus"
+        ],
+        "places": [
+            "susa"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Book-of-Esther",
+            "https://www.jpost.com/archaeology/article-701492"
+        ]
+    },
+    {
+        "id": "esther-becomes-queen",
+        "title": "Esther Becomes Queen",
+        "when": {
+            "at": -478,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Esth 1:1-22",
+            "Esth 2:1-23"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "King Xerxes is the only person in Esther recorded outside the Bible. He ruled the Persian empire from about 485 to 465 BCE, and Susa was one of his capitals, with a palace there. A curator of the Bible Lands Museum in Jerusalem says the splendour of the court the book describes is true to life, and that a Jewish courtier like Mordecai could well have served there; none of Xerxes' known main wives is Esther, though she could have been one of the lesser ones ([Jerusalem Post (2022)](https://www.jpost.com/archaeology/article-701492)). No consensus exists on what history lies behind the story ([Britannica](https://www.britannica.com/topic/Book-of-Esther)).",
+        "description": "Many Jews stay on in Persia after the exile rather than going home. Xerxes, the Persian king the book calls Ahasuerus, rules from India to Cush, on the Upper Nile, from his palace at Susa. At a feast, his queen Vashti refuses to come and be shown off to his guests, so he puts her aside and has the most beautiful young women of the empire brought to the palace to choose a new queen. Among them is Esther, a Jewish orphan raised by her cousin Mordecai, who tells her to keep her people a secret. The king loves her more than all the others and crowns her queen. Meanwhile Mordecai, sitting at the king's gate, uncovers a plot by two palace guards to kill the king. It's written down in the royal records and forgotten.",
+        "basis": "Esther is taken to the king \"in the seventh year of his reign\" (Esth 2:16). Xerxes ruled from about 485 BCE ([Jerusalem Post (2022)](https://www.jpost.com/archaeology/article-701492)), so it's placed about 479 BC.",
+        "significance": "God is never named in the book of Esther, yet everything is set in place: an orphan on the throne and a saved king's life on record, both before anyone knows they'll be needed.",
+        "people": [
+            "esther",
+            "mordecai-2107",
+            "ahasuerus",
+            "vashti"
+        ],
+        "places": [
+            "susa"
+        ],
+        "cite": [
+            "https://www.jpost.com/archaeology/article-701492",
+            "https://www.britannica.com/topic/Book-of-Esther"
+        ],
+        "partOf": "queen-esther"
+    },
+    {
+        "id": "esther-saves-her-people",
+        "title": "Esther Saves Her People",
+        "when": {
+            "at": -473,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Esth 3:1-15",
+            "Esth 4:1-17",
+            "Esth 5:1-14",
+            "Esth 6:1-14",
+            "Esth 7:1-10",
+            "Esth 8:1-17",
+            "Esth 9:1-32",
+            "Esth 10:1-3"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "The festival of Purim, kept by Jews ever since, commemorates this rescue ([Britannica](https://www.britannica.com/topic/Book-of-Esther)). Britannica calls the book's explanation of Purim \"surely legendary\" and notes there is no consensus on what history lies behind it ([Britannica](https://www.britannica.com/topic/Book-of-Esther)). Xerxes himself is well attested, and the court life the book describes fits his reign ([Jerusalem Post (2022)](https://www.jpost.com/archaeology/article-701492)).",
+        "description": "Haman, the king's chief minister, is furious when Mordecai won't bow to him, and learning Mordecai is a Jew, he plots to destroy every Jew in the empire. He casts lots, called pur, to pick the day, and the king seals his decree. Mordecai begs Esther to plead with the king, but going to him uninvited could mean death. Perhaps, Mordecai says, she has come to the throne \"for such a time as this\". Esther asks the Jews to fast for her, and goes: \"If I perish, I perish.\" The king spares her and comes to her banquets. One sleepless night he has the records read and finds Mordecai once saved his life. At her second banquet Esther reveals she is a Jew and names Haman. Haman is hanged on the gallows he built for Mordecai, and a new decree lets the Jews defend themselves. Their day of death becomes Purim, a feast of joy.",
+        "basis": "The lot is cast \"in the twelfth year of King Xerxes\" (Esth 3:7), for the thirteenth of Adar that year (Esth 3:13). Xerxes ruled from about 485 BCE ([Jerusalem Post (2022)](https://www.jpost.com/archaeology/article-701492)), so it's placed about 474 BC.",
+        "significance": "\"Who knows if perhaps you have come to the kingdom for such a time as this?\" (Esth 4:14). God's name never appears, but His hand is everywhere: a well-timed queen, a sleepless king, a plot turned back on its maker. Jews still read the story every year at Purim.",
+        "thread": "Haman's decree would have wiped out the Jews, the people God promised would bring the Saviour into the world, as Pharaoh's had tried before. The line survives because an orphan queen risks her life. \"Relief and deliverance for the Jews will arise\" (Esth 4:14).",
+        "people": [
+            "esther",
+            "mordecai-2107",
+            "haman",
+            "ahasuerus"
+        ],
+        "places": [
+            "susa"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Book-of-Esther",
+            "https://www.jpost.com/archaeology/article-701492"
+        ],
+        "partOf": "queen-esther"
+    },
+    {
+        "id": "nehemiah-rebuilds-the-walls",
+        "title": "Nehemiah Rebuilds the Walls",
+        "when": {
+            "at": -443,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Neh 1:1-11",
+            "Neh 2:1-20",
+            "Neh 4:1-23",
+            "Neh 6:1-16",
+            "Neh 8:1-18"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Britannica tells his mission as history, and part of the book seems to be based on Nehemiah's own memoirs ([Britannica](https://www.britannica.com/biography/Nehemiah)). One of his chief opponents turns up in a letter from the Jewish community at Elephantine in Egypt, dated 25 November 407 BCE, to the Persian governor of Judah: the same appeal, it says, went to \"Delaiah and Shelemiah sons of Sanballat governor of Samaria\". An earlier letter had gone to \"Jehohanan the High Priest\" in Jerusalem ([BAS](https://library.biblicalarchaeology.org/sidebar/dear-jerusalem-priests-petition-to-rebuild-their-temple/)), a name in Nehemiah's list of priests (Neh 12:22–23).",
+        "description": "Nearly a century after the first exiles came home, Jerusalem's Temple stands again but its walls are still rubble, leaving the people defenceless and ashamed. Nehemiah, a Jew serving as cupbearer to the Persian king Artaxerxes, hears the news in the palace at Susa and weeps, fasts and prays. When the king notices his sad face, Nehemiah asks to be sent to rebuild the city, and the king agrees, with letters for timber and safe passage. In Jerusalem he rallies the people, family by family, each to a stretch of wall. Their neighbours, Sanballat of Samaria and Tobiah the Ammonite official, mock, then threaten attack, so the builders work with a tool in one hand and a weapon in the other. The wall is finished in fifty-two days. Then Ezra the scribe reads God's law aloud to the gathered people, and they weep, celebrate and promise to keep it.",
+        "basis": "Nehemiah sets out \"in the twentieth year of King Artaxerxes\" (Neh 2:1). Britannica dates his journey about 444 BCE ([Britannica](https://www.britannica.com/biography/Nehemiah)).",
+        "significance": "The last great rebuilding of the Old Testament: city, walls and people. \"This task had been accomplished by our God\" (Neh 6:16).",
+        "people": [
+            "nehemiah-2172",
+            "artaxerxes-314",
+            "sanballat",
+            "tobiah-2872",
+            "ezra-1245"
+        ],
+        "places": [
+            "jerusalem",
+            "susa"
+        ],
+        "cite": [
+            "https://library.biblicalarchaeology.org/sidebar/dear-jerusalem-priests-petition-to-rebuild-their-temple/",
+            "https://www.britannica.com/biography/Nehemiah"
+        ]
+    },
+    {
+        "id": "the-silent-years",
+        "title": "The Silent Years",
+        "period": true,
+        "when": {
+            "at": -431,
+            "until": -4,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mal 3:1",
+            "Mal 4:5-6",
+            "Dan 11:21-35",
+            "John 10:22-23",
+            "Gal 4:4"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "These centuries are well recorded outside the Bible. Antiochus IV ruled Syria from 175 to 164/163 BCE; on 25 December 167 BCE he rededicated the Temple to Zeus, and in December 164 BCE Judas Maccabeus retook Jerusalem ([Britannica](https://www.britannica.com/topic/Maccabees)). The Jewish festival of Hanukkah has marked that rededication ever since ([Bible Odyssey](https://www.bibleodyssey.org/articles/hanukkah/)). Pompey invaded in 63 BCE, and Herod reigned as Rome's king of Judaea from 37 to 4 BCE ([Britannica](https://www.britannica.com/biography/Herod-king-of-Judaea)).",
+        "description": "The Old Testament ends with Nehemiah and the prophet Malachi; the New Testament opens four centuries later. In between, empires come and go over the Jews' small land. Alexander the Great's empire breaks up, and Judah lies between two Greek kingdoms: the Ptolemies in Egypt and the Seleucids in Syria. The Seleucid king Antiochus IV forbids Jewish practices such as circumcision, ends the Temple sacrifices, dedicates the Temple to the Greek god Zeus and sacrifices a pig on its altar. A priestly family, the Maccabees, rise up, win back Jerusalem and dedicate the Temple again, which Jews still celebrate as Hanukkah. Their descendants rule for a time, until the Roman general Pompey invades. Rome makes Herod king of Judaea, and he rebuilds the Temple on a grand scale. Into his kingdom Jesus will be born.",
+        "basis": "Nehemiah goes back to the king \"in the thirty-second year of his reign\" (Neh 13:6), twelve years after setting out about 444 BCE ([Britannica](https://www.britannica.com/biography/Nehemiah)); the period is counted from then, about 432 BC. It runs until Jesus is born \"during the time of King Herod\" (Matt 2:1), who died in 4 BCE ([Britannica](https://www.britannica.com/biography/Herod-king-of-Judaea)).",
+        "significance": "The Bible says little of these years, but they set the stage for the Gospels: Greek kings and then Roman rule, Herod's rebuilt Temple, and a people waiting for God to act.",
+        "thread": "The Old Testament closes on a promise: \"I will send My messenger, who will prepare the way before Me. Then the Lord whom you seek will suddenly come to His temple\" (Mal 3:1), and Elijah will come first (Mal 4:5). Through the long wait, the Temple is defiled and cleansed and rebuilt, ready for the Lord to come to it. Jesus Himself walks its courts at the Feast of Dedication, Hanukkah (John 10:22–23). \"When the time had fully come, God sent His Son\" (Gal 4:4).",
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Maccabees",
+            "https://www.bibleodyssey.org/articles/hanukkah/",
+            "https://www.britannica.com/biography/Herod-king-of-Judaea"
+        ],
+        "people": [
+            "herod"
         ]
     }
 ]

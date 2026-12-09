@@ -72,15 +72,18 @@
             },
             {
                 "id": "exile",
-                "title": "Exile"
+                "title": "Exile",
+                "from": "the-fall-of-jerusalem"
             },
             {
                 "id": "restoration",
-                "title": "Restoration"
+                "title": "Restoration",
+                "from": "the-return-from-exile"
             },
             {
                 "id": "intertestamental",
-                "title": "Intertestamental Period"
+                "title": "Intertestamental Period",
+                "from": "the-silent-years"
             },
             {
                 "id": "life-and-ministry-of-christ",

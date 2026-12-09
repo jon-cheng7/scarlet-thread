@@ -71,7 +71,7 @@ type Era = {
 };
 
 /** the entries with their eras, each taking the one its year falls in, and the eras set for
- * drawing: the last runs to the end of the last entry */
+ * drawing: the last runs to the end of the last entry, or of its period */
 const withEras = (told: Dated[]): Dated[] => {
     const byId = new Map(told.map((e) => [e.id, e]));
     const last = Math.max(...told.map((e) => (e.when.until ?? e.when.at) + 1));
@@ -79,13 +79,25 @@ const withEras = (told: Dated[]): Dated[] => {
         const starts = v.tags
             .flatMap((t) => {
                 const e = t.from === undefined ? undefined : byId.get(t.from);
-                return e ? [{ t, year: e.when.at, x: spot(e) }] : [];
+                // an era begun by a period spans it, start to end
+                const period = e?.period && e.when.until !== undefined;
+                return e
+                    ? [
+                          {
+                              t,
+                              year: e.when.at,
+                              x: period ? place(e.when.at) : spot(e),
+                              stop: period ? e.when.until! + 1 : undefined,
+                          },
+                      ]
+                    : [];
             })
             .sort((a, b) => a.x - b.x);
         return {
             v,
-            list: starts.map(({ t, year, x }, i) => {
-                const until = starts[i + 1]?.year ?? Math.max(last, year + 1);
+            list: starts.map(({ t, year, x, stop }, i) => {
+                const until =
+                    starts[i + 1]?.year ?? stop ?? Math.max(last, year + 1);
                 return {
                     id: `${v.id}/${t.id}`,
                     title: t.title,

@@ -331,6 +331,8 @@ type Slot = {
     lanes: Map<string, number>;
     /** a branch too narrow on screen to show its entries yet, only its line */
     shut: boolean;
+    /** a shut branch whose line is drawn: its most important entries show on it anyway */
+    few: boolean;
     /** the branches further out that show, at the zoom step laid out for */
     beyond: string;
     room: number;
@@ -529,6 +531,7 @@ const emptySlot = (
     open: new Set(),
     lanes: new Map(),
     shut: false,
+    few: false,
     beyond: '',
     room: 0,
     drop: 0,
@@ -708,6 +711,15 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             )
                 ? Math.min(most, bandRows)
                 : most;
+        /** a label past the band that would reach over a branch further out */
+        const over = (dir: number, row: number, a: number, b: number): boolean =>
+            dir === s.home &&
+            row >= bandRows &&
+            further.some(
+                (o) =>
+                    o.line!.from * perYear < b &&
+                    a < (o.line!.until ?? Infinity) * perYear,
+            );
         const placed = new Map<string, { m: Mark; spot: Spot }>();
         type Found = { row: number; at: number; cost: number };
 
@@ -722,6 +734,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
         /** labels stacked from row r up one stem at column t, the stem clear below them */
         const fits = (
+            dir: number,
             rows: Taken[],
             r: number,
             t: number,
@@ -731,8 +744,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             if (r + rights.length > most) return false;
             for (let i = 0; i < r; i++)
                 if (!clear(rows[i], t - 2, t + 2)) return false;
-            return rights.every((right, j) =>
-                clear(rows[r + j], t - before, t + right),
+            return rights.every(
+                (right, j) =>
+                    clear(rows[r + j], t - before, t + right) &&
+                    !over(dir, r + j, t - before, t + right),
             );
         };
 
@@ -773,7 +788,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                     .sort((a, b) => a - b)
                     .find(
                         (t) =>
-                            fits(rows, r, t, rights, most) &&
+                            fits(dir, rows, r, t, rights, most) &&
                             inOrder(dir, x, t),
                     );
                 if (at === undefined) continue;
@@ -830,6 +845,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                     old.to.s >= 0 &&
                     cost <= (best?.cost ?? Infinity) + stay &&
                     fits(
+                        dir,
                         taken.get(dir)!,
                         row,
                         at,
@@ -868,9 +884,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const bunches: Event[][] = [];
         // an open collection gives way to its band and its parts; a shut one hides them, all the
         // way down, but for the one picked
-        // a shut branch shows nothing but the one picked
+        // a shut branch shows only the one picked and, once drawn, its most important
         const shows = (e: Event): boolean =>
-            (!s.shut || e === focused) &&
+            (!s.shut || e === focused || (s.few && e.rank <= 1)) &&
             !s.open.has(e.id) &&
             (!s.hidden.has(e.id) || e === focused) &&
             (wholes(s, e).every((w) => s.open.has(w.id)) || e === focused);
@@ -954,6 +970,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         return (until - l.from) * 2 ** (level / 4) < width * opens;
     };
 
+    /** whether a shut branch is drawn at a zoom step, so its key and most important entries show */
+    const fewAt = (s: Slot, level: number): boolean =>
+        !!s.line && shutAt(s, level) && seen(s.line, 2 ** (level / 4)) > 0;
+
     const openAt = (s: Slot, level: number): Set<string> => {
         const perYear = 2 ** (level / 4);
         const wide = new Set(
@@ -988,6 +1008,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         s.level = level;
         const perYear = 2 ** (level / 4);
         s.shut = shutAt(s, level);
+        s.few = fewAt(s, level);
         s.beyond = beyondKey(s, level);
         s.open = s.shut ? new Set() : openAt(s, level);
         const lanes = lanesOf(s);
@@ -1175,6 +1196,33 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             c.stroke();
         }
         c.restore();
+    };
+
+    /** where a branch's line runs at x on screen: on its own level, on a curve to or from the
+     * main line, or on the main line itself before it splits off */
+    const lineAt = (s: Slot, x: number): number => {
+        const l = s.line!;
+        const y0 = Math.round(middle()) + 0.5;
+        const y = y0 + s.at;
+        const bend = bendOf(l, scale.perYear);
+        const a = scale.x(l.from);
+        const b = l.until === undefined ? Infinity : scale.x(l.until);
+        const bent = (p: number): number => {
+            // the curve's x and y as it runs, its handles both halfway along
+            const along = (t: number): number =>
+                1.5 * t * (1 - t) ** 2 + 1.5 * t * t * (1 - t) + t ** 3;
+            let [lo, hi] = [0, 1];
+            for (let i = 0; i < 20; i++) {
+                const t = (lo + hi) / 2;
+                if (along(t) < p) lo = t;
+                else hi = t;
+            }
+            const t = (lo + hi) / 2;
+            return y0 + (y - y0) * (3 * t * t * (1 - t) + t ** 3);
+        };
+        if (l.splits && x < a + bend) return x <= a ? y0 : bent((x - a) / bend);
+        if (l.remerges && x > b - bend) return x >= b ? y0 : bent((b - x) / bend);
+        return y;
     };
 
     /** each branch's title, and the main line's name beside it, each written into a break in its
@@ -1695,12 +1743,18 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             });
     };
 
-    /** one label on its own: fading, hovered or picked, or faint on a branch */
-    const drawOne = (it: Item, y0: number, faint: boolean): void => {
+    /** one label on its own: fading, hovered or picked, or faint on a branch, whose dot sits on
+     * its line at `line` where that's still curving out of the main one, its stem reaching it */
+    const drawOne = (
+        it: Item,
+        y0: number,
+        faint: boolean,
+        line = y0,
+    ): void => {
         const free = floats(it.n.m);
         const { n, x, tx, y } = it;
-        // where its dot sits: on the line, or, for one that hovers, at the head of its label
-        const [px, py] = free ? [tx, y] : [x, y0];
+        // where its dot sits: on its line, or, for one that hovers, at the head of its label
+        const [px, py] = free ? [tx, y] : [x, line];
         const e = n.m.e;
         const strong = !!e && e === focused;
         const lit = strong || (!!e && e === hovered);
@@ -1730,6 +1784,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
         if (!free) {
             ctx.beginPath();
+            if (Math.abs(line - y0) > 0.5) {
+                ctx.moveTo(x, line);
+                ctx.lineTo(x, y0);
+            }
             stemPath(it, y0, f);
             ctx.stroke();
         }
@@ -1951,22 +2009,26 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             sidesOf(s).length > 1 ? [-3, 3] : s.home < 0 ? [-5, 0] : [0, 5];
         const ly = Math.round(y0) + 0.5;
 
-        // a notch for every event in sight, labelled or not; none on a shut branch
+        // a notch for every event in sight, labelled or not; on a shut branch, only its most
+        // important, and those only once it's drawn
         ctx.globalAlpha = s.line ? branchFade : 1;
         ctx.strokeStyle = ink.rule;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        const stop = s.shut
-            ? 0
-            : seek(s.events, dotYear, scale.year(width + 2), true);
+        const stop =
+            s.shut && !s.few
+                ? 0
+                : seek(s.events, dotYear, scale.year(width + 2), true);
         for (
             let i = seek(s.events, dotYear, scale.year(-2), false);
             i < stop;
             i++
         ) {
+            if (s.shut && s.events[i]!.rank > 1) continue;
             const x = Math.round(scale.x(dotYear(s.events[i]!))) + 0.5;
-            ctx.moveTo(x, ly + top);
-            ctx.lineTo(x, ly + bottom);
+            const on = s.line ? lineAt(s, x) : ly;
+            ctx.moveTo(x, on + top);
+            ctx.lineTo(x, on + bottom);
         }
         ctx.stroke();
         // each collection's band grows as it opens and fades as it shuts
@@ -2057,7 +2119,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const weight = (it: Item): number =>
             it.n.m.e === focused ? 2 : it.n.m.e === hovered ? 1 : 0;
         loud.sort((a, b) => weight(a) - weight(b));
-        for (const it of loud) drawOne(it, y0, faint(it.n.m));
+        for (const it of loud)
+            drawOne(
+                it,
+                y0,
+                faint(it.n.m),
+                s.line ? lineAt(s, it.x) : y0,
+            );
         return moving || growing;
     };
 
@@ -2082,6 +2150,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                     Number.isNaN(s.level) ||
                     level < s.level ||
                     shutAt(s, level) !== s.shut ||
+                    fewAt(s, level) !== s.few ||
                     beyondKey(s, level) !== s.beyond ||
                     !same(openAt(s, level), s.open)
                 )

@@ -508,13 +508,15 @@ for (const [source, list] of [
         }
         if (e.hides && !e.collection && !list.some((x) => x.partOf === e.id))
             fail(`${where}: hides, but isn't a collection`);
+        // one with only a `near` is never dated, and always hovers there
         if (
             !e.when &&
             !Object.keys(e.dates ?? {}).length &&
+            e.near === undefined &&
             !list.some((x) => x.partOf === e.id)
         )
             fail(
-                `${where}: needs a date, in when or under an answer in dates, or parts to take one from`,
+                `${where}: needs a date, in when or under an answer in dates, a near to hover at, or parts to take one from`,
             );
         events.push({
             ...e,

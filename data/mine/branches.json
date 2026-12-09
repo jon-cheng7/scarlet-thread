@@ -3,7 +3,7 @@
         "id": "northern-israel",
         "title": "Northern Israel",
         "from": "the-kingdom-divides",
-        "until": -721,
+        "until": "the-fall-of-samaria",
         "splits": true,
         "main": "Judah"
     }
