@@ -378,7 +378,7 @@
         "evidence": "Nothing outside the Bible records Job. Many scholars read the book as poetry set in the frame of an old story: Britannica dates the prose before the 6th century BCE and the poetry to the 6th–4th centuries BCE, and takes the tale as a legend from outside Israel ([Britannica](https://www.britannica.com/topic/The-Book-of-Job)). Others read Job as a real man: Ezekiel names him alongside Noah and Daniel (Ezek 14:14), and James points to his perseverance (Jas 5:11).",
         "description": "Job is a rich and good man in the land of Uz, east of Canaan, who fears God and keeps away from evil. Satan, the accuser, claims Job only serves God because God has blessed him, so God lets him be tested. In one day Job loses his herds, his servants and all ten of his children; then his body breaks out in painful sores. He still won't curse God: \"The LORD gave, and the LORD has taken away. Blessed be the name of the LORD.\" Three friends come to comfort him, but they insist he must be suffering for some sin. Job knows he isn't, and pleads to put his case before God. At last God answers out of a storm, not with reasons but with the wonders of creation: \"Where were you when I laid the foundations of the earth?\" Job bows before Him, and God restores him with twice what he had before.",
         "basis": "The book gives no date. Its world looks like the patriarchs': Job's wealth is counted in herds and servants, he offers sacrifices for his family himself, and he lives another 140 years (Job 42:16). Many scholars place him in the time of Abraham, about 2100–1800 BC, or even before Abraham's covenant ([Ligonier](https://learn.ligonier.org/articles/3-things-job)). It hovers near 2000 BC, without a date of its own.",
-        "significance": "The Bible's great book on suffering: the righteous suffer too, and suffering isn't always punishment for sin ([Ligonier]({L})). God never tells Job why, but shows him who He is, and that is enough: \"My ears had heard of You, but now my eyes have seen You\" (Job 42:5).",
+        "significance": "The Bible's great book on suffering: the righteous suffer too, and suffering isn't always punishment for sin. God never tells Job why, but shows him who He is, and that is enough: \"My ears had heard of You, but now my eyes have seen You\" (Job 42:5).",
         "thread": "In his suffering Job longs for someone to stand between him and God: \"Nor is there a mediator between us, to lay his hand upon us both\" (Job 9:33). Yet he holds on in hope: \"I know that my Redeemer lives, and in the end He will stand upon the earth\" (Job 19:25). The New Testament names that mediator: \"there is one mediator between God and men, the man Christ Jesus\" (1 Tim 2:5).",
         "people": [
             "job",
@@ -2547,7 +2547,10 @@
         "title": "Deborah and Barak",
         "when": {
             "at": -1149,
-            "rough": true
+            "rough": true,
+            "earliest": -1199,
+            "latest": -1100,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -2618,7 +2621,10 @@
         "title": "Samson",
         "when": {
             "at": -1074,
-            "rough": true
+            "rough": true,
+            "earliest": -1150,
+            "latest": -1030,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -2654,7 +2660,10 @@
         "title": "Ruth",
         "when": {
             "at": -1099,
-            "rough": true
+            "rough": true,
+            "earliest": -1199,
+            "latest": -1050,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -2690,7 +2699,10 @@
         "title": "Jephthah's Vow",
         "when": {
             "at": -1089,
-            "rough": true
+            "rough": true,
+            "earliest": -1150,
+            "latest": -1030,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -2777,7 +2789,10 @@
         "title": "Hannah's Prayer",
         "when": {
             "at": -1079,
-            "rough": true
+            "rough": true,
+            "earliest": -1099,
+            "latest": -1040,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -2841,7 +2856,10 @@
         "title": "Abimelech",
         "when": {
             "at": -1094,
-            "rough": true
+            "rough": true,
+            "earliest": -1150,
+            "latest": -1030,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -2877,7 +2895,8 @@
         "title": "The Ark Captured by the Philistines",
         "when": {
             "at": -1049,
-            "rough": true
+            "rough": true,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -2981,7 +3000,10 @@
         "title": "Israel Asks for a King",
         "when": {
             "at": -1021,
-            "rough": true
+            "rough": true,
+            "earliest": -1050,
+            "latest": -1021,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -3014,7 +3036,10 @@
         "title": "King Saul",
         "when": {
             "at": -1020,
-            "rough": true
+            "rough": true,
+            "earliest": -1049,
+            "latest": -1020,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -3301,7 +3326,10 @@
         "title": "The Death of Saul",
         "when": {
             "at": -1009,
-            "rough": true
+            "rough": true,
+            "earliest": -1010,
+            "latest": -999,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -4021,7 +4049,9 @@
         "title": "Jonah and Nineveh",
         "when": {
             "at": -784,
-            "rough": true
+            "rough": true,
+            "earliest": -785,
+            "latest": -745
         },
         "agreement": "conventional",
         "verses": [
@@ -4055,11 +4085,59 @@
         ]
     },
     {
+        "id": "amos-and-hosea-warn-israel",
+        "title": "Amos and Hosea Warn Israel",
+        "when": {
+            "at": -751,
+            "earliest": -785,
+            "latest": -745,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Amos 1:1-2",
+            "Amos 5:21-24",
+            "Amos 7:10-17",
+            "Amos 9:11-15",
+            "Hos 1:1-11",
+            "Hos 3:1-5",
+            "Hos 6:6",
+            "Hos 11:1-9",
+            "Hos 14:4"
+        ],
+        "rank": 1,
+        "branch": "northern-israel",
+        "historicity": "plausible",
+        "evidence": "Amos dates his words \"two years before the earthquake\" (Amos 1:1). Archaeologists have found damage from a great earthquake in the mid-8th century BC at Hazor, Megiddo, Lachish and in Jerusalem's City of David, where tools and pottery lay shattered with no sign of fire ([Smithsonian (2021)](https://www.smithsonianmag.com/smart-news/scientists-find-evidence-8th-century-bc-earthquake-described-old-testament-180978385/)). Britannica treats Amos as a real prophet of Jeroboam II's day, though his book was probably partly compiled by others ([Britannica](https://www.britannica.com/biography/Amos)).",
+        "description": "Under King Jeroboam II, northern Israel is rich and powerful, but two prophets bring God's warning. Amos, a shepherd and fig-grower from Judah, comes north to the royal shrine at Bethel: God hates their feasts and offerings while they cheat and crush the poor. \"Let justice roll on like a river.\" The priest of Bethel tells the king Amos is plotting against him and orders him home. Hosea, preaching in the north, is told by God to marry an unfaithful woman, Gomer, and when she leaves him for other lovers, to buy her back and love her again. His broken marriage is a picture of Israel, chasing other gods while the LORD still loves her. Both warn that Israel will fall to its enemies and go into exile. Within a few decades, it does.",
+        "basis": "Amos speaks \"in the days when Uzziah was king of Judah and Jeroboam son of Jehoash was king of Israel\" (Amos 1:1), and Hosea's work begins under the same kings (Hos 1:1). Britannica dates Jeroboam II about 786–746 BC and the earthquake perhaps 750 BC ([Britannica](https://www.britannica.com/biography/Amos)); it's placed about 752 BC.",
+        "significance": "These are the warnings 2 Kings means when it says \"the LORD warned Israel and Judah through all His prophets and seers… But they would not listen\" (2 Kgs 17:13–14). Amos shows that God wants justice, not just worship; Hosea, that His love goes on even when His people betray Him: \"How could I give you up, O Ephraim?\" (Hos 11:8).",
+        "messianic": "\"In that day I will restore the fallen tent of David. I will repair its gaps, restore its ruins, and rebuild it as in the days of old\" (Amos 9:11).",
+        "thread": "Even as the north falls, both prophets look past it to David's line restored. At the council in Jerusalem, James says the promise of Amos is coming true as the Gentiles turn to God: \"I will return and rebuild the fallen tent of David\" (Acts 15:16). Hosea's \"Out of Egypt I called My son\" (Hos 11:1) Matthew sees fulfilled in the child Jesus (Matt 2:15), and Jesus twice quotes Hosea: \"I desire mercy, not sacrifice\" (Matt 9:13; 12:7).",
+        "people": [
+            "amos-238",
+            "hosea",
+            "gomer-wife-of-hosea",
+            "jeroboam-873",
+            "amaziah-217"
+        ],
+        "places": [
+            "bethel",
+            "tekoa"
+        ],
+        "cite": [
+            "https://www.smithsonianmag.com/smart-news/scientists-find-evidence-8th-century-bc-earthquake-described-old-testament-180978385/",
+            "https://www.britannica.com/biography/Amos"
+        ]
+    },
+    {
         "id": "isaiahs-immanuel",
         "title": "Isaiah's Immanuel",
         "when": {
             "at": -734,
-            "rough": true
+            "rough": true,
+            "earliest": -734,
+            "latest": -728
         },
         "agreement": "conventional",
         "verses": [
@@ -4104,7 +4182,7 @@
         ],
         "rank": 0,
         "branch": "northern-israel",
-        "historicity": "probable",
+        "historicity": "established",
         "evidence": "Assyria's own records tell of it. Sargon II's annals from his palace at Khorsabad say: \"I besieged and conquered Samaria and led away as booty 27,290 inhabitants of it,\" and he tells of settling Arab tribes in Samaria in their place. Sargon came to the throne during or just after the siege, which his predecessor Shalmaneser V began, yet took the credit for ending the northern kingdom ([COJS](https://cojs.org/the_annals_of_sargon_ii-_c-_722_bce/)).",
         "description": "Northern Israel's last king, Hoshea, is a vassal of Assyria, the great empire to the north-east, paying it yearly tribute. He stops paying and looks to Egypt for help instead. The Assyrian king Shalmaneser invades, besieges the capital, Samaria, for three years and takes it. The Israelites are marched away and resettled across the Assyrian empire, as far as the land of the Medes, and Assyria brings in foreign peoples to live in their towns. The ten northern tribes never come back as a nation. The Bible stops to explain why: from Jeroboam's golden calves on they worshipped other gods, and they would not listen to the prophets God sent to warn them.",
         "basis": "Samaria falls \"in the ninth year of Hoshea\" (2 Kgs 17:6), the sixth year of Hezekiah of Judah (2 Kgs 18:10). Britannica dates it 721 BCE ([Britannica](https://www.britannica.com/place/Bethel-ancient-city-Palestine)), and Sargon's annals about 722 BCE ([COJS](https://cojs.org/the_annals_of_sargon_ii-_c-_722_bce/)). It's placed in 722 BC.",
@@ -4143,7 +4221,7 @@
             "2 Chr 32:1-23"
         ],
         "rank": 1,
-        "historicity": "probable",
+        "historicity": "established",
         "evidence": "Assyria's side survives in detail. Sennacherib's prism, a six-sided inscribed pillar from about 701 BCE, tells of his campaign into Judah; his palace reliefs at Nineveh show the storming of Lachish, Judah's second city. Of Jerusalem he claims no capture: he kept Hezekiah shut up in \"his royal residence, like a bird in a cage\", and took a heavy payment from him ([COJS](https://cojs.org/the_assyrian_attack_on_judea-_rina_abrams-_cojs/)). Historians date the campaign to 701 BC: Sennacherib overran Judah, took 46 of its walled cities and was paid a heavy tribute of gold and silver, while Jerusalem was spared; and Hezekiah's Siloam tunnel brought the Gihon spring's water to a reservoir inside the city wall ([Britannica](https://www.britannica.com/biography/Hezekiah)).",
         "description": "Hezekiah is one of Judah's few good kings: he trusts the LORD, tears down the idols, and stops paying tribute to Assyria, the empire that has just swallowed northern Israel. He cuts a tunnel through the rock to bring a spring's water inside Jerusalem's walls. Then the Assyrian king Sennacherib invades, takes Judah's walled towns one by one, and sends his commander to the walls of Jerusalem to mock: no god has saved any nation from Assyria, so don't let Hezekiah make you trust in the LORD. Hezekiah takes the threatening letter into the Temple, spreads it out before God, and prays. The prophet Isaiah answers: the king of Assyria will not enter this city or shoot an arrow into it. That night the angel of the LORD strikes down the Assyrian camp, and Sennacherib goes home to Nineveh.",
         "basis": "\"In the fourteenth year of Hezekiah's reign\" (2 Kgs 18:13). The campaign is dated 701 BC from Assyria's records ([Britannica](https://www.britannica.com/biography/Hezekiah); [COJS](https://cojs.org/the_assyrian_attack_on_judea-_rina_abrams-_cojs/)).",
@@ -4251,7 +4329,8 @@
             "at": -590,
             "earliest": -603,
             "latest": -561,
-            "rough": true
+            "rough": true,
+            "disputed": true
         },
         "agreement": "disputed",
         "verses": [
@@ -4281,13 +4360,83 @@
         "partOf": "daniel-in-babylon"
     },
     {
+        "id": "joel-and-the-day-of-the-lord",
+        "title": "Joel and the Day of the LORD",
+        "near": -599,
+        "agreement": "disputed",
+        "verses": [
+            "Joel 1:1-20",
+            "Joel 2:1-32",
+            "Acts 2:16-21",
+            "Rom 10:13"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records Joel or his locusts. The Encyclopedia of the Bible holds there can be no doubt the insect plagues at the heart of the book were real ([Encyclopedia of the Bible](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Book-Joel)). The book tells nothing of Joel himself beyond his name and his father's ([Britannica](https://www.britannica.com/topic/Book-of-Joel)).",
+        "description": "Joel, son of Pethuel, sees Judah stripped bare by swarm after swarm of locusts: what one leaves, the next devours, until the vines, fig trees and fields are gone and even the Temple offerings stop. He calls it a warning of something greater, the Day of the LORD, when God comes to judge, and he sounds the alarm: \"Blow the ram's horn in Zion!\" Yet it isn't too late. \"Rend your hearts and not your garments, and return to the LORD your God. For He is gracious and compassionate.\" If the people turn back, God will restore the years the locusts ate. And afterwards He promises something new: He will pour out His Spirit on all people, sons and daughters, old and young, even servants, and everyone who calls on the name of the LORD will be saved.",
+        "basis": "The book gives no date and names no king. Estimates have ranged from the 9th century BC to the Maccabean period, with strong arguments for both before and after the exile ([Encyclopedia of the Bible](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Book-Joel)); Britannica places Joel in the time of the Second Temple ([Britannica](https://www.britannica.com/topic/Book-of-Joel)). It hovers near 600 BC, between the two, without a date of its own.",
+        "significance": "Disaster is a call to come back to God, and He is quick to forgive: \"slow to anger, abounding in loving devotion\" (Joel 2:13). The Day of the LORD, judgement and rescue at once, becomes a theme the later prophets and the New Testament take up.",
+        "thread": "Joel's promise of the Spirit for everyone, not only for prophets and kings, comes true at Pentecost. With the disciples speaking in many languages, Peter tells the crowd in Jerusalem: \"this is what was spoken by the prophet Joel: 'In the last days, God says, I will pour out My Spirit on all people'\" (Acts 2:16–17). Paul takes Joel's \"everyone who calls on the name of the LORD will be saved\" as the gospel for Jew and Gentile alike (Rom 10:13).",
+        "people": [
+            "joel-1660"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Book-Joel",
+            "https://www.britannica.com/topic/Book-of-Joel"
+        ]
+    },
+    {
+        "id": "jeremiahs-lament",
+        "title": "Jeremiah's Lament",
+        "when": {
+            "at": -587,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Jer 1:1-10",
+            "Jer 9:1",
+            "Jer 31:31-34",
+            "Jer 32:1-15",
+            "Jer 38:1-13",
+            "Lam 1:1",
+            "Lam 3:22-23"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Two clay seal impressions found close together in Jerusalem's City of David bear the names \"Jehucal son of Shelemiah\" and \"Gedaliah son of Pashur\", the two ministers of King Zedekiah who, by Jeremiah 38, had the prophet thrown into a pit ([BAS (2015)](https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/jeremiah-prophet-of-the-bible-brought-back-to-life/)). Britannica tells Jeremiah's life as history, though some scholars doubt the book's dates for when his work began ([Britannica](https://www.britannica.com/biography/Jeremiah-Hebrew-prophet)).",
+        "description": "Jeremiah, from a family of priests near Jerusalem, is called as a young man to warn Judah, and does so for forty years through its last kings. His message is hated: Judah's sin will bring Babylon on it, so the city should surrender and live. He is beaten, put in the stocks, and his scroll is burned by the king. During the final siege, King Zedekiah's ministers have him lowered into a muddy cistern to die, until a palace official from Cush, Ebed-melech, pulls him out. Jeremiah weeps over his people: \"Oh, that my head were a spring of water, and my eyes a fountain of tears!\" Yet with the Babylonians at the gates, God has him buy a field, a sign that life will come back to the land, and gives him the promise of a new covenant. When the city falls, the book of Lamentations mourns it.",
+        "basis": "The field is bought \"in the tenth year of Zedekiah king of Judah, which was the eighteenth year of Nebuchadnezzar\" (Jer 32:1), during the siege; it's placed about 588 BC. Jeremiah's work began in Josiah's thirteenth year (Jer 1:2), 627/626 BCE by Britannica's reckoning ([Britannica](https://www.britannica.com/biography/Jeremiah-Hebrew-prophet)).",
+        "significance": "The prophet who stayed with his people to the end, warning, weeping and hoping. Even in the ruins, Lamentations holds on to God: \"Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!\" (Lam 3:22–23).",
+        "messianic": "\"Behold, the days are coming, declares the LORD, when I will make a new covenant with the house of Israel and with the house of Judah… I will put My law in their minds and inscribe it on their hearts… For I will forgive their iniquities and will remember their sins no more\" (Jer 31:31–34).",
+        "thread": "The old covenant has been broken past mending, and Jerusalem is about to fall for it. But God promises a new one, written on the heart, with sins forgiven for good. At the Last Supper Jesus takes the cup and says, \"This cup is the new covenant in My blood, which is poured out for you\" (Luke 22:20), and Hebrews quotes Jeremiah's promise in full as fulfilled in Him (Heb 8:8–12).",
+        "people": [
+            "jeremiah-853",
+            "zedekiah-1950",
+            "ebed-melech",
+            "gedaliah-1290",
+            "baruch-410"
+        ],
+        "places": [
+            "jerusalem",
+            "anathoth"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/jeremiah-prophet-of-the-bible-brought-back-to-life/",
+            "https://www.britannica.com/biography/Jeremiah-Hebrew-prophet"
+        ]
+    },
+    {
         "id": "the-fall-of-jerusalem",
         "title": "The Fall of Jerusalem",
         "when": {
             "at": -585,
             "rough": true
         },
-        "agreement": "conventional",
+        "agreement": "accepted",
         "verses": [
             "2 Kgs 24:10-20",
             "2 Kgs 25:1-30",
@@ -4296,7 +4445,7 @@
             "Jer 52:1-34"
         ],
         "rank": 0,
-        "historicity": "probable",
+        "historicity": "established",
         "evidence": "Babylon's own record of the first capture survives: the Babylonian Chronicle, now in the British Museum, says Nebuchadnezzar \"encamped against the city of Judah and on the second day of Adar, he seized the city and seized the king. He appointed a king of his own pleasure over it\" in 597 BCE, as 2 Kings 24 tells ([COJS](https://cojs.org/the_babylonian_chronicle_-chronicle_5-_nebuchadnezzar_besieges_jerusalem-_597_bce/)). Historians agree that Babylon conquered Judah in 598/7 and 587/6 BCE, that Jerusalem and other towns were destroyed, and that its rulers, soldiers and skilled workers were deported, though how many stayed in the countryside is debated ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)). In Jerusalem's City of David, excavators found a public building destroyed and burned in the 6th century BCE, when the Babylonians sacked the city ([BAS (2019)](https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/)).",
         "description": "Judah keeps rebelling against Babylon, the new empire that has replaced Assyria. In 597 BC Nebuchadnezzar, king of Babylon, takes Jerusalem, carries off the young king Jehoiachin with thousands of leading people, and puts Jehoiachin's uncle Zedekiah on the throne. When Zedekiah rebels too, the Babylonian army surrounds the city for a year and a half until famine sets in and the walls are broken. Zedekiah flees, is caught, watches his sons killed, and is blinded and taken to Babylon in chains. Then the Babylonians burn the Temple, the palace and the houses, pull down the walls, and lead most of the people away into exile. The prophet Jeremiah had warned of this for forty years. Judah has no king and no Temple.",
         "basis": "The Temple burns \"in the nineteenth year of Nebuchadnezzar's reign\" (2 Kgs 25:8), Zedekiah's eleventh (2 Kgs 25:2). Britannica dates Babylon's conquests 598/7 and 587/6 BCE ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)); it's placed in 586 BC, the usual date, with 587 also argued.",
@@ -4317,6 +4466,49 @@
             "https://cojs.org/the_babylonian_chronicle_-chronicle_5-_nebuchadnezzar_besieges_jerusalem-_597_bce/",
             "https://www.britannica.com/event/Babylonian-Captivity",
             "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/"
+        ]
+    },
+    {
+        "id": "ezekiels-visions",
+        "title": "Ezekiel's Visions",
+        "when": {
+            "at": -584,
+            "earliest": -592,
+            "latest": -570,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Ezek 1:1-3",
+            "Ezek 3:15",
+            "Ezek 10:18",
+            "Ezek 33:21",
+            "Ezek 34:1-24",
+            "Ezek 36:26-27",
+            "Ezek 37:1-14",
+            "Ezek 37:24",
+            "Ezek 43:4"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "About two hundred cuneiform tablets from villages east and southeast of Nippur, one of them called Al-Yahudu (\"Judah-ville\"), show Judean deportees resettled in the Babylonian countryside from 572/1 BC on, which fits Ezekiel's picture of an exile community with its own elders ([The Met](https://www.metmuseum.org/en/perspectives/cyrus-and-the-judean-diaspora)). Britannica places him at Tel-abib on the Kebar canal, near Nippur, among those deported in 597 BC ([Britannica](https://www.britannica.com/biography/Ezekiel-Hebrew-prophet)).",
+        "description": "Ezekiel, a priest from Jerusalem, is carried off to Babylon with King Jehoiachin and thousands of others. Living among the exiles by the River Kebar, he sees visions of God, and of God's glory leaving the Temple in Jerusalem. For years he warns that the city will fall, until a man who has escaped arrives with the news: \"The city has been taken!\" Now his message turns to hope. God shows him a valley full of dry bones and asks, \"Son of man, can these bones come to life?\" As Ezekiel speaks God's word, the bones join, flesh covers them, and breath enters them, and they stand up, a vast army. The bones are Israel, who say their hope is gone. God promises to bring them home, to give them a new heart, and to set one shepherd over them, from David's line.",
+        "basis": "Ezekiel's visions begin \"in the fifth year of the exile of King Jehoiachin\" (Ezek 1:2), and the news of Jerusalem's fall reaches him \"in the twelfth year of our exile\" (Ezek 33:21). Britannica dates his call to 593 BCE and his prophecies of restoration to after the fall ([Britannica](https://www.britannica.com/biography/Ezekiel-Hebrew-prophet)); it's placed about 585 BC, just after the news arrives.",
+        "significance": "The great prophet of the exile. With the Temple gone and the nation dead, Ezekiel tells the exiles that God is still with them in a foreign land and that He can raise even a dead people to life: \"I will put My Spirit in you and you will live, and I will settle you in your own land\" (Ezek 37:14).",
+        "messianic": "\"I will appoint over them one shepherd, My servant David, and he will feed them. He will feed them and be their shepherd\" (Ezek 34:23).",
+        "thread": "Israel's kings were shepherds who \"only feed themselves\" (Ezek 34:2), so God promises to search for His flock Himself and to set one shepherd from David's line over them. Jesus takes up the picture: \"I am the good shepherd. The good shepherd lays down His life for the sheep\", and \"there will be one flock and one shepherd\" (John 10:11, 16). And Ezekiel's \"I will give you a new heart and put a new spirit within you\" (Ezek 36:26) goes with Jeremiah's new covenant, written on the heart.",
+        "people": [
+            "ezekiel",
+            "jehoiachin"
+        ],
+        "places": [
+            "chebar",
+            "tel-abib",
+            "babylon"
+        ],
+        "cite": [
+            "https://www.metmuseum.org/en/perspectives/cyrus-and-the-judean-diaspora",
+            "https://www.britannica.com/biography/Ezekiel-Hebrew-prophet"
         ]
     },
     {
@@ -4415,6 +4607,49 @@
         "cite": [
             "https://www.britannica.com/event/Babylonian-Captivity",
             "https://www.britishmuseum.org/collection/object/W_1880-0617-1941"
+        ]
+    },
+    {
+        "id": "rebuilding-the-temple",
+        "title": "Rebuilding the Temple",
+        "when": {
+            "at": -519,
+            "until": -515
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Hag 1:1-15",
+            "Hag 2:1-9",
+            "Hag 2:20-23",
+            "Zech 1:1",
+            "Zech 4:6-9",
+            "Zech 6:12-13",
+            "Zech 9:9",
+            "Ezra 5:1-17",
+            "Ezra 6:1-18"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Tattenai, the Persian governor who questions the builders and writes to Darius (Ezra 5:3–17), is one of the few Persian officials in the Hebrew Bible known from outside it: a cuneiform tablet dated 502 BC names him ([Britannica](https://www.britannica.com/biography/Tattenai)). The USCCB's introduction dates Haggai's ministry to August–December 520 BC, under Darius I ([USCCB](https://bible.usccb.org/bible/haggai/0)).",
+        "description": "Years after the first exiles came home, the Temple is still only a foundation. Its builders were opposed and gave up, and the people have turned to their own houses and fields. Then, in the second year of Darius, king of Persia, two prophets speak up. Haggai asks, \"Is it a time for you yourselves to live in your paneled houses, while this house lies in ruins?\" Their harvests are poor, he says, because God's house lies empty. Zerubbabel the governor, Joshua the high priest and the people go back to work. Zechariah encourages them with visions and a promise: \"Not by might nor by power, but by My Spirit.\" When the Persian governor Tattenai asks who allowed the work, Darius finds Cyrus's old decree and orders it to go on. About four years later the Temple is finished and dedicated with joy.",
+        "basis": "Haggai's first word comes \"in the second year of the reign of Darius, on the first day of the sixth month\" (Hag 1:1), and the Temple is completed \"in the sixth year of the reign of King Darius\" (Ezra 6:15). Britannica dates the book about 520 BCE and the rebuilt Temple 516 BC ([Britannica](https://www.britannica.com/topic/Haggai)).",
+        "significance": "The Second Temple stands. It's plain beside Solomon's, and the old men know it: \"Does it not appear to you like nothing in comparison?\" (Hag 2:3). But God promises it a greater glory, and Zechariah looks past the walls to a coming king.",
+        "messianic": "\"Rejoice greatly, O Daughter of Zion! Shout in triumph, O Daughter of Jerusalem! See, your King comes to you, righteous and victorious, humble and riding on a donkey, on a colt, the foal of a donkey\" (Zech 9:9).",
+        "thread": "Zechariah's king doesn't come on a warhorse. Five centuries later Jesus rides into Jerusalem on a young donkey, and Matthew and John both quote this promise: \"See, your King comes to you, gentle and riding on a donkey\" (Matt 21:5; John 12:15). Zechariah also speaks of \"a man whose name is the Branch\", who \"will build the temple of the LORD\" (Zech 6:12).",
+        "people": [
+            "haggai",
+            "zechariah-3016",
+            "zerubbabel",
+            "joshua-893",
+            "darius-978"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Tattenai",
+            "https://bible.usccb.org/bible/haggai/0",
+            "https://www.britannica.com/topic/Haggai"
         ]
     },
     {
@@ -4557,6 +4792,44 @@
         ]
     },
     {
+        "id": "malachi-the-messenger",
+        "title": "Malachi",
+        "when": {
+            "at": -449,
+            "earliest": -499,
+            "latest": -431,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mal 1:1-14",
+            "Mal 2:17",
+            "Mal 3:1-18",
+            "Mal 4:1-6",
+            "Mark 1:2",
+            "Matt 11:10-14",
+            "Luke 1:17"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records Malachi. Many think the name is not his own but taken from \"my messenger\" in Mal 3:1, so the author's real name is unknown ([USCCB](https://bible.usccb.org/bible/malachi/0)); Britannica likewise calls him an anonymous writer ([Britannica](https://www.britannica.com/topic/Malachi)).",
+        "description": "A few generations after the exiles came home, the Temple stands again but the people's hearts have gone cold. The last of the Old Testament prophets, whose name means \"my messenger\", brings God's complaint. \"I have loved you,\" God says, and they ask, \"How have You loved us?\" The priests offer blind, lame and sick animals on the altar. People hold back their tithes, divorce their wives and marry worshippers of other gods, cheat workers and the poor, and grumble, \"Where is the God of justice?\" God answers that He is coming. First He will send a messenger to prepare the way, and then the Lord they are looking for will suddenly come to His temple, like a refiner's fire. Before that great day, He will send Elijah the prophet. Then the prophets fall silent.",
+        "basis": "The book names no king or year. Britannica dates it perhaps about 500–450 BCE ([Britannica](https://www.britannica.com/topic/Malachi)); the USCCB says it may come before Nehemiah's return in 445 BC, while he was there, or later ([USCCB](https://bible.usccb.org/bible/malachi/0)). It's placed about 450 BC.",
+        "significance": "The Old Testament ends on a promise rather than a conclusion: \"Remember the law of My servant Moses\" (Mal 4:4), and wait, for God will send Elijah \"before the coming of the great and awesome Day of the LORD\" (Mal 4:5).",
+        "messianic": "\"Behold, I will send My messenger, who will prepare the way before Me. Then the Lord whom you seek will suddenly come to His temple—the Messenger of the covenant, in whom you delight—see, He is coming\" (Mal 3:1).",
+        "thread": "The silence ends with Malachi's messenger. Mark opens his gospel with this promise and gives it to John the Baptist (Mark 1:2). An angel tells John's father that his son will go \"in the spirit and power of Elijah, to turn the hearts of the fathers to their children\" (Luke 1:17), and Jesus says of John, \"he is the Elijah who was to come\" (Matt 11:14). Then the Lord comes to His temple: Jesus Himself.",
+        "people": [
+            "malachi"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://bible.usccb.org/bible/malachi/0",
+            "https://www.britannica.com/topic/Malachi"
+        ]
+    },
+    {
         "id": "the-silent-years",
         "title": "The Silent Years",
         "period": true,
@@ -4567,19 +4840,17 @@
         },
         "agreement": "conventional",
         "verses": [
-            "Mal 3:1",
-            "Mal 4:5-6",
-            "Dan 11:21-35",
-            "John 10:22-23",
+            "Neh 13:6",
+            "Matt 2:1",
             "Gal 4:4"
         ],
         "rank": 1,
-        "historicity": "probable",
+        "historicity": "established",
         "evidence": "These centuries are well recorded outside the Bible. Antiochus IV ruled Syria from 175 to 164/163 BCE; on 25 December 167 BCE he rededicated the Temple to Zeus, and in December 164 BCE Judas Maccabeus retook Jerusalem ([Britannica](https://www.britannica.com/topic/Maccabees)). The Jewish festival of Hanukkah has marked that rededication ever since ([Bible Odyssey](https://www.bibleodyssey.org/articles/hanukkah/)). Pompey invaded in 63 BCE, and Herod reigned as Rome's king of Judaea from 37 to 4 BCE ([Britannica](https://www.britannica.com/biography/Herod-king-of-Judaea)).",
-        "description": "The Old Testament ends with Nehemiah and the prophet Malachi; the New Testament opens four centuries later. In between, empires come and go over the Jews' small land. Alexander the Great's empire breaks up, and Judah lies between two Greek kingdoms: the Ptolemies in Egypt and the Seleucids in Syria. The Seleucid king Antiochus IV forbids Jewish practices such as circumcision, ends the Temple sacrifices, dedicates the Temple to the Greek god Zeus and sacrifices a pig on its altar. A priestly family, the Maccabees, rise up, win back Jerusalem and dedicate the Temple again, which Jews still celebrate as Hanukkah. Their descendants rule for a time, until the Roman general Pompey invades. Rome makes Herod king of Judaea, and he rebuilds the Temple on a grand scale. Into his kingdom Jesus will be born.",
+        "description": "The Old Testament ends with Nehemiah and the prophet Malachi; the New Testament opens four centuries later. In between, empires come and go over the Jews' small land. Alexander the Great's empire breaks up, and Judah lies between two Greek kingdoms: the Ptolemies in Egypt and the Seleucids in Syria. When the Seleucid king Antiochus IV tries to stamp out the Jewish faith, a priestly family, the Maccabees, rise up and win back the Temple. Their descendants rule for a time, until the Roman general Pompey invades. Rome makes Herod king of Judaea, and he rebuilds the Temple on a grand scale. Into his kingdom Jesus will be born.",
         "basis": "Nehemiah goes back to the king \"in the thirty-second year of his reign\" (Neh 13:6), twelve years after setting out about 444 BCE ([Britannica](https://www.britannica.com/biography/Nehemiah)); the period is counted from then, about 432 BC. It runs until Jesus is born \"during the time of King Herod\" (Matt 2:1), who died in 4 BCE ([Britannica](https://www.britannica.com/biography/Herod-king-of-Judaea)).",
         "significance": "The Bible says little of these years, but they set the stage for the Gospels: Greek kings and then Roman rule, Herod's rebuilt Temple, and a people waiting for God to act.",
-        "thread": "The Old Testament closes on a promise: \"I will send My messenger, who will prepare the way before Me. Then the Lord whom you seek will suddenly come to His temple\" (Mal 3:1), and Elijah will come first (Mal 4:5). Through the long wait, the Temple is defiled and cleansed and rebuilt, ready for the Lord to come to it. Jesus Himself walks its courts at the Feast of Dedication, Hanukkah (John 10:22–23). \"When the time had fully come, God sent His Son\" (Gal 4:4).",
+        "thread": "The Old Testament closes on a promise, and then the Bible falls silent. Through the long wait the Temple is defiled, cleansed and rebuilt, ready for the Lord to come to it. Then, \"when the time had fully come, God sent His Son\" (Gal 4:4).",
         "places": [
             "jerusalem"
         ],
@@ -4590,6 +4861,1188 @@
         ],
         "people": [
             "herod"
+        ]
+    },
+    {
+        "id": "the-maccabean-revolt",
+        "title": "The Maccabean Revolt",
+        "when": {
+            "at": -166,
+            "until": -163
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Dan 8:9-14",
+            "Dan 11:21-35",
+            "John 10:22-36",
+            "John 2:19-21"
+        ],
+        "rank": 1,
+        "historicity": "established",
+        "evidence": "The revolt is told outside the Protestant Bible, in the books of the Maccabees; the earliest accounts of the rededication come from the late 2nd century BC, and in the 1st century AD the Jewish historian Josephus already calls the festival the \"Festival of Lights\" ([Bible Odyssey](https://www.bibleodyssey.org/articles/hanukkah/)). Britannica dates Antiochus IV's reign from 175 to 164/163 BCE ([Britannica](https://www.britannica.com/topic/Maccabees)).",
+        "description": "Judah lies between two Greek kingdoms left over from Alexander the Great's empire. The Syrian king Antiochus IV wants his whole empire to worship the Greek gods. He bans circumcision, the Sabbath and the reading of the Law, ends the Temple sacrifices, dedicates the Temple to Zeus and sacrifices a pig on its altar. In the village of Modiin an old priest, Mattathias, strikes down a Jew about to sacrifice to the new gods and kills the king's officer beside him, then flees to the hills with his five sons. Many join them. His son Judas, called Maccabee, \"the Hammer\", leads a guerrilla war, and three years after the Temple was defiled he retakes Jerusalem. His men cleanse the Temple, build a new altar and dedicate it again with eight days of celebration: Hanukkah, which means \"Dedication\".",
+        "basis": "Antiochus rededicated the Temple to Zeus on December 25, 167 BCE, and Judas reconsecrated it in December 164 BCE ([Britannica](https://www.britannica.com/topic/Maccabees)).",
+        "significance": "The Temple is cleansed and Israel's worship goes on. Britannica notes that Antiochus, \"a conqueror of overweening pride\", is described in the Book of Daniel, whose proud king \"will abolish the daily sacrifice and set up the abomination of desolation\" (Dan 11:31).",
+        "thread": "Antiochus tried to stamp out Israel's faith: its Law, its worship and its Temple. Had he succeeded, there would have been no people left still waiting for the Messiah God had promised them. The revolt keeps that people and their Temple until He comes. Nearly two centuries later Jesus walks in this same Temple at Hanukkah, the feast that remembers its rededication (John 10:22–23). There He calls Himself \"the One whom the Father sanctified and sent into the world\" (John 10:36): set apart by God, as the Temple was. And He speaks of a greater temple: \"Destroy this temple, and in three days I will raise it up again\", meaning His own body (John 2:19–21).",
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Maccabees",
+            "https://www.bibleodyssey.org/articles/hanukkah/"
+        ]
+    },
+    {
+        "id": "the-birth-of-john-the-baptist",
+        "title": "The Birth of John the Baptist",
+        "when": {
+            "at": -5,
+            "rough": true,
+            "earliest": -9,
+            "latest": -4
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Luke 1:5-25",
+            "Luke 1:57-80"
+        ],
+        "rank": 1,
+        "historicity": "established",
+        "evidence": "John the Baptist is a figure of history. Besides the Gospels and Acts, the Jewish historian Josephus writes of him in his Antiquities of the Jews ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). Josephus also records that many Jews took Herod Antipas' defeat by the Nabataeans as God's punishment for executing him ([Bible Odyssey](https://www.bibleodyssey.org/articles/john-the-baptist/)). Britannica places his birth in the 1st decade BCE, near Jerusalem, to Zechariah, a priest of the order of Abijah, and his wife Elizabeth ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). The angel's visit and Zechariah's silence are known only from Luke. Britannica suggests Luke's account of John's infancy may draw on material passed down by John's former disciples ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)).",
+        "description": "Zechariah, an old priest, and his wife Elizabeth have lived blamelessly before God, but they have no children, and both are well along in years. One day Zechariah is chosen by lot to go into the Temple and burn incense while the people pray outside. There an angel appears beside the altar: \"Your prayer has been heard. Your wife Elizabeth will bear you a son, and you are to give him the name John.\" The boy will go ahead of the Lord \"in the spirit and power of Elijah\" to make a people ready for Him. Zechariah asks how he can be sure, and the angel answers, \"I am Gabriel. I stand in the presence of God.\" Because he doubted, Zechariah is struck dumb until it comes true. Elizabeth conceives, and when her son is born the relatives want to name him after his father. \"His name is John,\" Zechariah writes, and at once he can speak again.",
+        "basis": "It happens \"in the time of Herod king of Judea\" (Luke 1:5), and John is born about six months before Jesus (Luke 1:26, 36). Britannica dates John's birth to the 1st decade BCE ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)), and Herod died in 4 BCE ([Britannica](https://www.britannica.com/biography/Herod-king-of-Judaea)), so with Jesus born before Herod's death, it's placed about 6 BC, the angel's visit some nine months earlier.",
+        "significance": "After four centuries with no prophet, God speaks again, and in the Temple, where Malachi said the Lord would come. The first word of the gospel story is a promise kept to an old, faithful couple.",
+        "thread": "Malachi's last words promised a messenger to prepare the way and Elijah before the day of the LORD, to \"turn the hearts of the fathers to their children\" (Mal 4:5–6). Gabriel takes up those very words for John: he will go on before the Lord \"in the spirit and power of Elijah, to turn the hearts of the fathers to their children\" (Luke 1:17). Zechariah, his voice back, sings it over his son: \"you will go on before the Lord to prepare the way for Him\" (Luke 1:76). The forerunner is born; the One he goes before is coming.",
+        "people": [
+            "zacharias-2971",
+            "elisabeth",
+            "gabriel",
+            "john-the-baptist",
+            "herod"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Saint-John-the-Baptist",
+            "https://www.bibleodyssey.org/articles/john-the-baptist/",
+            "https://www.britannica.com/biography/Herod-king-of-Judaea"
+        ]
+    },
+    {
+        "id": "the-birth-of-jesus",
+        "title": "The Birth of Jesus",
+        "when": {
+            "at": -4,
+            "rough": true,
+            "earliest": -5,
+            "latest": -3
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Luke 1:26-38",
+            "Matt 1:1",
+            "Matt 1:18-25",
+            "Luke 2:1-20",
+            "Matt 2:1"
+        ],
+        "rank": 0,
+        "historicity": "established",
+        "evidence": "Jesus is a figure of history. Non-Christian writers say little of him: the Jewish historian Josephus, the Roman historians Tacitus and Suetonius, and the Talmud. But that little is enough to refute the notion that he never existed ([Britannica](https://www.britannica.com/topic/Christianity/The-relation-of-the-early-church-to-the-career-and-intentions-of-Jesus)). Britannica dates his birth to Joseph and Mary between 6 BCE and shortly before Herod's death in 4 BCE ([Britannica](https://www.britannica.com/biography/Jesus)). The details are another matter. Nothing outside the Gospels records the birthplace, the virgin conception, the angels or the shepherds. Matthew and Luke tell very different stories, likely from different sources, yet agree on much: Bethlehem, Herod's reign, Mary pledged to Joseph ([Psephizo (Ian Paul, 2018)](https://www.psephizo.com/biblical-studies/did-luke-get-his-nativity-history-wrong/)). Luke's census is the hardest point. Josephus has Quirinius take a census of Syria and Judea in AD 6/7, and Quirinius governed Syria from AD 6 to 12, not in Herod's day. How to square this is still argued ([Psephizo](https://www.psephizo.com/biblical-studies/did-luke-get-his-nativity-history-wrong/)).",
+        "description": "In Nazareth, in Galilee, the angel Gabriel comes to a young woman named Mary, who is engaged to Joseph, a descendant of King David. She will have a son, he tells her, and call Him Jesus; He will be called the Son of God, and God will give Him David's throne, to reign forever. \"How can this be,\" she asks, being a virgin, and Gabriel answers that the Holy Spirit will come upon her. \"I am the Lord's servant,\" Mary says. Joseph, finding her pregnant, plans to quietly end the engagement until an angel tells him in a dream to take her as his wife. When a Roman census sends them to Bethlehem, David's town, Mary gives birth there and lays her baby in a manger, for there is no room for them in the inn. That night angels announce to shepherds in the fields: \"Today in the city of David a Savior has been born to you. He is Christ the Lord!\"",
+        "basis": "Matthew and Luke both place it in the time of King Herod (Matt 2:1; Luke 1:5), about six months after John's birth was foretold (Luke 1:26, 36). Britannica dates it sometime between 6 BCE and shortly before Herod's death in 4 BCE ([Britannica](https://www.britannica.com/biography/Jesus)); it's placed about 5 BC.",
+        "significance": "Christians believe God Himself took on human flesh: \"The Word became flesh and made His dwelling among us\" (John 1:14). He is laid not in a palace but in a manger, and His birth is told first to shepherds. Matthew gives His name its meaning: \"you are to give Him the name Jesus, because He will save His people from their sins\" (Matt 1:21).",
+        "thread": "Here the thread comes to its centre. The offspring of the woman promised in Eden (Gen 3:15) is born of a woman, \"when the time had fully come\" (Gal 4:4). He is \"the son of David, the son of Abraham\" (Matt 1:1), given David's throne forever as God promised (Luke 1:32–33; 2 Sam 7:16). Matthew sees Isaiah's sign fulfilled: \"the virgin will be with child and will give birth to a son, and they will call Him Immanuel\", God with us (Matt 1:23; Isa 7:14). And He is born in Bethlehem, as Micah foretold: \"out of you will come forth for Me One to be ruler over Israel\" (Mic 5:2; Matt 2:6).",
+        "people": [
+            "jesus-christ",
+            "mary-mother-of-jesus",
+            "joseph-marys-husband",
+            "gabriel",
+            "augustus"
+        ],
+        "places": [
+            "nazareth",
+            "bethlehem"
+        ],
+        "cite": [
+            "https://www.psephizo.com/biblical-studies/did-luke-get-his-nativity-history-wrong/",
+            "https://www.britannica.com/biography/Jesus",
+            "https://www.britannica.com/topic/Christianity/The-relation-of-the-early-church-to-the-career-and-intentions-of-Jesus"
+        ]
+    },
+    {
+        "id": "the-visit-of-the-magi",
+        "title": "The Visit of the Magi",
+        "when": {
+            "from": "the-birth-of-jesus",
+            "after": 1,
+            "rough": true,
+            "earliest": -4,
+            "latest": -3
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Matt 2:1-12",
+            "Matt 2:16"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records the Magi's visit or the star; of the Gospels, only Matthew tells it ([Britannica](https://www.britannica.com/topic/Magi)). The Magi themselves were real: the Greek word mageia first meant the religion of the magi, the priests of Persia's Zoroastrian faith ([Bible Odyssey](https://www.bibleodyssey.org/articles/magic-in-the-first-century-world/)).",
+        "description": "Some time after Jesus is born, Magi from the east arrive in Jerusalem asking, \"Where is the One who has been born King of the Jews? We saw His star in the east and have come to worship Him.\" King Herod is disturbed, and all Jerusalem with him. His priests and scribes tell him where the Christ is to be born: Bethlehem, as the prophet wrote. Herod sends the Magi there, asking them to report back so that he too may worship the child. The star goes ahead of them until it stops over the house. They find the child with His mother Mary, fall down and worship Him, and give Him gold, frankincense and myrrh. Warned in a dream not to go back to Herod, they return home by another route. Herod, outwitted and furious, has the boys of Bethlehem two years old and under put to death.",
+        "basis": "Herod is still king (Matt 2:1), and he kills the boys \"two years old and under, according to the time he had learned from the Magi\" (Matt 2:16), so the visit may come a while after the birth. Herod died in 4 BCE ([Britannica](https://www.britannica.com/biography/Herod-king-of-Judaea)); it's placed about 4 BC, shortly before.",
+        "significance": "The first to come and worship the newborn King of the Jews are foreigners from far away, while the king in Jerusalem plots to kill Him. Christians have always stressed that Gentiles as well as Jews came to worship Jesus, and celebrate it at Epiphany.",
+        "thread": "God promised Abraham that \"all the families of the earth will be blessed through you\" (Gen 12:3), and Isaiah saw the nations coming to Israel's light: \"Nations will come to your light, and kings to the brightness of your dawn… bearing gold and frankincense\" (Isa 60:3, 6). Here the first of the nations arrive, following a star, and bow before the King born in David's town.",
+        "people": [
+            "herod",
+            "jesus-christ",
+            "mary-mother-of-jesus"
+        ],
+        "places": [
+            "jerusalem",
+            "bethlehem"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Magi",
+            "https://www.bibleodyssey.org/articles/magic-in-the-first-century-world/",
+            "https://www.britannica.com/biography/Herod-king-of-Judaea"
+        ]
+    },
+    {
+        "id": "the-flight-to-egypt",
+        "title": "The Flight to Egypt",
+        "when": {
+            "at": -3,
+            "rough": true,
+            "earliest": -4,
+            "latest": -3
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Matt 2:13-23",
+            "Hos 11:1"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Only Matthew tells of the flight, and scholars of the historical Jesus can be suspicious of it, as of Luke's nativity account. But its setting is well attested. Josephus portrays Herod as paranoid about any threat to his rule, killing even his own sons. Jews fled troubles in Judaea to Egypt in the 3rd to 1st centuries BC, and many epitaphs, inscriptions and historical sources show a thriving Jewish community there that refugees could join. The historian Joan Taylor judges the flight \"not then unlikely\" ([BAS (Joan E. Taylor)](https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/jesus-was-a-refugee/)).",
+        "description": "After the Magi leave, an angel tells Joseph in a dream: \"Get up! Take the Child and His mother and flee to Egypt. Stay there until I tell you, for Herod is going to search for the Child to kill Him.\" That same night Joseph takes Mary and Jesus and slips away to Egypt, home to a thriving Jewish community. They stay until Herod dies. Then the angel comes again: those who wanted the child dead are gone, and they can go home. But Herod's son Archelaus now rules Judea, and Joseph is afraid to go back there. Warned in another dream, he takes his family north to Galilee instead, to the town of Nazareth, where Jesus will grow up. So the Messiah's earliest years are spent as a refugee in a foreign land.",
+        "basis": "They stay in Egypt \"until the death of Herod\" (Matt 2:15) and come back while Archelaus reigns in Judea (Matt 2:22). Herod died in March or April 4 BCE, and his will made Archelaus king of Judaea and Samaria ([Britannica](https://www.britannica.com/biography/Herod-king-of-Judaea)). It's placed in 4 BC, from the flight to the return.",
+        "significance": "The newborn King's first years are spent fleeing a king's violence. And the move to Nazareth explains why Jesus, born in Bethlehem, is known all his life as a Galilean, \"Jesus of Nazareth\".",
+        "thread": "Matthew sees Jesus living Israel's story over again. Pharaoh killed Israel's baby boys (Exod 1:22), and Moses survived to lead God's people out of Egypt; now a king kills Bethlehem's boys, and Jesus survives. God called Israel His firstborn son (Exod 4:22), and through Hosea said, \"out of Egypt I called My son\" (Hos 11:1). Matthew sees those words fulfilled in Jesus (Matt 2:15): He is the true Son, who will be faithful where Israel was not.",
+        "people": [
+            "jesus-christ",
+            "mary-mother-of-jesus",
+            "joseph-marys-husband",
+            "herod",
+            "archelaus"
+        ],
+        "places": [
+            "egypt",
+            "nazareth"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/jesus-was-a-refugee/",
+            "https://www.britannica.com/biography/Herod-king-of-Judaea"
+        ]
+    },
+    {
+        "id": "the-boy-jesus-in-the-temple",
+        "title": "The Boy Jesus in the Temple",
+        "when": {
+            "from": "the-birth-of-jesus",
+            "after": 12,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Luke 2:41-52"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Only Luke tells this story; there is no other evidence of Jesus' childhood or early life ([Britannica](https://www.britannica.com/biography/Jesus)). Its setting is well attested: the command to appear before God at the three great feasts brought thousands of pilgrims to Jerusalem at Passover, and excavations at the Ophel, the main approach to the Temple, have found many ritual baths that served them ([BAS (2026)](https://www.biblicalarchaeology.org/daily/biblical-sites-places/jerusalem/jewish-pilgrimage-second-temple-jerusalem/)).",
+        "description": "Every year Mary and Joseph travel from Nazareth to Jerusalem for the Passover, and when Jesus is twelve they go up as usual. On the way home they travel a whole day before realising He isn't among their relatives and friends. They hurry back, and after three days they find Him in the Temple courts, sitting among the teachers, listening and asking questions. Everyone who hears Him is astounded at His understanding. \"Child, why have You done this to us?\" Mary asks. \"Your father and I have been anxiously searching for You.\" He answers, \"Did you not know that I had to be in My Father's house?\" They don't understand. He goes home with them and is obedient to them, and grows in wisdom and stature, and in favour with God and man.",
+        "basis": "Jesus is \"twelve years old\" (Luke 2:42). It's counted twelve years from His birth, sometime between 6 BCE and shortly before Herod's death in 4 BCE ([Britannica](https://www.britannica.com/biography/Jesus)), so about AD 8.",
+        "significance": "The only glimpse the Bible gives of Jesus between infancy and manhood. In His first recorded words, He calls God His Father and the Temple His Father's house. Yet He goes home and lives quietly in Nazareth until He begins His ministry at \"about thirty years old\" (Luke 3:23).",
+        "thread": "Malachi promised that \"the Lord whom you seek will suddenly come to His temple\" (Mal 3:1). Here the boy comes to it, and calls it His Father's house (Luke 2:49). He knows already who He is: the Son of God, as Gabriel told Mary (Luke 1:35).",
+        "people": [
+            "jesus-christ",
+            "mary-mother-of-jesus",
+            "joseph-marys-husband"
+        ],
+        "places": [
+            "jerusalem",
+            "nazareth"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Jesus",
+            "https://www.biblicalarchaeology.org/daily/biblical-sites-places/jerusalem/jewish-pilgrimage-second-temple-jerusalem/"
+        ]
+    },
+    {
+        "id": "the-baptism-of-jesus",
+        "title": "The Baptism of Jesus",
+        "when": {
+            "at": 28,
+            "rough": true,
+            "earliest": 27,
+            "latest": 29
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Luke 3:1-3",
+            "Matt 3:13-17",
+            "Mark 1:9-11",
+            "Luke 3:21-22",
+            "John 1:29-34"
+        ],
+        "rank": 0,
+        "historicity": "probable",
+        "evidence": "John's baptizing is known from outside the Bible, through Josephus, and Britannica states plainly that \"Jesus was among the recipients of his rite of baptism\" ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). The strongest sign it happened is that it troubled the early Christians who told it: each Gospel tries to square Jesus' taking a baptism of repentance from John, which suggests He was subordinate to John, with their belief that He is the Messiah ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). It has presented difficulties for theologians and scholars ever since ([Bible Odyssey](https://www.bibleodyssey.org/articles/john-the-baptist/)). No source outside the Christian writings records Jesus' baptism itself.",
+        "description": "John the Baptist is preaching in the wilderness by the Jordan River, calling people to turn from their sins and be baptized, and crowds come out to him. One day Jesus comes from Nazareth to be baptized too. John tries to stop Him: \"I need to be baptized by You, and do You come to me?\" But Jesus insists, and John baptizes Him. As Jesus comes up out of the water, heaven opens, the Spirit of God comes down on Him like a dove, and a voice from heaven says, \"You are My beloved Son; in You I am well pleased.\" The next day John points Him out to the crowd: \"Look, the Lamb of God, who takes away the sin of the world!\" Jesus is about thirty years old, and His public ministry has begun.",
+        "basis": "John's preaching begins \"in the fifteenth year of the reign of Tiberius Caesar\" (Luke 3:1). Tiberius became emperor in 14 CE ([Britannica](https://www.britannica.com/biography/Tiberius)), and Britannica dates John's rise to prominence to 27/28 or 28/29 ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). It's placed about AD 28.",
+        "significance": "Jesus' ministry begins here. Christians believe He had no sins to turn from, yet He steps into the water with sinners, and Father, Son and Holy Spirit all appear together at once: the Son in the river, the Spirit like a dove, the Father's voice from heaven.",
+        "thread": "The Father's words echo two promises: the King of Psalm 2, to whom God says, \"You are My Son\" (Ps 2:7), and the Servant of Isaiah, \"My Chosen One, in whom My soul delights. I will put My Spirit on Him\" (Isa 42:1). And John names Him \"the Lamb of God, who takes away the sin of the world\" (John 1:29): the lamb God would provide, as Abraham told Isaac (Gen 22:8), and the Passover lamb whose blood saved Israel.",
+        "people": [
+            "jesus-christ",
+            "john-the-baptist",
+            "tiberius"
+        ],
+        "places": [
+            "jordan"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Saint-John-the-Baptist",
+            "https://www.bibleodyssey.org/articles/john-the-baptist/",
+            "https://www.britannica.com/biography/Tiberius"
+        ]
+    },
+    {
+        "id": "the-temptation-in-the-wilderness",
+        "title": "The Temptation in the Wilderness",
+        "when": {
+            "from": "the-baptism-of-jesus",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Matt 4:1-11",
+            "Mark 1:12-13",
+            "Luke 4:1-13"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records the temptation. Three Gospels tell it, and the scholar Jerome Murphy-O'Connor grants that the devil testing Jesus is \"so remarkable as to seem almost certainly unreal\", yet argues for a historical core reflecting struggles Jesus faced in his lifetime ([Bible Review (1999)](https://library.biblicalarchaeology.org/article/triumph-over-temptation/)).",
+        "description": "Straight after His baptism, the Spirit leads Jesus out into the wilderness, and there He fasts for forty days and forty nights. When He is hungry, the devil comes to test Him. \"If You are the Son of God, tell these stones to become bread.\" Jesus answers from the Scriptures: \"Man shall not live on bread alone, but on every word that comes from the mouth of God.\" The devil sets Him on the highest point of the Temple and dares Him to throw Himself down, since God's angels will catch Him. \"Do not put the Lord your God to the test.\" Last, he shows Him all the kingdoms of the world: all this is His, if He will bow down and worship. \"Away from Me, Satan!\" The devil leaves, and angels come and care for Him.",
+        "basis": "Mark says the Spirit drove Him into the wilderness \"at once\" after His baptism (Mark 1:12), which came as John rose to prominence in 27/28 or 28/29 ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). It's placed in the same year as the baptism.",
+        "significance": "Before His ministry begins, Jesus is offered short cuts: to use His power for Himself, to force God's hand, and to take the world's kingdoms without the cross. He refuses each one. The letter to the Hebrews draws the comfort from it: He \"was tempted in every way that we are, yet was without sin\" (Heb 4:15).",
+        "thread": "Israel, God's son, was led through the wilderness for forty years to be tested, and failed again and again (Deut 8:2). Jesus, the Son, spends forty days there and answers every test with Moses' words to Israel from Deuteronomy (Deut 8:3, 6:16, 6:13). Where Adam fell to the tempter in a garden, and Israel in the desert, He stands: the first sign of the promised seed who would crush the serpent's head (Gen 3:15).",
+        "people": [
+            "jesus-christ",
+            "satan"
+        ],
+        "places": [],
+        "cite": [
+            "https://library.biblicalarchaeology.org/article/triumph-over-temptation/",
+            "https://www.britannica.com/biography/Saint-John-the-Baptist"
+        ]
+    },
+    {
+        "id": "the-calling-of-the-first-disciples",
+        "title": "The Calling of the First Disciples",
+        "when": {
+            "from": "the-temptation-in-the-wilderness",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "verses": [
+            "John 1:35-42",
+            "Mark 1:16-20",
+            "Matt 4:18-22",
+            "Luke 5:1-11"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Nothing outside the Christian writings records the calling, but the Gospels all agree that Peter, a Jewish fisherman, was called at the beginning of Jesus' ministry, though they place it differently ([Britannica](https://www.britannica.com/biography/Saint-Peter-the-Apostle)). Paul, writing independently of the Gospels, knew Peter personally and stayed with him in Jerusalem for fifteen days (Gal 1:18). In Capernaum, where Peter's family had a house, excavations found a 5th-century church built over an earlier structure scratched with pious graffiti, which may be Peter's house ([Bible Odyssey](https://www.bibleodyssey.org/articles/peter/)).",
+        "description": "Two of John the Baptist's disciples hear him call Jesus \"the Lamb of God\", and they follow Jesus. One of them, Andrew, goes straight to find his brother Simon: \"We have found the Messiah.\" When Jesus meets Simon, He gives him a new name, Cephas, or Peter, meaning \"rock\". Later, walking beside the Sea of Galilee, Jesus sees Simon and Andrew casting their nets, for they are fishermen. \"Come, follow Me,\" He says, \"and I will make you fishers of men.\" At once they leave their nets and follow Him. A little farther on He calls two more brothers, James and John, the sons of Zebedee, who are mending nets in their boat. They leave their father with the hired men and follow Him too.",
+        "basis": "The Gospels agree the calling came at the beginning of Jesus' ministry ([Britannica](https://www.britannica.com/biography/Saint-Peter-the-Apostle)), so it's placed in the year of His baptism, about AD 28.",
+        "significance": "Jesus begins with ordinary working men, not priests or scholars. These four become the core of the Twelve; Peter, James and John alone are with Him at the Transfiguration and in Gethsemane, and the early churches look to Peter as a source of authority.",
+        "people": [
+            "jesus-christ",
+            "andrew",
+            "simon-peter",
+            "james-son-of-zebedee",
+            "john-the-apostle",
+            "zebedee",
+            "john-the-baptist"
+        ],
+        "places": [
+            "sea-of-galilee",
+            "capernaum"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Saint-Peter-the-Apostle",
+            "https://www.bibleodyssey.org/articles/peter/"
+        ]
+    },
+    {
+        "id": "water-to-wine-at-cana",
+        "title": "Water to Wine",
+        "when": {
+            "from": "the-calling-of-the-first-disciples",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "verses": [
+            "John 2:1-12"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Only John tells of the wedding, and nothing outside the Bible records it. Its setting fits: John's \"stone water jars\" for \"the Jewish rites of purification\" (John 2:6) match what archaeology shows. In the 1st century Jews commonly used stone vessels to keep purity laws, since stone, unlike pottery or glass, could not become unclean, and a quarry and workshop that made them has been excavated at 'Einot Amitai, near Nazareth ([BAS (2024)](https://www.biblicalarchaeology.org/daily/news/jewish-purification-stone-vessel-workshop-galilee/)).",
+        "description": "Jesus, His mother Mary and His new disciples are guests at a wedding in Cana, in Galilee, when the wine runs out. Mary tells Jesus, and then tells the servants, \"Do whatever He tells you.\" Six large stone jars stand nearby, kept for Jewish washing rituals, each holding twenty to thirty gallons. Jesus has the servants fill them to the brim with water, then draw some out and take it to the master of the banquet. He tastes it, and it is wine. Not knowing where it came from, he calls the bridegroom over: everyone serves the good wine first, \"But you have saved the fine wine until now!\" It is the first of Jesus' signs, and His disciples believe in Him.",
+        "basis": "John places it \"on the third day\" after Jesus calls Philip and Nathanael (John 1:43, 2:1), early in the ministry that began around John's rise in 27/28 or 28/29 ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). It's placed in the same year as the baptism.",
+        "significance": "Jesus' first miracle in John's Gospel, done not in the Temple but at a wedding feast. John calls His miracles \"signs\": each points beyond itself to who He is. Here, He \"revealed His glory, and His disciples believed in Him\" (John 2:11).",
+        "thread": "The prophets pictured God's coming day as a feast overflowing with wine: \"The mountains will drip with sweet wine\" (Amos 9:13), and the LORD will prepare \"a lavish banquet for all the peoples, a feast of aged wine\" (Isa 25:6). Jesus' first sign gives a wedding between 120 and 180 gallons of the finest wine: a sign that the promised day has begun.",
+        "people": [
+            "jesus-christ",
+            "mary-mother-of-jesus"
+        ],
+        "places": [
+            "cana"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/news/jewish-purification-stone-vessel-workshop-galilee/",
+            "https://www.britannica.com/biography/Saint-John-the-Baptist"
+        ]
+    },
+    {
+        "id": "nicodemus-comes-by-night",
+        "title": "Nicodemus",
+        "when": {
+            "from": "water-to-wine-at-cana",
+            "after": 0,
+            "rough": true,
+            "earliest": 27,
+            "latest": 30
+        },
+        "agreement": "conventional",
+        "verses": [
+            "John 3:1-21",
+            "John 7:50-51",
+            "John 19:39"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records it, and Nicodemus appears only in John; he has not been identified with any known historical figure ([Britannica](https://www.britannica.com/biography/Nicodemus)). Scholars doubt the conversation happened in the form John gives it: it turns on a Greek pun, \"born anōthen\", meaning both \"again\" and \"from above\", which doesn't work in Aramaic, the language they would have spoken. The Catholic scholar Raymond Brown noted that some see only the story's opening as coming from early tradition ([Marko Marina, BartEhrman.com](https://www.bartehrman.com/nicodemus-in-the-bible/)).",
+        "description": "Nicodemus is a Pharisee and a leader of the Jews. He comes to Jesus in secret, at night, and says, \"Rabbi, we know that You are a teacher who has come from God.\" Jesus answers, \"No one can see the kingdom of God unless he is born again.\" Nicodemus is baffled: \"How can a man be born when he is old?\" Jesus explains that He means being born of water and the Spirit: a new start from God, not a second birth from a mother. Then He says what has become one of the most famous verses in the Bible: \"For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.\"",
+        "basis": "John sets it in Jerusalem at the Passover early in Jesus' ministry (John 2:23), which began as John the Baptist rose to prominence in 27/28 or 28/29 ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). It's placed about AD 28.",
+        "significance": "The heart of the gospel in one conversation: God's love for the whole world, and new life given through believing in His Son. Nicodemus himself returns later, defending Jesus before the council (John 7:50–51) and bringing myrrh and aloes to bury Him (John 19:39).",
+        "thread": "When Israel was dying from snakebites in the wilderness, God told Moses to lift a bronze snake on a pole, and whoever looked at it lived (Num 21:8–9). Jesus tells Nicodemus that, \"just as Moses lifted up the snake in the wilderness, so the Son of Man must be lifted up, that everyone who believes in Him may have eternal life\" (John 3:14–15): a picture of the cross.",
+        "people": [
+            "jesus-christ",
+            "nicodemus"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.bartehrman.com/nicodemus-in-the-bible/",
+            "https://www.britannica.com/biography/Nicodemus",
+            "https://www.britannica.com/biography/Saint-John-the-Baptist"
+        ]
+    },
+    {
+        "id": "the-woman-at-the-well",
+        "title": "The Woman at the Well",
+        "when": {
+            "from": "nicodemus-comes-by-night",
+            "after": 0,
+            "rough": true,
+            "earliest": 27,
+            "latest": 30
+        },
+        "agreement": "conventional",
+        "verses": [
+            "John 4:1-42"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Only John tells it, and nothing outside the Bible records it. Its setting is well attested. Samaritans believed God chose Mount Gerizim near Shechem for His dwelling, not Mount Zion in Jerusalem, and built a temple there, which the Jewish ruler John Hyrcanus destroyed in the 2nd century BC ([Britannica](https://www.britannica.com/topic/Samaritan)). Decades of excavations on Mount Gerizim by the archaeologist Yitzhak Magen uncovered evidence of that temple ([BAS](https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/dating-of-samaritan-temple-on-mt-gerizim/)).",
+        "description": "On His way north to Galilee, Jesus passes through Samaria. Jews and Samaritans have long been at odds over where God should be worshipped. Tired from the journey, He sits down by Jacob's well. A Samaritan woman comes to draw water, and He asks her for a drink. She is amazed: \"You are a Jew. How can You ask for a drink from me?\" He offers her \"living water\": whoever drinks it \"will never thirst.\" He tells her she has had five husbands and lives now with a man who is not her husband. She raises the old quarrel: \"Our fathers worshiped on this mountain.\" When she says the Messiah is coming, He answers, \"I who speak to you am He.\" She goes back to tell her town, and many Samaritans believe.",
+        "basis": "John sets it on Jesus' journey from Judea back to Galilee, just after the Passover where He met Nicodemus (John 4:3–4). It's placed about AD 28.",
+        "significance": "The first person in John to whom Jesus plainly says He is the Messiah is a Samaritan, a woman, and someone with a troubled past: an outsider three times over. The time is coming, He says, when true worshippers will worship the Father \"neither on this mountain nor in Jerusalem\" but \"in spirit and in truth\" (John 4:21–23).",
+        "thread": "Through Jeremiah, God called Himself \"the fountain of living water\" whom His people had forsaken (Jer 2:13). Now Jesus offers that living water Himself. And the Samaritans who believe call Him \"the Savior of the world\" (John 4:42): the blessing promised to Abraham for \"all the families of the earth\" (Gen 12:3) is reaching beyond Israel.",
+        "people": [
+            "jesus-christ"
+        ],
+        "places": [
+            "samaria",
+            "sychar",
+            "mount-gerizim"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Samaritan",
+            "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/dating-of-samaritan-temple-on-mt-gerizim/"
+        ]
+    },
+    {
+        "id": "rejected-at-nazareth",
+        "title": "Rejected at Nazareth",
+        "when": {
+            "from": "the-woman-at-the-well",
+            "after": 0,
+            "rough": true,
+            "earliest": 27,
+            "latest": 30
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Luke 4:14-31",
+            "Mark 6:1-6",
+            "John 4:44"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records it. Within it, Jesus' rejection in His hometown is told by Mark and Luke, and John repeats His saying that a prophet has no honour in his own hometown (John 4:44), though only Luke has the reading from Isaiah and the cliff. Nazareth itself is attested as a 1st-century village: the archaeologist Ken Dark's excavations at the Sisters of Nazareth site found a partly rock-cut, partly built house from the Early Roman period ([Ken Dark, The Bible and Interpretation](https://bibleinterp.arizona.edu/articles/how-much-did-they-really-know-long-term-memory-archaeology-and-topography-nazareth)).",
+        "description": "Back in Galilee, Jesus comes to Nazareth, the town where He grew up. On the Sabbath He stands up in the synagogue to read, and is handed the scroll of Isaiah. He reads: \"The Spirit of the Lord is on Me, because He has anointed Me to preach good news to the poor… to proclaim liberty to the captives and recovery of sight to the blind.\" He sits down, every eye on Him, and says, \"Today this Scripture is fulfilled in your hearing.\" At first they marvel. Isn't this Joseph's son? But when He reminds them that Elijah and Elisha were sent to foreigners, not to Israel, they are enraged. They drive Him out to the brow of the hill to throw Him off the cliff, but He walks through the crowd and goes on His way.",
+        "basis": "Luke sets it as Jesus returns to Galilee at the start of His ministry there (Luke 4:14–16), while Mark tells of a rejection later on (Mark 6:1–6). The ministry began as John the Baptist rose to prominence in 27/28 or 28/29 ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)), so it's placed about AD 28.",
+        "significance": "Jesus announces His mission in His home synagogue, and the people who know Him best turn on Him. From there He goes down to Capernaum, by the Sea of Galilee, and teaches there instead (Luke 4:31).",
+        "thread": "Isaiah foretold one anointed by the Spirit to bring good news to the poor and freedom to captives (Isa 61:1–2). In Nazareth Jesus reads those words and says they are fulfilled \"today\": He is that Anointed One, which is what \"Messiah\" means. And by naming the widow of Zarephath and Naaman the Syrian, He shows from Israel's own story that God's mercy was always meant to reach outsiders too.",
+        "people": [
+            "jesus-christ"
+        ],
+        "places": [
+            "nazareth",
+            "capernaum"
+        ],
+        "cite": [
+            "https://bibleinterp.arizona.edu/articles/how-much-did-they-really-know-long-term-memory-archaeology-and-topography-nazareth",
+            "https://www.britannica.com/biography/Saint-John-the-Baptist"
+        ]
+    },
+    {
+        "id": "the-sermon-on-the-mount",
+        "title": "The Sermon on the Mount",
+        "when": {
+            "from": "rejected-at-nazareth",
+            "after": 0,
+            "rough": true,
+            "earliest": 27,
+            "latest": 30
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Matt 5:1-7:29",
+            "Luke 6:17-49"
+        ],
+        "rank": 0,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records it. Britannica describes it as a collection of Jesus' teachings and ethical sayings ([Britannica](https://www.britannica.com/topic/Sermon-on-the-Mount)). It isn't in Mark; scholars conclude that Matthew and Luke drew on a further shared source of Jesus' teachings, called \"Q\", and Luke has a similar, shorter version in his Sermon on the Plain ([World History Encyclopedia (Rebecca Denova)](https://www.worldhistory.org/article/2547/sermon-on-the-mount/)). So the teaching is old and shared, but whether it was given as one sermon, on one hillside, can't be confirmed.",
+        "description": "Large crowds follow Jesus from all over Galilee, Judea and beyond. Seeing them, He goes up on a mountain, sits down, and begins to teach. \"Blessed are the poor in spirit, for theirs is the kingdom of heaven… Blessed are the peacemakers.\" Again and again He says, \"You have heard that it was said… But I tell you\": not just do not murder, but do not even nurse anger; not just love your neighbour, but \"love your enemies and pray for those who persecute you.\" He teaches them to pray, \"Our Father in heaven\", and sums it up: \"Do to others as you would have them do to you.\" When He finishes, the crowds are astonished, because He teaches as one who has authority.",
+        "basis": "Matthew sets it early in Jesus' ministry in Galilee, after the first disciples are called (Matt 4:18–5:1). Matthew has no internal dates ([World History Encyclopedia](https://www.worldhistory.org/article/2547/sermon-on-the-mount/)), so it's placed in the year of His baptism, about AD 28.",
+        "significance": "The best-known teaching of Jesus, holding the Beatitudes, the Lord's Prayer and the Golden Rule. It sets out a life based on love, even for enemies, rather than retaliation.",
+        "thread": "Moses promised that God would raise up \"a prophet like me\" (Deut 18:15), and Matthew presents Jesus as this new Moses. Moses brought God's law down from a mountain; Jesus goes up a mountain and teaches with His own authority: \"But I tell you.\" He has not come to abolish the Law and the Prophets, \"but to fulfill them\" (Matt 5:17).",
+        "people": [
+            "jesus-christ"
+        ],
+        "places": [
+            "galilee"
+        ],
+        "cite": [
+            "https://www.worldhistory.org/article/2547/sermon-on-the-mount/",
+            "https://www.britannica.com/topic/Sermon-on-the-Mount"
+        ]
+    },
+    {
+        "id": "calming-the-storm",
+        "title": "Calming the Storm",
+        "when": {
+            "from": "the-sermon-on-the-mount",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mark 4:35-41",
+            "Matt 8:23-27",
+            "Luke 8:22-25"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Gospels records it, and as a nature miracle it is beyond what history can confirm. Its setting is real: the Sea of Galilee, a freshwater lake about 13 miles long and 7 wide, was the scene of many episodes in Jesus' life ([Britannica](https://www.britannica.com/place/Sea-of-Galilee)). A fishing boat of His time was found on its shore in 1986, dated to about 50 BC–AD 50; it could be rowed by four and sailed, the sort of boat the Gospels mention some 50 times, though nothing ties that boat to Jesus ([Wikipedia](https://en.wikipedia.org/wiki/Sea_of_Galilee_Boat)). Jarl Fossum classes it among the nature miracles, which sometimes allude to the Old Testament ([BAS](https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/the-miracles-of-jesus/)).",
+        "description": "One evening Jesus tells His disciples, \"Let us cross to the other side,\" and they set out across the Sea of Galilee. A violent windstorm comes up, and the waves break over the boat until it is being swamped. Jesus is asleep in the stern on a cushion. They wake Him: \"Teacher, don't You care that we are perishing?\" He gets up and rebukes the wind and the sea: \"Silence! Be still!\" The wind dies down, and it is perfectly calm. \"Why are you so afraid?\" He asks them. \"Do you still have no faith?\" Overwhelmed with fear, they ask one another, \"Who is this, that even the wind and the sea obey Him?\"",
+        "basis": "Mark sets it during Jesus' ministry in Galilee, before His last Passover about AD 30 ([Britannica](https://www.britannica.com/biography/Jesus)). It's placed in the Galilean ministry, after the Sermon on the Mount.",
+        "significance": "It leaves the disciples asking, \"Who is this?\" Jesus has commanded the wind and the sea, as the psalms say the LORD does.",
+        "thread": "The psalm tells of sailors caught in a storm who cry out to the LORD, and \"He calmed the storm to a whisper, and the waves of the sea were hushed\" (Ps 107:28–29). In the boat the disciples cry out to Jesus, and with a word the sea is still.",
+        "people": [
+            "jesus-christ"
+        ],
+        "places": [
+            "sea-of-galilee"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/the-miracles-of-jesus/",
+            "https://en.wikipedia.org/wiki/Sea_of_Galilee_Boat",
+            "https://www.britannica.com/place/Sea-of-Galilee",
+            "https://www.britannica.com/biography/Jesus"
+        ]
+    },
+    {
+        "id": "the-raising-of-lazarus",
+        "title": "The Raising of Lazarus",
+        "when": {
+            "at": 30,
+            "rough": true,
+            "earliest": 29,
+            "latest": 33
+        },
+        "agreement": "conventional",
+        "verses": [
+            "John 11:1-57",
+            "John 12:9-11"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records it, and of the Gospels only John tells it: in John alone it is the main reason the priests plot Jesus' death. Bethany itself is real, a small village east of Jerusalem by the Mount of Olives, which all four Gospels link with the end of Jesus' life; it is today's al-Eizariya, \"Place of Lazarus\", where a tomb has been remembered as Lazarus' since at least the 4th century ([Bible Odyssey (Elizabeth Schrader Polczer)](https://www.bibleodyssey.org/articles/bethany/)). The miracle itself is beyond what history can confirm.",
+        "description": "Lazarus of Bethany, the brother of Martha and Mary, falls ill, and the sisters send word to Jesus. He waits two days before setting out, and by the time He arrives Lazarus has been in the tomb four days. \"Lord, if You had been here, my brother would not have died,\" says Martha. Jesus answers, \"I am the resurrection and the life. Whoever believes in Me will live, even though he dies.\" At the tomb Jesus weeps. He has the stone taken away, though Martha warns of the smell, and calls out, \"Lazarus, come out!\" The dead man walks out, still wrapped in his grave clothes. Many who see it believe, but some go and tell the Pharisees.",
+        "basis": "John sets it shortly before the last Passover of Jesus' life (John 11:55, 12:1), which fell sometime between 29 and 33 CE, possibly 30 ([Britannica](https://www.britannica.com/biography/Jesus)). It's placed in the spring of AD 30, some weeks before His death on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
+        "significance": "In John, this is the sign that seals Jesus' fate. The council fears that if everyone believes in Him, \"the Romans will come and take away both our place and our nation,\" and from that day they plot to kill Him (John 11:48–53), and Lazarus too (John 12:10).",
+        "thread": "Through Ezekiel God promised, \"I will open your graves and bring you up from them\" (Ezek 37:12). At Bethany Jesus opens a grave with a word. And the high priest Caiaphas, arguing that \"one man die for the people\", unknowingly prophesies the heart of the gospel: Jesus would die for the nation, and for God's scattered children, to gather them into one (John 11:50–52).",
+        "people": [
+            "jesus-christ",
+            "lazarus-1812",
+            "martha",
+            "mary-sister-of-lazarus",
+            "caiaphas"
+        ],
+        "places": [
+            "bethany"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/bethany/",
+            "https://www.britannica.com/biography/Jesus",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "the-triumphal-entry",
+        "title": "The Triumphal Entry",
+        "when": {
+            "from": "the-raising-of-lazarus",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mark 11:1-11",
+            "Matt 21:1-11",
+            "Luke 19:28-44",
+            "John 12:12-19"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Nothing outside the Christian writings records it, but all four Gospels tell it, and Britannica's account of Jesus treats it as history: He entered Jerusalem on a donkey, perhaps intending to recall Zechariah 9:9. It also weighs the crowd's size: a large demonstration at Passover would probably have led to His immediate arrest, so since He lived several more days, the crowd was likely fairly small ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)). Matthew and Mark have Him staying at nearby Bethany before He approaches the city ([Bible Odyssey](https://www.bibleodyssey.org/articles/bethany/)).",
+        "description": "Jesus comes up to Jerusalem for the Passover. Near Bethany and the Mount of Olives He sends two disciples to fetch a young donkey that no one has ridden. They throw their cloaks on it, and He rides down towards the city. Crowds of pilgrims spread their cloaks and branches on the road, and wave palm branches, shouting, \"Hosanna! Blessed is He who comes in the name of the Lord! Blessed is the coming kingdom of our father David!\" Some Pharisees tell Him to quiet His disciples; He answers that if they keep silent, \"the very stones will cry out.\" As the city comes into view, He weeps over it. The whole city is stirred: \"Who is this?\"",
+        "basis": "Jesus came to Bethany \"six days before the Passover\", and entered Jerusalem \"the next day\" (John 12:1, 12): Sunday 2 April AD 30, if He died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)). About the year 30 CE Jesus and His disciples went from Galilee to Jerusalem for the Passover ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)).",
+        "significance": "The start of Jesus' last week. He enters as a king, but on a donkey, not a war horse, and days later the same city will see Him crucified as \"king of the Jews\".",
+        "thread": "Zechariah foretold it: \"See, your King comes to you, righteous and victorious, humble and riding on a donkey\" (Zech 9:9), a King who will \"proclaim peace to the nations\" (Zech 9:10). The crowds greet Him with the words of a psalm: \"Blessed is he who comes in the name of the LORD\" (Ps 118:26). His disciples only understood later that these things had been written about Him (John 12:16).",
+        "people": [
+            "jesus-christ"
+        ],
+        "places": [
+            "jerusalem",
+            "mount-of-olives",
+            "bethany",
+            "bethphage"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
+            "https://www.bibleodyssey.org/articles/bethany/",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "jesus-clears-the-temple",
+        "title": "Jesus Clears the Temple",
+        "when": {
+            "from": "the-triumphal-entry",
+            "after": 0,
+            "rough": true,
+            "earliest": 29,
+            "latest": 33,
+            "disputed": true
+        },
+        "agreement": "disputed",
+        "verses": [
+            "Mark 11:15-18",
+            "Matt 21:12-13",
+            "Luke 19:45-48",
+            "John 2:13-22"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Mark and John tell it independently, and while a few have disputed it, many historians consider it one of the more certain details of Jesus' life ([Bible Odyssey (James F. McGrath)](https://www.bibleodyssey.org/articles/jesus-and-the-money-changers/)). Britannica's account treats it as history: Jesus' \"minor assault on the Temple and prediction of its destruction seem to be what led to his arrest\" ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)). No source outside the Christian writings records it.",
+        "description": "Jerusalem is packed with pilgrims for the Passover. In the Temple's outer court, money changers swap foreign coins for the shekels needed for the Temple tax, and traders sell doves and animals for the sacrifices. Jesus walks in and begins to drive out the buyers and sellers. He overturns the money changers' tables and the dove sellers' seats, and won't let anyone carry goods through the courts. \"Is it not written: 'My house will be called a house of prayer for all the nations'? But you have made it 'a den of robbers.'\" When challenged, He says, \"Destroy this temple, and in three days I will raise it up again.\" The chief priests and scribes begin looking for a way to kill Him.",
+        "basis": "Mark sets it in Jesus' last week, just before the Passover at which He died, while John sets it at the start of His ministry. Most historians follow Mark ([Bible Odyssey](https://www.bibleodyssey.org/articles/jesus-and-the-money-changers/)). That Passover fell sometime between 29 and 33 CE, possibly 30 ([Britannica](https://www.britannica.com/biography/Jesus)), so it's placed about AD 30. Mark puts it the day after the entry into Jerusalem (Mark 11:11–15): Monday 3 April AD 30, if He died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
+        "significance": "A public challenge at the heart of Jewish worship, days before Passover. The money changers and animal sellers were essential to the Temple's work, so many scholars read it as a sign of the Temple's coming destruction rather than a clean-up. It set the authorities against Him and led to His arrest.",
+        "thread": "Isaiah foresaw the Temple as \"a house of prayer for all the nations\" (Isa 56:7), and Jesus claims those words for it. But He points beyond the building: \"Destroy this temple, and in three days I will raise it up again\" (John 2:19). He \"was speaking about the temple of His body\" (John 2:21). The place where God met His people would be Jesus Himself, killed and raised three days later.",
+        "people": [
+            "jesus-christ"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/jesus-and-the-money-changers/",
+            "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
+            "https://www.britannica.com/biography/Jesus",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "last-supper-with-the-twelve",
+        "title": "The Last Supper",
+        "when": {
+            "from": "the-triumphal-entry",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mark 14:12-26",
+            "Matt 26:17-30",
+            "Luke 22:7-23",
+            "John 13:1-35",
+            "1 Cor 11:23-26"
+        ],
+        "rank": 0,
+        "historicity": "probable",
+        "evidence": "Nothing outside the Christian writings records it, but it has an unusually early witness: Paul's account of the meal (1 Cor 11:23–26) predates the Gospels' ([Bible Odyssey (Christian A. Eberhart)](https://www.bibleodyssey.org/articles/last-supper/)). Britannica's account of Jesus treats the meal as history ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)). The details are debated: the first three Gospels present it as a Passover meal, but Paul makes no mention of Passover and the word used for the bread means ordinary leavened bread, so Eberhart judges the Passover setting most likely secondary ([Bible Odyssey](https://www.bibleodyssey.org/articles/last-supper/)).",
+        "description": "On the night He is betrayed, Jesus shares a last meal with the twelve disciples in a room in Jerusalem. As they eat, He tells them, \"One of you who is eating with Me will betray Me.\" Then He takes bread, gives thanks, breaks it and gives it to them: \"This is My body, given for you; do this in remembrance of Me.\" He takes the cup: \"This cup is the new covenant in My blood, which is poured out for you.\" He says He will not drink wine again until He drinks it new in the kingdom of God. In John's account He also washes their feet like a servant, and gives them a new commandment: \"Love one another. As I have loved you.\" Then they sing a hymn and go out to the Mount of Olives.",
+        "basis": "The evening before He died, at the Passover (Mark 14:12, 17): Thursday 6 April AD 30, if He died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)). That Passover fell about the year 30 CE ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)).",
+        "significance": "The meal the church repeats \"in remembrance\" of Him, proclaiming His death \"until He comes\" (1 Cor 11:24–26). With the bread and the cup Jesus explains His coming death: His body given and His blood \"poured out\", pointing to the cross and its meaning.",
+        "thread": "At Sinai, Moses sprinkled the people with \"the blood of the covenant\" (Exod 24:8), and Jesus calls the cup \"My blood of the covenant\". Through Jeremiah God had promised \"a new covenant\", written on hearts, in which \"I will forgive their iniquities\" (Jer 31:31–34), and Jesus says, \"This cup is the new covenant in My blood\".",
+        "people": [
+            "jesus-christ",
+            "judas-iscariot",
+            "simon-peter",
+            "john-the-apostle"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/last-supper/",
+            "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "jesus-in-gethsemane",
+        "title": "Gethsemane",
+        "when": {
+            "from": "last-supper-with-the-twelve",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mark 14:26-52",
+            "Matt 26:30-56",
+            "Luke 22:39-53",
+            "John 18:1-12"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "Nothing outside the Christian writings records the arrest itself, but all four Gospels tell it, and Britannica's account of Jesus treats it as history: after supper He went to the Mount of Olives to pray, and Judas led armed men sent by the chief priests to arrest Him ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)). The name Gethsemane means \"oil press\", likely from an olive press in the grove; the exact spot is known only from tradition ([Encyclopedia of the Bible](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Gethsemane)). What Jesus prayed alone, while the disciples slept, can't be confirmed.",
+        "description": "After supper Jesus crosses the Kidron Valley to an olive grove on the Mount of Olives called Gethsemane. Deeply troubled, He takes Peter, James and John aside: \"My soul is consumed with sorrow to the point of death. Stay here and keep watch.\" Going a little farther, He falls to the ground and prays, \"Abba, Father… Take this cup from Me. Yet not what I will, but what You will.\" Three times He comes back and finds them asleep. Then Judas arrives with an armed crowd sent by the chief priests, and greets Jesus with a kiss, the agreed signal. Peter draws a sword and cuts off a servant's ear, but Jesus stops him. They seize Jesus, and all the disciples desert Him and flee.",
+        "basis": "The same night as the Last Supper (Mark 14:26, 32), the night before He died: Thursday 6 April AD 30, if He died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
+        "significance": "Jesus faces His death not calmly but in anguish, and still chooses it: \"not what I will, but what You will.\" He goes on to the cross willingly, abandoned by every one of His friends.",
+        "thread": "Zechariah foretold, \"Strike the Shepherd, and the sheep will be scattered\" (Zech 13:7). Jesus quotes it to the disciples on the way to Gethsemane (Mark 14:27), and that night it comes true: the Shepherd is taken, and they all run.",
+        "people": [
+            "jesus-christ",
+            "judas-iscariot",
+            "simon-peter",
+            "james-son-of-zebedee",
+            "john-the-apostle",
+            "malchus"
+        ],
+        "places": [
+            "gethsemane",
+            "mount-of-olives",
+            "kidron"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
+            "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Gethsemane",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "jesus-before-pilate",
+        "title": "The Trial Before Pilate",
+        "when": {
+            "from": "jesus-in-gethsemane",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mark 15:1-15",
+            "Matt 27:1-26",
+            "Luke 23:1-25",
+            "John 18:28-19:16"
+        ],
+        "rank": 1,
+        "historicity": "established",
+        "evidence": "Pilate himself is well attested: besides the Gospels, Philo and Josephus mention him, and so do coins and an inscription found at Caesarea in 1961 ([Bible Odyssey (Warren Carter)](https://www.bibleodyssey.org/articles/pontius-pilate/)), which confirms his title of prefect ([Britannica](https://www.britannica.com/biography/Pontius-Pilate)). That he condemned Jesus is confirmed from outside the Bible by the Roman historian Tacitus, no friend of Christians, who writes that Christus \"had been executed in the reign of Tiberius by the procurator Pontius Pilate\" ([BAS (Lawrence Mykytiuk)](https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/did-jesus-exist/)). Details such as the release of Barabbas are known only from the Gospels.",
+        "description": "At dawn the chief priests and the council bind Jesus and hand Him over to Pontius Pilate, the Roman governor of Judea. \"Are You the King of the Jews?\" Pilate asks. \"You have said so,\" Jesus replies, and then says nothing more, to Pilate's amazement. Pilate finds no basis for a charge. It is his custom at the feast to release one prisoner, so he offers the crowd Jesus or Barabbas, a rebel jailed for murder. Stirred up by the chief priests, they shout for Barabbas and cry, \"Crucify Him!\" \"Why? What evil has He done?\" asks Pilate, but they only shout louder. To satisfy the crowd he releases Barabbas, has Jesus flogged, and hands Him over to be crucified.",
+        "basis": "Early in the morning after the arrest (Mark 15:1), the day He died: Friday 7 April AD 30, if He died then rather than in AD 33 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)). Pilate governed Judea from 26 to 36 CE ([Britannica](https://www.britannica.com/biography/Pontius-Pilate)).",
+        "significance": "The Roman verdict that sends Jesus to the cross, on the charge of claiming to be \"King of the Jews\", the title later nailed above Him. Pilate's part has long been debated: the Gospels show him reluctant, but a Roman governor held great power, and his refusals may have been a way of asserting it over the Jerusalem leaders.",
+        "thread": "Isaiah's suffering servant \"did not open His mouth\", silent \"as a sheep before her shearers\" (Isa 53:7), and Jesus stands silent before His accusers. The servant was \"pierced for our transgressions… and by His stripes we are healed\" (Isa 53:5), and Pilate has Jesus flogged.",
+        "people": [
+            "jesus-christ",
+            "pontius",
+            "barabbas",
+            "caiaphas",
+            "herod-antipas"
+        ],
+        "places": [
+            "jerusalem",
+            "gabbatha"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/pontius-pilate/",
+            "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/did-jesus-exist/",
+            "https://www.britannica.com/biography/Pontius-Pilate",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "jesus-is-crucified",
+        "title": "The Crucifixion",
+        "when": {
+            "from": "jesus-before-pilate",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mark 15:16-41",
+            "Matt 27:27-56",
+            "Luke 23:26-49",
+            "John 19:16-37"
+        ],
+        "rank": 0,
+        "historicity": "established",
+        "evidence": "The Roman historian Tacitus, who despised Christians, writes that Christus \"had been executed in the reign of Tiberius by the procurator Pontius Pilate\" ([BAS (Lawrence Mykytiuk)](https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/did-jesus-exist/)). Britannica's account of Jesus finds the charge, that He claimed to be \"king of the Jews\", enough to account for His execution ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)). Crucifixion was a common Roman punishment for rebels, and in 1968 a Jerusalem tomb of this period gave the first physical remains of it: the heel bone of a crucified man, Yehohanan, still pierced by an iron nail ([BAS](https://www.biblicalarchaeology.org/daily/biblical-topics/crucifixion/a-tomb-in-jerusalem-reveals-the-history-of-crucifixion-and-roman-crucifixion-methods/)).",
+        "description": "Roman soldiers mock Jesus with a purple robe and a crown of thorns, then lead Him out to be crucified. They force a passer-by, Simon of Cyrene, to carry His cross to Golgotha, \"the Place of the Skull\", outside Jerusalem. There they nail Him to the cross between two robbers, under the charge \"THE KING OF THE JEWS\", and cast lots for His clothes. \"Father, forgive them,\" He prays. Passers-by and the chief priests jeer: \"He saved others, but He cannot save Himself!\" From noon darkness covers the land until three, when Jesus cries, \"My God, My God, why have You forsaken Me?\" Then He says, \"It is finished,\" and breathes His last. The veil of the Temple is torn in two, and the centurion says, \"Truly this man was the Son of God!\"",
+        "basis": "Jesus died on the day before the Sabbath (Mark 15:42), when the Passover lambs were slain, on 14 Nisan in the Jewish calendar. Within the years of Pilate and Caiaphas, the physicist Colin Humphreys and astrophysicist Graeme Waddington narrowed the possible dates to two: Friday 7 April AD 30, or Friday 3 April AD 33 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)). Britannica gives the Passover of His death as between 29 and 33 CE, possibly 30 ([Britannica](https://www.britannica.com/biography/Jesus)). It's placed on Friday 7 April AD 30.",
+        "significance": "The heart of the Christian message. The early church preached \"Christ crucified\" (1 Cor 1:23), and handed on as of first importance that \"Christ died for our sins according to the Scriptures\" (1 Cor 15:3).",
+        "thread": "Jesus' cry is the first line of Psalm 22, a psalm of a sufferer whose enemies \"divide my garments among them and cast lots for my clothing\" (Ps 22:18). Isaiah's servant \"was numbered with the transgressors. Yet He bore the sin of many\" (Isa 53:12). And like the Passover lamb, of which not a bone could be broken (Exod 12:46), Jesus dies with His legs unbroken (John 19:33–36).",
+        "people": [
+            "jesus-christ",
+            "pontius",
+            "mary-mother-of-jesus",
+            "mary-magdalene",
+            "john-the-apostle"
+        ],
+        "places": [
+            "golgotha",
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/did-jesus-exist/",
+            "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
+            "https://www.biblicalarchaeology.org/daily/biblical-topics/crucifixion/a-tomb-in-jerusalem-reveals-the-history-of-crucifixion-and-roman-crucifixion-methods/",
+            "https://www.britannica.com/biography/Jesus",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "jesus-is-risen",
+        "title": "The Resurrection",
+        "when": {
+            "from": "jesus-is-crucified",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mark 16:1-8",
+            "Matt 28:1-20",
+            "Luke 24:1-53",
+            "John 20:1-29",
+            "1 Cor 15:3-8"
+        ],
+        "rank": 0,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Christian writings records it. Britannica's account of Jesus accepts that some of His followers claimed to have seen Him after His death, though the sources disagree on who saw Him and where ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)). The New Testament scholar Bart Ehrman judges the evidence \"really pretty solid\" that some of the disciples had visions of Jesus: they saw Him, or thought they saw Him ([Bart Ehrman](https://ehrmanblog.org/did-the-disciples-see-jesus-raised-from-the-dead/)). Whether He truly rose from the dead is beyond what history can confirm.",
+        "description": "Early on the first day of the week, Mary Magdalene and other women come to the tomb with spices to anoint Jesus' body. The huge stone has been rolled away. Inside, a young man in white tells them, \"He has risen! He is not here!\" Mary stays weeping by the tomb, and a man she takes for the gardener asks why. He says her name, \"Mary,\" and she knows Him: \"Rabboni!\" She runs to the disciples: \"I have seen the Lord!\" That evening, with the doors locked, Jesus stands among them and shows them His hands and side. Thomas, who was away, refuses to believe until he sees the nail marks; a week later he does, and cries, \"My Lord and my God!\" Paul lists those He appeared to: Peter, the Twelve, more than five hundred at once, James, and last of all Paul himself.",
+        "basis": "On the third day, the first day of the week (Mark 16:2; 1 Cor 15:4): Sunday 9 April AD 30, if He died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
+        "significance": "Paul wrote that without it \"our preaching is worthless, and so is your faith\" (1 Cor 15:14). From the start the apostles preached it, \"God has raised this Jesus to life, to which we are all witnesses\" (Acts 2:32), and Paul calls the risen Christ \"the firstfruits\" of all who have died (1 Cor 15:20).",
+        "thread": "Paul passes on that He \"was raised on the third day according to the Scriptures\" (1 Cor 15:4). David sang, \"You will not abandon my soul to Sheol, nor will You let Your Holy One see decay\" (Ps 16:10), and Peter preached it as foretelling the resurrection of the Christ (Acts 2:27–31). Isaiah's servant, crushed and made a guilt offering, \"will see the light of life\" (Isa 53:10–11).",
+        "people": [
+            "jesus-christ",
+            "mary-magdalene",
+            "salome",
+            "simon-peter",
+            "thomas"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
+            "https://ehrmanblog.org/did-the-disciples-see-jesus-raised-from-the-dead/",
+            "https://www.britannica.com/biography/Jesus",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "the-great-commission",
+        "title": "The Great Commission",
+        "when": {
+            "from": "jesus-is-risen",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Matt 28:16-20",
+            "Luke 24:44-49",
+            "John 20:21-23",
+            "Acts 1:8"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Christian writings records it, and it rests on the resurrection appearances, whose details the sources disagree on; Matthew alone sets one on a mountain in Galilee ([Britannica](https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees)). Luke, John and Acts each close with a similar scene in which the risen Jesus sends the disciples out to the world, and John Nolland judges that Matthew heavily reworked source material that lies behind Luke's version too. Some scholars argue the Gospels compress what the early church came to see only over time, since it later argued over a mission to the Gentiles (Acts 15) ([Wikipedia](https://en.wikipedia.org/wiki/Great_Commission)).",
+        "description": "After the resurrection the eleven disciples go to Galilee, to the mountain Jesus had named. When they see Him they worship Him, though some still doubt. Jesus comes to them and says, \"All authority in heaven and on earth has been given to Me. Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, and teaching them to obey all that I have commanded you. And surely I am with you always, even to the end of the age.\" In Luke and Acts He tells them to wait in Jerusalem for power from on high, then be His witnesses \"to the ends of the earth\".",
+        "basis": "In the 40 days between the resurrection and the ascension (Matt 28:7, 16; Acts 1:3): between Sunday 9 April and Thursday 18 May AD 30, if Jesus died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
+        "significance": "The last words of Matthew's Gospel. Earlier Jesus had sent the Twelve only \"to the lost sheep of Israel\" (Matt 10:6); now He sends them to \"all nations\". The Gospel that opened with Immanuel, \"God with us\" (Matt 1:23), ends with \"I am with you always\".",
+        "thread": "God promised Abraham that \"all the families of the earth will be blessed through you\" (Gen 12:3). Daniel saw One like the Son of Man given authority \"that the people of every nation and language should serve Him\" (Dan 7:14), and Isaiah's servant would be \"a light for the nations, to bring My salvation to the ends of the earth\" (Isa 49:6). Now the risen Jesus, with \"all authority\", sends His disciples to every nation.",
+        "people": [
+            "jesus-christ"
+        ],
+        "places": [
+            "galilee"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Jesus/Scribes-and-Pharisees",
+            "https://en.wikipedia.org/wiki/Great_Commission",
+            "https://www.britannica.com/biography/Jesus",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "the-ascension",
+        "title": "The Ascension",
+        "when": {
+            "from": "the-great-commission",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 1:1-12",
+            "Luke 24:50-53"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Christian writings records it, and as a miracle it is beyond what history can confirm. The New Testament accounts differ: Acts has Jesus taken up after 40 days of appearances, Luke tells it with no mention of 40 days, and in John the glorification seems to come straight after the resurrection ([Britannica](https://www.britannica.com/topic/Ascension-Christianity)). The place was remembered early: the pilgrim Egeria describes Jerusalem's Christians gathering for worship at the Imbomon on the Mount of Olives, \"the place from which the Lord ascended into heaven\" ([Corpus of Christian Holy Places, Hebrew University](https://dig.corps-cmhl.huji.ac.il/node/19908)).",
+        "description": "For forty days after His suffering, Jesus appears to the apostles, speaking about the kingdom of God. He tells them to wait in Jerusalem for the gift the Father promised: \"you will receive power when the Holy Spirit comes upon you, and you will be My witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.\" Then, on the Mount of Olives, as they watch, He is taken up, and a cloud hides Him from their sight. While they stand staring into the sky, two men in white appear beside them: \"Men of Galilee, why do you stand here looking into the sky? This same Jesus… will come back in the same way you have seen Him go.\" They return to Jerusalem with great joy.",
+        "basis": "The 40th day after the resurrection, counting Easter as the first ([Britannica](https://www.britannica.com/topic/Ascension-Christianity)): Thursday 18 May AD 30, if Jesus died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
+        "significance": "The end of Jesus' appearances on earth. The disciples are left waiting in Jerusalem for the promised Spirit (Acts 1:4), with the angels' promise that He \"will come back in the same way\" (Acts 1:11).",
+        "thread": "Daniel saw \"One like the Son of Man coming with the clouds of heaven\" to the Ancient of Days, to be given an everlasting kingdom (Dan 7:13–14), and a cloud takes Jesus from sight. David wrote, \"The LORD said to my Lord: 'Sit at My right hand'\" (Ps 110:1), and Peter preaches that Jesus is now \"exalted… to the right hand of God\" (Acts 2:33–34).",
+        "people": [
+            "jesus-christ"
+        ],
+        "places": [
+            "mount-of-olives",
+            "bethany"
+        ],
+        "cite": [
+            "https://www.britannica.com/topic/Ascension-Christianity",
+            "https://dig.corps-cmhl.huji.ac.il/node/19908",
+            "https://www.britannica.com/biography/Jesus",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "the-day-of-pentecost",
+        "title": "Pentecost",
+        "when": {
+            "from": "the-ascension",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 2:1-47"
+        ],
+        "rank": 0,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Christian writings records it, and only Acts tells it; the coming of the Spirit is beyond what history can confirm. Its setting fits: Shavuot, the Festival of Weeks, was one of the three pilgrimage festivals that drew Jews to the Temple in Jerusalem, and Josephus records a mass gathering there at Shavuot in 4 BC ([Bible Odyssey (Steve Werlin)](https://www.bibleodyssey.org/articles/pentecost/)).",
+        "description": "Fifty days after Passover, at the Jewish Festival of Weeks, Jesus' followers are all together in one place in Jerusalem. Suddenly a sound like a mighty rushing wind fills the house, and they see what look like tongues of fire resting on each of them. Filled with the Holy Spirit, they begin to speak in other languages. A crowd of Jews from every nation gathers, amazed that each hears them in his own language. Peter stands up and tells them that this is what the prophet Joel foretold, and that \"God has made this Jesus, whom you crucified, both Lord and Christ!\" Cut to the heart, they ask what to do. \"Repent and be baptized,\" says Peter, and about three thousand are baptised that day.",
+        "basis": "Pentecost, Greek for \"fiftieth\", fell on the fiftieth day after the start of Passover ([Bible Odyssey](https://www.bibleodyssey.org/articles/pentecost/)), seven weeks after the resurrection: Sunday 28 May AD 30, if Jesus died on Friday 7 April AD 30 ([Christian History Institute](https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died)).",
+        "significance": "The church celebrates it as the coming of the Holy Spirit and the start of its mission to the world. The small band waiting in Jerusalem becomes a community of thousands, devoted \"to the apostles' teaching and to the fellowship, to the breaking of bread and to prayer\" (Acts 2:42).",
+        "thread": "Through Joel God promised, \"I will pour out My Spirit on all people\" (Joel 2:28), and Peter declares it fulfilled (Acts 2:16–17). Ezekiel foretold, \"I will put My Spirit within you\" (Ezek 36:27). At Babel God confused the language of the whole world and scattered the nations (Gen 11:9); at Pentecost people from every nation hear God's wonders in their own tongues (Acts 2:11).",
+        "people": [
+            "simon-peter",
+            "holy-spirit"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/pentecost/",
+            "https://www.britannica.com/biography/Jesus",
+            "https://christianhistoryinstitute.org/dailystory/permalink/was-this-the-day-jesus-died"
+        ]
+    },
+    {
+        "id": "the-conversion-of-paul",
+        "title": "The Conversion of Paul",
+        "when": {
+            "at": 33,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Acts 9:1-22",
+            "Acts 22:3-16",
+            "Acts 26:9-18",
+            "Gal 1:13-17",
+            "1 Cor 15:8-9"
+        ],
+        "rank": 1,
+        "historicity": "probable",
+        "evidence": "It is told first-hand: Paul's own letters, thought to be the oldest texts in the New Testament, older than the Gospels and Acts, describe how he once zealously persecuted Jesus' followers and then, after a life-changing experience with God, embraced them ([Bible Odyssey (Davina C. Lopez)](https://www.bibleodyssey.org/articles/paul/)). He writes that God \"revealed His Son\" to him and that he \"saw the Lord\"; Acts adds the blinding light near Damascus. The details differ: Acts has him persecuting in Jerusalem, at odds with Paul's own claim that he did not know the Jerusalem believers until well after ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)). Acts is thought to have been written well after Paul's death ([Bible Odyssey](https://www.bibleodyssey.org/articles/paul/)).",
+        "description": "Saul, a zealous Pharisee from Tarsus, is hunting down Jesus' followers. With letters from the high priest, he sets out for Damascus to arrest any he finds there. Near the city a light from heaven flashes around him. He falls to the ground and hears a voice: \"Saul, Saul, why do you persecute Me?\" \"Who are You, Lord?\" \"I am Jesus, whom you are persecuting.\" He gets up blind, and is led by the hand into Damascus, where for three days he neither eats nor drinks. Then a disciple named Ananias comes, lays hands on him, and something like scales falls from his eyes. He is baptised, and at once begins preaching in the synagogues that Jesus is the Son of God, to the astonishment of all who knew him.",
+        "basis": "Paul was converted to faith in Jesus about 33 CE ([Britannica](https://www.britannica.com/biography/Saint-Paul-the-Apostle)). Three years later he went up to Jerusalem to meet Peter (Gal 1:18).",
+        "significance": "The man who persecuted the church becomes its apostle to the Gentiles, the non-Jews: \"The man who formerly persecuted us is now preaching the faith he once tried to destroy\" (Gal 1:23). Thirteen of the New Testament's 27 books are letters under his name.",
+        "thread": "God told Ananias that Saul was \"My chosen instrument to carry My name before the Gentiles\" (Acts 9:15). Paul says God \"set me apart from my mother's womb\" to preach Christ among the Gentiles (Gal 1:15–16), as the servant in Isaiah was called \"from the womb\" (Isa 49:1) to be \"a light for the nations, to bring My salvation to the ends of the earth\" (Isa 49:6), the words Paul later takes as his own commission (Acts 13:47).",
+        "people": [
+            "paul",
+            "ananias-disciple-at-damascus"
+        ],
+        "places": [
+            "damascus"
+        ],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/paul/",
+            "https://www.britannica.com/biography/Saint-Paul-the-Apostle"
+        ]
+    },
+    {
+        "id": "the-death-of-john-the-baptist",
+        "title": "The Death of John the Baptist",
+        "when": {
+            "at": 29,
+            "rough": true,
+            "earliest": 28,
+            "latest": 35
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Luke 3:19-20",
+            "Matt 11:2-14",
+            "Mark 6:14-29",
+            "Matt 14:12-13",
+            "Matt 17:12-13"
+        ],
+        "rank": 1,
+        "historicity": "established",
+        "evidence": "The Jewish historian Josephus, writing independently of the Gospels, is one of the primary sources for John's life, and records that Herod Antipas had him killed ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). According to Josephus, many Jews saw the Nabataeans' defeat of Antipas' army as God's punishment for executing John, and he was put to death at the Dead Sea fortress of Machaerus, in present-day Jordan ([Bible Odyssey](https://www.bibleodyssey.org/articles/john-the-baptist/)). Josephus presents John's crime differently from the Gospels, and only the Gospels tell of the banquet and the dance.",
+        "description": "John the Baptist has told Herod Antipas, the ruler of Galilee, \"It is not lawful for you to have your brother's wife!\" Herod has married Herodias, his brother Philip's wife, so he locks John in prison. Herodias wants him dead, but Herod fears John, knowing he is a righteous and holy man. From prison John sends his disciples to ask Jesus, \"Are You the One who was to come?\" Then on Herod's birthday, Herodias' daughter dances for his guests, and the delighted king promises her anything she asks. Prompted by her mother, she asks for John's head on a platter. Herod is sorry, but won't go back on his oath in front of his guests. John is beheaded in prison, and his disciples bury his body.",
+        "basis": "John's execution certainly came before the Nabataean king Aretas IV defeated Antipas in 35–36, and Britannica dates his death to 28–36 CE ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)). The Gospels place it early in Jesus' ministry, so it's placed about AD 29.",
+        "significance": "The last and greatest of the prophets dies for telling a king the truth. Jesus withdraws to a solitary place when He hears the news, and Herod, hearing of Jesus' miracles, fears that John has risen from the dead.",
+        "thread": "Malachi promised that God would send \"Elijah the prophet\" before the Day of the LORD (Mal 4:5). Jesus says John was that Elijah: \"all the Prophets and the Law prophesied until John\" (Matt 11:13–14). And John's death points ahead to His own: \"Elijah has already come, and they did not recognize him, but have done to him whatever they wished. In the same way, the Son of Man will suffer at their hands\" (Matt 17:12).",
+        "people": [
+            "john-the-baptist",
+            "herod-antipas",
+            "herodias",
+            "jesus-christ"
+        ],
+        "places": [],
+        "cite": [
+            "https://www.britannica.com/biography/Saint-John-the-Baptist",
+            "https://www.bibleodyssey.org/articles/john-the-baptist/"
+        ]
+    },
+    {
+        "id": "feeding-the-five-thousand",
+        "title": "Feeding the Five Thousand",
+        "when": {
+            "from": "the-death-of-john-the-baptist",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mark 6:30-44",
+            "Matt 14:13-21",
+            "Luke 9:10-17",
+            "John 6:1-15",
+            "John 6:31-35"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records it. Each of the four Gospels tells it ([ESV Global Study Bible](https://www.esv.org/resources/esv-global-study-bible/facts-john-7/)), and Mark's and John's accounts differ in their details. Its setting fits what historians know: Jesus was a healer and miracle worker whose reputation drew crowds, and in His day people accepted that someone could heal and work nature miracles ([Britannica](https://www.britannica.com/biography/Jesus/The-relation-of-Jesus-teaching-to-the-Jewish-law)). The miracle itself is beyond what history can confirm.",
+        "description": "When Jesus hears that John the Baptist has been killed, He withdraws by boat to a quiet place. But the crowds follow on foot, and when He sees them He has compassion on them, \"because they were like sheep without a shepherd.\" He teaches them many things. When it grows late, the disciples want to send them off to buy food. \"You give them something to eat,\" Jesus says. All they can find is a boy's five barley loaves and two small fish. Jesus has the people sit down on the grass, gives thanks, breaks the bread, and the disciples hand it out. Everyone eats until they are full, and twelve baskets of leftovers are gathered. About five thousand men have eaten, besides women and children.",
+        "basis": "Matthew sets it straight after Jesus hears of John the Baptist's death (Matt 14:13), which came sometime before 35–36 ([Britannica](https://www.britannica.com/biography/Saint-John-the-Baptist)), and John says the Passover was near (John 6:4). It's placed in the spring of AD 29, a year before Jesus' last Passover.",
+        "significance": "The crowd's response shows the stakes: \"Truly this is the Prophet who is to come into the world,\" they say, and they try to make Him king by force, so He slips away to a mountain alone (John 6:14–15). The next day He tells them, \"I am the bread of life.\"",
+        "thread": "In the wilderness God fed Israel with manna, \"bread from heaven\" (Exod 16:4), through Moses. Jesus feeds a crowd in a lonely place, and the people call Him \"the Prophet who is to come\". Then He explains the sign: the manna pointed to Him. \"I am the bread of life. Whoever comes to Me will never hunger\" (John 6:35).",
+        "people": [
+            "jesus-christ",
+            "philip-the-apostle",
+            "andrew"
+        ],
+        "places": [
+            "sea-of-galilee",
+            "bethsaida"
+        ],
+        "cite": [
+            "https://www.esv.org/resources/esv-global-study-bible/facts-john-7/",
+            "https://www.britannica.com/biography/Jesus/The-relation-of-Jesus-teaching-to-the-Jewish-law",
+            "https://www.britannica.com/biography/Saint-John-the-Baptist"
+        ]
+    },
+    {
+        "id": "walking-on-water",
+        "title": "Walking on Water",
+        "when": {
+            "from": "feeding-the-five-thousand",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mark 6:45-52",
+            "Matt 14:22-33",
+            "John 6:16-21"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Gospels records it, and as a nature miracle it is beyond what history can confirm. Mark, Matthew and John all tell it, each straight after the feeding of the five thousand. Its setting, the Sea of Galilee, is real ([Britannica](https://www.britannica.com/place/Sea-of-Galilee)), and fishing boats like the disciples', rowed and sailed, are known from a boat of the period found on its shore in 1986 ([Wikipedia](https://en.wikipedia.org/wiki/Sea_of_Galilee_Boat)). Jarl Fossum classes it among the nature miracles, which sometimes allude to the Old Testament ([BAS](https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/the-miracles-of-jesus/)).",
+        "description": "After feeding the five thousand, Jesus sends His disciples ahead by boat and goes up the mountain alone to pray. By night the boat is out in the middle of the sea, and the disciples are straining at the oars against the wind. In the fourth watch of the night, Jesus comes to them, walking on the water. Seeing Him, they cry out in terror, thinking He is a ghost. \"Take courage! It is I. Do not be afraid.\" In Matthew, Peter asks to come to Him, steps out and walks on the water, but seeing the wind he begins to sink and cries, \"Lord, save me!\" Jesus catches him. When He climbs into the boat the wind dies down, and the disciples worship Him: \"Truly You are the Son of God!\"",
+        "basis": "The same night as the feeding of the five thousand (Mark 6:45–48), when the Passover was near (John 6:4). It's placed in the spring of AD 29.",
+        "significance": "The disciples, who had \"not understood about the loaves\" (Mark 6:52), now see Him master the sea itself. In Matthew it ends with them worshipping Him as \"the Son of God\".",
+        "thread": "Job says of God, \"He alone stretches out the heavens and treads on the waves of the sea\" (Job 9:8). On the Sea of Galilee Jesus walks on the waves.",
+        "people": [
+            "jesus-christ",
+            "simon-peter"
+        ],
+        "places": [
+            "sea-of-galilee",
+            "bethsaida",
+            "gennesaret",
+            "capernaum"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/the-miracles-of-jesus/",
+            "https://en.wikipedia.org/wiki/Sea_of_Galilee_Boat",
+            "https://www.britannica.com/place/Sea-of-Galilee"
+        ]
+    },
+    {
+        "id": "peters-confession",
+        "title": "Peter's Confession",
+        "when": {
+            "from": "walking-on-water",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Matt 16:13-23",
+            "Mark 8:27-33",
+            "Luke 9:18-22"
+        ],
+        "rank": 0,
+        "historicity": "probable",
+        "evidence": "Nothing outside the Christian writings records it, but Mark, Matthew and Luke all tell it. The words to Peter found only in Matthew (Matt 16:16–19) have been challenged, partly because they mention \"church\", yet the general consensus is that Jesus spoke them at some time ([Britannica](https://www.britannica.com/biography/Saint-Peter-the-Apostle)). The setting is real: Caesarea Philippi was the city Philip the Tetrarch built at Banias, by a spring cave sacred to the Greek god Pan, where Herod the Great had built a temple to the emperor Augustus ([BAS](https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/excavating-banias/)).",
+        "description": "Jesus takes His disciples to the villages around Caesarea Philippi, at the foot of Mount Hermon. On the way He asks them, \"Who do people say I am?\" Some say John the Baptist, they answer, others Elijah, or one of the prophets. \"But what about you? Who do you say I am?\" Simon Peter answers: \"You are the Christ, the Son of the living God.\" Jesus tells him that this was revealed to him by the Father, and that \"on this rock I will build My church.\" But from then on Jesus starts telling them plainly that He must go to Jerusalem, suffer, be killed, and rise on the third day. Peter rebukes Him, and Jesus rebukes Peter: \"Get behind Me, Satan!\"",
+        "basis": "The Gospels place it after the feeding of the crowds in Galilee and before Jesus sets out for Jerusalem. It's placed between the spring Passover and the autumn Feast of Tabernacles of AD 29.",
+        "significance": "A turning point: \"from that time on\" (Matt 16:21) Jesus heads towards the cross. The disciples finally say who Jesus is, and at once He tells them what kind of Messiah He will be: not a conqueror, but one who must suffer and die. Peter, named the rock the church will be built on, still cannot accept it.",
+        "thread": "God promised David a descendant whose kingdom would last forever: \"I will be his Father, and he will be My son\" (2 Sam 7:12–16). The Christ, the Anointed King, the Son of God: Peter's words name Jesus as that promised Son of David. But Jesus adds what no one expected: the King must suffer and die before He reigns.",
+        "people": [
+            "jesus-christ",
+            "simon-peter"
+        ],
+        "places": [
+            "caesarea-philippi"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Saint-Peter-the-Apostle",
+            "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/excavating-banias/"
+        ]
+    },
+    {
+        "id": "jesus-is-transfigured",
+        "title": "The Transfiguration",
+        "when": {
+            "from": "peters-confession",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "Mark 9:2-13",
+            "Matt 17:1-13",
+            "Luke 9:28-36",
+            "2 Pet 1:16-18"
+        ],
+        "rank": 0,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records it. Mark's is the earliest account; Matthew and Luke retell it with editorial changes, and 2 Peter refers to it briefly, so the Gospel accounts are not independent of each other ([Bible Odyssey (Dorothy Lee)](https://www.bibleodyssey.org/articles/the-transfiguration-of-jesus/)). The Gospels themselves call it a vision (Matt 17:9), seen by three disciples, so it can't be confirmed by outside evidence.",
+        "description": "About a week after Peter's confession, Jesus takes Peter, James and John up a high mountain by themselves. There He is transfigured before them: His face shines like the sun, and His clothes become dazzling white. Moses and Elijah appear and talk with Him about His coming departure at Jerusalem. Peter, not knowing what to say, offers to put up three shelters. Then a bright cloud covers them, and a voice from the cloud says, \"This is My beloved Son, in whom I am well pleased. Listen to Him!\" The disciples fall face down in terror. Jesus touches them: \"Get up. Do not be afraid.\" Coming down, He tells them to tell no one until He has risen from the dead.",
+        "basis": "Mark and Matthew place it \"after six days\" (Mark 9:2), Luke \"about eight days\" (Luke 9:28), after Peter's confession, near the start of Jesus' journey to Jerusalem ([Bible Odyssey](https://www.bibleodyssey.org/articles/the-transfiguration-of-jesus/)). It's placed soon after the confession, between the spring Passover and the autumn Feast of Tabernacles of AD 29.",
+        "significance": "Christians rank it alongside the baptism, the crucifixion, the resurrection and the ascension as a key milestone of Jesus' life. Just as He has told the disciples He must die, they glimpse His glory, a foretaste of the resurrection.",
+        "thread": "Moses and Elijah stand for the Law and the Prophets, and their presence is often taken to mean that Jesus fulfils them. Moses had promised that God would raise up a prophet like him: \"You must listen to him\" (Deut 18:15). Now God Himself points to Jesus: \"Listen to Him!\" Moses' face shone after he met God on Sinai (Exod 34:29); Jesus' face shines with His own glory.",
+        "people": [
+            "jesus-christ",
+            "simon-peter",
+            "james-son-of-zebedee",
+            "john-the-apostle",
+            "moses",
+            "elijah-1131"
+        ],
+        "places": [],
+        "cite": [
+            "https://www.bibleodyssey.org/articles/the-transfiguration-of-jesus/"
+        ]
+    },
+    {
+        "id": "healing-the-man-born-blind",
+        "title": "Healing the Man Born Blind",
+        "when": {
+            "from": "jesus-is-transfigured",
+            "after": 0,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "John 9:1-41"
+        ],
+        "rank": 1,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records it, and only John tells it; the healing itself is beyond what history can confirm. Its setting has been found: in 2004, during work on a water pipe south of the Temple Mount, archaeologists Ronny Reich and Eli Shukron uncovered the steps of a monumental pool from the Second Temple period, Jesus' own time, now identified as the Pool of Siloam where John says the man washed ([BAS](https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/the-siloam-pool-where-jesus-healed-the-blind-man/)).",
+        "description": "In Jerusalem Jesus sees a man who has been blind from birth. His disciples ask, \"Rabbi, who sinned, this man or his parents?\" \"Neither,\" Jesus answers. \"This happened so that the works of God would be displayed in him. While I am in the world, I am the light of the world.\" He spits on the ground, makes mud, puts it on the man's eyes and says, \"Go, wash in the Pool of Siloam.\" The man washes and comes back seeing. Because it is the Sabbath, the Pharisees question him and his frightened parents again and again. \"One thing I do know,\" he tells them. \"I was blind, but now I see!\" They throw him out, and when Jesus finds him, the man believes and worships Him.",
+        "basis": "John sets it in Jerusalem between the Feast of Tabernacles in the autumn (John 7:2) and the Feast of Dedication in the winter (John 10:22), in the months before Jesus' final Passover about AD 30 ([Britannica](https://www.britannica.com/biography/Jesus)). It's placed in the autumn of AD 29.",
+        "significance": "A sign that acts out Jesus' words, \"I am the light of the world\" (John 8:12, 9:5). The man who was blind comes to believe, while the Pharisees who question him refuse to: \"so that the blind may see and those who see may become blind\" (John 9:39).",
+        "thread": "Isaiah foretold a day when \"the eyes of the blind will be opened\" (Isa 35:5), and God's servant would come \"to open the eyes of the blind\" (Isa 42:7). Here a man blind from birth sees for the first time.",
+        "people": [
+            "jesus-christ"
+        ],
+        "places": [
+            "jerusalem",
+            "siloam"
+        ],
+        "cite": [
+            "https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/the-siloam-pool-where-jesus-healed-the-blind-man/",
+            "https://www.britannica.com/biography/Jesus"
         ]
     }
 ]

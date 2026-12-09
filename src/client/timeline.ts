@@ -79,6 +79,8 @@ const flagNear = 132;
 const flagHidden = 0.7;
 /** how much of a branch's line a label over it hides */
 const branchHidden = 0.85;
+/** how much of the stems passing under a hovering label it hides */
+const stemHidden = 0.85;
 /** room a collection title keeps from the ends of its band */
 const headGap = 12;
 /** collections side by side in time take lanes: how far apart their bands and their titles
@@ -694,7 +696,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         perYear: number,
     ): Map<string, { m: Mark; spot: Spot }> => {
         const sides = sidesOf(s);
+        /** each side's rows: its labels, the stems rising past them, and the labels that hover.
+         * A stem may pass under a hovering label, and a hovering label over a stem */
         const taken = new Map<number, Taken[]>(sides.map((d) => [d, []]));
+        const poles = new Map<number, Taken[]>(sides.map((d) => [d, []]));
+        const aloft = new Map<number, Taken[]>(sides.map((d) => [d, []]));
         /** each side's stems as [dot, column], sorted by dot */
         const stems = new Map<number, [number, number][]>(
             sides.map((d) => [d, []]),
@@ -732,23 +738,33 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             return (!prev || prev[1] + 4 <= t) && (!next || t + 4 <= next[1]);
         };
 
-        /** labels stacked from row r up one stem at column t, the stem clear below them */
+        /** labels stacked from row r up one stem at column t, the stem clear below them; one
+         * that hovers has no stem, and minds only other labels */
         const fits = (
             dir: number,
-            rows: Taken[],
             r: number,
             t: number,
             rights: number[],
             most: number,
+            free: boolean,
         ): boolean => {
             if (r + rights.length > most) return false;
-            for (let i = 0; i < r; i++)
-                if (!clear(rows[i], t - 2, t + 2)) return false;
-            return rights.every(
-                (right, j) =>
-                    clear(rows[r + j], t - before, t + right) &&
-                    !over(dir, r + j, t - before, t + right),
-            );
+            const rows = taken.get(dir)!;
+            const up = poles.get(dir)!;
+            const high = aloft.get(dir)!;
+            if (!free)
+                for (let i = 0; i < r; i++)
+                    if (!clear(rows[i], t - 2, t + 2) || !clear(up[i], t - 2, t + 2))
+                        return false;
+            return rights.every((right, j) => {
+                const [a, b, i] = [t - before, t + right, r + j];
+                return (
+                    clear(rows[i], a, b) &&
+                    clear(high[i], a, b) &&
+                    (free || clear(up[i], a, b)) &&
+                    !over(dir, i, a, b)
+                );
+            });
         };
 
         /** the cheapest spot on one side, if any beats the cost to beat */
@@ -759,8 +775,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             beat: number,
             most: number,
             reach: number,
+            free: boolean,
         ): Found | undefined => {
-            const rows = taken.get(dir)!;
+            const all = [taken, poles, aloft].map((m) => m.get(dir)!);
             const widest = Math.max(...rights);
             let best: Found | undefined;
             for (
@@ -770,26 +787,27 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ) {
                 // straight up, or butted against a label or stem nearby
                 const tries = [x];
-                for (let i = 0; i < r + rights.length; i++) {
-                    const row = rows[i];
-                    if (!row) continue;
-                    for (
-                        let j = firstAfter(row, x - reach - before);
-                        j < row.length && row[j]![0] < x + reach + widest;
-                        j++
-                    ) {
-                        const [a, b] = row[j]!;
-                        if (i < r) tries.push(b + 3, a - 3);
-                        else tries.push(b + before, a - rights[i - r]!);
+                for (let i = 0; i < r + rights.length; i++)
+                    for (const rows of all) {
+                        const row = rows[i];
+                        if (!row) continue;
+                        for (
+                            let j = firstAfter(row, x - reach - before);
+                            j < row.length && row[j]![0] < x + reach + widest;
+                            j++
+                        ) {
+                            const [a, b] = row[j]!;
+                            if (i < r) tries.push(b + 3, a - 3);
+                            else tries.push(b + before, a - rights[i - r]!);
+                        }
                     }
-                }
                 const at = tries
                     .filter((t) => t >= x && t - x <= reach)
                     .sort((a, b) => a - b)
                     .find(
                         (t) =>
-                            fits(dir, rows, r, t, rights, most) &&
-                            inOrder(dir, x, t),
+                            fits(dir, r, t, rights, most, free) &&
+                            (free || inOrder(dir, x, t)),
                     );
                 if (at === undefined) continue;
                 const cost = r * rowGap + Math.abs(at - x) * shiftCost;
@@ -811,6 +829,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 );
             let best: (Found & { dir: number }) | undefined;
             const year = marks[0]!.year;
+            const free = marks.every(floats);
             for (const reach of [maxShift, farShift]) {
                 if (best) break;
                 for (const dir of sides) {
@@ -826,6 +845,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                             ? mostAt(dir, year)
                             : Math.min(mostAt(dir, year), rights.length),
                         reach,
+                        free,
                     );
                     if (found) best = { dir, ...found };
                 }
@@ -844,33 +864,29 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 if (
                     old.to.s >= 0 &&
                     cost <= (best?.cost ?? Infinity) + stay &&
-                    fits(
-                        dir,
-                        taken.get(dir)!,
-                        row,
-                        at,
-                        widths(dir),
-                        mostAt(dir, year),
-                    ) &&
-                    inOrder(dir, x, at)
+                    fits(dir, row, at, widths(dir), mostAt(dir, year), free) &&
+                    (free || inOrder(dir, x, at))
                 )
                     best = { dir, row, at, cost };
             }
 
             if (!best) return false;
             const { dir, row, at } = best;
-            const rows = taken.get(dir)!;
+            const rows = (free ? aloft : taken).get(dir)!;
             widths(dir).forEach((right, j) =>
                 take(rows, row + j, at - before, at + right),
             );
-            // the stem's path through the rows it rises past
-            for (let i = 0; i < row; i++) take(rows, i, at - 2, at + 2);
-            const list = stems.get(dir)!;
-            list.splice(
-                seek(list, (p) => p[0], x, false),
-                0,
-                [x, at],
-            );
+            if (!free) {
+                // the stem's path through the rows it rises past
+                const up = poles.get(dir)!;
+                for (let i = 0; i < row; i++) take(up, i, at - 2, at + 2);
+                const list = stems.get(dir)!;
+                list.splice(
+                    seek(list, (p) => p[0], x, false),
+                    0,
+                    [x, at],
+                );
+            }
             stack(dir).forEach((m, j) =>
                 placed.set(`${dir} ${m.key}`, {
                     m,
@@ -1767,6 +1783,16 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 : undefined;
         // a branch's entry comes up to full strength while it's hovered or picked
         const a = n.a * (faint && !lit && !f ? branchFade : 1);
+        if (free && !f) {
+            // the stems it hovers over fade beneath it
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.globalAlpha = stemHidden * n.a;
+            ctx.beginPath();
+            ctx.roundRect(tx - 5, y - 9, textGap + it.w + 8, 18, 6);
+            ctx.fill();
+            ctx.restore();
+        }
         ctx.globalAlpha = a;
         // a carded event's stem and dot redden as its card opens, and fade back as it folds
         const stem = lit && !strong ? ink.ink : bold(n.m) ? ink.soft : ink.rule;
