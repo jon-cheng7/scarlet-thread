@@ -13,6 +13,7 @@ import type {
     Lens,
     Question,
     Source,
+    Span,
     TagView,
 } from '../shared/data.ts';
 import { defaults, startOf, under } from '../shared/dating.ts';
@@ -348,17 +349,15 @@ const plant = (): void => {
     const lens = flagLenses.find((l) => l.id === chosen.flags);
     view.flag(
         (lens?.flags ?? []).flatMap((f): Milestone[] => {
-            // one still to come reads its section of the lens, if it has one
-            if (f.yet) {
-                const r = lens?.ranges.find((x) => x.id === f.id);
-                return [
-                    r?.from !== undefined && r.until !== undefined
-                        ? { title: f.title, span: [r.from, r.until] }
-                        : { title: f.title },
-                ];
-            }
+            // each reads its section of the lens, if it has one
+            const r = lens?.ranges.find((x) => x.id === f.id);
+            const span: Span | undefined =
+                r?.from !== undefined && r.until !== undefined
+                    ? [r.from, r.until]
+                    : undefined;
+            if (f.yet) return [{ title: f.title, span, flag: f }];
             const e = all.find((x) => x.id === f.at);
-            return e ? [{ title: f.title, e }] : [];
+            return e ? [{ title: f.title, e, span, flag: f }] : [];
         }),
     );
 };
@@ -571,7 +570,15 @@ app.append(
 );
 lay();
 
-steer(canvas, view, move, { pick: choose, step, read: card.read });
+steer(canvas, view, move, {
+    pick: choose,
+    step,
+    read: card.read,
+    mark: (m) => {
+        picked = undefined;
+        card.mark(m, flagLenses.find((l) => l.id === chosen.flags)?.title);
+    },
+});
 rebuildWorld();
 
 show('above');

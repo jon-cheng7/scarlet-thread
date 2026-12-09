@@ -2,7 +2,7 @@
 // pinches zoom about the fingers, and the keys do both. A click picks an event or opens a crowd
 
 import type { Dated as Event, Span } from '../shared/data.ts';
-import type { Target, Timeline } from './timeline.ts';
+import type { Milestone, Target, Timeline } from './timeline.ts';
 import type { Mover } from './view.ts';
 
 /** how much one wheel notch zooms */
@@ -24,6 +24,8 @@ export type Hooks = {
     step?: (way: Way) => boolean;
     /** read a passage, from a milestone with no entry of its own */
     read?: (span: Span) => void;
+    /** tell of a milestone */
+    mark?: (m: Milestone) => void;
 };
 
 export const steer = (
@@ -49,6 +51,10 @@ export const steer = (
             return;
         }
         if ('span' in t) return void hooks.read?.(t.span);
+        if ('milestone' in t) {
+            timeline.focus(undefined);
+            return void hooks.mark?.(t.milestone);
+        }
         const { from, until } = t.years;
         const room = Math.max((until - from) * 0.4, 2);
         mover.go({ from: from - room, until: until + room });

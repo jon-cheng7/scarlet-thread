@@ -301,6 +301,11 @@ export type Flag = {
     at?: string;
     /** flies from the dotted stretch past today, still to come, instead of from an entry */
     yet?: boolean;
+    /** its story, in plain words */
+    description?: string;
+    /** its part in the whole story, with the works that argue it linked as [text](url) */
+    significance?: string;
+    cite?: string[];
 };
 
 /** years for a time lens; verse refs when hand-written, verse numbers once built, for a text lens */

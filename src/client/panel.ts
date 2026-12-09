@@ -16,7 +16,7 @@ import {
 import { bookFinder, findRefs, spanLabel } from '../shared/refs.ts';
 import { button, el } from './dom.ts';
 import { reader, type Motion } from './reader.ts';
-import { dateText } from './timeline.ts';
+import { dateText, type Milestone } from './timeline.ts';
 
 /** what each date rating means, as TAGGING.md puts it */
 const agreed: Record<Agreement, string> = {
@@ -72,6 +72,8 @@ export type Panel = {
     show: (e: Dated | undefined) => void;
     /** open a passage in the reader, with no entry needed */
     read: (span: Span) => void;
+    /** tell of a lens's milestone: its story, its part in the whole, and its sources */
+    mark: (m: Milestone, lens?: string) => void;
     /** how boxes slide and fade, for a reader elsewhere */
     motion: Motion;
 };
@@ -526,6 +528,65 @@ export const panel = (
         if (!same) node.scrollTop = 0;
     };
 
+    const mark = (m: Milestone, lens?: string): void => {
+        const f = m.flag;
+        if (!f) return;
+        const id = ` milestone ${f.id}`;
+        open(id);
+        const same = id === current;
+        if (!same) passage.shut();
+        // a milestone has no thread of its own
+        slideOut(tab);
+        slideOut(thread);
+        current = id;
+        shown = undefined;
+        folds = [];
+        body.replaceChildren(
+            el(
+                'header',
+                'st-panel-head',
+                el('h2', 'st-panel-title', f.title),
+                closer,
+            ),
+            el('p', 'st-panel-date', lens ? `${lens} milestone` : 'Milestone'),
+            ...(f.description
+                ? para(f.description, 'st-panel-description')
+                : []),
+            m.e ? el('p', 'st-panel-whole', 'Flies from ', link(m.e)) : '',
+            f.significance
+                ? section(
+                      'Its place in the story',
+                      ...para(f.significance, 'st-panel-text'),
+                  )
+                : '',
+            m.span
+                ? section(
+                      'Passages',
+                      el(
+                          'ul',
+                          'st-panel-passages',
+                          el(
+                              'li',
+                              '',
+                              button(
+                                  spanLabel(m.span, byOrder),
+                                  () => read(m.span!),
+                                  'st-panel-verse',
+                              ),
+                          ),
+                      ),
+                  )
+                : '',
+            f.cite?.length
+                ? section(
+                      'Sources',
+                      el('ul', 'st-panel-sources', ...f.cite.map(source)),
+                  )
+                : '',
+        );
+        if (!same) node.scrollTop = 0;
+    };
+
     return {
         node,
         thread,
@@ -533,6 +594,7 @@ export const panel = (
         reader: passage.node,
         show,
         read,
+        mark,
         motion: { slideIn, slideOut, fade },
     };
 };

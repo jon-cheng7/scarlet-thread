@@ -5,7 +5,7 @@
 // and grows into a band with its title once there's room; a collection's parts show only then.
 // Collections can sit in collections, each opening only inside its open whole
 
-import type { Dated as Event, Span } from '../shared/data.ts';
+import type { Dated as Event, Flag, Span } from '../shared/data.ts';
 import { even, type Scale } from './scale.ts';
 import { spot } from './story.ts';
 import { deepFrom, folded, place, ticks, today, yearLabel } from './ticks.ts';
@@ -81,9 +81,9 @@ const flagHidden = 0.7;
  * still to come flies, in pixels: it has no years, so it's the same at every zoom */
 const toCome = 180;
 const yetAt = 120;
-/** a milestone: flown from an entry, or with none from the stretch still to come, where a
- * click reads its passage */
-export type Milestone = { title: string; e?: Event; span?: Span };
+/** a milestone: flown from an entry, or with none from the stretch still to come. A click tells
+ * of it, if it's written up, or else opens its entry or reads its passage */
+export type Milestone = { title: string; e?: Event; span?: Span; flag?: Flag };
 /** how much of a branch's line a label over it hides */
 const branchHidden = 0.85;
 /** how much of the stems passing under a hovering label it hides */
@@ -263,8 +263,13 @@ type Mark = {
     crowd?: View;
 };
 
-/** what a click can land on: an event, a crowd to zoom into, or a passage to read */
-export type Target = { e: Event } | { years: View } | { span: Span };
+/** what a click can land on: an event, a crowd to zoom into, a passage to read, or a milestone
+ * to tell of */
+export type Target =
+    | { e: Event }
+    | { years: View }
+    | { span: Span }
+    | { milestone: Milestone };
 
 export type Side = 'above' | 'below';
 
@@ -1571,7 +1576,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 key: f.e?.id ?? ' yet',
                 title: f.title,
                 x: f.e ? scale.x(spot(f.e)) : now + yetAt,
-                t: f.e ? { e: f.e } : f.span && { span: f.span },
+                t: f.flag?.description
+                    ? { milestone: f }
+                    : f.e
+                      ? { e: f.e }
+                      : f.span && { span: f.span },
                 e: f.e,
             })),
             { key: ' today', title: 'Today', x: now },
