@@ -6,6 +6,7 @@
 // Collections can sit in collections, each opening only inside its open whole
 
 import type { Dated as Event, Flag, Span } from '../shared/data.ts';
+import { turned } from './mode.ts';
 import { even, type Scale } from './scale.ts';
 import { spot } from './story.ts';
 import { deepFrom, folded, place, ticks, today, yearLabel } from './ticks.ts';
@@ -115,7 +116,9 @@ const after = 14;
 
 type Ink = {
     paper: string;
-    surface: string;
+    /** the picked event's card, and its title */
+    card: string;
+    title: string;
     ink: string;
     soft: string;
     rule: string;
@@ -132,7 +135,8 @@ const readInk = (): Ink => {
     const v = (name: string): string => css.getPropertyValue(name).trim();
     return {
         paper: v('--st-paper'),
-        surface: v('--st-surface'),
+        card: v('--st-card'),
+        title: v('--st-card-title'),
         ink: v('--st-ink'),
         soft: v('--st-ink-soft'),
         rule: v('--st-rule'),
@@ -266,10 +270,7 @@ type Mark = {
 /** what a click can land on: an event, a crowd to zoom into, a passage to read, or a milestone
  * to tell of */
 export type Target =
-    | { e: Event }
-    | { years: View }
-    | { span: Span }
-    | { milestone: Milestone };
+    { e: Event } | { years: View } | { span: Span } | { milestone: Milestone };
 
 export type Side = 'above' | 'below';
 
@@ -308,6 +309,8 @@ export type Timeline = {
     /** the chosen lens's milestones, each at its entry; none to take them down. Today always
      * flies */
     flag: (flags: Milestone[]) => void;
+    /** the milestone open in the panel, kept lit; none once it closes */
+    mark: (m: Milestone | undefined) => void;
     /** the eras along the line, end to end */
     eras: (list: Era[]) => void;
     /** the entry nearest in time on the line just above or below an entry's own, if one shows */
@@ -582,9 +585,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     /** where the milestones are drawn before they're slipped under */
     const back = document.createElement('canvas');
     let flags: Milestone[] = [];
-    /** where each milestone that opens something was drawn, and the one the pointer is on */
+    /** where each milestone that opens something was drawn, the one the pointer is on, and the
+     * one open in the panel */
     let flagHits: (Hit & { key: string })[] = [];
     let lit: string | undefined;
+    let marked: string | undefined;
     /** the Biblical-Historical eras along the line, in places on the axis */
     let eras: Era[] = [];
     /** the era under the pointer, lit */
@@ -738,7 +743,12 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 ? Math.min(most, bandRows)
                 : most;
         /** a label past the band that would reach over a branch further out */
-        const over = (dir: number, row: number, a: number, b: number): boolean =>
+        const over = (
+            dir: number,
+            row: number,
+            a: number,
+            b: number,
+        ): boolean =>
             dir === s.home &&
             row >= bandRows &&
             further.some(
@@ -774,7 +784,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             const high = aloft.get(dir)!;
             if (!free)
                 for (let i = 0; i < r; i++)
-                    if (!clear(rows[i], t - 2, t + 2) || !clear(up[i], t - 2, t + 2))
+                    if (
+                        !clear(rows[i], t - 2, t + 2) ||
+                        !clear(up[i], t - 2, t + 2)
+                    )
                         return false;
             return rights.every((right, j) => {
                 const [a, b, i] = [t - before, t + right, r + j];
@@ -1114,9 +1127,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                     else r.hi = mids.get(k)!;
                 }
             }
-            s.hidden = without(
-                new Map([...range].map(([k, r]) => [k, r.lo])),
-            );
+            s.hidden = without(new Map([...range].map(([k, r]) => [k, r.lo])));
             placed = layout(s, perYear);
         }
         return placed;
@@ -1156,9 +1167,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 [...s.open].filter(
                     (id) =>
                         !empty.has(id) &&
-                        !wholes(s, s.events.find((e) => e.id === id)!).some(
-                            (w) => empty.has(w.id),
-                        ),
+                        !wholes(
+                            s,
+                            s.events.find((e) => e.id === id)!,
+                        ).some((w) => empty.has(w.id)),
                 ),
             );
             placed = arrange(s, level);
@@ -1340,7 +1352,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             return y0 + (y - y0) * (3 * t * t * (1 - t) + t ** 3);
         };
         if (l.splits && x < a + bend) return x <= a ? y0 : bent((x - a) / bend);
-        if (l.remerges && x > b - bend) return x >= b ? y0 : bent((b - x) / bend);
+        if (l.remerges && x > b - bend)
+            return x >= b ? y0 : bent((b - x) / bend);
         return y;
     };
 
@@ -1599,7 +1612,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             const w = measure(f.title, flagFont) + 16;
             const y = flown.get(f.key) ?? y0 - flagNear;
             if (f.x < -w || f.x > width + w) continue;
-            const glow = !!f.t && (lit === f.key || (!!f.e && hovered === f.e));
+            const glow =
+                !!f.t &&
+                (lit === f.key ||
+                    marked === f.key ||
+                    (!!f.e && hovered === f.e));
             if (f.t)
                 flagHits.push({
                     t: f.t,
@@ -1868,7 +1885,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.shadowColor = ink.shade;
         ctx.shadowBlur = 24 * k;
         ctx.shadowOffsetY = 8 * k;
-        ctx.fillStyle = ink.surface;
+        ctx.fillStyle = ink.card;
         ctx.beginPath();
         ctx.roundRect(f.left, f.top, f.w, f.h, cardRound);
         ctx.fill();
@@ -1879,7 +1896,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.stroke();
 
         // the label itself becomes the card's title: one line of text that moves, grows, thickens
-        // and reddens, so at nothing open it's the label exactly
+        // and takes its colour, so at nothing open it's the label exactly
         ctx.textBaseline = 'middle';
         ctx.translate(f.text, f.row);
         // set at its true size, not scaled: the face's shapes change with size, so only the
@@ -1887,7 +1904,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const size = mix(nameSize, pickedSize, k);
         const weight = Math.round(mix(parseInt(n.m.font), pickedWeight, k));
         ctx.font = `${weight} ${size}px ${serif}`;
-        ctx.fillStyle = blend(ink.ink, ink.scarlet, k);
+        ctx.fillStyle = blend(ink.ink, ink.title, k);
         ctx.globalAlpha = n.a;
         ctx.fillText(n.m.title, 0, 0);
         ctx.restore();
@@ -1911,12 +1928,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
     /** one label on its own: fading, hovered or picked, or faint on a branch, whose dot sits on
      * its line at `line` where that's still curving out of the main one, its stem reaching it */
-    const drawOne = (
-        it: Item,
-        y0: number,
-        faint: boolean,
-        line = y0,
-    ): void => {
+    const drawOne = (it: Item, y0: number, faint: boolean, line = y0): void => {
         const free = floats(it.n.m);
         const { n, x, tx, y } = it;
         // where its dot sits: on its line, or, for one that hovers, at the head of its label
@@ -2296,12 +2308,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             it.n.m.e === focused ? 2 : it.n.m.e === hovered ? 1 : 0;
         loud.sort((a, b) => weight(a) - weight(b));
         for (const it of loud)
-            drawOne(
-                it,
-                y0,
-                faint(it.n.m),
-                s.line ? lineAt(s, it.x) : y0,
-            );
+            drawOne(it, y0, faint(it.n.m), s.line ? lineAt(s, it.x) : y0);
         return moving || growing;
     };
 
@@ -2344,7 +2351,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
         clampOffset();
 
-        // everything is drawn on clear glass, the milestones slipped beneath, then the paper
+        // everything is drawn on clear glass, the milestones slipped beneath. It
+        // stays clear, so the page's title shows through from behind
         ctx.clearRect(0, 0, width, height);
         line();
         if (hovered && hovered !== focused) range(hovered, false);
@@ -2373,11 +2381,6 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (lines.above.length || lines.below.length)
             beneath(branchLines, branchHidden);
         if (under()) easing = true;
-        ctx.save();
-        ctx.globalCompositeOperation = 'destination-over';
-        ctx.fillStyle = ink.paper;
-        ctx.fillRect(0, 0, width, height);
-        ctx.restore();
 
         if ((easing || busy()) && !frame)
             frame = requestAnimationFrame(() => {
@@ -2391,13 +2394,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         resize();
         draw(view);
     }).observe(canvas);
-    matchMedia('(prefers-color-scheme: dark)').addEventListener(
-        'change',
-        () => {
-            ink = readInk();
-            draw(view);
-        },
-    );
+    window.addEventListener(turned, () => {
+        ink = readInk();
+        draw(view);
+    });
 
     return {
         draw,
@@ -2470,6 +2470,12 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             flags = list;
             draw(view);
         },
+        mark: (m) => {
+            const key = m && (m.e?.id ?? ' yet');
+            if (key === marked) return;
+            marked = key;
+            draw(view);
+        },
         eras: (list) => {
             eras = list;
             pointed = undefined;
@@ -2480,7 +2486,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         },
         point: (x, y) => {
             const on =
-                x === undefined || y === undefined ? undefined : flagAt(x, y)?.key;
+                x === undefined || y === undefined
+                    ? undefined
+                    : flagAt(x, y)?.key;
             if (on !== lit) {
                 lit = on;
                 draw(view);

@@ -1,0 +1,463 @@
+// The toolbar: a sentence saying what's on screen, its changeable words to turn or open. The first
+// word picks the view, and the rest follow from it. The dating questions wait behind a small dial,
+// and with two timelines, how they share the line
+
+import type { Choice, Question } from '../shared/data.ts';
+import { button, el } from './dom.ts';
+import { flip, mode, turned } from './mode.ts';
+import { wheel, type Option } from './wheel.ts';
+
+/** how two timelines share the line: one on each side of it, or both on both */
+export type Way = 'split' | 'together';
+
+/** the timelines chosen: the second '' for none */
+export type Pair = { first: string; second: string; way: Way };
+
+type Lensed = {
+    options: Option[];
+    value: () => string;
+    pick: (id: string) => void;
+};
+
+type Parts = {
+    views: Option[];
+    view: string;
+    pickView: (id: string) => void;
+    timelines: Option[];
+    pair: Pair;
+    pickPair: (pair: Pair) => void;
+    /** each view's lenses, by view id */
+    lenses: Record<string, Lensed>;
+    questions: Question[];
+    answers: Choice;
+    pickAnswer: (question: string, id: string) => void;
+    /** see it all */
+    fit: () => void;
+};
+
+/** the two strands, upper and lower, apart and braided: the same curves, so one eases into the
+ * other */
+const strands: Record<Way, [string, string]> = {
+    split: [
+        'M2 6C12 6 18 6 28 6C38 6 44 6 54 6',
+        'M2 22C12 22 18 22 28 22C38 22 44 22 54 22',
+    ],
+    together: [
+        'M2 8C12 8 18 20 28 20C38 20 44 8 54 8',
+        'M2 20C12 20 18 8 28 8C38 8 44 20 54 20',
+    ],
+};
+
+const ways: Record<Way, string> = { split: 'Split', together: 'Together' };
+
+/** nodes rising into place, each after the last */
+const rise = (nodes: HTMLElement[]): void =>
+    nodes.forEach((x, i) =>
+        x.animate(
+            [
+                {
+                    opacity: 0,
+                    transform: still.matches ? 'none' : 'translateY(8px)',
+                },
+                { opacity: 1, transform: 'none' },
+            ],
+            {
+                duration: parseFloat(token('--st-calm')),
+                delay: i * 25,
+                easing: token('--st-ease-out'),
+                fill: 'backwards',
+            },
+        ),
+    );
+
+const shape = <K extends keyof SVGElementTagNameMap>(
+    tag: K,
+    given: Record<string, string | number>,
+): SVGElementTagNameMap[K] => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(given)) node.setAttribute(k, String(v));
+    return node;
+};
+
+const drawing = (w: number, h: number): SVGSVGElement =>
+    shape('svg', {
+        viewBox: `0 0 ${w} ${h}`,
+        width: w,
+        height: h,
+        'aria-hidden': 'true',
+    });
+
+const token = (name: string): string =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+const word = (text: string): HTMLElement => el('span', 'st-bar-word', text);
+
+/** the switch between two timelines apart and together, drawn as two strands */
+const strand = (way: Way, onPick: (way: Way) => void): HTMLButtonElement => {
+    const svg = drawing(56, 28);
+    const paths = [
+        shape('path', { class: 'st-strand-first' }),
+        shape('path', { class: 'st-strand-second' }),
+    ];
+    svg.append(...paths);
+    const name = el('span', 'st-strand-name');
+    const node = button(
+        '',
+        () => {
+            way = way === 'split' ? 'together' : 'split';
+            draw();
+            onPick(way);
+        },
+        'st-strand',
+    );
+    node.append(svg, name);
+    const draw = (): void => {
+        paths.forEach((p, i) => {
+            const d = strands[way][i]!;
+            p.setAttribute('d', d);
+            // the one that eases
+            p.style.setProperty('d', `path("${d}")`);
+        });
+        name.textContent = ways[way];
+        node.title =
+            way === 'split'
+                ? 'One above the line, one below'
+                : 'Both together along the line';
+    };
+    draw();
+    return node;
+};
+
+/** a tray let down from a button: a press anywhere else puts it away, and so does Escape */
+const drop = (
+    from: HTMLElement,
+    tray: HTMLElement,
+): { toggle: () => void; shut: () => void } => {
+    let out = false;
+    tray.hidden = true;
+    from.setAttribute('aria-expanded', 'false');
+    const open = (on: boolean): void => {
+        if (on === out) return;
+        out = on;
+        tray.hidden = false;
+        from.setAttribute('aria-expanded', String(on));
+        const away = {
+            opacity: 0,
+            transform: still.matches ? 'none' : 'scale(0.96)',
+        };
+        const here = { opacity: 1, transform: 'none' };
+        const time = parseFloat(token('--st-calm'));
+        const anim = tray.animate(on ? [away, here] : [here, away], {
+            duration: on ? time : (time * 2) / 3,
+            easing: token(on ? '--st-ease-out' : '--st-ease-in'),
+        });
+        void anim.finished.then(() => {
+            if (!out) tray.hidden = true;
+        });
+    };
+    window.addEventListener(
+        'pointerdown',
+        (e) => {
+            const t = e.target;
+            if (t instanceof Node && !tray.contains(t) && !from.contains(t))
+                open(false);
+        },
+        true,
+    );
+    // before anything else hears it
+    window.addEventListener(
+        'keydown',
+        (e) => {
+            if (e.key !== 'Escape' || !out) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            open(false);
+            from.focus({ preventScroll: true });
+        },
+        true,
+    );
+    return { toggle: () => open(!out), shut: () => open(false) };
+};
+
+type Listed = {
+    names: HTMLButtonElement;
+    menu: HTMLElement;
+    shut: () => void;
+    /** what the sentence says, and which of the menu are chosen */
+    tell: (said: (Node | string)[], on: string[]) => void;
+};
+
+/** words in the sentence that open a menu to choose from */
+const listed = (
+    heading: string,
+    options: Option[],
+    role: 'checkbox' | 'radio',
+    pick: (id: string) => void,
+): Listed => {
+    const said = el('span', 'st-names-said');
+    const caret = drawing(12, 12);
+    caret.append(shape('path', { d: 'M2.5 4.5L6 8L9.5 4.5' }));
+    const names = button(
+        '',
+        () => {
+            const bar = menu.parentElement!;
+            const left =
+                names.getBoundingClientRect().left -
+                bar.getBoundingClientRect().left;
+            pop.toggle();
+            const most = bar.clientWidth - menu.offsetWidth - 12;
+            menu.style.left = `${Math.max(12, Math.min(left, most))}px`;
+        },
+        'st-names',
+    );
+    names.append(said, caret);
+    names.title = heading;
+
+    const rows = options.map((o) => {
+        const row = button('', () => pick(o.id), 'st-menu-row');
+        row.append(el('span', 'st-menu-bead'), o.title);
+        row.setAttribute('role', role);
+        return row;
+    });
+    const menu = el(
+        'div',
+        'st-tray st-menu',
+        el('span', 'st-pick-label', heading),
+        ...rows,
+    );
+    menu.setAttribute('role', role === 'radio' ? 'radiogroup' : 'group');
+    menu.setAttribute('aria-label', heading);
+    const pop = drop(names, menu);
+
+    return {
+        names,
+        menu,
+        shut: pop.shut,
+        tell: (words, on) => {
+            said.replaceChildren(...words);
+            options.forEach((o, i) =>
+                rows[i]!.setAttribute(
+                    'aria-checked',
+                    String(on.includes(o.id)),
+                ),
+            );
+        },
+    };
+};
+
+/** the timelines, up to two */
+const naming = (
+    { timelines, pair, pickPair }: Parts,
+    share: () => void,
+): Listed => {
+    /** put one in, or take it out: a third takes the second's place, and the last one stays */
+    const pick = (id: string): void => {
+        if (id === pair.second) pair.second = '';
+        else if (id !== pair.first) pair.second = id;
+        else if (pair.second) {
+            pair.first = pair.second;
+            pair.second = '';
+        } else return;
+        tell();
+        share();
+        pickPair({ ...pair });
+    };
+    const list = listed('Choose up to two', timelines, 'checkbox', pick);
+    const tell = (): void => {
+        const on = [pair.first, pair.second].filter(Boolean);
+        list.tell(
+            on.flatMap((id, i) => [
+                ...(i ? [el('span', 'st-names-and', 'and')] : []),
+                timelines.find((t) => t.id === id)?.title ?? '',
+            ]),
+            on,
+        );
+    };
+    tell();
+    return list;
+};
+
+/** a view's lens, or none */
+const lensing = ({ options, value, pick }: Lensed): Listed => {
+    const list = listed(
+        'Choose a lens',
+        [{ id: '', title: 'None' }, ...options],
+        'radio',
+        (id) => {
+            list.shut();
+            if (id === value()) return;
+            pick(id);
+            tell();
+        },
+    );
+    const tell = (): void => {
+        const on = options.find((o) => o.id === value());
+        list.tell([on ? `the ${on.title}` : 'no'], [on?.id ?? '']);
+    };
+    tell();
+    return list;
+};
+
+/** the dating questions: a small dial, a ring to each with a bead at its answer, that opens
+ * their wheels. With two timelines it opens how they share the line too, which share() keeps up */
+const dating = ({
+    questions,
+    answers,
+    pickAnswer,
+    pair,
+    pickPair,
+}: Parts): {
+    dial: HTMLButtonElement;
+    tray: HTMLElement;
+    share: () => void;
+} => {
+    const svg = drawing(32, 32);
+    const beads = questions.map((_, i) => {
+        const r = 14 - i * 4.5;
+        const g = shape('g', { class: 'st-dial-ring' });
+        g.append(
+            shape('circle', { cx: 16, cy: 16, r }),
+            shape('circle', {
+                cx: 16,
+                cy: 16 - r,
+                r: 2,
+                class: 'st-dial-bead',
+            }),
+        );
+        svg.append(g);
+        return g;
+    });
+    const set = (): void =>
+        questions.forEach((q, i) => {
+            const k = q.answers.findIndex((a) => a.id === answers[q.id]);
+            beads[i]!.style.transform =
+                `rotate(${(Math.max(k, 0) * 360) / q.answers.length}deg)`;
+        });
+    set();
+
+    const sharing = el(
+        'div',
+        'st-tray-part',
+        el('span', 'st-pick-label', 'Layout'),
+        strand(pair.way, (way) => {
+            pair.way = way;
+            pickPair({ ...pair });
+        }),
+    );
+    const tray = el(
+        'div',
+        'st-tray',
+        ...questions.map((q) =>
+            el(
+                'div',
+                'st-tray-part',
+                el('span', 'st-pick-label', q.title),
+                wheel(q.title, q.answers, answers[q.id] ?? '', (id) => {
+                    pickAnswer(q.id, id);
+                    set();
+                }).node,
+            ),
+        ),
+        sharing,
+    );
+    tray.setAttribute('role', 'group');
+    tray.setAttribute('aria-label', 'Dating');
+
+    const dial = button('', () => pop.toggle(), 'st-dial');
+    const pop = drop(dial, tray);
+    const name = el('span', '');
+    dial.append(svg, name);
+    const share = (): void => {
+        sharing.hidden = !pair.second;
+        name.textContent = pair.second ? 'Dating and layout' : 'Dating';
+    };
+    share();
+    dial.title = questions.map((q) => q.title).join(', ');
+    return { dial, tray, share };
+};
+
+/** the switch between light and dark: a sun that a bite turns into a moon */
+const lamp = (): HTMLButtonElement => {
+    const svg = drawing(20, 20);
+    const bite = shape('mask', { id: 'st-bite' });
+    bite.append(
+        shape('rect', { width: 20, height: 20, fill: '#fff' }),
+        shape('circle', { class: 'st-lamp-bite', cx: 13.5, cy: 6.5, r: 5.5 }),
+    );
+    const body = shape('g', { mask: 'url(#st-bite)' });
+    body.append(
+        shape('circle', { class: 'st-lamp-body', cx: 10, cy: 10, r: 4 }),
+    );
+    const rays = shape('g', { class: 'st-lamp-rays' });
+    for (let i = 0; i < 8; i++)
+        rays.append(
+            shape('path', {
+                d: 'M10 1.5V3.5',
+                transform: `rotate(${i * 45} 10 10)`,
+            }),
+        );
+    svg.append(bite, body, rays);
+    const node = button(
+        '',
+        () => {
+            const b = svg.getBoundingClientRect();
+            flip(b.left + b.width / 2, b.top + b.height / 2);
+        },
+        'st-lamp',
+    );
+    node.append(svg);
+    node.setAttribute('role', 'switch');
+    node.setAttribute('aria-label', 'Dark mode');
+    const tell = (): void => {
+        const dark = mode() === 'dark';
+        node.setAttribute('aria-checked', String(dark));
+        node.title = dark ? 'Switch to light' : 'Switch to dark';
+    };
+    window.addEventListener(turned, tell);
+    tell();
+    return node;
+};
+
+export const bar = (p: Parts): HTMLElement => {
+    const { dial, tray, share } = dating(p);
+
+    const named = naming(p, share);
+    const lenses = Object.fromEntries(
+        Object.entries(p.lenses).map(([id, l]) => [id, lensing(l)]),
+    );
+    const lists = [named, ...Object.values(lenses)];
+
+    const tools = el('div', 'st-bar-tools');
+    const all = button('All', p.fit);
+    const side = el('div', 'st-bar-side', dial, all, lamp());
+
+    /** the words that go with a view, each rising in after the last */
+    const lay = (view: string, rises: boolean): void => {
+        for (const l of lists) l.shut();
+        const onTimeline = view !== 'books';
+        const parts = [
+            ...(onTimeline ? [word('of'), named.names] : []),
+            ...(lenses[view]
+                ? [word('through'), lenses[view].names, word('lens')]
+                : []),
+        ];
+        tools.replaceChildren(...parts);
+        dial.hidden = all.hidden = !onTimeline;
+        if (rises) rise([...parts, dial, all]);
+    };
+
+    const view = wheel('View', p.views, p.view, (id) => {
+        p.pickView(id);
+        lay(id, true);
+    });
+    lay(p.view, false);
+
+    return el(
+        'header',
+        'st-bar',
+        el('div', 'st-bar-line', view.node, tools, side),
+        ...lists.map((l) => l.menu),
+        tray,
+    );
+};

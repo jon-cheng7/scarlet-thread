@@ -30,7 +30,8 @@ These draw on well-known design principles: Nielsen's usability heuristics, Appl
 | Zoom into a thing | double-click or double-tap it | `Enter` on it | no |
 | Pick an event | click or tap it | `Tab` to it, `Enter` | no |
 | Let go | click empty space, `Escape` | `Escape` | the × only, for discoverability |
-| See it all | — | `0`, `Home` | one quiet "All" control |
+| Scrub or jump across it all | drag the strip's window, or press anywhere on the strip | — | no |
+| See it all | double-click the strip | `0`, `Home` | one quiet "All" control |
 | Close the panel | drag it away on a phone, `Escape` | `Escape` | the × |
 
 - A button stays only when there's no natural gesture for its job, or when hiding it would leave the action undiscoverable. Then it's small and quiet, and the gesture still works.
@@ -95,7 +96,7 @@ The app works fully at every width from 320px up, with touch, mouse, trackpad or
 - Everything works from the keyboard, in a sensible tab order, with focus always visible and never trapped (except inside an open dialog, where `Escape` gets out).
 - Everything is labelled for screen readers. The canvas has a text alternative: the picked event and its panel are real, readable HTML.
 - Contrast meets WCAG AA. Colour is never the only signal.
-- It follows the system's light or dark mode and its reduced-motion setting.
+- It follows the system's reduced-motion setting, and its light or dark mode until that's switched in the toolbar.
 - Zooming the page to 200% leaves everything usable.
 
 ## Polish checklist

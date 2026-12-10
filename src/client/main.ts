@@ -1,5 +1,5 @@
 // Starts the site: loads the fonts and the built data, then lays out one of two views, chosen
-// in the header: the timeline, with a dataset in each slot, or the books under a lens's sections
+// in the toolbar: the timeline, of one dataset or two, or the books under a lens's sections
 
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/newsreader/opsz.css';
@@ -18,19 +18,16 @@ import type {
 } from '../shared/data.ts';
 import { defaults, startOf, under } from '../shared/dating.ts';
 import { canon } from './canon.ts';
-import { button, el } from './dom.ts';
-import { steer, type Way } from './input.ts';
+import { bar, type Pair, type Way } from './bar.ts';
+import { el } from './dom.ts';
+import { steer, type Way as Arrow } from './input.ts';
 import { load } from './load.ts';
 import { panel } from './panel.ts';
 import { reader } from './reader.ts';
 import { spot, story } from './story.ts';
+import { strip } from './strip.ts';
 import { fold, place, today } from './ticks.ts';
-import {
-    timeline,
-    type Line,
-    type Milestone,
-    type Side,
-} from './timeline.ts';
+import { timeline, type Line, type Milestone, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
 const [events, books, lenses, questions, tagViews, branches] =
@@ -46,7 +43,7 @@ const [events, books, lenses, questions, tagViews, branches] =
         document.fonts.load('13px "Inter Variable"'),
     ]);
 
-/** the datasets a slot can show */
+/** the datasets a timeline can show */
 type Dataset = { id: string; title: string; source: Source };
 const datasets: Dataset[] = (
     [
@@ -150,7 +147,11 @@ const slotted = (): Record<Side, Dated[]> => {
         })),
     );
     const of = (side: Side): Dated[] => {
-        const ids = new Set(entriesOf(chosen[side]).map((e) => e.id));
+        const ids = new Set(
+            onSide(side)
+                .flatMap(entriesOf)
+                .map((e) => e.id),
+        );
         return told.filter((e) => ids.has(e.id));
     };
     return { above: of('above'), below: of('below') };
@@ -158,7 +159,7 @@ const slotted = (): Record<Side, Dated[]> => {
 
 const views = [
     { id: 'timeline', title: 'Events' },
-    { id: 'books', title: 'Books' },
+    { id: 'books', title: 'Bible' },
 ];
 /** the lenses the books view can show: those over the text */
 const textLenses = lenses.filter((l) => l.over === 'text');
@@ -168,12 +169,32 @@ const flagLenses = lenses.filter((l) => l.flags?.length);
 const params = new URLSearchParams(location.search);
 const chosen = {
     view: params.get('view') ?? 'timeline',
+    /** the first timeline, and the second if there's one */
     above: params.get('above') ?? 'mine',
     below: params.get('below') ?? '',
+    /** how two share the line */
+    way: (params.get('way') === 'together' ? 'together' : 'split') as Way,
     lens: params.get('lens') ?? textLenses[0]?.id ?? '',
     /** the lens whose milestones fly on the timeline */
     flags: params.get('flags') ?? flagLenses[0]?.id ?? '',
 };
+// an old address may name none, or the second alone, or one twice
+const there = (id: string): boolean => datasets.some((d) => d.id === id);
+if (!there(chosen.below)) chosen.below = '';
+if (!there(chosen.above)) {
+    chosen.above = chosen.below || (datasets.at(-1)?.id ?? '');
+    chosen.below = '';
+}
+if (chosen.above === chosen.below) chosen.below = '';
+/** the timelines on a side of the line: together, both are given to the one above, which
+ * spreads over both sides when there's nothing below */
+const onSide = (side: Side): string[] =>
+    !chosen.below || chosen.way === 'split'
+        ? [chosen[side]]
+        : side === 'above'
+          ? [chosen.above, chosen.below]
+          : [];
+
 /** the answer to each dating question; the Historical-Critical ones unless the address says */
 const answers: Choice = defaults(questions);
 for (const q of questions) {
@@ -198,7 +219,12 @@ const worldOf = (): View => {
 
 const canvas = el('canvas', 'st-timeline');
 const view = timeline(canvas);
-const move = mover(worldOf(), fromUrl() ?? eventsSpan(), view.draw);
+const move = mover(worldOf(), fromUrl() ?? eventsSpan(), (v) => {
+    view.draw(v);
+    overview.look(v);
+});
+/** the whole timeline in small */
+const overview = strip(move);
 
 const remember = (): void => {
     const url = new URL(location.href);
@@ -206,26 +232,6 @@ const remember = (): void => {
     for (const [key, value] of Object.entries({ ...chosen, ...answers }))
         url.searchParams.set(key, value);
     history.replaceState(null, '', url);
-};
-
-/** a labelled dropdown; with `none`, an empty value means none */
-const picker = (
-    label: string,
-    options: { id: string; title: string }[],
-    value: string,
-    onPick: (id: string) => void,
-    none = true,
-): HTMLLabelElement => {
-    const all = none ? [{ id: '', title: '—' }, ...options] : options;
-    const select = el(
-        'select',
-        'st-select',
-        ...all.map((o) => el('option', '', o.title)),
-    );
-    all.forEach((o, i) => (select.options[i]!.value = o.id));
-    select.value = value;
-    select.addEventListener('change', () => onPick(select.value));
-    return el('label', 'st-pick', el('span', 'st-pick-label', label), select);
 };
 
 /** the picked event's id, kept so the panel follows it when the answers change its date */
@@ -252,6 +258,7 @@ const card = panel(
 );
 const pick = (e: Dated | undefined): void => {
     picked = e?.id;
+    view.mark(undefined);
     card.show(e);
 };
 /** pick an entry from the panel and bring it into sight in the open part of the timeline:
@@ -296,7 +303,7 @@ const bring = (e: Dated): void => {
  * collections' parts among them and shut ones passed over whole; down to a collection's first
  * part, zooming in to open it if it's shut, and up back to its collection. Without a pick they
  * pan as ever */
-const step = (way: Way): boolean => {
+const step = (way: Arrow): boolean => {
     const all = [...shown.above, ...shown.below];
     const e = picked ? all.find((x) => x.id === picked) : undefined;
     if (!e) return false;
@@ -347,29 +354,31 @@ const shown: Record<Side, Dated[]> = { above: [], below: [] };
 const plant = (): void => {
     const all = [...shown.above, ...shown.below];
     const lens = flagLenses.find((l) => l.id === chosen.flags);
-    view.flag(
-        (lens?.flags ?? []).flatMap((f): Milestone[] => {
-            // each reads its section of the lens, if it has one
-            const r = lens?.ranges.find((x) => x.id === f.id);
-            const span: Span | undefined =
-                r?.from !== undefined && r.until !== undefined
-                    ? [r.from, r.until]
-                    : undefined;
-            if (f.yet) return [{ title: f.title, span, flag: f }];
-            const e = all.find((x) => x.id === f.at);
-            return e ? [{ title: f.title, e, span, flag: f }] : [];
-        }),
-    );
+    const flown = (lens?.flags ?? []).flatMap((f): Milestone[] => {
+        // each reads its section of the lens, if it has one
+        const r = lens?.ranges.find((x) => x.id === f.id);
+        const span: Span | undefined =
+            r?.from !== undefined && r.until !== undefined
+                ? [r.from, r.until]
+                : undefined;
+        if (f.yet) return [{ title: f.title, span, flag: f }];
+        const e = all.find((x) => x.id === f.at);
+        return e ? [{ title: f.title, e, span, flag: f }] : [];
+    });
+    view.flag(flown);
+    overview.mark(flown.flatMap((m) => (m.e ? [spot(m.e)] : [])));
 };
 
 /** a slot's branches, their ends placed under the chosen answers: a year, an entry's dot (for
  * `from`) or end, or else its own first and last entries */
 const linesOf = (side: Side): Line[] => {
-    const source = datasets.find((d) => d.id === chosen[side])?.source;
+    const sources = datasets
+        .filter((d) => onSide(side).includes(d.id))
+        .map((d) => d.source);
     const told = shown[side].filter((e) => e.back === undefined);
     const end = (e: Dated): number => place((e.when.until ?? e.when.at) + 1);
     return branches
-        .filter((b) => b.source === source)
+        .filter((b) => sources.includes(b.source))
         .flatMap((b) => {
             const own = told.filter((e) => e.branch === b.id);
             const at = (
@@ -429,19 +438,26 @@ const beginning = (): number | undefined => {
 const rebuildWorld = (): void => {
     const start = beginning();
     view.begin(start);
-    move.reworld(worldOf(), start !== undefined);
+    const world = worldOf();
+    const { above, below } = slotted();
+    overview.fill({ world, events: [...above, ...below], eras });
+    move.reworld(world, start !== undefined);
 };
 
-const pickSlot =
-    (side: Side): ((id: string) => void) =>
-    (id: string): void => {
-        chosen[side] = id;
-        // the other side too: the folds hang on what both sides show
-        show('above');
-        show('below');
-        remember();
-        rebuildWorld();
-    };
+/** lay out both sides afresh: the folds hang on what both show */
+const refill = (): void => {
+    show('above');
+    show('below');
+    rebuildWorld();
+};
+
+const pickPair = ({ first, second, way }: Pair): void => {
+    chosen.above = first;
+    chosen.below = second;
+    chosen.way = way;
+    remember();
+    refill();
+};
 
 /** the reader the books view opens a chapter in */
 const leaf = reader(books, card.motion, () => {});
@@ -454,50 +470,19 @@ let shelf = canon(
 /** the books and their reader */
 const library = el('div', 'st-library', shelf, leaf.node);
 
-const picks = el('div', 'st-picks');
-const zoom = el(
-    'nav',
-    'st-zoom',
-    button('All', () => move.fit()),
-);
-
-/** show the chosen view, with the header pickers that go with it */
+/** show the chosen view */
 const lay = (): void => {
     const onTimeline = chosen.view !== 'books';
-    picks.replaceChildren(
-        picker('View', views, chosen.view, pickView, false),
-        ...(onTimeline
-            ? [
-                  picker('Above', datasets, chosen.above, pickSlot('above')),
-                  picker('Below', datasets, chosen.below, pickSlot('below')),
-                  picker('Lens', flagLenses, chosen.flags, pickFlags),
-                  ...questions.map((q) =>
-                      picker(
-                          q.title,
-                          q.answers,
-                          answers[q.id] ?? '',
-                          pickAnswer(q.id),
-                          false,
-                      ),
-                  ),
-              ]
-            : [picker('Lens', textLenses, chosen.lens, pickLens)]),
-    );
-    stage.hidden = !onTimeline;
-    zoom.hidden = !onTimeline;
+    stage.hidden = overview.node.hidden = !onTimeline;
     library.hidden = onTimeline;
     if (onTimeline) leaf.shut();
 };
 
-const pickAnswer =
-    (question: string): ((id: string) => void) =>
-    (id: string): void => {
-        answers[question] = id;
-        remember();
-        show('above');
-        show('below');
-        rebuildWorld();
-    };
+const pickAnswer = (question: string, id: string): void => {
+    answers[question] = id;
+    remember();
+    refill();
+};
 
 const pickFlags = (id: string): void => {
     chosen.flags = id;
@@ -521,7 +506,6 @@ const pickLens = (id: string): void => {
     );
     shelf.replaceWith(next);
     shelf = next;
-    lay();
 };
 
 const stage = el(
@@ -557,14 +541,49 @@ if (!localStorage.getItem('st-taught')) {
     canvas.addEventListener('pointerdown', learnt);
 }
 const app = document.getElementById('st-app')!;
+/** the site's title, large and faint */
+const title = el('h1', 'st-backdrop-title', 'Scarlet Thread');
+/** what the title means, beside it */
+const about = el(
+    'p',
+    'st-about',
+    'The one story running through the whole Bible:',
+    el('br', ''),
+    "God's plan to rescue His people through Jesus.",
+);
+/** the title and its meaning, behind everything */
+const backdrop = el('div', 'st-backdrop', title, about);
 app.append(
-    el(
-        'header',
-        'st-head',
-        el('h1', 'st-title', 'Scarlet Thread'),
-        picks,
-        zoom,
-    ),
+    backdrop,
+    bar({
+        views,
+        view: chosen.view,
+        pickView,
+        timelines: datasets,
+        pair: {
+            first: chosen.above,
+            second: chosen.below,
+            way: chosen.way,
+        },
+        pickPair,
+        lenses: {
+            timeline: {
+                options: flagLenses,
+                value: () => chosen.flags,
+                pick: pickFlags,
+            },
+            books: {
+                options: textLenses,
+                value: () => chosen.lens,
+                pick: pickLens,
+            },
+        },
+        questions,
+        answers,
+        pickAnswer,
+        fit: () => move.fit(),
+    }),
+    overview.node,
     stage,
     library,
 );
@@ -576,6 +595,7 @@ steer(canvas, view, move, {
     read: card.read,
     mark: (m) => {
         picked = undefined;
+        view.mark(m);
         card.mark(m, flagLenses.find((l) => l.id === chosen.flags)?.title);
     },
 });

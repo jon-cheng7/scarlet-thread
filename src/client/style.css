@@ -1,9 +1,12 @@
 /* Stone and charcoal: warm greys, hairlines, scarlet kept for threads and focus.
-   The palette is #474143, #a69e9d, #e7e2da, #ffffff and #e7e8e7; the rest are mixed from it */
+   The palette is #474143, #a69e9d, #e7e2da, #f6f1e7 and #e7e8e7; the rest are mixed from it */
 
 :root {
     --st-paper: #e7e2da;
-    --st-surface: #ffffff;
+    --st-surface: #f6f1e7;
+    /* the picked event's card on the timeline and its panel, and their title */
+    --st-card: #dfd8cc;
+    --st-card-title: #474143;
     --st-ink: #474143;
     /* #a69e9d is too faint for text on stone, so secondary text is a step darker */
     --st-ink-soft: #625b5d;
@@ -23,6 +26,8 @@
     /* the type scale, and nothing off it: see STYLE.md. The timeline's canvas keeps the same sizes */
     --st-feature: 500 27px var(--st-face);
     --st-display: 500 22px var(--st-face);
+    --st-backdrop-size: clamp(30px, 5.625vw, 105px);
+    --st-backdrop: 500 var(--st-backdrop-size) / 1 var(--st-face);
     --st-heading: 500 17px var(--st-face);
     --st-reading: 400 17px var(--st-face);
     --st-name: 400 15px var(--st-face);
@@ -50,27 +55,34 @@
     color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --st-paper: #2b2729;
-        --st-surface: #474143;
-        --st-ink: #e7e2da;
-        --st-ink-soft: #a69e9d;
-        --st-rule: rgba(166, 158, 157, 0.45);
-        --st-scarlet: #e0524a;
-        --st-hover: rgba(231, 226, 218, 0.035);
-        --st-h-established: #7fb08f;
-        --st-h-probable: #a3b76f;
-        --st-h-plausible: #cdb35e;
-        --st-h-disputed: #e0895a;
-        --st-h-undetermined: #a8a2bd;
-        --st-h-na: #8f8786;
-        --st-lift-1: 0 1px 2px rgba(0, 0, 0, 0.2);
-        --st-lift-2: 0 4px 12px rgba(0, 0, 0, 0.28);
-        --st-lift-3: 0 12px 32px rgba(0, 0, 0, 0.35);
-        --st-shade: rgba(0, 0, 0, 0.4);
-        color-scheme: dark;
-    }
+:root[data-st-mode='dark'] {
+    --st-paper: #2b2729;
+    --st-surface: #474143;
+    --st-card: #474143;
+    --st-card-title: #e0524a;
+    --st-ink: #e7e2da;
+    --st-ink-soft: #a69e9d;
+    --st-rule: rgba(166, 158, 157, 0.45);
+    --st-scarlet: #e0524a;
+    --st-hover: rgba(231, 226, 218, 0.035);
+    --st-h-established: #7fb08f;
+    --st-h-probable: #a3b76f;
+    --st-h-plausible: #cdb35e;
+    --st-h-disputed: #e0895a;
+    --st-h-undetermined: #a8a2bd;
+    --st-h-na: #8f8786;
+    --st-lift-1: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --st-lift-2: 0 4px 12px rgba(0, 0, 0, 0.28);
+    --st-lift-3: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --st-shade: rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+}
+
+/* switching, the new colours spread over the old */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
 }
 
 * {
@@ -131,17 +143,388 @@ body {
     font: var(--st-display);
 }
 
-.st-picks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    margin: 0 auto 0 32px;
+/* the toolbar: a sentence with its changeable words on wheels */
+.st-bar {
+    position: relative;
+    z-index: 3;
+    border-bottom: 1px solid var(--st-rule);
 }
 
-.st-pick {
+.st-bar-line {
     display: flex;
-    align-items: baseline;
-    gap: 6px;
+    align-items: center;
+    /* the space between words */
+    --st-word: 0.34em;
+    gap: var(--st-word);
+    padding: 2px 16px;
+    font: var(--st-heading);
+    line-height: 1.2;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+}
+
+.st-bar-tools {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--st-word);
+}
+
+.st-bar-word {
+    color: var(--st-ink-soft);
+}
+
+/* what can be pressed stands a word apart like the rest, its ground spilling past it */
+.st-bar-line .st-wheel,
+.st-names {
+    margin: 0 calc(var(--st-word) * -1);
+    padding: 0 var(--st-word);
+}
+
+/* only as wide as its word */
+.st-bar-line .st-wheel {
+    box-sizing: content-box;
+    width: var(--st-wide, auto);
+    overflow: visible clip;
+}
+
+.st-bar-side {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding-left: 24px;
+}
+
+/* words that open a menu, underlined, with a caret below so the spaces either side stay even */
+.st-names {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border: 0;
+    border-radius: var(--st-round-m);
+    background: none;
+    color: var(--st-ink);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.st-names-said {
+    text-decoration: underline dotted var(--st-ink-soft) 1.5px;
+    text-underline-offset: 5px;
+}
+
+.st-names-and {
+    display: inline-block;
+    margin: 0 var(--st-word);
+    color: var(--st-ink-soft);
+}
+
+.st-names path {
+    fill: none;
+    stroke: var(--st-ink-soft);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.st-names svg {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 6px);
+    transition: transform var(--st-quick) var(--st-ease-out);
+}
+
+.st-names[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+}
+
+/* a wheel of words: each lies at its turn from the front, in --st-at, and how far that is
+   either way, in --st-off */
+.st-wheel {
+    --st-fade: 0.68;
+    flex: none;
+    display: grid;
+    place-items: center;
+    justify-content: center;
+    height: 3.2em;
+    padding: 0 0.35em;
+    overflow: hidden;
+    border-radius: var(--st-round-m);
+    color: var(--st-ink);
+    font: var(--st-heading);
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: ns-resize;
+    touch-action: pan-x;
+    user-select: none;
+    transition: background-color var(--st-quick) var(--st-ease-out);
+}
+
+.st-wheel:focus-visible {
+    outline-offset: -2px;
+}
+
+.st-wheel.st-fixed {
+    cursor: default;
+}
+
+.st-wheel-word {
+    grid-area: 1 / 1;
+    opacity: calc(1 - var(--st-off) * var(--st-fade));
+    transform: perspective(12em) translateY(calc(var(--st-at) * 1.05em))
+        rotateX(calc(var(--st-at) * -48deg))
+        scale(calc(1 - var(--st-off) * 0.15));
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .st-wheel:not(.st-fixed):hover {
+        --st-fade: 0.45;
+        background: var(--st-hover);
+    }
+}
+
+/* two timelines' strands, apart or braided */
+.st-strand {
+    flex: none;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-height: 44px;
+    margin: 0 4px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--st-round-m);
+    background: none;
+    color: var(--st-ink);
+    cursor: pointer;
+}
+
+.st-strand path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    transition: d var(--st-slow) var(--st-ease);
+}
+
+.st-strand .st-strand-second {
+    stroke: var(--st-rule);
+}
+
+.st-strand-name {
+    color: var(--st-ink-soft);
+    font: var(--st-label);
+}
+
+/* the dating questions: a ring to each, its bead at the answer */
+.st-dial {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--st-round-m);
+    background: none;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    cursor: pointer;
+}
+
+.st-dial circle {
+    fill: none;
+    stroke: var(--st-rule);
+}
+
+.st-dial .st-dial-bead {
+    fill: var(--st-ink-soft);
+    stroke: none;
+}
+
+.st-dial-ring {
+    transform-origin: 16px 16px;
+    transition: transform var(--st-slow) var(--st-ease);
+}
+
+/* light or dark: the sun's rays draw in and a bite leaves it a moon */
+.st-lamp {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -12px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--st-round-full);
+    background: none;
+    color: var(--st-ink-soft);
+    cursor: pointer;
+}
+
+.st-lamp circle,
+.st-lamp-rays {
+    transform-origin: 10px 10px;
+    transition: transform var(--st-slow) var(--st-ease);
+}
+
+.st-lamp-body {
+    fill: currentColor;
+}
+
+.st-lamp-bite {
+    fill: #000;
+    transform: translate(12px, -12px);
+}
+
+.st-lamp-rays {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
+:root[data-st-mode='dark'] .st-lamp-body {
+    transform: scale(1.9);
+}
+
+:root[data-st-mode='dark'] .st-lamp-bite {
+    transform: none;
+}
+
+:root[data-st-mode='dark'] .st-lamp-rays {
+    transform: scale(0);
+}
+
+@media (hover: hover) {
+    .st-lamp:hover,
+    .st-strand:hover,
+    .st-names:hover,
+    .st-menu-row:hover,
+    .st-dial:hover {
+        background: var(--st-hover);
+    }
+}
+
+/* their wheels, let down from the dial */
+.st-tray {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 16px;
+    display: flex;
+    gap: 16px;
+    padding: 12px 16px 8px;
+    border-radius: var(--st-round-l);
+    background: var(--st-surface);
+    box-shadow: var(--st-lift-2);
+    transform-origin: calc(100% - 96px) top;
+}
+
+.st-tray-part {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+}
+
+.st-tray .st-wheel {
+    font: var(--st-body);
+    line-height: 1.2;
+}
+
+/* the menu of timelines, a bead to each, filled when it's chosen */
+.st-tray.st-menu {
+    right: auto;
+    flex-direction: column;
+    gap: 0;
+    min-width: 200px;
+    padding: 12px 8px 8px;
+    transform-origin: 48px top;
+}
+
+.st-menu .st-pick-label {
+    padding: 0 12px 4px;
+}
+
+.st-menu-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--st-round-m);
+    background: none;
+    color: var(--st-ink-soft);
+    font: var(--st-body);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.st-menu-row[aria-checked='true'] {
+    color: var(--st-ink);
+}
+
+.st-menu-bead {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    transition: background-color var(--st-quick) var(--st-ease-out);
+}
+
+[aria-checked='true'] > .st-menu-bead {
+    background: currentColor;
+}
+
+/* the site's title, behind the timeline and the books, with what it means to its right */
+.st-backdrop {
+    position: fixed;
+    left: 24px;
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.08;
+}
+
+/* pulled in to its letters, so they sit as far from the left as from the bottom */
+.st-backdrop-title {
+    margin: 0.01em 0 -0.254em -0.039em;
+    font: var(--st-backdrop);
+    white-space: nowrap;
+}
+
+/* pulled in to its last line's foot, level with the title's */
+.st-about {
+    max-width: 65ch;
+    margin: 0 0 -0.415em;
+    font: var(--st-display);
+    line-height: 1.3;
+}
+
+/* no room beside the title on a phone, so it goes above */
+@media (max-width: 639px) {
+    .st-backdrop {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .st-about {
+        font: var(--st-heading);
+        line-height: 1.3;
+    }
 }
 
 .st-pick-label {
@@ -522,6 +905,77 @@ textarea.st-input {
     min-height: 0;
     display: flex;
     flex-direction: column;
+}
+
+/* the whole timeline in small: its room is always kept, so nothing moves as it comes and goes */
+.st-strip {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    height: 40px;
+    touch-action: none;
+    user-select: none;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity var(--st-calm) var(--st-ease-in),
+        visibility 0s var(--st-calm);
+}
+
+.st-strip.st-shown {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity var(--st-calm) var(--st-ease-out);
+}
+
+.st-strip-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-bottom: 1px solid color-mix(in srgb, var(--st-rule) 35%, transparent);
+}
+
+.st-strip-all {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 40px;
+}
+
+/* the part on screen */
+.st-strip-window {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 39px;
+    border-radius: var(--st-round-s);
+    background: var(--st-surface);
+    box-shadow:
+        inset 0 0 0 1px var(--st-rule),
+        var(--st-lift-1);
+}
+
+.st-strip-tip {
+    position: absolute;
+    top: calc(100% + 4px);
+    transform: translateX(-50%);
+    padding: 4px 8px;
+    border-radius: var(--st-round-m);
+    background: var(--st-surface);
+    box-shadow: var(--st-lift-2);
+    color: var(--st-ink);
+    font: var(--st-meta);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* what opens over the timeline and the books is a card's cream */
+.st-panel,
+.st-thread,
+.st-thread-tab,
+.st-reader {
+    --st-surface: var(--st-card);
 }
 
 /* it slides in from its edge and fades up; leaving is the same, quicker. Closed, it waits
@@ -1496,7 +1950,7 @@ mark.st-verse {
     font: var(--st-feature);
     line-height: 1.15;
     letter-spacing: -0.005em;
-    color: var(--st-scarlet);
+    color: var(--st-card-title);
 }
 
 .st-panel-close {
@@ -1766,19 +2220,23 @@ ol.st-panel-list {
     transform: translate(-50%, 8px);
 }
 
-/* the header on a phone: the title, then its pickers wrapping below */
+/* the toolbar on a phone runs on sideways, and the dating wheels stack */
 @media (max-width: 639px) {
-    .st-head {
-        flex-wrap: wrap;
-        gap: 8px;
-        padding: 12px 12px 8px;
+    .st-bar-line {
+        padding: 2px 12px;
     }
 
-    .st-picks {
-        order: 3;
-        width: 100%;
-        margin: 0;
-        gap: 6px 12px;
+    .st-tray {
+        right: 12px;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* fingers need room */
+@media (pointer: coarse) {
+    .st-tray .st-wheel {
+        height: 52px;
     }
 }
 

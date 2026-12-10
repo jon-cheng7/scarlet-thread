@@ -6,34 +6,37 @@ The feel: a quiet study desk. Warm stone paper, charcoal ink, hairlines, and one
 
 ## Colour
 
-The palette is five stones: `#474143`, `#a69e9d`, `#e7e2da`, `#ffffff` and `#e7e8e7`. Every other colour is mixed from them, except scarlet and the historicity colours.
+The palette is five stones: `#474143`, `#a69e9d`, `#e7e2da`, `#f6f1e7` and `#e7e8e7`. Every other colour is mixed from them, except scarlet and the historicity colours.
 
 | Token | Light | Dark | For |
 |---|---|---|---|
 | `--st-paper` | `#e7e2da` | `#2b2729` | the page and the timeline behind everything |
-| `--st-surface` | `#ffffff` | `#474143` | raised things: the panel, menus, cards |
+| `--st-surface` | `#f6f1e7` | `#474143` | raised things, like menus |
+| `--st-card` | `#dfd8cc` | `#474143` | the picked event's card on the timeline, and the panels |
+| `--st-card-title` | `#474143` | `#e0524a` | the picked event's title |
 | `--st-ink` | `#474143` | `#e7e2da` | body text and marks |
 | `--st-ink-soft` | `#625b5d` | `#a69e9d` | secondary text: dates, labels, captions |
 | `--st-rule` | `#a69e9d` | 45% `#a69e9d` | hairlines, borders, the axis |
 | `--st-scarlet` | `#a3201f` | `#e0524a` | threads, the picked event, keyboard focus |
 | `--st-hover` | 3.5% ink | 3.5% ink | the faint wash under the pointer |
 
-- **Scarlet is rare.** It marks a thread, the picked event, or focus, and nothing else. It's never a button fill, a heading, or decoration. If two things on screen are scarlet, ask whether one of them should be.
+- **Scarlet is rare.** It marks a thread, the picked event, a lens's milestones, or focus, and nothing else. It's never a button fill, a heading, or decoration. If two things on screen are scarlet, ask whether one of them should be.
 - **Historicity colours** (`--st-h-*`) go only on historicity chips and dots, and on the date's agreement chip, which borrows three of them (broadly accepted green, conventional ochre, disputed amber). Never on anything else. They run from green (established) to amber (disputed), with grey-violet for undetermined and grey for N/A. Each chip has its word next to it, so the colour is never the only signal.
 - **Text contrast** meets WCAG AA: 4.5:1 for body text, 3:1 for text 18px or larger. `#a69e9d` is too faint for text on paper, so it's used only for rules.
-- **Dark mode** follows the system setting. Each dark value is its own choice, checked against the dark paper, not a flipped light value.
+- **Dark mode** follows the system setting until it's switched in the toolbar. Each dark value is its own choice, checked against the dark paper, not a flipped light value.
 
 ## Type
 
 Two faces. Newsreader (serif) is for reading: titles, descriptions, anything with meaning. Inter (sans) is for working: controls, labels, dates, the axis.
 
-Ten styles, each a token in `style.css`. The timeline's canvas uses the same sizes.
+Eleven styles, each a token in `style.css`. The timeline's canvas uses the same sizes.
 
 | Token | Face | Size / weight | For |
 |---|---|---|---|
 | `--st-feature` | Newsreader | 27 / 500 | the panel's title, the one thing it's about |
-| `--st-display` | Newsreader | 22 / 500 | the app's title, sections of the books view |
-| `--st-heading` | Newsreader | 17 / 500 | the picked event's card, pane titles, passage references |
+| `--st-backdrop` | Newsreader | 30–105, with the screen / 500 | the site's title, faint behind everything |
+| `--st-display` | Newsreader | 22 / 500 | sections of the books view, what the site's title means |
+| `--st-heading` | Newsreader | 17 / 500 | the toolbar's sentence, the picked event's card, pane titles, passage references |
 | `--st-reading` | Newsreader | 17 / 400, line height 1.55 | descriptions, passage text |
 | `--st-name` | Newsreader | 15 / 400 (600 for the most important) | event labels, book names, notes in italic |
 | `--st-body` | Inter | 13 / 400, line height 1.55 | panel text, inputs, dropdowns, lists |

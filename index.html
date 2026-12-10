@@ -5,6 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
         <title>Scarlet Thread</title>
+        <script>
+            document.documentElement.dataset.stMode =
+                localStorage.getItem('st-mode') ??
+                (matchMedia('(prefers-color-scheme: dark)').matches
+                    ? 'dark'
+                    : 'light');
+        </script>
     </head>
     <body>
         <main id="st-app" class="st-app"></main>
