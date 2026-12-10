@@ -257,6 +257,15 @@ export type Thread = {
     note?: string;
 };
 
+/** a story thread to follow: entries that belong together, in order, each with what it adds */
+export type Path = {
+    id: string;
+    title: string;
+    /** what it's about, in a line */
+    about: string;
+    stops: { at: string; says: string }[];
+};
+
 /** a change to a dataset entry, in a named set; one set ('mine') for now, room for alternate chronologies */
 export type Override = {
     set: string;

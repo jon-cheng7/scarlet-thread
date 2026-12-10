@@ -5,7 +5,6 @@
     --st-paper: #e7e2da;
     --st-surface: #f6f1e7;
     /* the picked event's card on the timeline and its panel, and their title */
-    --st-card: #dfd8cc;
     --st-card-title: #474143;
     --st-ink: #474143;
     /* #a69e9d is too faint for text on stone, so secondary text is a step darker */
@@ -58,7 +57,6 @@
 :root[data-st-mode='dark'] {
     --st-paper: #2b2729;
     --st-surface: #474143;
-    --st-card: #474143;
     --st-card-title: #e0524a;
     --st-ink: #e7e2da;
     --st-ink-soft: #a69e9d;
@@ -353,6 +351,60 @@ body {
     transition: transform var(--st-slow) var(--st-ease);
 }
 
+/* the Bible: shut, its front board lies over the back; opened, it turns out on the spine */
+.st-bible {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--st-round-full);
+    background: none;
+    color: var(--st-ink-soft);
+    cursor: pointer;
+}
+
+.st-bible path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.st-bible-whole,
+.st-bible-front {
+    transform-origin: 12px 12px;
+    transition: transform var(--st-slow) var(--st-ease);
+}
+
+.st-bible-whole {
+    transform: translateX(-4.5px);
+}
+
+.st-bible-front {
+    transform: scaleX(-1);
+}
+
+.st-bible .st-bible-cross {
+    transition: opacity var(--st-slow) var(--st-ease);
+}
+
+.st-bible[aria-pressed='true'] {
+    color: var(--st-ink);
+}
+
+.st-bible[aria-pressed='true'] .st-bible-whole,
+.st-bible[aria-pressed='true'] .st-bible-front {
+    transform: none;
+}
+
+.st-bible[aria-pressed='true'] .st-bible-cross {
+    opacity: 0;
+}
+
 /* light or dark: the sun's rays draw in and a bite leaves it a moon */
 .st-lamp {
     display: grid;
@@ -403,6 +455,7 @@ body {
 }
 
 @media (hover: hover) {
+    .st-bible:hover,
     .st-lamp:hover,
     .st-strand:hover,
     .st-names:hover,
@@ -482,6 +535,97 @@ body {
 
 [aria-checked='true'] > .st-menu-bead {
     background: currentColor;
+}
+
+/* the story threads: a stitch in the toolbar, and the list it opens */
+.st-stitch {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    transition: stroke var(--st-calm) var(--st-ease);
+}
+
+.st-dial .st-knot,
+.st-knot {
+    fill: currentColor;
+    stroke: none;
+    transition: fill var(--st-calm) var(--st-ease);
+}
+
+.st-needle.st-on {
+    color: var(--st-ink);
+}
+
+.st-needle.st-on svg,
+.st-story svg {
+    color: var(--st-scarlet);
+}
+
+.st-tray.st-stories {
+    flex-direction: column;
+    gap: 2px;
+    width: min(380px, calc(100% - 24px));
+    max-height: calc(100vh - 96px);
+    padding: 12px 8px 8px;
+    overflow-y: auto;
+}
+
+.st-stories .st-pick-label {
+    padding: 0 12px 4px;
+}
+
+.st-story {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: var(--st-round-m);
+    background: none;
+    color: var(--st-ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.st-story svg {
+    flex: none;
+}
+
+.st-story-words {
+    display: grid;
+    gap: 2px;
+}
+
+.st-story-title {
+    font: var(--st-heading);
+}
+
+.st-story-about {
+    font: var(--st-body);
+    line-height: 1.4;
+}
+
+.st-story-stops {
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+}
+
+.st-story[aria-current='true'] {
+    background: var(--st-hover);
+}
+
+.st-story-stop {
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0 12px;
+}
+
+@media (hover: hover) {
+    .st-story:hover {
+        background: var(--st-hover);
+    }
 }
 
 /* the site's title, behind the timeline and the books, with what it means to its right */
@@ -905,9 +1049,22 @@ textarea.st-input {
     min-height: 0;
     display: flex;
     flex-direction: column;
+    transition: --st-rise var(--st-calm) var(--st-ease);
 }
 
-/* the whole timeline in small: its room is always kept, so nothing moves as it comes and goes */
+/* how far what opens over the timeline rises, into the strip's room while that's empty */
+@property --st-rise {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+}
+
+.st-strip:not(.st-shown) ~ .st-stage {
+    --st-rise: 40px;
+}
+
+/* the whole timeline in small: its room is always kept, so the timeline doesn't move as it
+   comes and goes */
 .st-strip {
     position: relative;
     z-index: 1;
@@ -970,19 +1127,11 @@ textarea.st-input {
     pointer-events: none;
 }
 
-/* what opens over the timeline and the books is a card's cream */
-.st-panel,
-.st-thread,
-.st-thread-tab,
-.st-reader {
-    --st-surface: var(--st-card);
-}
-
 /* it slides in from its edge and fades up; leaving is the same, quicker. Closed, it waits
    unseen until its leaving ends, then is hidden */
 .st-panel {
     position: absolute;
-    top: 12px;
+    top: calc(12px - var(--st-rise));
     right: 12px;
     bottom: 12px;
     width: min(clamp(320px, 32vw, 400px), calc(100% - 24px));
@@ -1018,13 +1167,13 @@ textarea.st-input {
    down beside the words and fading out */
 .st-thread {
     position: absolute;
-    top: 12px;
+    top: calc(12px - var(--st-rise));
     right: calc(48px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)));
     width: min(
         280px,
         calc(100% - 72px - min(clamp(320px, 32vw, 400px), calc(100% - 24px)))
     );
-    max-height: calc(100% - 24px);
+    max-height: calc(100% - 24px + var(--st-rise));
     overflow-y: auto;
     padding: 16px 18px 10px 34px;
     background: var(--st-surface);
@@ -1114,13 +1263,13 @@ textarea.st-input {
    and its corner sizes it; its text stays the same size */
 .st-reader {
     position: absolute;
-    top: 12px;
+    top: calc(12px - var(--st-rise));
     right: calc(24px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)));
     width: min(
         380px,
         calc(100% - 48px - min(clamp(320px, 32vw, 400px), calc(100% - 24px)))
     );
-    max-height: calc(100% - 24px);
+    max-height: calc(100% - 24px + var(--st-rise));
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1146,6 +1295,13 @@ textarea.st-input {
         transform var(--st-slow) var(--st-ease-out);
 }
 
+/* with no panel out, it takes the panel's place */
+@media (min-width: 640px) {
+    .st-reader.st-alone {
+        right: 12px;
+    }
+}
+
 /* opened with the thread out, it stands to the thread's left, so both stay in sight */
 .st-reader.st-beside {
     right: calc(
@@ -1162,7 +1318,7 @@ textarea.st-input {
 
 /* moved, it's held by its top left; sized, by its own width and height */
 .st-reader.st-placed {
-    top: var(--st-reader-y);
+    top: max(var(--st-reader-y), -1 * var(--st-rise));
     right: auto;
     left: var(--st-reader-x);
 }
@@ -1776,7 +1932,7 @@ mark.st-verse {
 /* the tab on the panel's left edge, carrying the Scarlet Thread's mark, that opens the thread */
 .st-thread-tab {
     position: absolute;
-    top: 72px;
+    top: calc(72px - var(--st-rise));
     right: calc(12px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)));
     display: grid;
     place-items: center;
@@ -1885,7 +2041,7 @@ mark.st-verse {
     }
 
     .st-panel.st-tall {
-        height: calc(100% - 12px);
+        height: calc(100% - 12px + var(--st-rise));
     }
 
     .st-panel.st-held {
@@ -1993,6 +2149,77 @@ mark.st-verse {
     margin: 8px 0 0;
     color: var(--st-ink-soft);
     font: var(--st-meta);
+}
+
+/* the story thread being followed: scarlet only in the thread down its side */
+.st-follow {
+    position: relative;
+    margin-top: 16px;
+    padding-left: 16px;
+}
+
+.st-follow::before {
+    content: '';
+    position: absolute;
+    inset: 2px auto 2px 0;
+    width: 2px;
+    border-radius: var(--st-round-full);
+    background: var(--st-scarlet);
+}
+
+.st-follow-name {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.st-follow-at {
+    margin-left: 8px;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.st-follow-says {
+    margin: 0 0 8px;
+    font: var(--st-reading);
+    line-height: 1.5;
+}
+
+.st-follow-steps,
+.st-follow-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.st-follow-steps .st-reader-step {
+    text-align: left;
+}
+
+.st-follow-steps .st-reader-on {
+    text-align: right;
+}
+
+.st-follow-steps .st-reader-step::before,
+.st-follow-steps .st-reader-step::after {
+    flex: none;
+}
+
+.st-follow-foot {
+    margin-top: 4px;
+}
+
+.st-follow-foot .st-panel-more {
+    min-height: 32px;
+}
+
+@media (pointer: coarse) {
+    .st-follow-foot .st-panel-more {
+        min-height: 44px;
+    }
 }
 
 /* the branch an entry is on, under its date */

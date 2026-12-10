@@ -11,8 +11,7 @@ The palette is five stones: `#474143`, `#a69e9d`, `#e7e2da`, `#f6f1e7` and `#e7e
 | Token | Light | Dark | For |
 |---|---|---|---|
 | `--st-paper` | `#e7e2da` | `#2b2729` | the page and the timeline behind everything |
-| `--st-surface` | `#f6f1e7` | `#474143` | raised things, like menus |
-| `--st-card` | `#dfd8cc` | `#474143` | the picked event's card on the timeline, and the panels |
+| `--st-surface` | `#f6f1e7` | `#474143` | raised things: menus, the panels, and the picked event's card on the timeline |
 | `--st-card-title` | `#474143` | `#e0524a` | the picked event's title |
 | `--st-ink` | `#474143` | `#e7e2da` | body text and marks |
 | `--st-ink-soft` | `#625b5d` | `#a69e9d` | secondary text: dates, labels, captions |
@@ -20,7 +19,7 @@ The palette is five stones: `#474143`, `#a69e9d`, `#e7e2da`, `#f6f1e7` and `#e7e
 | `--st-scarlet` | `#a3201f` | `#e0524a` | threads, the picked event, keyboard focus |
 | `--st-hover` | 3.5% ink | 3.5% ink | the faint wash under the pointer |
 
-- **Scarlet is rare.** It marks a thread, the picked event, a lens's milestones, or focus, and nothing else. It's never a button fill, a heading, or decoration. If two things on screen are scarlet, ask whether one of them should be.
+- **Scarlet is rare.** It marks a thread, the picked event, a lens's milestones, a followed story thread, or focus, and nothing else. It's never a button fill, a heading, or decoration. If two things on screen are scarlet, ask whether one of them should be.
 - **Historicity colours** (`--st-h-*`) go only on historicity chips and dots, and on the date's agreement chip, which borrows three of them (broadly accepted green, conventional ochre, disputed amber). Never on anything else. They run from green (established) to amber (disputed), with grey-violet for undetermined and grey for N/A. Each chip has its word next to it, so the colour is never the only signal.
 - **Text contrast** meets WCAG AA: 4.5:1 for body text, 3:1 for text 18px or larger. `#a69e9d` is too faint for text on paper, so it's used only for rules.
 - **Dark mode** follows the system setting until it's switched in the toolbar. Each dark value is its own choice, checked against the dark paper, not a flipped light value.

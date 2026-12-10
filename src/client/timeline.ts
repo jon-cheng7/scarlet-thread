@@ -73,6 +73,9 @@ const flagFont = `italic 500 15px ${serif}`;
 const flagInset = 20;
 const flagRow = 22;
 const flagFade = 0.85;
+/** a followed thread: how faint it leaves everything else, and how much of it a label hides */
+const hushed = 0.1;
+const threadHidden = 0.85;
 /** how faint the poles are, the least height a flag flies at, and how much of one a label it
  * can't escape hides */
 const poleFade = 0.45;
@@ -135,7 +138,7 @@ const readInk = (): Ink => {
     const v = (name: string): string => css.getPropertyValue(name).trim();
     return {
         paper: v('--st-paper'),
-        card: v('--st-card'),
+        card: v('--st-surface'),
         title: v('--st-card-title'),
         ink: v('--st-ink'),
         soft: v('--st-ink-soft'),
@@ -311,6 +314,9 @@ export type Timeline = {
     flag: (flags: Milestone[]) => void;
     /** the milestone open in the panel, kept lit; none once it closes */
     mark: (m: Milestone | undefined) => void;
+    /** follow a story thread: its stops joined in scarlet, drawn out from one of them, and the
+     * rest faded back; none to let it go */
+    follow: (stops: Event[], from?: Event) => void;
     /** the eras along the line, end to end */
     eras: (list: Era[]) => void;
     /** the entry nearest in time on the line just above or below an entry's own, if one shows */
@@ -596,6 +602,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     let pointed: Era | undefined;
     /** where each milestone flies now, easing towards a height clear of the labels */
     const flown = new Map<string, number>();
+    /** the stops of the thread followed, and the thread as drawn, which fades after it's let go */
+    let stops = new Set<string>();
+    let thread: Event[] = [];
+    /** how far the rest has faded back, and how far the thread is drawn out, and from where */
+    let hush = 0;
+    let drawn = 1;
+    let origin = 0;
     let cards: Card[] = [];
     let frame = 0;
     let last = 0;
@@ -669,6 +682,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
         return w;
     };
+
+    /** shown whatever else isn't: the one picked, and a followed thread's stops */
+    const kept = (e: Event): boolean => e === focused || stops.has(e.id);
+    const matters = (e: Event): number =>
+        e === focused ? 2 : stops.has(e.id) ? 1 : 0;
+    /** how strong everything off the thread is */
+    const aside = (): number => mix(1, hushed, easeBoth(hush));
+    const onThread = (e: Event): boolean => thread.some((x) => x.id === e.id);
 
     const bold = (m: Mark): boolean => (m.e?.rank ?? 2) <= 1;
 
@@ -932,13 +953,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         // events a few pixels apart share a stem, at the first
         const bunches: Event[][] = [];
         // an open collection gives way to its band and its parts; a shut one hides them, all the
-        // way down, but for the one picked
+        // way down, but for the one picked and a followed thread's stops
         // a shut branch shows only the one picked and, once drawn, its most important
         const shows = (e: Event): boolean =>
-            (!s.shut || e === focused || (s.few && e.rank <= 1)) &&
+            (!s.shut || kept(e) || (s.few && e.rank <= 1)) &&
             !s.open.has(e.id) &&
-            (!s.hidden.has(e.id) || e === focused) &&
-            (wholes(s, e).every((w) => s.open.has(w.id)) || e === focused);
+            (!s.hidden.has(e.id) || kept(e)) &&
+            (wholes(s, e).every((w) => s.open.has(w.id)) || kept(e));
         for (const e of s.events.filter(shows)) {
             const bunch = bunches[bunches.length - 1];
             if (bunch && (dotYear(e) - dotYear(bunch[0]!)) * perYear < bunchGap)
@@ -948,10 +969,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         /** each event's place in time, the text settling a shared year */
         const order = new Map(s.events.map((e, i) => [e, i]));
         const firstYear = new Map(bunches.map((b) => [b, dotYear(b[0]!)]));
-        const picked = (es: Event[]): number =>
-            Number(es.some((e) => e === focused));
+        const picked = (es: Event[]): number => Math.max(...es.map(matters));
         for (const bunch of bunches)
-            bunch.sort((a, b) => Number(b === focused) - Number(a === focused));
+            bunch.sort((a, b) => matters(b) - matters(a));
         bunches.sort(
             (a, b) =>
                 picked(b) - picked(a) || firstYear.get(b)! - firstYear.get(a)!,
@@ -1661,6 +1681,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     const beneath = (
         paint: (c: CanvasRenderingContext2D) => void,
         hidden: number,
+        under: (t: Target) => boolean = () => true,
     ): void => {
         const dpr = canvas.width / (width || 1);
         if (back.width !== canvas.width || back.height !== canvas.height) {
@@ -1675,6 +1696,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         b.globalAlpha = hidden;
         b.fillStyle = '#000';
         for (const h of hits) {
+            if (!under(h.t)) continue;
             b.beginPath();
             b.roundRect(
                 h.x0 - 3,
@@ -1708,6 +1730,69 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const moving = fly();
         beneath(milestones, flagHidden);
         return moving;
+    };
+
+    /** the stops in sight to thread, where their dots sit */
+    const knots = (): { e: Event; x: number; y: number }[] =>
+        thread.flatMap((e) => {
+            const s = slotOf(e);
+            return s ? [{ e, x: scale.x(dotYear(e)), y: middle() + s.at }] : [];
+        });
+    /** how far either side of where it began the thread has been drawn */
+    const drawnTo = (): [from: number, until: number] => {
+        const x = scale.x(origin);
+        const r = easeBoth(drawn) * Math.max(Math.abs(x), Math.abs(width - x));
+        return drawn < 1 ? [x - r, x + r] : [0, width];
+    };
+    /** a followed thread, looping over the line from stop to stop */
+    const stitches = (c: CanvasRenderingContext2D): void => {
+        const list = knots();
+        const [a, b] = drawnTo();
+        c.save();
+        c.beginPath();
+        c.rect(a, 0, b - a, height);
+        c.clip();
+        c.beginPath();
+        list.forEach((p, i) => {
+            const q = list[i + 1];
+            if (!q) return;
+            if (Math.max(p.x, q.x) < 0 || Math.min(p.x, q.x) > width) return;
+            const far = q.x - p.x;
+            const high = Math.min(84, 14 + Math.abs(far) * 0.16);
+            const lean = Math.max(-120, Math.min(120, far * 0.4));
+            c.moveTo(p.x, p.y);
+            c.bezierCurveTo(
+                p.x + lean,
+                p.y - high,
+                q.x - lean,
+                q.y - high,
+                q.x,
+                q.y,
+            );
+        });
+        c.globalAlpha = hush;
+        c.strokeStyle = ink.scarlet;
+        c.lineWidth = 2;
+        c.lineCap = 'round';
+        c.stroke();
+        c.restore();
+    };
+    /** its knots, over the dots, each a way to its entry */
+    const tied = (): void => {
+        const [a, b] = drawnTo();
+        for (const { e, x, y } of knots()) {
+            if (x < Math.max(a, -8) || x > Math.min(b, width + 8)) continue;
+            ctx.globalAlpha = hush;
+            ctx.fillStyle = ink.scarlet;
+            ctx.strokeStyle = ink.paper;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(x, y, e === focused ? 6 : 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            hits.push({ t: { e }, x0: x - 8, y0: y - 8, x1: x + 8, y1: y + 8 });
+        }
     };
 
     /** a picked event's span and uncertainty, laid over the line */
@@ -1944,7 +2029,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 ? frameOf(it, e, k, y0)
                 : undefined;
         // a branch's entry comes up to full strength while it's hovered or picked
-        const a = n.a * (faint && !lit && !f ? branchFade : 1);
+        const a =
+            n.a *
+            (faint && !lit && !f ? branchFade : 1) *
+            (lit || f || (e && onThread(e)) ? 1 : aside());
         if (free && !f) {
             // the stems it hovers over fade beneath it
             ctx.save();
@@ -2232,6 +2320,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             else s.grown.set(id, now);
             if (now !== to) growing = true;
         }
+        ctx.globalAlpha *= aside();
         brackets(s, y0, false);
         ctx.globalAlpha = 1;
 
@@ -2261,12 +2350,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 n.a < 0.99 ||
                 floats(n.m) ||
                 faint(n.m) ||
-                (e && (e === focused || e === hovered || e === leaving))
+                (e &&
+                    (e === focused ||
+                        e === hovered ||
+                        e === leaving ||
+                        onThread(e)))
             )
                 loud.push(it);
             else quiet.push(it);
         }
 
+        ctx.globalAlpha = aside();
         ctx.lineWidth = 1;
         for (const strong of [false, true])
             for (const dashed of [false, true]) {
@@ -2302,6 +2396,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 if (it.n.m.font === font)
                     ctx.fillText(it.n.m.title, it.tx + textGap, it.y);
         }
+        ctx.globalAlpha = 1;
         for (const it of quiet) hitOf(it);
 
         const weight = (it: Item): number =>
@@ -2320,6 +2415,15 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         last = now;
         hits = [];
         cards = [];
+        // the rest fades back as a thread is followed, and the thread draws itself out
+        const away = stops.size ? 1 : 0;
+        const pace = ink.slow ? dt / ink.slow : 1;
+        hush =
+            away > hush
+                ? Math.min(away, hush + pace)
+                : Math.max(away, hush - pace);
+        drawn = Math.min(1, drawn + pace / 3);
+        if (!hush) thread = [];
 
         if (width) {
             const level = Math.floor(Math.log2(scale.perYear) * 4);
@@ -2371,16 +2475,21 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         years();
         for (const s of everything())
             if (s.events.length) {
-                ctx.globalAlpha = s.line ? branchFade : 1;
+                ctx.globalAlpha = (s.line ? branchFade : 1) * aside();
                 brackets(s, middle() + s.at, true);
                 ctx.globalAlpha = 1;
             }
         branchTitles();
+        tied();
         for (const c of cards) card(c);
+        if (thread.length && canvas.width && canvas.height)
+            // only its own stops' labels hide it
+            beneath(stitches, threadHidden, (t) => 'e' in t && onThread(t.e));
         // the branches' lines pass under the labels, the milestones under them
         if (lines.above.length || lines.below.length)
             beneath(branchLines, branchHidden);
         if (under()) easing = true;
+        if (hush !== away || (thread.length && drawn < 1)) easing = true;
 
         if ((easing || busy()) && !frame)
             frame = requestAnimationFrame(() => {
@@ -2474,6 +2583,23 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             const key = m && (m.e?.id ?? ' yet');
             if (key === marked) return;
             marked = key;
+            draw(view);
+        },
+        follow: (list, from) => {
+            const same =
+                list.length === stops.size &&
+                list.every((e) => stops.has(e.id));
+            if (list.length) thread = list;
+            if (same) return draw(view);
+            stops = new Set(list.map((e) => e.id));
+            const start = from ?? list[0];
+            if (start) {
+                drawn = 0;
+                origin = dotYear(start);
+            }
+            // its stops get labels, whatever else goes without
+            for (const s of everything())
+                if (!Number.isNaN(s.level)) relayout(s, s.level);
             draw(view);
         },
         eras: (list) => {

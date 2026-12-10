@@ -15,6 +15,7 @@ import type {
     MineEvent,
     MinePerson,
     MineThread,
+    Path,
     Override,
     Person,
     Place,
@@ -629,6 +630,22 @@ const threads: Thread[] = mineThreads.map((t): Thread => {
     return { ...t, source: 'mine' };
 });
 
+const paths = await readOwn<Path>('data/mine/paths.json');
+for (const p of paths) {
+    const where = `data/mine/paths.json '${p.id}'`;
+    own(p.id, where);
+    if (!p.about) fail(`${where}: needs an 'about'`);
+    if (p.stops.length < 2) fail(`${where}: needs at least two stops`);
+    const been = new Set<string>();
+    for (const s of p.stops) {
+        if (!events.some((e) => e.id === s.at && !shelved.has(e.source)))
+            fail(`${where}: no entry '${s.at}' to stop at`);
+        if (been.has(s.at)) fail(`${where}: stops at '${s.at}' twice`);
+        if (!s.says) fail(`${where}: '${s.at}' needs something to say`);
+        been.add(s.at);
+    }
+}
+
 const lenses: Lens<number>[] = [];
 const lensFiles = async (
     source: keyof typeof dirs,
@@ -683,7 +700,9 @@ for (const [source, where] of [
         flagIds.add(f.id);
         if (f.yet) {
             if (f.at !== undefined)
-                fail(`${where} flag '${f.id}': flies from an entry or yet, not both`);
+                fail(
+                    `${where} flag '${f.id}': flies from an entry or yet, not both`,
+                );
         } else if (
             !events.some((e) => e.id === f.at && e.source !== 'theographic')
         )
@@ -852,6 +871,7 @@ await Promise.all([
     write('mentions.json', mentions),
     write('places.json', places),
     write('threads.json', threads),
+    write('paths.json', paths),
     write('lenses.json', lenses),
     write('dating.json', questions),
     write('tags.json', tagViews),
@@ -866,13 +886,15 @@ await Promise.all([
 ]);
 
 const ranks = (items: { rank: number }[]): string =>
-    [0, 1, 2, 3].map((r) => items.filter((i) => i.rank === r).length).join(' / ');
+    [0, 1, 2, 3]
+        .map((r) => items.filter((i) => i.rank === r).length)
+        .join(' / ');
 console.log(`books ${books.length}, verses ${order.size}`);
 console.log(
     `events ${placed.length} (ranks ${ranks(placed)}; ${events.length - placed.length} shelved)`,
 );
 console.log(`people ${people.length} (ranks ${ranks(people)})`);
 console.log(
-    `places ${places.length}, threads ${threads.length}, lenses ${lenses.length}, overrides ${overridden}`,
+    `places ${places.length}, threads ${threads.length}, paths ${paths.length}, lenses ${lenses.length}, overrides ${overridden}`,
 );
 for (const [what, n] of skipped) console.log(`skipped ${n} ${what}`);

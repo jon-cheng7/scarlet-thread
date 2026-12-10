@@ -58,7 +58,36 @@ const meanings: Record<Historicity, string> = {
 };
 
 /** an entry's collection, if it's part of one, and its own parts, if it's one */
-export type Kin = { whole?: Dated; parts: Dated[]; line?: string };
+export type Kin = {
+    whole?: Dated;
+    parts: Dated[];
+    line?: string;
+    /** the story threads it's on, but for any being followed */
+    paths: Pathed[];
+    following?: Following;
+};
+
+/** a story thread an entry is on, and which of its stops it is */
+export type Pathed = {
+    title: string;
+    at: number;
+    of: number;
+    follow: () => void;
+};
+
+/** the story thread being followed, from an entry's place on it: `at` is 0 when it's not a stop */
+export type Following = {
+    title: string;
+    at: number;
+    of: number;
+    says?: string;
+    back?: Dated;
+    on?: Dated;
+    go: (e: Dated) => void;
+    /** see it all */
+    whole: () => void;
+    leave: () => void;
+};
 
 export type Panel = {
     node: HTMLElement;
@@ -70,6 +99,8 @@ export type Panel = {
     reader: HTMLElement;
     /** show an event, or hide the panel */
     show: (e: Dated | undefined) => void;
+    /** open the reader for itself, or close it */
+    bible: () => void;
     /** open a passage in the reader, with no entry needed */
     read: (span: Span) => void;
     /** tell of a lens's milestone: its story, its part in the whole, and its sources */
@@ -253,6 +284,7 @@ export const panel = (
 
     /** slide in, or fade new contents in if it's already open */
     const open = (id: string): void => {
+        passage.node.classList.remove('st-alone');
         if (!slideIn(node) && id !== current) fade(body);
     };
 
@@ -272,6 +304,18 @@ export const panel = (
                 thread.classList.contains('st-shown'),
             );
         passage.read(span);
+    };
+    const bible = (): void => {
+        if (!passage.open()) {
+            if (narrow.matches) slideOut(thread);
+            const alone = !node.classList.contains('st-shown');
+            passage.node.classList.toggle('st-alone', alone);
+            passage.node.classList.toggle(
+                'st-beside',
+                !alone && thread.classList.contains('st-shown'),
+            );
+        }
+        passage.toggle();
     };
     const find = bookFinder(books);
     const verses: Verses = (text) => {
@@ -416,6 +460,45 @@ export const panel = (
     const link = (e: Dated): HTMLButtonElement =>
         button(e.title, () => visit(e), 'st-panel-entry');
 
+    /** where an entry stands on the thread being followed, and the ways along it */
+    const followed = (f: Following): HTMLElement => {
+        const step = (to: Dated | undefined, side: string): HTMLElement =>
+            to
+                ? button(
+                      to.title,
+                      () => f.go(to),
+                      `st-reader-step st-reader-${side}`,
+                  )
+                : el('span');
+        return el(
+            'section',
+            'st-follow',
+            el(
+                'h3',
+                'st-panel-label st-follow-name',
+                f.title,
+                el(
+                    'span',
+                    'st-follow-at',
+                    f.at ? `${f.at} of ${f.of}` : `${f.of} stops`,
+                ),
+            ),
+            ...(f.says ? para(f.says, 'st-follow-says') : []),
+            el(
+                'nav',
+                'st-follow-steps',
+                step(f.back, 'back'),
+                step(f.on, 'on'),
+            ),
+            el(
+                'div',
+                'st-follow-foot',
+                button('See the whole thread', f.whole, 'st-panel-more'),
+                button('Stop following', f.leave, 'st-panel-more'),
+            ),
+        );
+    };
+
     const show = (e: Dated | undefined): void => {
         if (!e) return shut();
         open(e.id);
@@ -423,9 +506,15 @@ export const panel = (
         // a passage belongs to the entry it was opened from
         if (!same) passage.shut();
         if (!passage.open() || !narrow.matches) pop(e, !same);
+        // one that stays makes way for the thread
+        if (passage.open())
+            passage.node.classList.toggle(
+                'st-beside',
+                thread.classList.contains('st-shown'),
+            );
         current = e.id;
         shown = e;
-        const { whole, parts, line } = kin(e);
+        const { whole, parts, line, paths, following } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);
         const rating = e.historicity;
         // an undated entry shows one only when it's rated
@@ -441,10 +530,32 @@ export const panel = (
             ),
             el('p', 'st-panel-date', dateText(e)),
             line ? el('p', 'st-panel-line', line) : '',
+            following ? followed(following) : '',
             ...(e.description
                 ? para(e.description, 'st-panel-description')
                 : []),
             whole ? el('p', 'st-panel-whole', 'Part of ', link(whole)) : '',
+            paths.length
+                ? section(
+                      'Follow the story',
+                      el(
+                          'ul',
+                          'st-panel-parts',
+                          ...paths.map((p) =>
+                              el(
+                                  'li',
+                                  '',
+                                  button(p.title, p.follow, 'st-panel-entry'),
+                                  el(
+                                      'span',
+                                      'st-follow-at',
+                                      `${p.at} of ${p.of}`,
+                                  ),
+                              ),
+                          ),
+                      ),
+                  )
+                : '',
             rating
                 ? rated(
                       'Historicity',
@@ -593,6 +704,7 @@ export const panel = (
         tab,
         reader: passage.node,
         show,
+        bible,
         read,
         mark,
         motion: { slideIn, slideOut, fade },

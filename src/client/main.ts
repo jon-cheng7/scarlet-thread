@@ -11,6 +11,7 @@ import type {
     Dated,
     Event,
     Lens,
+    Path,
     Question,
     Source,
     Span,
@@ -18,11 +19,11 @@ import type {
 } from '../shared/data.ts';
 import { defaults, startOf, under } from '../shared/dating.ts';
 import { canon } from './canon.ts';
-import { bar, type Pair, type Way } from './bar.ts';
+import { bar, threaded, type Pair, type Way } from './bar.ts';
 import { el } from './dom.ts';
 import { steer, type Way as Arrow } from './input.ts';
 import { load } from './load.ts';
-import { panel } from './panel.ts';
+import { panel, type Following, type Pathed } from './panel.ts';
 import { reader } from './reader.ts';
 import { spot, story } from './story.ts';
 import { strip } from './strip.ts';
@@ -30,7 +31,7 @@ import { fold, place, today } from './ticks.ts';
 import { timeline, type Line, type Milestone, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
-const [events, books, lenses, questions, tagViews, branches] =
+const [events, books, lenses, questions, tagViews, branches, paths] =
     await Promise.all([
         load<Event[]>('events.json'),
         load<Book[]>('books.json'),
@@ -38,6 +39,7 @@ const [events, books, lenses, questions, tagViews, branches] =
         load<Question[]>('dating.json'),
         load<TagView[]>('tags.json'),
         load<Branch[]>('branches.json'),
+        load<Path[]>('paths.json'),
         // the canvas can't wait for a font the way text does, so they're loaded first
         document.fonts.load('17px "Newsreader Variable"'),
         document.fonts.load('13px "Inter Variable"'),
@@ -234,6 +236,116 @@ const remember = (): void => {
     history.replaceState(null, '', url);
 };
 
+/** the story thread being followed */
+let following: Path | undefined;
+/** a thread's stops among what's shown */
+const stopsOf = (p: Path): { e: Dated; says: string }[] => {
+    const all = [...shown.above, ...shown.below];
+    return p.stops.flatMap(({ at, says }) => {
+        const e = all.find((x) => x.id === at);
+        return e ? [{ e, says }] : [];
+    });
+};
+/** show the followed thread on the timeline, drawn out from an entry */
+const weave = (from?: Dated): void =>
+    view.follow(following ? stopsOf(following).map((s) => s.e) : [], from);
+
+/** follow a thread from an entry, or let go of the one followed */
+const follow = (p: Path | undefined, e?: Dated): void => {
+    if (p === following) return;
+    following = p;
+    window.dispatchEvent(new CustomEvent(threaded));
+    plant();
+    weave(e);
+    if (!e) return;
+    card.show(e);
+    // where the thread's told
+    card.node.scrollTop = 0;
+};
+
+/** follow a thread from its first stop */
+const begin = (p: Path): void => {
+    const first = stopsOf(p)[0]?.e;
+    if (!first) return;
+    follow(p, first);
+    travel(first);
+};
+
+/** the stop before or after an entry on the followed thread, whether or not it's a stop itself */
+const nextStop = (e: Dated, by: 1 | -1): Dated | undefined => {
+    if (!following) return undefined;
+    const list = stopsOf(following).map((s) => s.e);
+    const i = list.findIndex((x) => x.id === e.id);
+    if (i >= 0) return list[i + by];
+    return by > 0
+        ? list.find((x) => spot(x) > spot(e))
+        : list.filter((x) => spot(x) < spot(e)).at(-1);
+};
+
+/** the part of the timeline the panel leaves open, as a share of it */
+const openShare = (): number => {
+    const left = card.node.offsetLeft;
+    return left > 200 ? left / canvas.clientWidth : 1;
+};
+/** put the middle of the open part at a place, so many years showing in all */
+const centre = (at: number, span: number): void => {
+    const mid = at + span * (0.5 - openShare() / 2);
+    move.go({ from: mid - span / 2, until: mid + span / 2 });
+};
+
+/** pick a stop, gliding to it if it's out of sight */
+const travel = (e: Dated): void => {
+    view.focus(e);
+    pick(e);
+    const { from, until } = move.aim();
+    const along = (spot(e) - from) / (until - from);
+    if (along < 0.04 || along > openShare() - 0.04)
+        centre(spot(e), until - from);
+};
+
+/** the whole of the followed thread in sight */
+const seeThread = (): void => {
+    if (!following) return;
+    const at = stopsOf(following).map((s) => spot(s.e));
+    const [from, until] = [Math.min(...at), Math.max(...at)];
+    centre((from + until) / 2, ((until - from) * 1.2) / openShare());
+};
+
+/** the threads an entry is on */
+const pathsOf = (e: Dated): Pathed[] =>
+    paths.flatMap((p) => {
+        const list = stopsOf(p);
+        const i = list.findIndex((s) => s.e.id === e.id);
+        return i < 0 || list.length < 2
+            ? []
+            : [
+                  {
+                      title: p.title,
+                      at: i + 1,
+                      of: list.length,
+                      follow: () => follow(p, e),
+                  },
+              ];
+    });
+
+/** the thread followed, as an entry's panel tells it */
+const followedFrom = (e: Dated): Following | undefined => {
+    if (!following) return undefined;
+    const list = stopsOf(following);
+    const i = list.findIndex((s) => s.e.id === e.id);
+    return {
+        title: following.title,
+        at: i + 1,
+        of: list.length,
+        says: list[i]?.says,
+        back: nextStop(e, -1),
+        on: nextStop(e, 1),
+        go: travel,
+        whole: seeThread,
+        leave: () => follow(undefined, e),
+    };
+};
+
 /** the picked event's id, kept so the panel follows it when the answers change its date */
 let picked: string | undefined;
 const card = panel(
@@ -249,6 +361,8 @@ const card = panel(
         return {
             whole: all.find((x) => x.id === e.partOf),
             line: branches.find((b) => b.id === e.branch)?.title,
+            paths: pathsOf(e).filter((p) => p.title !== following?.title),
+            following: followedFrom(e),
             parts: all
                 .filter((x) => x.partOf === e.id)
                 .sort((a, b) => spot(a) - spot(b)),
@@ -258,6 +372,8 @@ const card = panel(
 );
 const pick = (e: Dated | undefined): void => {
     picked = e?.id;
+    // letting go of the entry lets go of the thread, and so does picking one that's not on it
+    if (!e || !following?.stops.some((s) => s.at === e.id)) follow(undefined);
     view.mark(undefined);
     card.show(e);
 };
@@ -299,7 +415,7 @@ const bring = (e: Dated): void => {
         move.pan((x - open / 2) / view.scale().perYear);
 };
 
-/** the arrows, with an event picked: left and right along its row, in time, with open
+/** the arrows, with an event picked: along the thread, if one's followed; or else left and right along its row, in time, with open
  * collections' parts among them and shut ones passed over whole; down to a collection's first
  * part, zooming in to open it if it's shut, and up back to its collection. Without a pick they
  * pan as ever */
@@ -307,6 +423,11 @@ const step = (way: Arrow): boolean => {
     const all = [...shown.above, ...shown.below];
     const e = picked ? all.find((x) => x.id === picked) : undefined;
     if (!e) return false;
+    if (following && (way === 'left' || way === 'right')) {
+        const stop = nextStop(e, way === 'right' ? 1 : -1);
+        if (stop) travel(stop);
+        return true;
+    }
     const side = shown.above.includes(e) ? shown.above : shown.below;
     const by = (a: Dated, b: Dated): number => spot(a) - spot(b);
     if (way === 'down' || way === 'up') {
@@ -365,8 +486,13 @@ const plant = (): void => {
         const e = all.find((x) => x.id === f.at);
         return e ? [{ title: f.title, e, span, flag: f }] : [];
     });
-    view.flag(flown);
-    overview.mark(flown.flatMap((m) => (m.e ? [spot(m.e)] : [])));
+    // a followed thread has the scarlet to itself
+    view.flag(following ? [] : flown);
+    overview.mark(
+        following
+            ? stopsOf(following).map((s) => spot(s.e))
+            : flown.flatMap((m) => (m.e ? [spot(m.e)] : [])),
+    );
 };
 
 /** a slot's branches, their ends placed under the chosen answers: a year, an entry's dot (for
@@ -421,6 +547,7 @@ const show = (side: Side): void => {
         })),
     );
     plant();
+    weave();
     const e = picked
         ? [...shown.above, ...shown.below].find((x) => x.id === picked)
         : undefined;
@@ -473,7 +600,7 @@ const library = el('div', 'st-library', shelf, leaf.node);
 /** show the chosen view */
 const lay = (): void => {
     const onTimeline = chosen.view !== 'books';
-    stage.hidden = overview.node.hidden = !onTimeline;
+    stage.hidden = overview.node.hidden = backdrop.hidden = !onTimeline;
     library.hidden = onTimeline;
     if (onTimeline) leaf.shut();
 };
@@ -582,6 +709,30 @@ app.append(
         answers,
         pickAnswer,
         fit: () => move.fit(),
+        threads: () =>
+            paths.flatMap((p) => {
+                const stops = stopsOf(p).length;
+                return stops < 2
+                    ? []
+                    : [
+                          {
+                              title: p.title,
+                              about: p.about,
+                              stops,
+                              on: p === following,
+                              begin: () => begin(p),
+                          },
+                      ];
+            }),
+        unthread: () => {
+            const all = [...shown.above, ...shown.below];
+            follow(
+                undefined,
+                all.find((x) => x.id === picked),
+            );
+        },
+        bible: () => (chosen.view === 'books' ? leaf.toggle() : card.bible()),
+        bibles: [card.reader, leaf.node],
     }),
     overview.node,
     stage,

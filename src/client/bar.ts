@@ -19,6 +19,19 @@ type Lensed = {
     pick: (id: string) => void;
 };
 
+/** a story thread, and how to set off along it */
+type Threaded = {
+    title: string;
+    about: string;
+    stops: number;
+    /** being followed now */
+    on: boolean;
+    begin: () => void;
+};
+
+/** told when a story thread is taken up or let go */
+export const threaded = 'st-threaded';
+
 type Parts = {
     views: Option[];
     view: string;
@@ -33,6 +46,14 @@ type Parts = {
     pickAnswer: (question: string, id: string) => void;
     /** see it all */
     fit: () => void;
+    /** the story threads to choose from, as they stand now */
+    threads: () => Threaded[];
+    /** stop following one */
+    unthread: () => void;
+    /** open the Bible, or close it */
+    bible: () => void;
+    /** where it opens, in either view */
+    bibles: HTMLElement[];
 };
 
 /** the two strands, upper and lower, apart and braided: the same curves, so one eases into the
@@ -419,6 +440,143 @@ const lamp = (): HTMLButtonElement => {
     return node;
 };
 
+/** a thread stitched through so many knots, over and under by turns, in a box this size */
+const stitched = (knots: number, w: number, h: number): SVGSVGElement => {
+    const svg = drawing(w, h);
+    const inset = 4;
+    const gap = (w - 2 * inset) / (knots - 1);
+    const x = (i: number): number => inset + i * gap;
+    const mid = h / 2;
+    let d = `M${x(0)} ${mid}`;
+    for (let i = 1; i < knots; i++)
+        d += `Q${x(i) - gap / 2} ${i % 2 ? 0 : h} ${x(i)} ${mid}`;
+    svg.append(
+        shape('path', { class: 'st-stitch', d }),
+        ...Array.from({ length: knots }, (_, i) =>
+            shape('circle', { class: 'st-knot', cx: x(i), cy: mid, r: 2.5 }),
+        ),
+    );
+    return svg;
+};
+
+/** the story threads: a stitch that opens the list of them, each ready to set off along. While
+ * one's followed it takes that one's name */
+const stories = ({
+    threads,
+    unthread,
+}: Parts): {
+    needle: HTMLButtonElement;
+    list: HTMLElement;
+    shut: () => void;
+} => {
+    const list = el('div', 'st-tray st-stories');
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', 'Story threads');
+    const name = el('span', 'st-needle-name');
+    const needle = button(
+        '',
+        () => {
+            fill();
+            pop.toggle();
+        },
+        'st-dial st-needle',
+    );
+    needle.append(stitched(3, 32, 24), name);
+    const pop = drop(needle, list);
+
+    const fill = (): void => {
+        const all = threads();
+        list.replaceChildren(
+            el('span', 'st-pick-label', 'Follow a story'),
+            ...all.map((t) => {
+                const row = button(
+                    '',
+                    () => {
+                        pop.shut();
+                        t.begin();
+                    },
+                    'st-story',
+                );
+                row.append(
+                    stitched(t.stops, 72, 24),
+                    el(
+                        'span',
+                        'st-story-words',
+                        el('span', 'st-story-title', t.title),
+                        el('span', 'st-story-about', t.about),
+                        el('span', 'st-story-stops', `${t.stops} stops`),
+                    ),
+                );
+                if (t.on) row.setAttribute('aria-current', 'true');
+                return row;
+            }),
+            all.some((t) => t.on)
+                ? button(
+                      'Stop following',
+                      () => {
+                          pop.shut();
+                          unthread();
+                      },
+                      'st-panel-more st-story-stop',
+                  )
+                : '',
+        );
+    };
+    const tell = (): void => {
+        const on = threads().find((t) => t.on);
+        needle.classList.toggle('st-on', !!on);
+        name.textContent = on?.title ?? 'Threads';
+        needle.title = on ? `Following ${on.title}` : 'Follow a story thread';
+    };
+    window.addEventListener(threaded, tell);
+    tell();
+    return { needle, list, shut: pop.shut };
+};
+
+/** the Bible, lying shut until it's opened: its front board turns on the spine */
+const book = ({ bible, bibles }: Parts): HTMLButtonElement => {
+    const svg = drawing(24, 24);
+    const whole = shape('g', { class: 'st-bible-whole' });
+    const front = shape('g', { class: 'st-bible-front' });
+    front.append(
+        shape('path', {
+            d: 'M12 6.5C9.5 5 6 5 3 6V18.5C6 17.5 9.5 17.5 12 19',
+        }),
+        // seen only while it's shut
+        shape('path', {
+            class: 'st-bible-cross',
+            d: 'M7.5 8.5V14.5M5.5 10.5H9.5',
+        }),
+    );
+    whole.append(
+        shape('path', {
+            d: 'M12 6.5C14.5 5 18 5 21 6V18.5C18 17.5 14.5 17.5 12 19',
+        }),
+        front,
+        shape('path', { d: 'M12 6.5V19' }),
+    );
+    svg.append(whole);
+    const node = button('', bible, 'st-bible');
+    node.append(svg);
+    node.setAttribute('aria-label', 'Bible');
+    const tell = (): void => {
+        const on = bibles.some(
+            (b) => b.classList.contains('st-shown') && b.offsetParent !== null,
+        );
+        node.setAttribute('aria-pressed', String(on));
+        node.title = on ? 'Close the Bible' : 'Open the Bible';
+    };
+    // it may be closed from elsewhere, or left behind with its view
+    const watch = new MutationObserver(tell);
+    const seen = new ResizeObserver(tell);
+    for (const b of bibles) {
+        watch.observe(b, { attributes: true, attributeFilter: ['class'] });
+        seen.observe(b);
+    }
+    tell();
+    return node;
+};
+
 export const bar = (p: Parts): HTMLElement => {
     const { dial, tray, share } = dating(p);
 
@@ -430,11 +588,13 @@ export const bar = (p: Parts): HTMLElement => {
 
     const tools = el('div', 'st-bar-tools');
     const all = button('All', p.fit);
-    const side = el('div', 'st-bar-side', dial, all, lamp());
+    const { needle, list, shut } = stories(p);
+    const side = el('div', 'st-bar-side', needle, dial, all, book(p), lamp());
 
     /** the words that go with a view, each rising in after the last */
     const lay = (view: string, rises: boolean): void => {
         for (const l of lists) l.shut();
+        shut();
         const onTimeline = view !== 'books';
         const parts = [
             ...(onTimeline ? [word('of'), named.names] : []),
@@ -443,8 +603,8 @@ export const bar = (p: Parts): HTMLElement => {
                 : []),
         ];
         tools.replaceChildren(...parts);
-        dial.hidden = all.hidden = !onTimeline;
-        if (rises) rise([...parts, dial, all]);
+        needle.hidden = dial.hidden = all.hidden = !onTimeline;
+        if (rises) rise([...parts, needle, dial, all]);
     };
 
     const view = wheel('View', p.views, p.view, (id) => {
@@ -458,6 +618,7 @@ export const bar = (p: Parts): HTMLElement => {
         'st-bar',
         el('div', 'st-bar-line', view.node, tools, side),
         ...lists.map((l) => l.menu),
+        list,
         tray,
     );
 };

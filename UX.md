@@ -26,6 +26,7 @@ These draw on well-known design principles: Nielsen's usability heuristics, Appl
 | Zoom | wheel or pinch, about the pointer | `+` / `-` | no |
 | Pan | drag; trackpad two-finger swipe | arrows, when nothing is picked | no |
 | Step to the next event | — | left and right, with an event picked; shut collections count as one | no |
+| Along a followed story thread | press a stop | left and right | the stops before and after, in the panel |
 | Into or out of a collection | double-click it | down goes in, up comes out | no |
 | Zoom into a thing | double-click or double-tap it | `Enter` on it | no |
 | Pick an event | click or tap it | `Tab` to it, `Enter` | no |

@@ -31,8 +31,10 @@ export type Reader = {
     node: HTMLElement;
     /** open a run of verses */
     read: (span: Span) => void;
-    /** go, without handing back to the thread, unless it's pinned */
+    /** go, without handing back to the thread, unless it's pinned or was opened for itself */
     shut: () => void;
+    /** open it for itself, where it was last or at the start, or close it */
+    toggle: () => void;
     open: () => boolean;
     /** kept open while other entries are picked and let go */
     pinned: () => boolean;
@@ -130,19 +132,23 @@ export const reader = (
     node.setAttribute('aria-label', 'Passage');
 
     const open = (): boolean => node.classList.contains('st-shown');
+    /** opened for itself, so it's no entry's to take away */
+    let free = false;
     /** what had focus before, to hand it back */
     let from: Element | null = null;
     /** the latest ask, so a slow book never lands over a newer one */
     let asked = 0;
 
     const shut = (): void => {
-        if (pinned()) return;
+        if (pinned() || free) return;
         asked++;
         motion.slideOut(node);
     };
     const close = (): void => {
         if (!open()) return;
-        shut();
+        free = false;
+        asked++;
+        motion.slideOut(node);
         closed();
         if (from instanceof HTMLElement && from.isConnected)
             from.focus({ preventScroll: true });
@@ -160,10 +166,17 @@ export const reader = (
             stage?.clientHeight ?? innerHeight,
         ];
     };
+    /** the highest it goes: into the overview's room while that's hidden */
+    const highest = (): number =>
+        -(
+            parseFloat(getComputedStyle(node).getPropertyValue('--st-rise')) ||
+            0
+        );
     const place = (left: number, top: number): void => {
         const [sw, sh] = room();
         x = clamp(left, 0, Math.max(0, sw - node.offsetWidth));
-        y = clamp(top, 0, Math.max(0, sh - node.offsetHeight));
+        const min = highest();
+        y = clamp(top, min, Math.max(min, sh - node.offsetHeight));
         node.style.setProperty('--st-reader-x', `${x}px`);
         node.style.setProperty('--st-reader-y', `${y}px`);
     };
@@ -783,6 +796,15 @@ export const reader = (
             node.focus({ preventScroll: true });
         },
         shut,
+        toggle: () => {
+            if (open()) return close();
+            from = document.activeElement;
+            free = true;
+            const first = books[0];
+            if (seen) void show(...seen);
+            else if (first) void show(whole(first, 1), 'chapter');
+            node.focus({ preventScroll: true });
+        },
         open,
         pinned,
     };

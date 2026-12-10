@@ -1,0 +1,237 @@
+[
+    {
+        "id": "the-lamb",
+        "title": "The Lamb",
+        "about": "Another dies, so that others may live.",
+        "stops": [
+            {
+                "at": "the-binding-of-isaac",
+                "says": "Isaac asks where the lamb is. \"God Himself will provide the lamb,\" Abraham says (Gen 22:8), and a ram dies in Isaac's place."
+            },
+            {
+                "at": "the-passover",
+                "says": "A lamb dies in each house, and its blood on the door keeps the firstborn inside alive (Exod 12:13)."
+            },
+            {
+                "at": "the-day-of-atonement",
+                "says": "Now it's a goat, dying for the sins of the whole people. But it has to be done again every year (Lev 16:34)."
+            },
+            {
+                "at": "isaiahs-suffering-servant",
+                "says": "Now it's not an animal but a person. God's servant, \"led like a lamb to the slaughter\", takes everyone's guilt on Himself (Isa 53:6–7)."
+            },
+            {
+                "at": "the-baptism-of-jesus",
+                "says": "John sees Jesus coming and says who the lamb is: \"Look, the Lamb of God, who takes away the sin of the world!\" (John 1:29)."
+            },
+            {
+                "at": "last-supper-with-the-twelve",
+                "says": "Over the Passover meal, Jesus speaks not of a lamb's blood but of His own, \"poured out for you\" (Luke 22:20)."
+            },
+            {
+                "at": "jesus-is-crucified",
+                "says": "Jesus dies at Passover, and like the Passover lamb, none of His bones is broken (Exod 12:46; John 19:36)."
+            },
+            {
+                "at": "philip-and-the-ethiopian-eunuch",
+                "says": "Isaiah wrote of one led \"like a sheep to the slaughter\" and silent \"as a lamb before the shearer\" (Acts 8:32). Philip says it's Jesus."
+            },
+            {
+                "at": "the-lamb-on-the-throne",
+                "says": "John sees the Lamb, slain and yet alive, at the throne of God, and heaven cries out: \"Worthy is the Lamb who was slain\" (Rev 5:6–12)."
+            }
+        ]
+    },
+    {
+        "id": "the-promised-line",
+        "title": "The Promised Line",
+        "about": "One family carries God's promise all the way to Jesus.",
+        "stops": [
+            {
+                "at": "adam-and-eve",
+                "says": "God tells the serpent that a child of Eve will crush its head (Gen 3:15). Christians have long read this as the first hint of a Saviour."
+            },
+            {
+                "at": "the-call-of-abram",
+                "says": "God picks one man, and the promise gets a family: through Abram, \"all the families of the earth will be blessed\" (Gen 12:3)."
+            },
+            {
+                "at": "the-binding-of-isaac",
+                "says": "Isaac, the son of the promise, is given back. And God says it again: through Abraham's offspring, all nations will be blessed (Gen 22:18)."
+            },
+            {
+                "at": "israel-blesses-his-sons",
+                "says": "Israel has twelve sons, and the line runs on through Judah: \"The scepter will not depart from Judah\" (Gen 49:10)."
+            },
+            {
+                "at": "the-ruth",
+                "says": "An outsider from Moab marries into Judah's line. Her great-grandson is David (Ruth 4:17)."
+            },
+            {
+                "at": "the-davidic-covenant",
+                "says": "God promises David a throne that lasts for ever (2 Sam 7:16). From now on, Israel waits for a son of David."
+            },
+            {
+                "at": "athaliah-and-the-hidden-king",
+                "says": "Queen Athaliah sets out to kill all of David's family. One baby, Joash, is hidden from her, and the promise hangs on him (2 Kgs 11:2)."
+            },
+            {
+                "at": "rebuilding-the-temple",
+                "says": "The throne is gone, but the family isn't. Zerubbabel, who leads the rebuilding, is in Jesus' family line (Matt 1:12)."
+            },
+            {
+                "at": "the-birth-of-jesus",
+                "says": "Matthew opens with the family tree: Jesus is \"the son of David, the son of Abraham\" (Matt 1:1)."
+            },
+            {
+                "at": "paul-at-pisidian-antioch",
+                "says": "Paul says the wait is over: from David's line, God has brought \"the Savior Jesus, as He promised\" (Acts 13:23)."
+            },
+            {
+                "at": "the-lamb-on-the-throne",
+                "says": "The one promised from Judah and from David now reigns: \"the Lion of the tribe of Judah, the Root of David\" (Rev 5:5)."
+            }
+        ]
+    },
+    {
+        "id": "god-with-us",
+        "title": "God With Us",
+        "about": "God's home with His people, lost and then restored.",
+        "stops": [
+            {
+                "at": "adam-and-eve",
+                "says": "God walks in the garden where the first people live (Gen 3:8). When they turn from Him they're sent out, and the way back is guarded (Gen 3:24)."
+            },
+            {
+                "at": "the-tabernacle",
+                "says": "God comes to live among His people, in a tent like theirs, and His glory fills it (Exod 40:34)."
+            },
+            {
+                "at": "the-temple-dedication",
+                "says": "The tent becomes a Temple. The glory that filled the one now fills the other (1 Kgs 8:11)."
+            },
+            {
+                "at": "isaiahs-immanuel",
+                "says": "Isaiah tells of a child to be called \"Immanuel\" (Isa 7:14). It means \"God with us\", and Matthew says it was about Jesus (Matt 1:23)."
+            },
+            {
+                "at": "ezekiels-visions",
+                "says": "The Temple is full of idols, and Ezekiel sees God's glory leave it (Ezek 10:18). But he also sees it come back (Ezek 43:5)."
+            },
+            {
+                "at": "rebuilding-the-temple",
+                "says": "The Temple is built again, but this time the Bible never says God's glory filled it. Still, God promises: \"I will fill this house with glory\" (Hag 2:7)."
+            },
+            {
+                "at": "the-birth-of-jesus",
+                "says": "God comes to live among His people again, this time as one of them: \"The Word became flesh and made His dwelling among us\" (John 1:14)."
+            },
+            {
+                "at": "jesus-clears-the-temple",
+                "says": "\"Destroy this temple, and in three days I will raise it up again\" (John 2:19). Jesus means His body: He is the place to meet God now."
+            },
+            {
+                "at": "the-day-of-pentecost",
+                "says": "This time God's Spirit fills people, not a building. Together they're His temple (1 Cor 3:16)."
+            },
+            {
+                "at": "john-on-patmos",
+                "says": "What was lost in the garden is given back for good: \"the dwelling place of God is with man\" (Rev 21:3)."
+            }
+        ]
+    },
+    {
+        "id": "the-shepherd-king",
+        "title": "The Shepherd King",
+        "about": "The shepherds fail God's people, so He comes to shepherd them Himself.",
+        "stops": [
+            {
+                "at": "the-burning-bush",
+                "says": "Moses is out with a flock of sheep when God sends him to lead a people (Exod 3:1)."
+            },
+            {
+                "at": "david-anointed",
+                "says": "God passes over seven older brothers for the one out \"tending the sheep\" (1 Sam 16:11). Israel gets a shepherd for its king."
+            },
+            {
+                "at": "ezekiels-visions",
+                "says": "Israel's leaders have fed only themselves. So God says He'll tend the flock Himself (Ezek 34:15), and promises \"one shepherd, My servant David\" (Ezek 34:23)."
+            },
+            {
+                "at": "the-visit-of-the-magi",
+                "says": "Where will the king be born? In Bethlehem, David's town, say the priests: \"a ruler who will be the shepherd of My people Israel\" (Matt 2:6)."
+            },
+            {
+                "at": "feeding-the-five-thousand",
+                "says": "Jesus sees people \"like sheep without a shepherd\" (Mark 6:34). He sits them down on green grass, and they all eat their fill."
+            },
+            {
+                "at": "jesus-the-good-shepherd",
+                "says": "God had said He'd shepherd His people Himself. Now Jesus says: \"I am the good shepherd\" (John 10:11)."
+            },
+            {
+                "at": "jesus-is-crucified",
+                "says": "The good shepherd \"lays down His life for the sheep\", as He said He would (John 10:11)."
+            },
+            {
+                "at": "the-lamb-on-the-throne",
+                "says": "The one who died is the one who leads them: \"the Lamb in the center of the throne will be their shepherd\" (Rev 7:17)."
+            }
+        ]
+    },
+    {
+        "id": "all-nations",
+        "title": "All Nations",
+        "about": "The blessing promised to Abram reaches everyone.",
+        "stops": [
+            {
+                "at": "the-tower-of-babel",
+                "says": "People build a tower to make a name for themselves, and God scatters them \"over the face of all the earth\" (Gen 11:9). How will the nations be brought back?"
+            },
+            {
+                "at": "the-call-of-abram",
+                "says": "God chooses one man, but not for his sake alone: \"all the families of the earth will be blessed through you\" (Gen 12:3)."
+            },
+            {
+                "at": "rahab-and-the-spies",
+                "says": "A Canaanite, inside the enemy's walls, says Israel's God is God of heaven and earth (Josh 2:11). She's saved, and joins Jesus' family line (Matt 1:5)."
+            },
+            {
+                "at": "the-ruth",
+                "says": "A woman from Moab makes Israel's God her own: \"your people will be my people, and your God will be my God\" (Ruth 1:16)."
+            },
+            {
+                "at": "jonah-and-nineveh",
+                "says": "God sends a prophet to Israel's enemies, and they believe. Jonah is angry, and God asks why He shouldn't care about so many people (Jonah 4:11)."
+            },
+            {
+                "at": "isaiahs-suffering-servant",
+                "says": "Isaiah tells of a servant who will save more than Israel. God says to Him, \"I will also make You a light for the nations\" (Isa 49:6)."
+            },
+            {
+                "at": "the-visit-of-the-magi",
+                "says": "Among the first to worship the new king are strangers from the east (Matt 2:11)."
+            },
+            {
+                "at": "the-great-commission",
+                "says": "Now Jesus sends His followers out to everyone: \"make disciples of all nations\" (Matt 28:19)."
+            },
+            {
+                "at": "philip-and-the-ethiopian-eunuch",
+                "says": "An official from Ethiopia hears about Jesus on a desert road, and goes home rejoicing (Acts 8:39)."
+            },
+            {
+                "at": "peter-and-cornelius",
+                "says": "Peter, a Jew, steps into a Roman soldier's house: \"I now truly understand that God does not show favoritism\" (Acts 10:34)."
+            },
+            {
+                "at": "the-council-of-jerusalem",
+                "says": "Must outsiders become Jews first? No, says Peter: God \"made no distinction between us and them\" (Acts 15:9)."
+            },
+            {
+                "at": "the-lamb-on-the-throne",
+                "says": "The promise to Abram is kept: a crowd too large to count, \"from every nation and tribe and people and tongue\" (Rev 7:9)."
+            }
+        ]
+    }
+]
