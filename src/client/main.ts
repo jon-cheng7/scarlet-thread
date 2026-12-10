@@ -7,6 +7,7 @@ import './style.css';
 import type {
     Book,
     Branch,
+    Card,
     Choice,
     Dated,
     Event,
@@ -15,6 +16,7 @@ import type {
     Question,
     Source,
     Span,
+    Spot,
     TagView,
 } from '../shared/data.ts';
 import { defaults, startOf, under } from '../shared/dating.ts';
@@ -23,6 +25,7 @@ import { bar, threaded, type Pair, type Way } from './bar.ts';
 import { el } from './dom.ts';
 import { steer, type Way as Arrow } from './input.ts';
 import { load } from './load.ts';
+import { lore } from './lore.ts';
 import { panel, type Following, type Pathed } from './panel.ts';
 import { reader } from './reader.ts';
 import { spot, story } from './story.ts';
@@ -31,19 +34,30 @@ import { fold, place, today } from './ticks.ts';
 import { timeline, type Line, type Milestone, type Side } from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
-const [events, books, lenses, questions, tagViews, branches, paths] =
-    await Promise.all([
-        load<Event[]>('events.json'),
-        load<Book[]>('books.json'),
-        load<Lens<number>[]>('lenses.json'),
-        load<Question[]>('dating.json'),
-        load<TagView[]>('tags.json'),
-        load<Branch[]>('branches.json'),
-        load<Path[]>('paths.json'),
-        // the canvas can't wait for a font the way text does, so they're loaded first
-        document.fonts.load('17px "Newsreader Variable"'),
-        document.fonts.load('13px "Inter Variable"'),
-    ]);
+const [
+    events,
+    books,
+    lenses,
+    questions,
+    tagViews,
+    branches,
+    paths,
+    cards,
+    spots,
+] = await Promise.all([
+    load<Event[]>('events.json'),
+    load<Book[]>('books.json'),
+    load<Lens<number>[]>('lenses.json'),
+    load<Question[]>('dating.json'),
+    load<TagView[]>('tags.json'),
+    load<Branch[]>('branches.json'),
+    load<Path[]>('paths.json'),
+    load<Card[]>('cards.json'),
+    load<Spot[]>('spots.json'),
+    // the canvas can't wait for a font the way text does, so they're loaded first
+    document.fonts.load('17px "Newsreader Variable"'),
+    document.fonts.load('13px "Inter Variable"'),
+]);
 
 /** the datasets a timeline can show */
 type Dataset = { id: string; title: string; source: Source };
@@ -162,6 +176,7 @@ const slotted = (): Record<Side, Dated[]> => {
 const views = [
     { id: 'timeline', title: 'Events' },
     { id: 'books', title: 'Bible' },
+    { id: 'knowledge', title: 'Knowledge' },
 ];
 /** the lenses the books view can show: those over the text */
 const textLenses = lenses.filter((l) => l.over === 'text');
@@ -204,7 +219,7 @@ for (const q of questions) {
     if (a && q.answers.some((x) => x.id === a)) answers[q.id] = a;
 }
 
-/** the years the shown events cover, where the view opens */
+/** the years the shown events cover */
 const eventsSpan = (): View => {
     const { above, below } = slotted();
     return spanOf([...above, ...below]);
@@ -221,7 +236,9 @@ const worldOf = (): View => {
 
 const canvas = el('canvas', 'st-timeline');
 const view = timeline(canvas);
-const move = mover(worldOf(), fromUrl() ?? eventsSpan(), (v) => {
+/** the view the address asks for; without one, it opens on all there is */
+const asked = fromUrl();
+const move = mover(worldOf(), asked ?? worldOf(), (v) => {
     view.draw(v);
     overview.look(v);
 });
@@ -233,7 +250,10 @@ const remember = (): void => {
     // an empty slot stays in the address as empty, so a reload keeps it empty
     for (const [key, value] of Object.entries({ ...chosen, ...answers }))
         url.searchParams.set(key, value);
-    history.replaceState(null, '', url);
+    const known = chosen.view === 'knowledge' ? knowledge.card() : undefined;
+    if (known) url.searchParams.set('card', known);
+    else url.searchParams.delete('card');
+    history.replaceState(history.state, '', url);
 };
 
 /** the story thread being followed */
@@ -369,6 +389,11 @@ const card = panel(
         };
     },
     (e) => visit(e),
+    cards,
+    (id) =>
+        [...shown.above, ...shown.below]
+            .filter((e) => e.people.includes(id) || e.places.includes(id))
+            .sort((a, b) => spot(a) - spot(b)),
 );
 const pick = (e: Dated | undefined): void => {
     picked = e?.id;
@@ -597,12 +622,48 @@ let shelf = canon(
 /** the books and their reader */
 const library = el('div', 'st-library', shelf, leaf.node);
 
+/** the people and places */
+const knowledge = lore({
+    cards,
+    spots,
+    books,
+    entries: () =>
+        [
+            ...new Map(
+                [...shown.above, ...shown.below].map((e) => [e.id, e]),
+            ).values(),
+        ].sort((a, b) => spot(a) - spot(b)),
+    eras: () => eras,
+    read: leaf.read,
+    go: (turn, inward) => {
+        leave(inward);
+        turn();
+        remember();
+    },
+    out: () => {
+        if (!(history.state as Left | null)?.in) return false;
+        history.back();
+        return true;
+    },
+    visit: (e) => {
+        toolbar.turn('timeline');
+        // once the timeline has its size back
+        requestAnimationFrame(() => requestAnimationFrame(() => visit(e)));
+    },
+});
+
 /** show the chosen view */
 const lay = (): void => {
-    const onTimeline = chosen.view !== 'books';
+    const known = chosen.view === 'knowledge';
+    const onTimeline = !known && chosen.view !== 'books';
     stage.hidden = overview.node.hidden = backdrop.hidden = !onTimeline;
-    library.hidden = onTimeline;
+    library.hidden = onTimeline || known;
+    knowledge.node.hidden = !known;
+    // the one reader, in whichever of them is out
+    const home = known ? knowledge.node : library;
+    if (!onTimeline && leaf.node.parentElement !== home) home.append(leaf.node);
     if (onTimeline) leaf.shut();
+    if (known) knowledge.fill();
 };
 
 const pickAnswer = (question: string, id: string): void => {
@@ -617,7 +678,100 @@ const pickFlags = (id: string): void => {
     plant();
 };
 
+/** a step of the browser's history: its key, and whether it's a card's page come to from them all */
+type Left = { key: number; in: boolean };
+/** how a page was when it was left */
+type Was = {
+    view: string;
+    card: string | undefined;
+    top: number;
+    reading: (() => void) | undefined;
+    picked: string | undefined;
+    following: Path | undefined;
+    panel: number;
+    span: View;
+};
+const pages = new Map<number, Was>();
+let page = (history.state as Left | null)?.key ?? Math.random();
+history.replaceState(
+    { in: false, ...(history.state as Left | null), key: page } satisfies Left,
+    '',
+);
+
+const keep = (): void => {
+    const known = chosen.view === 'knowledge';
+    pages.set(page, {
+        view: chosen.view,
+        card: knowledge.card(),
+        top: known ? knowledge.top() : shelf.scrollTop,
+        reading: leaf.place(),
+        picked,
+        following,
+        panel: card.node.scrollTop,
+        span: move.aim(),
+    });
+};
+
+/** about to turn to another page: Back returns to this one, as it is now */
+const leave = (inward = false): void => {
+    keep();
+    page = Math.random();
+    history.pushState({ key: page, in: inward } satisfies Left, '');
+};
+
+/** going back or on, so the page turned to is already in the history */
+let returning = false;
+
+window.addEventListener('popstate', (e) => {
+    keep();
+    page = (e.state as Left | null)?.key ?? Math.random();
+    // after a reload there's only the address to go by
+    const was = pages.get(page);
+    const asked = new URLSearchParams(location.search);
+    const id = was?.view ?? asked.get('view') ?? 'timeline';
+    const span = was?.span ?? fromUrl();
+    if (id === 'knowledge')
+        knowledge.show(was ? was.card : (asked.get('card') ?? undefined));
+    if (id !== chosen.view) {
+        returning = true;
+        toolbar.turn(id);
+        returning = false;
+    } else remember();
+    if (id !== 'timeline') {
+        if (id === 'knowledge') knowledge.scroll(was?.top ?? 0);
+        else shelf.scrollTop = was?.top ?? 0;
+        if (was?.reading) was.reading();
+        else leaf.shut();
+        return;
+    }
+    // once the timeline has its size back
+    requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+            if (chosen.view !== 'timeline') return;
+            if (span) move.go(span, 'jump');
+            if (!was) return;
+            if (picked !== was.picked || following !== was.following) {
+                const e = [...shown.above, ...shown.below].find(
+                    (x) => x.id === was.picked,
+                );
+                view.focus(e);
+                pick(e);
+                if (e) follow(was.following, e);
+            }
+            card.node.scrollTop = was.panel;
+        }),
+    );
+});
+
+/** when the view was last switched, as turning the wheel on past one doesn't count as going there */
+let switched = -Infinity;
+
 const pickView = (id: string): void => {
+    if (!returning) {
+        const now = performance.now();
+        if (now - switched > 800) leave();
+        switched = now;
+    }
     chosen.view = id;
     remember();
     lay();
@@ -680,65 +834,82 @@ const about = el(
 );
 /** the title and its meaning, behind everything */
 const backdrop = el('div', 'st-backdrop', title, about);
+const toolbar = bar({
+    views,
+    view: chosen.view,
+    pickView,
+    timelines: datasets,
+    pair: {
+        first: chosen.above,
+        second: chosen.below,
+        way: chosen.way,
+    },
+    pickPair,
+    lenses: {
+        timeline: {
+            options: flagLenses,
+            value: () => chosen.flags,
+            pick: pickFlags,
+        },
+        books: {
+            options: textLenses,
+            value: () => chosen.lens,
+            pick: pickLens,
+        },
+    },
+    questions,
+    answers,
+    pickAnswer,
+    threads: () =>
+        paths.flatMap((p) => {
+            const stops = stopsOf(p).length;
+            return stops < 2
+                ? []
+                : [
+                      {
+                          title: p.title,
+                          about: p.about,
+                          stops,
+                          on: p === following,
+                          begin: () => begin(p),
+                      },
+                  ];
+        }),
+    unthread: () => {
+        const all = [...shown.above, ...shown.below];
+        follow(
+            undefined,
+            all.find((x) => x.id === picked),
+        );
+    },
+    bible: () => (chosen.view === 'timeline' ? card.bible() : leaf.toggle()),
+    bibles: [card.reader, leaf.node],
+});
 app.append(
     backdrop,
-    bar({
-        views,
-        view: chosen.view,
-        pickView,
-        timelines: datasets,
-        pair: {
-            first: chosen.above,
-            second: chosen.below,
-            way: chosen.way,
-        },
-        pickPair,
-        lenses: {
-            timeline: {
-                options: flagLenses,
-                value: () => chosen.flags,
-                pick: pickFlags,
-            },
-            books: {
-                options: textLenses,
-                value: () => chosen.lens,
-                pick: pickLens,
-            },
-        },
-        questions,
-        answers,
-        pickAnswer,
-        fit: () => move.fit(),
-        threads: () =>
-            paths.flatMap((p) => {
-                const stops = stopsOf(p).length;
-                return stops < 2
-                    ? []
-                    : [
-                          {
-                              title: p.title,
-                              about: p.about,
-                              stops,
-                              on: p === following,
-                              begin: () => begin(p),
-                          },
-                      ];
-            }),
-        unthread: () => {
-            const all = [...shown.above, ...shown.below];
-            follow(
-                undefined,
-                all.find((x) => x.id === picked),
-            );
-        },
-        bible: () => (chosen.view === 'books' ? leaf.toggle() : card.bible()),
-        bibles: [card.reader, leaf.node],
-    }),
+    toolbar.node,
     overview.node,
     stage,
     library,
+    knowledge.node,
 );
 lay();
+
+// on the knowledge base the keys aren't the timeline's, and Escape goes back
+window.addEventListener(
+    'keydown',
+    (e) => {
+        if (
+            knowledge.node.hidden ||
+            e.target instanceof HTMLInputElement ||
+            (e.target instanceof Element && e.target.closest('.st-bar'))
+        )
+            return;
+        e.stopImmediatePropagation();
+        if (e.key === 'Escape') knowledge.back();
+    },
+    true,
+);
 
 steer(canvas, view, move, {
     pick: choose,
@@ -754,4 +925,8 @@ rebuildWorld();
 
 show('above');
 show('below');
-move.go(move.now(), 'jump');
+move.go(asked ?? worldOf(), 'jump');
+if (!knowledge.node.hidden) {
+    knowledge.fill();
+    knowledge.show(params.get('card') ?? undefined);
+}

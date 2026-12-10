@@ -1,6 +1,7 @@
 // The passage reader: a verse reference opened beside the panel, in the Scarlet Thread's place.
 // It shows just the verses cited, in the Berean Standard Bible, and opens out to their whole
-// chapters on asking. Its bar moves it anywhere on screen, and its corner sizes it
+// chapters on asking. Its bar moves it anywhere on screen, and its corner sizes it. Its search
+// looks in the passage open, or the whole Bible
 
 import type {
     Book,
@@ -18,6 +19,7 @@ import {
     verseOf,
 } from '../shared/refs.ts';
 import { button, el } from './dom.ts';
+import { found, wordsIn } from './find.ts';
 import { load } from './load.ts';
 
 /** the panel's own ways of coming, going and changing */
@@ -36,6 +38,8 @@ export type Reader = {
     /** open it for itself, where it was last or at the start, or close it */
     toggle: () => void;
     open: () => boolean;
+    /** a way back to what's open now, if anything is */
+    place: () => (() => void) | undefined;
     /** kept open while other entries are picked and let go */
     pinned: () => boolean;
 };
@@ -43,12 +47,20 @@ export type Reader = {
 /** how long a book may take before a hint says it's coming */
 const patience = 400;
 
+/** how long after the last letter the whole Bible is searched, and how many verses show at once */
+const rest = 200;
+const batch = 100;
+
 /** how small and large it may be sized */
 const least = { w: 260, h: 160 };
 const most = { w: 640 };
 
 /** what's shown: just the verses cited, their whole chapters, or a chapter stepped to */
 type Way = 'verses' | 'chapters' | 'chapter';
+
+/** a line icon, from its path */
+const icon = (d: string): string =>
+    `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
 
 const clamp = (n: number, lo: number, hi: number): number =>
     Math.max(lo, Math.min(hi, n));
@@ -113,6 +125,57 @@ export const reader = (
     pin.innerHTML =
         '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5h5M6.5 2.5v4l-2 2.5h7l-2-2.5v-4M8 9v4.5"/></svg>';
     const pinned = (): boolean => pin.getAttribute('aria-pressed') === 'true';
+    /** a small round button with a line icon */
+    const tool = (
+        label: string,
+        path: string,
+        click: () => void,
+    ): HTMLButtonElement => {
+        const b = button('', click, 'st-btn st-reader-tool');
+        b.setAttribute('aria-label', label);
+        b.title = label;
+        b.innerHTML = icon(path);
+        return b;
+    };
+    const glass = tool(
+        'Search',
+        'M7 2.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9M10.3 10.3l3.2 3.2',
+        () => (seeking() ? endSeek() : seek()),
+    );
+    glass.setAttribute('aria-pressed', 'false');
+    const query = el('input', 'st-seek-input');
+    query.placeholder = 'Search';
+    query.autocomplete = 'off';
+    query.spellcheck = false;
+    query.enterKeyHint = 'search';
+    query.setAttribute('aria-label', 'Search the Bible');
+    const tally = el('span', 'st-seek-tally');
+    tally.setAttribute('aria-live', 'polite');
+    const prior = tool('Previous', 'M4 10l4-4l4 4', () => hop(-1));
+    const next = tool('Next', 'M4 6l4 4l4-4', () => hop(1));
+    /** whether the whole Bible is searched, or just the passage open */
+    let wide = false;
+    const scope = (label: string, all: boolean): HTMLButtonElement =>
+        button(
+            label,
+            () => {
+                wide = all;
+                // back to the results where they were left
+                void look(left);
+                query.focus();
+            },
+            'st-seek-scope',
+        );
+    const within = scope('This passage', false);
+    const across = scope('Whole Bible', true);
+    const results = el('div', 'st-seek-results');
+    const bar = el(
+        'div',
+        'st-seek',
+        el('div', 'st-seek-line', query, tally, prior, next),
+        el('div', 'st-seek-scopes', within, across),
+    );
+    bar.hidden = true;
     const node = el(
         'aside',
         'st-reader',
@@ -121,8 +184,9 @@ export const reader = (
             'header',
             'st-reader-head',
             el('h3', 'st-reader-name', title),
-            el('div', 'st-reader-tools', pin, closer),
+            el('div', 'st-reader-tools', glass, pin, closer),
         ),
+        bar,
         scroller,
         corner,
         lift,
@@ -142,12 +206,14 @@ export const reader = (
     const shut = (): void => {
         if (pinned() || free) return;
         asked++;
+        hush();
         motion.slideOut(node);
     };
     const close = (): void => {
         if (!open()) return;
         free = false;
         asked++;
+        hush();
         motion.slideOut(node);
         closed();
         if (from instanceof HTMLElement && from.isConnected)
@@ -263,6 +329,8 @@ export const reader = (
     const offer = (name: string, ...parts: (Node | string)[]): void => {
         asked++;
         choosing = true;
+        unlight();
+        tell();
         named.textContent = name;
         body.replaceChildren(...parts);
         motion.fade(body);
@@ -279,6 +347,233 @@ export const reader = (
     };
     const here = (): Book | undefined =>
         seen && byOrder.get(bookOf(seen[0][0]));
+
+    const seeking = (): boolean => !bar.hidden;
+    /** the verses in the passage the search falls in, and the one it's at */
+    let spots: Range[][] = [];
+    let spot = 0;
+    /** how far down the results were left */
+    let left = 0;
+    let typing = 0;
+    /** the latest search, so a slow one never lands over a newer */
+    let sought = 0;
+
+    const unlight = (): void => {
+        spots = [];
+        spot = 0;
+        if (!('highlights' in CSS)) return;
+        CSS.highlights.delete('st-found');
+        CSS.highlights.delete('st-found-at');
+    };
+    /** say how the search stands, and show the ways along it when there are any */
+    const tell = (text = ''): void => {
+        tally.textContent = text;
+        prior.hidden = next.hidden = spots.length < 2;
+        within.setAttribute('aria-pressed', String(!wide));
+        across.setAttribute('aria-pressed', String(wide));
+    };
+    /** light the verse the search is at above the rest, and bring it into sight */
+    const point = (move: boolean): void => {
+        const at = spots[spot];
+        if (at && 'highlights' in CSS)
+            CSS.highlights.set('st-found-at', new Highlight(...at));
+        tell(at ? `${spot + 1} of ${spots.length}` : 'None here');
+        const r = move && at?.[0]?.getBoundingClientRect();
+        if (!r) return;
+        const box = scroller.getBoundingClientRect();
+        if (r.top < box.top + 24 || r.bottom > box.bottom - 24)
+            scroller.scrollTop += r.top - box.top - box.height / 3;
+    };
+    /** find the search in the passage open */
+    const light = (move: boolean): void => {
+        unlight();
+        const words = wordsIn(query.value);
+        if (!seeking() || !words.length) return tell();
+        for (const one of body.querySelectorAll('.st-verse')) {
+            const t = one.lastChild;
+            if (!(t instanceof Text)) continue;
+            const ranges = found(t.data, words).map(([a, b]) => {
+                const r = new Range();
+                r.setStart(t, a);
+                r.setEnd(t, b);
+                return r;
+            });
+            if (ranges.length) spots.push(ranges);
+        }
+        if ('highlights' in CSS)
+            CSS.highlights.set('st-found', new Highlight(...spots.flat()));
+        // a verse opened from the results comes first
+        if (wide)
+            spot = Math.max(
+                0,
+                spots.findIndex(
+                    ([r]) => !!r?.startContainer.parentElement?.closest('mark'),
+                ),
+            );
+        point(move);
+    };
+    /** to the next verse the search falls in, or the one before, round and round */
+    const hop = (by: 1 | -1): void => {
+        if (!spots.length) return;
+        spot = (spot + by + spots.length) % spots.length;
+        point(true);
+    };
+
+    /** a verse the search falls in, its words picked out, which opens its chapter */
+    const hit = (
+        b: Book,
+        ch: number,
+        n: number,
+        line: string,
+        at: [number, number][],
+    ): HTMLElement => {
+        const v = verse(b.order, ch, n);
+        const row = button(
+            '',
+            () => {
+                left = scroller.scrollTop;
+                void show([v, v], 'chapters');
+            },
+            'st-seek-hit',
+        );
+        const said = el('span', 'st-seek-said');
+        let from = 0;
+        for (const [a, z] of at) {
+            said.append(
+                line.slice(from, a),
+                el('mark', 'st-seek-word', line.slice(a, z)),
+            );
+            from = z;
+        }
+        said.append(line.slice(from));
+        row.append(el('span', 'st-seek-ref', `${b.name} ${ch}:${n}`), said);
+        return row;
+    };
+
+    /** put something in the body in place of the passage */
+    const fill = (...parts: (Node | string)[]): void => {
+        choosing = true;
+        named.textContent = 'Whole Bible';
+        results.replaceChildren(...parts);
+        body.replaceChildren(results);
+        scroller.scrollTop = 0;
+    };
+
+    /** search every book, the results taking the passage's place */
+    const searchAll = async (down: number): Promise<void> => {
+        const turn = ++sought;
+        const words = wordsIn(query.value);
+        unlight();
+        tell();
+        // a letter alone would find nearly everything
+        if (words.join('').length < 2) {
+            if (choosing && seen) await show(...seen);
+            return;
+        }
+        const ask = ++asked;
+        const current = (): boolean => ask === asked && turn === sought;
+        const slow = setTimeout(() => {
+            if (current()) fill(el('p', 'st-reader-wait', 'Searching…'));
+        }, patience);
+        let all: BookText[];
+        try {
+            all = await Promise.all(books.map(text));
+        } catch {
+            all = [];
+        }
+        clearTimeout(slow);
+        if (!current()) return;
+        if (!all.length)
+            return fill(
+                el(
+                    'p',
+                    'st-reader-wait',
+                    "The Bible didn't load. Try again in a moment.",
+                ),
+            );
+        const hits: Parameters<typeof hit>[] = [];
+        books.forEach((b, i) =>
+            all[i]?.verses.forEach((lines, c) =>
+                lines.forEach((line, n) => {
+                    const at = found(line, words);
+                    if (at.length) hits.push([b, c + 1, n + 1, line, at]);
+                }),
+            ),
+        );
+        tell(
+            hits.length
+                ? `${hits.length.toLocaleString('en-GB')} verse${hits.length === 1 ? '' : 's'}`
+                : 'None',
+        );
+        const list = el('div', 'st-seek-list');
+        const more = button('', () => lay(), 'st-reader-more');
+        const lay = (): void => {
+            const n = list.childElementCount;
+            list.append(...hits.slice(n, n + batch).map((h) => hit(...h)));
+            const rest = hits.length - list.childElementCount;
+            more.hidden = rest <= 0;
+            more.textContent = `Show ${Math.min(rest, batch)} more`;
+        };
+        lay();
+        // enough of them to get back down to where it was left
+        fill(
+            hits.length
+                ? list
+                : el('p', 'st-reader-wait', 'Nothing in the Bible matches.'),
+            more,
+        );
+        while (
+            down &&
+            !more.hidden &&
+            scroller.scrollHeight < down + scroller.clientHeight
+        )
+            lay();
+        scroller.scrollTop = down;
+    };
+
+    /** search again, wherever it's looking; the results are scrolled down this far */
+    const look = async (down = 0): Promise<void> => {
+        clearTimeout(typing);
+        if (wide) return searchAll(down);
+        sought++;
+        if (choosing && seen) await show(...seen);
+        else light(true);
+    };
+    const seek = (): void => {
+        bar.hidden = false;
+        glass.setAttribute('aria-pressed', 'true');
+        wide = false;
+        tell();
+        query.focus();
+        query.select();
+        void look();
+    };
+    /** the search put away, whatever's in the body left alone */
+    const hush = (): void => {
+        clearTimeout(typing);
+        sought++;
+        bar.hidden = true;
+        glass.setAttribute('aria-pressed', 'false');
+        query.value = '';
+        left = 0;
+        unlight();
+    };
+    /** done searching, back to the passage */
+    const endSeek = (): void => {
+        hush();
+        if (choosing && seen) void show(...seen);
+        node.focus({ preventScroll: true });
+    };
+    query.addEventListener('input', () => {
+        clearTimeout(typing);
+        left = 0;
+        typing = window.setTimeout(() => void look(), wide ? rest : 0);
+    });
+    query.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        hop(e.shiftKey ? -1 : 1);
+    });
 
     /** every book, by testament */
     const choose = (): void => {
@@ -454,6 +749,13 @@ export const reader = (
                 : el('span');
         };
         body.replaceChildren(
+            seeking() && wide
+                ? button(
+                      'Back to the results',
+                      () => void look(left),
+                      'st-reader-step st-reader-back',
+                  )
+                : '',
             ...parts,
             way === 'verses'
                 ? button(
@@ -483,6 +785,7 @@ export const reader = (
               scroller.scrollTop -
               48
             : 0;
+        light(!mark);
     };
 
     /** each chapter's words, fetched the first time any are asked for */
@@ -774,6 +1077,12 @@ export const reader = (
         (e) => {
             // a pinned passage stays, and Escape goes on to the timeline
             if (e.key !== 'Escape' || !open()) return;
+            // searching, it ends the search first
+            if (seeking() && node.contains(document.activeElement)) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                return endSeek();
+            }
             // choosing, it goes back to the passage first
             if (choosing && seen) {
                 e.preventDefault();
@@ -806,6 +1115,11 @@ export const reader = (
             node.focus({ preventScroll: true });
         },
         open,
+        place: () => {
+            if (!open() || !seen) return undefined;
+            const was = seen;
+            return () => void show(...was);
+        },
         pinned,
     };
 };

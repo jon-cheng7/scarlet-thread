@@ -44,8 +44,6 @@ type Parts = {
     questions: Question[];
     answers: Choice;
     pickAnswer: (question: string, id: string) => void;
-    /** see it all */
-    fit: () => void;
     /** the story threads to choose from, as they stand now */
     threads: () => Threaded[];
     /** stop following one */
@@ -498,7 +496,8 @@ const stories = ({
                     'st-story',
                 );
                 row.append(
-                    stitched(t.stops, 72, 24),
+                    // a long one shows only as many knots as there's room for
+                    stitched(Math.min(t.stops, 12), 72, 24),
                     el(
                         'span',
                         'st-story-words',
@@ -531,6 +530,21 @@ const stories = ({
     window.addEventListener(threaded, tell);
     tell();
     return { needle, list, shut: pop.shut };
+};
+
+/** the knowledge base: a pair of cards, which opens its page or goes back to the timeline */
+const lore = (go: () => void): HTMLButtonElement => {
+    const svg = drawing(24, 24);
+    svg.append(
+        shape('path', { d: 'M8 4.5H18.5A2 2 0 0 1 20.5 6.5V14.5' }),
+        shape('path', {
+            d: 'M5.5 8.5H14.5A2 2 0 0 1 16.5 10.5V17.5A2 2 0 0 1 14.5 19.5H5.5A2 2 0 0 1 3.5 17.5V10.5A2 2 0 0 1 5.5 8.5Z',
+        }),
+        shape('path', { d: 'M7 12.5H13M7 15.5H11' }),
+    );
+    const know = button('', go, 'st-dial st-know');
+    know.append(svg, 'Knowledge');
+    return know;
 };
 
 /** the Bible, lying shut until it's opened: its front board turns on the spine */
@@ -577,7 +591,13 @@ const book = ({ bible, bibles }: Parts): HTMLButtonElement => {
     return node;
 };
 
-export const bar = (p: Parts): HTMLElement => {
+export const bar = (
+    p: Parts,
+): {
+    node: HTMLElement;
+    /** go to another view */
+    turn: (view: string) => void;
+} => {
     const { dial, tray, share } = dating(p);
 
     const named = naming(p, share);
@@ -587,24 +607,36 @@ export const bar = (p: Parts): HTMLElement => {
     const lists = [named, ...Object.values(lenses)];
 
     const tools = el('div', 'st-bar-tools');
-    const all = button('All', p.fit);
+    const know = lore(() =>
+        turn(
+            know.getAttribute('aria-pressed') === 'true'
+                ? 'timeline'
+                : 'knowledge',
+        ),
+    );
     const { needle, list, shut } = stories(p);
-    const side = el('div', 'st-bar-side', needle, dial, all, book(p), lamp());
+    const side = el('div', 'st-bar-side', needle, dial, know, book(p), lamp());
 
     /** the words that go with a view, each rising in after the last */
     const lay = (view: string, rises: boolean): void => {
         for (const l of lists) l.shut();
         shut();
-        const onTimeline = view !== 'books';
+        const onTimeline = view === 'timeline';
         const parts = [
             ...(onTimeline ? [word('of'), named.names] : []),
+            ...(view === 'knowledge' ? [word('of people and places')] : []),
             ...(lenses[view]
                 ? [word('through'), lenses[view].names, word('lens')]
                 : []),
         ];
         tools.replaceChildren(...parts);
-        needle.hidden = dial.hidden = all.hidden = !onTimeline;
-        if (rises) rise([...parts, needle, dial, all]);
+        needle.hidden = dial.hidden = !onTimeline;
+        const known = view === 'knowledge';
+        know.setAttribute('aria-pressed', String(known));
+        know.title = known
+            ? 'Back to the timeline'
+            : 'Look up a person or place';
+        if (rises) rise([...parts, needle, dial]);
     };
 
     const view = wheel('View', p.views, p.view, (id) => {
@@ -612,8 +644,13 @@ export const bar = (p: Parts): HTMLElement => {
         lay(id, true);
     });
     lay(p.view, false);
+    const turn = (id: string): void => {
+        view.fill(p.views, id);
+        p.pickView(id);
+        lay(id, true);
+    };
 
-    return el(
+    const node = el(
         'header',
         'st-bar',
         el('div', 'st-bar-line', view.node, tools, side),
@@ -621,4 +658,5 @@ export const bar = (p: Parts): HTMLElement => {
         list,
         tray,
     );
+    return { node, turn };
 };

@@ -243,6 +243,37 @@ export type Place = {
     canonical?: string;
 };
 
+/** a place put on a map */
+export type Spot = {
+    id: string;
+    name: string;
+    lat: number;
+    lon: number;
+    kind?: string;
+    /** nobody's certain where it was */
+    unsure?: boolean;
+};
+
+/** the maps' coasts, lakes and rivers, as svg paths */
+export type Land = { land: string; lakes: string; rivers: string };
+
+/** what a person or place is, opened from their name in the text; its id is theirs */
+export type Card = {
+    id: string;
+    title: string;
+    /** who or what they are, in a few words */
+    is: string;
+    about: string;
+    /** what the text calls them */
+    names: string[];
+    /** names others share, theirs only in an entry tagged with them */
+    tagged?: string[];
+    /** names that hold theirs but are someone else's */
+    not?: string[];
+    /** a place, not a person: worked out by the build */
+    place?: boolean;
+};
+
 export type ThreadKind =
     'type' | 'fulfilment' | 'quotation' | 'echo' | 'contrast' | 'other';
 

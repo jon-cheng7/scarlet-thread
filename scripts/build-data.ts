@@ -7,6 +7,7 @@ import type {
     Heading,
     Book,
     Branch,
+    Card,
     Choice,
     DateSpec,
     Event,
@@ -28,9 +29,11 @@ import type {
     Verse,
     When,
     Year,
+    Spot,
 } from '../src/shared/data.ts';
 import { agreements, historicities } from '../src/shared/data.ts';
 import { defaults, under, type Unsettled } from '../src/shared/dating.ts';
+import { land } from './land.ts';
 import { bookFinder, loose, parseRef } from '../src/shared/refs.ts';
 
 const out = 'public/data';
@@ -646,6 +649,22 @@ for (const p of paths) {
     }
 }
 
+const cards = await readOwn<Card>('data/mine/cards.json');
+const carded = new Set<string>();
+for (const c of cards) {
+    const where = `data/mine/cards.json '${c.id}'`;
+    if (![...people, ...places].some((x) => x.id === c.id))
+        fail(`${where}: no person or place has that id`);
+    if (carded.has(c.id)) fail(`${where}: has two cards`);
+    carded.add(c.id);
+    if (!c.title || !c.is || !c.about)
+        fail(`${where}: needs a title, an 'is' and an 'about'`);
+    if (!c.names?.length && !c.tagged?.length)
+        fail(`${where}: needs a name to find it by`);
+    for (const bare of loose(c.about, findBook))
+        fail(`${where}: '${bare}' needs its book, like 'Gen ${bare}'`);
+}
+
 const lenses: Lens<number>[] = [];
 const lensFiles = async (
     source: keyof typeof dirs,
@@ -812,6 +831,14 @@ for (const mix of mixes) {
         );
 }
 
+// the owner's corrections to where places are
+const mends = await readOwn<Partial<Spot> & { id: string }>(
+    'data/mine/spots.json',
+);
+for (const m of mends)
+    if (!places.some((x) => x.id === m.id))
+        fail(`data/mine/spots.json: no place '${m.id}'`);
+
 if (problems.length) {
     console.error(problems.join('\n'));
     console.error(
@@ -859,6 +886,21 @@ people.sort((a, b) => start(a) - start(b));
 
 const placed = events.filter((e) => !shelved.has(e.source));
 
+// where the places named are
+const named = new Set([
+    ...placed.flatMap((e) => e.places),
+    ...cards.map((c) => c.id),
+]);
+const spots = places
+    .filter((x) => named.has(x.id))
+    .flatMap(({ id, name, lat, lon, kind }): Spot[] => {
+        const mend = mends.find((m) => m.id === id);
+        const s = { id, name, lat, lon, kind, ...mend };
+        return s.lat === undefined || s.lon === undefined
+            ? []
+            : [{ ...s, lat: s.lat, lon: s.lon }];
+    });
+
 await rm(out, { recursive: true, force: true });
 await mkdir(`${out}/text`, { recursive: true });
 const write = (name: string, data: unknown): Promise<void> =>
@@ -870,8 +912,17 @@ await Promise.all([
     write('people.json', people),
     write('mentions.json', mentions),
     write('places.json', places),
+    write('spots.json', spots),
+    write('land.json', await land()),
     write('threads.json', threads),
     write('paths.json', paths),
+    write(
+        'cards.json',
+        cards.map((c) => ({
+            ...c,
+            place: places.some((x) => x.id === c.id),
+        })),
+    ),
     write('lenses.json', lenses),
     write('dating.json', questions),
     write('tags.json', tagViews),

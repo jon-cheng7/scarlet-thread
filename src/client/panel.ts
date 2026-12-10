@@ -7,14 +7,16 @@ import {
     historicities,
     type Agreement,
     type Book,
+    type Card,
     type Dated,
     type Historicity,
     type Lens,
     type Span,
     type TagView,
 } from '../shared/data.ts';
-import { bookFinder, findRefs, spanLabel } from '../shared/refs.ts';
+import { spanLabel } from '../shared/refs.ts';
 import { button, el } from './dom.ts';
+import { linker } from './prose.ts';
 import { reader, type Motion } from './reader.ts';
 import { dateText, type Milestone } from './timeline.ts';
 
@@ -165,7 +167,7 @@ const rich = (text: string, verses: Verses): (Node | string)[] => {
 
 /** a block of text, its blank lines kept as paragraph breaks, and a run of lines each
  * starting '1. ' made a numbered list */
-const paragraphs = (
+export const paragraphs = (
     text: string,
     className: string,
     verses: Verses,
@@ -208,6 +210,9 @@ export const panel = (
     kin: (e: Dated) => Kin,
     /** pick an entry and bring it into sight, a collection opened */
     visit: (e: Dated) => void,
+    cards: Card[],
+    /** the entries a person or place is in, in order */
+    appears: (id: string) => Dated[],
 ): Panel => {
     const byOrder = new Map(books.map((b) => [b.order, b]));
     const textLenses = lenses.filter((l) => l.over === 'text');
@@ -317,37 +322,20 @@ export const panel = (
         }
         passage.toggle();
     };
-    const find = bookFinder(books);
-    const verses: Verses = (text) => {
-        const nodes: (Node | string)[] = [];
-        const refs = [...findRefs(text, find)];
-        let last = 0;
-        refs.forEach((f, i) => {
-            // a bracket just before or after a reference wraps with it, never alone
-            const lead = text.slice(last, f.from).endsWith('(') ? 1 : 0;
-            const next = refs[i + 1]?.from ?? text.length;
-            const tail = /^\)[.,;:]?/.exec(text.slice(f.to, next))?.[0] ?? '';
-            nodes.push(
-                text.slice(last, f.from - lead),
-                el(
-                    'span',
-                    'st-panel-held',
-                    text.slice(f.from - lead, f.from),
-                    button(
-                        text.slice(f.from, f.to),
-                        () => read(f.span),
-                        'st-panel-verse',
-                    ),
-                    tail,
-                ),
-            );
-            last = f.to + tail.length;
-        });
-        nodes.push(text.slice(last));
-        return nodes;
+    /** who and where the entry shown is tagged with, the way back to it, and what it's called */
+    let tags = new Set<string>();
+    let home: { title: string; back: () => void } | undefined;
+    const told = (e: Dated | undefined, back: () => void): void => {
+        tags = new Set(e ? [...e.people, ...e.places] : []);
+        home = e && { title: e.title, back };
     };
-    const para = (text: string, className: string): HTMLElement[] =>
-        paragraphs(text, className, verses);
+    const links = linker(books, cards, read, (c) => card(c));
+    /** prose made live; a name isn't linked again once met */
+    const para = (
+        text: string,
+        className: string,
+        met = new Set<string>(),
+    ): HTMLElement[] => paragraphs(text, className, (t) => links(t, tags, met));
 
     // the tab on the panel's edge that opens the thread, there only when the entry has one
     const tab = button('', () => toggle(), 'st-thread-tab');
@@ -390,6 +378,7 @@ export const panel = (
     const shut = (): void => {
         current = undefined;
         shown = undefined;
+        home = undefined;
         passage.shut();
         slideOut(thread);
         slideOut(tab);
@@ -514,6 +503,7 @@ export const panel = (
             );
         current = e.id;
         shown = e;
+        told(e, () => show(e));
         const { whole, parts, line, paths, following } = kin(e);
         const cites = typeof e.cite === 'string' ? [e.cite] : (e.cite ?? []);
         const rating = e.historicity;
@@ -525,7 +515,18 @@ export const panel = (
             el(
                 'header',
                 'st-panel-head',
-                el('h2', 'st-panel-title', e.title),
+                el(
+                    'div',
+                    '',
+                    parts.length
+                        ? el(
+                              'p',
+                              'st-panel-label st-panel-kind',
+                              `Collection of ${parts.length} event${parts.length === 1 ? '' : 's'}`,
+                          )
+                        : '',
+                    el('h2', 'st-panel-title', e.title),
+                ),
                 closer,
             ),
             el('p', 'st-panel-date', dateText(e)),
@@ -535,6 +536,16 @@ export const panel = (
                 ? para(e.description, 'st-panel-description')
                 : []),
             whole ? el('p', 'st-panel-whole', 'Part of ', link(whole)) : '',
+            parts.length
+                ? section(
+                      'Events',
+                      el(
+                          'ul',
+                          'st-panel-parts',
+                          ...parts.map((x) => el('li', '', link(x))),
+                      ),
+                  )
+                : '',
             paths.length
                 ? section(
                       'Follow the story',
@@ -578,16 +589,6 @@ export const panel = (
                               el('dt', '', view),
                               el('dd', '', place),
                           ]),
-                      ),
-                  )
-                : '',
-            parts.length
-                ? section(
-                      'Events',
-                      el(
-                          'ul',
-                          'st-panel-parts',
-                          ...parts.map((x) => el('li', '', link(x))),
                       ),
                   )
                 : '',
@@ -642,6 +643,8 @@ export const panel = (
     const mark = (m: Milestone, lens?: string): void => {
         const f = m.flag;
         if (!f) return;
+        told(undefined, () => {});
+        home = { title: f.title, back: () => mark(m, lens) };
         const id = ` milestone ${f.id}`;
         open(id);
         const same = id === current;
@@ -696,6 +699,57 @@ export const panel = (
                 : '',
         );
         if (!same) node.scrollTop = 0;
+    };
+
+    /** tell of a person or place, with the way back to what named them */
+    const card = (c: Card): void => {
+        const from = home;
+        const down = node.scrollTop;
+        const id = ` card ${c.id}`;
+        open(id);
+        passage.shut();
+        slideOut(tab);
+        slideOut(thread);
+        current = id;
+        shown = undefined;
+        folds = [];
+        const back = (): void => {
+            from?.back();
+            node.scrollTop = down;
+        };
+        // a card it names in turn leads back here
+        home = {
+            title: c.title,
+            back: () => {
+                home = from;
+                card(c);
+            },
+        };
+        const list = appears(c.id);
+        body.replaceChildren(
+            from
+                ? button(from.title, back, 'st-reader-step st-reader-back')
+                : '',
+            el(
+                'header',
+                'st-panel-head',
+                el('h2', 'st-panel-title', c.title),
+                closer,
+            ),
+            el('p', 'st-panel-date', c.is),
+            ...para(c.about, 'st-panel-description', new Set([c.id])),
+            list.length
+                ? section(
+                      'Events',
+                      el(
+                          'ul',
+                          'st-panel-parts',
+                          ...list.map((e) => el('li', '', link(e))),
+                      ),
+                  )
+                : '',
+        );
+        node.scrollTop = 0;
     };
 
     return {

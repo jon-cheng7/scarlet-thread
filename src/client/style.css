@@ -13,6 +13,8 @@
     --st-scarlet: #a3201f;
     /* the faintest wash, for a section under the pointer */
     --st-hover: rgba(71, 65, 67, 0.035);
+    /* the sea on a map */
+    --st-water: #d8d2ca;
     /* historicity, from most to least attested; disputed stands apart in amber */
     --st-h-established: #3d6b4f;
     --st-h-probable: #5f7a3c;
@@ -63,6 +65,7 @@
     --st-rule: rgba(166, 158, 157, 0.45);
     --st-scarlet: #e0524a;
     --st-hover: rgba(231, 226, 218, 0.035);
+    --st-water: #211e1f;
     --st-h-established: #7fb08f;
     --st-h-probable: #a3b76f;
     --st-h-plausible: #cdb35e;
@@ -628,6 +631,466 @@ body {
     }
 }
 
+.st-know path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.st-know[aria-pressed='true'] {
+    background: var(--st-hover);
+    color: var(--st-ink);
+}
+
+/* the knowledge base: every person and place, each a card, and a page to each */
+.st-lore {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+.st-lore .st-reader {
+    right: 24px;
+}
+
+.st-lore-sheet {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.st-lore-index,
+.st-lore-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px;
+}
+
+.st-lore-head {
+    display: grid;
+    gap: 16px;
+}
+
+/* the search: a line to write on, as large as a title */
+.st-lore-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--st-rule);
+    border-radius: 0;
+    background: none;
+    color: var(--st-ink);
+    font: var(--st-display);
+}
+
+.st-lore-input::placeholder {
+    color: var(--st-ink-soft);
+    opacity: 0.7;
+}
+
+.st-lore-input:focus {
+    border-color: var(--st-ink);
+    outline: 0;
+}
+
+.st-lore-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+}
+
+.st-lore-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 -12px;
+}
+
+.st-lore-choice {
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: var(--st-round-full);
+    background: none;
+    color: var(--st-ink-soft);
+    font: var(--st-control);
+    cursor: pointer;
+}
+
+.st-lore-choice[aria-pressed='true'] {
+    background: var(--st-surface);
+    color: var(--st-ink);
+}
+
+.st-lore-group {
+    margin-top: 32px;
+}
+
+.st-lore-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.st-lore-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 136px;
+    padding: 16px;
+    border: 0;
+    border-radius: var(--st-round-l);
+    background: var(--st-surface);
+    box-shadow: var(--st-lift-1);
+    color: var(--st-ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.st-lore-name {
+    font: var(--st-display);
+    line-height: 1.2;
+}
+
+.st-lore-is {
+    color: var(--st-ink-soft);
+    font: var(--st-body);
+    line-height: 1.4;
+}
+
+.st-lore-count {
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+}
+
+/* the whole story as a line, notched where they come into it */
+.st-lore-line {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 14px;
+    border-bottom: 1px solid var(--st-rule);
+}
+
+.st-lore-line i {
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    height: 8px;
+    background: var(--st-ink-soft);
+}
+
+.st-lore-line .st-lore-key {
+    height: 14px;
+    background: var(--st-ink);
+}
+
+.st-lore-none {
+    margin: 32px 0 0;
+    color: var(--st-ink-soft);
+    font: var(--st-reading);
+}
+
+/* one's own page: what they are, and beside it every entry they're in */
+.st-lore-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    gap: 32px 64px;
+    margin-top: 32px;
+}
+
+.st-lore-feature {
+    margin: 0;
+    font: var(--st-backdrop);
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.05;
+    color: var(--st-card-title);
+    text-wrap: balance;
+}
+
+.st-lore-tag {
+    margin: 12px 0 0;
+    color: var(--st-ink-soft);
+    font: var(--st-display);
+}
+
+.st-lore-text {
+    max-width: 60ch;
+    margin: 24px 0 0;
+    font: var(--st-reading);
+    line-height: 1.6;
+}
+
+.st-lore-with {
+    margin-top: 48px;
+}
+
+.st-lore-others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.st-lore-other {
+    min-height: 36px;
+    padding: 4px 16px;
+    border: 0;
+    border-radius: var(--st-round-full);
+    background: var(--st-surface);
+    box-shadow: var(--st-lift-1);
+    color: var(--st-ink);
+    font: var(--st-name);
+    cursor: pointer;
+}
+
+/* where they come into it: it stays in sight while their entries scroll by */
+.st-map {
+    position: sticky;
+    top: 24px;
+    height: clamp(300px, 60vh, 520px);
+    margin-top: 48px;
+    overflow: hidden;
+    border-radius: var(--st-round-l);
+    background: var(--st-water);
+}
+
+.st-map svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.st-map path {
+    stroke: var(--st-rule);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.st-map .st-map-land {
+    fill: var(--st-surface);
+    fill-rule: evenodd;
+}
+
+.st-map .st-map-lakes {
+    fill: var(--st-water);
+}
+
+.st-map .st-map-rivers {
+    fill: none;
+}
+
+.st-map-pins {
+    position: absolute;
+    inset: 0;
+}
+
+/* a dot over its spot, with its name hung beside it */
+.st-map-pin {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--st-ink);
+    cursor: pointer;
+    transition: opacity var(--st-quick) var(--st-ease-out);
+}
+
+.st-map-pin i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+}
+
+.st-map-pin.st-unsure i {
+    background: var(--st-surface);
+}
+
+.st-map-name {
+    position: absolute;
+    translate: 12px 12px;
+    font: var(--st-name);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-shadow:
+        0 0 3px var(--st-surface),
+        0 0 3px var(--st-surface),
+        0 0 5px var(--st-surface);
+}
+
+/* an area, by its name alone */
+.st-map-pin.st-wide .st-map-name {
+    color: var(--st-ink-soft);
+    font: var(--st-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.st-map-pin.st-around {
+    color: var(--st-ink-soft);
+}
+
+.st-map-pin.st-around .st-map-name {
+    font-family: var(--st-sans);
+    font-size: var(--st-meta-size);
+}
+
+.st-map-pin.st-mute .st-map-name {
+    visibility: hidden;
+}
+
+.st-map-pin.st-home {
+    z-index: 1;
+}
+
+.st-map-pin.st-lit,
+.st-map-pin:hover,
+.st-map-pin:focus-visible {
+    z-index: 2;
+}
+
+.st-map-pin.st-lit .st-map-name,
+.st-map-pin:hover .st-map-name,
+.st-map-pin:focus-visible .st-map-name {
+    visibility: visible;
+}
+
+.st-map-pin.st-home,
+.st-map-pin.st-lit,
+.st-map-pin.st-home .st-map-name,
+.st-map-pin.st-lit .st-map-name {
+    color: var(--st-scarlet);
+}
+
+.st-map.st-some .st-map-pin:not(.st-lit) {
+    opacity: 0.12;
+}
+
+.st-lore-steps.st-some .st-lore-step:not(.st-lit) {
+    opacity: 0.35;
+}
+
+.st-map-wider {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 3;
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: var(--st-round-full);
+    background: var(--st-surface);
+    box-shadow: var(--st-lift-2);
+    color: var(--st-ink);
+    font: var(--st-control);
+    cursor: pointer;
+}
+
+@media (pointer: coarse) {
+    .st-map-wider {
+        min-height: 44px;
+    }
+}
+
+/* their entries, down a line of their own */
+.st-lore-steps {
+    margin: 16px 0 0 3px;
+    padding: 0;
+    border-left: 1px solid var(--st-rule);
+    list-style: none;
+}
+
+.st-lore-step {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    padding: 8px 12px 8px 20px;
+    border: 0;
+    border-radius: 0 var(--st-round-m) var(--st-round-m) 0;
+    background: none;
+    color: var(--st-ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.st-lore-step::before {
+    content: '';
+    position: absolute;
+    top: 13px;
+    left: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--st-ink);
+}
+
+.st-lore-when {
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+}
+
+.st-lore-what {
+    font: var(--st-heading);
+    line-height: 1.3;
+}
+
+@media (hover: hover) {
+    .st-lore-tile:hover,
+    .st-lore-other:hover {
+        box-shadow: var(--st-lift-2);
+    }
+
+    .st-lore-choice:hover,
+    .st-lore-step:hover {
+        background: var(--st-hover);
+    }
+
+    .st-lore-choice[aria-pressed='true']:hover {
+        background: var(--st-surface);
+    }
+}
+
+@media (pointer: coarse) {
+    .st-lore-choice,
+    .st-lore-other {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 799px) {
+    .st-lore-index,
+    .st-lore-page {
+        padding: 24px 16px 48px;
+    }
+
+    .st-lore-tiles {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .st-lore-spread {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 /* the site's title, behind the timeline and the books, with what it means to its right */
 .st-backdrop {
     position: fixed;
@@ -1069,8 +1532,8 @@ textarea.st-input {
     position: relative;
     z-index: 1;
     flex: none;
+    display: flex;
     height: 40px;
-    touch-action: none;
     user-select: none;
     visibility: hidden;
     opacity: 0;
@@ -1083,6 +1546,50 @@ textarea.st-input {
     visibility: visible;
     opacity: 1;
     transition: opacity var(--st-calm) var(--st-ease-out);
+}
+
+.st-strip-track {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    touch-action: none;
+}
+
+/* out to the whole timeline, at the strip's end */
+.st-strip-out {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--st-rule) 35%, transparent);
+    border-left: 1px solid color-mix(in srgb, var(--st-rule) 35%, transparent);
+    background: none;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    cursor: pointer;
+}
+
+.st-strip-out:focus-visible {
+    outline-offset: -2px;
+}
+
+.st-strip-out svg {
+    width: 20px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+    .st-strip-out:hover {
+        background: var(--st-hover);
+        color: var(--st-ink);
+    }
 }
 
 .st-strip-clip {
@@ -1342,6 +1849,7 @@ textarea.st-input {
     gap: 2px;
 }
 
+.st-reader-tool,
 .st-reader-pin {
     display: grid;
     place-items: center;
@@ -1354,6 +1862,7 @@ textarea.st-input {
     color: var(--st-ink-soft);
 }
 
+.st-reader-tool svg,
 .st-reader-pin svg {
     width: 16px;
     height: 16px;
@@ -1370,6 +1879,7 @@ textarea.st-input {
     transform: rotate(35deg);
 }
 
+.st-reader-tool[aria-pressed='true'],
 .st-reader-pin[aria-pressed='true'] {
     color: var(--st-ink);
     background: var(--st-hover);
@@ -1380,9 +1890,128 @@ textarea.st-input {
 }
 
 @media (pointer: coarse) {
+    .st-reader-tool,
     .st-reader-pin {
         width: 44px;
         height: 44px;
+    }
+}
+
+/* the search: what to find, how it stands, and where it looks */
+.st-seek {
+    flex: none;
+    padding: 0 12px 8px 20px;
+}
+
+.st-seek-line {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding-left: 8px;
+    border: 1px solid var(--st-rule);
+    border-radius: var(--st-round-m);
+}
+
+.st-seek-line:focus-within {
+    border-color: var(--st-ink-soft);
+}
+
+.st-seek-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 34px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--st-ink);
+    font: var(--st-body);
+}
+
+.st-seek-tally {
+    flex: none;
+    padding: 0 8px;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    font-variant-numeric: tabular-nums;
+}
+
+.st-seek-scopes {
+    display: flex;
+    gap: 4px;
+    margin: 6px 0 0 -8px;
+}
+
+.st-seek-scope {
+    min-height: 28px;
+    padding: 2px 8px;
+    border: 0;
+    border-radius: var(--st-round-full);
+    background: none;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    cursor: pointer;
+}
+
+.st-seek-scope[aria-pressed='true'] {
+    background: var(--st-hover);
+    color: var(--st-ink);
+}
+
+.st-seek-hit {
+    display: block;
+    width: calc(100% + 16px);
+    margin: 0 -8px;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--st-round-m);
+    background: none;
+    color: var(--st-ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.st-seek-ref {
+    display: block;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+}
+
+.st-seek-said {
+    font: var(--st-reading);
+    line-height: 1.5;
+}
+
+.st-seek-word {
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--st-scarlet) 20%, var(--st-surface));
+    color: inherit;
+}
+
+::highlight(st-found) {
+    background-color: color-mix(in srgb, var(--st-scarlet) 25%, transparent);
+}
+
+::highlight(st-found-at) {
+    background-color: var(--st-scarlet);
+    color: var(--st-surface);
+}
+
+@media (hover: hover) {
+    .st-seek-hit:hover,
+    .st-seek-scope:hover {
+        background: var(--st-hover);
+    }
+}
+
+@media (pointer: coarse) {
+    .st-seek-scope {
+        min-height: 44px;
+    }
+
+    /* under 16px, a phone zooms in on it */
+    .st-seek-input {
+        font-size: 16px;
     }
 }
 
@@ -2109,6 +2738,24 @@ mark.st-verse {
     color: var(--st-card-title);
 }
 
+/* what a collection is, over its title, with a little stack of cards */
+.st-panel-kind {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.st-panel-kind::before {
+    content: '';
+    width: 12px;
+    height: 9px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    box-shadow:
+        2px 2px 0 var(--st-surface),
+        3px 3px 0 currentColor;
+}
+
 .st-panel-close {
     flex: none;
     display: grid;
@@ -2149,6 +2796,28 @@ mark.st-verse {
     margin: 8px 0 0;
     color: var(--st-ink-soft);
     font: var(--st-meta);
+}
+
+/* a person or place with a card to open */
+.st-panel-name {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--st-ink-soft);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .st-panel-name:hover {
+        color: var(--st-scarlet);
+    }
 }
 
 /* the story thread being followed: scarlet only in the thread down its side */

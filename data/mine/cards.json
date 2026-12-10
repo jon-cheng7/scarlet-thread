@@ -1,0 +1,442 @@
+[
+    {
+        "id": "adam",
+        "title": "Adam",
+        "is": "The first man",
+        "about": "God makes Adam from the dust and puts him in the garden of Eden (Gen 2:7–8). He and his wife Eve disobey God, and are sent out of the garden (Gen 3:23).",
+        "names": ["Adam"],
+        "not": ["town of Adam"]
+    },
+    {
+        "id": "eve",
+        "title": "Eve",
+        "is": "The first woman",
+        "about": "God makes Eve to be Adam's partner (Gen 2:22). The serpent tempts her to eat the fruit God had forbidden, and she shares it with Adam (Gen 3:6). God promises that one of her descendants will crush the serpent (Gen 3:15).",
+        "names": ["Eve"]
+    },
+    {
+        "id": "noah-2210",
+        "title": "Noah",
+        "is": "The man who built the ark",
+        "about": "Noah is a good man in a time when the world has become violent (Gen 6:9–11). God tells him to build a huge boat, which saves his family and the animals from the flood.",
+        "names": ["Noah"]
+    },
+    {
+        "id": "job",
+        "title": "Job",
+        "is": "A good man who suffers",
+        "about": "Job is rich and faithful to God, but loses his children, his wealth and his health. He asks God why. God never tells him the reason, but shows Job how much greater He is, and gives him a new family and twice the wealth he had before (Job 42:10–13).",
+        "names": ["Job"]
+    },
+    {
+        "id": "abraham",
+        "title": "Abraham",
+        "is": "The father of the people of Israel",
+        "about": "Abraham is first called Abram. God tells him to leave his home, and promises to make his family into a great nation that will bless the whole world (Gen 12:1–3). The people of Israel are descended from him.",
+        "names": ["Abraham", "Abram"]
+    },
+    {
+        "id": "sarah",
+        "title": "Sarah",
+        "is": "Abraham's wife",
+        "about": "Sarah is first called Sarai. She has no children until she is ninety, when she gives birth to Isaac, the son God promised (Gen 17:17; Gen 21:1–3).",
+        "names": ["Sarah", "Sarai"]
+    },
+    {
+        "id": "hagar",
+        "title": "Hagar",
+        "is": "Sarah's Egyptian servant",
+        "about": "When Sarah can't have children, she gives Hagar to Abraham as a second wife, and Hagar has a son, Ishmael (Gen 16:3; Gen 16:15). Sarah later has her sent away, but God looks after her and the boy (Gen 21:14–20).",
+        "names": ["Hagar"]
+    },
+    {
+        "id": "isaac",
+        "title": "Isaac",
+        "is": "The son God promised Abraham",
+        "about": "Isaac is born when his parents, Abraham and Sarah, are very old (Gen 21:5). He marries Rebekah, and they have twin sons, Esau and Jacob.",
+        "names": ["Isaac"]
+    },
+    {
+        "id": "rebekah",
+        "title": "Rebekah",
+        "is": "Isaac's wife",
+        "about": "Rebekah is the mother of the twins Esau and Jacob. She prefers Jacob, and helps him trick Isaac into giving him the blessing meant for Esau (Gen 27:5–10).",
+        "names": ["Rebekah"]
+    },
+    {
+        "id": "esau",
+        "title": "Esau",
+        "is": "Jacob's older twin brother",
+        "about": "Esau sells Jacob his rights as the firstborn son for a bowl of stew (Gen 25:29–34). The nation of Edom is descended from him.",
+        "names": ["Esau"]
+    },
+    {
+        "id": "israel",
+        "title": "Jacob (Israel)",
+        "is": "The father of the twelve tribes of Israel",
+        "about": "Jacob is Isaac's son and Abraham's grandson. God gives him a new name, Israel (Gen 32:28). The nation of Israel is named after him, and its twelve tribes are descended from his sons.",
+        "names": ["Jacob"]
+    },
+    {
+        "id": "rachel",
+        "title": "Rachel",
+        "is": "The wife Jacob loves most",
+        "about": "Jacob works fourteen years for Rachel's father in order to marry her (Gen 29:18–30). She is the mother of Joseph and Benjamin, and dies giving birth to Benjamin (Gen 35:16–19).",
+        "names": ["Rachel"]
+    },
+    {
+        "id": "leah",
+        "title": "Leah",
+        "is": "Jacob's first wife",
+        "about": "Jacob is tricked into marrying Leah when he wants to marry her sister Rachel (Gen 29:23–25). Six of his twelve sons are hers. One of them, Judah, is an ancestor of King David and of Jesus.",
+        "names": ["Leah"]
+    },
+    {
+        "id": "joseph-son-of-jacob",
+        "title": "Joseph",
+        "is": "Jacob's son who rules Egypt",
+        "about": "Joseph is Jacob's favourite son. His jealous brothers sell him as a slave, but he becomes second only to the king of Egypt (Gen 41:39–41). He later forgives his brothers and saves them from famine.",
+        "names": [],
+        "tagged": ["Joseph"],
+        "not": ["Joseph of Arimathea"]
+    },
+    {
+        "id": "moses",
+        "title": "Moses",
+        "is": "The leader who brings Israel out of Egypt",
+        "about": "Moses is an Israelite raised by the daughter of Egypt's king (Exod 2:10). God sends him to free Israel from slavery. He gives the people God's laws and leads them through the wilderness for forty years.",
+        "names": ["Moses"]
+    },
+    {
+        "id": "aaron",
+        "title": "Aaron",
+        "is": "Moses' brother and Israel's first high priest",
+        "about": "Aaron speaks for Moses to the king of Egypt (Exod 4:14–16). He becomes the first high priest, who offers sacrifices to God for the people. He also makes the golden calf they worship (Exod 32:2–4).",
+        "names": ["Aaron"]
+    },
+    {
+        "id": "joshua-1727",
+        "title": "Joshua",
+        "is": "The leader who takes Israel into the promised land",
+        "about": "Joshua begins as Moses' assistant, and leads Israel after Moses dies (Josh 1:1–2). Under him Israel crosses the Jordan River into Canaan and captures Jericho.",
+        "names": ["Joshua"],
+        "not": ["Joshua the high priest", "Joshua Swamidass"]
+    },
+    {
+        "id": "rahab",
+        "title": "Rahab",
+        "is": "A woman of Jericho who helps Israel",
+        "about": "Rahab is a prostitute who hides two Israelite spies from her own king (Josh 2:1–6). In return, she and her family are spared when Jericho falls. Matthew lists her as an ancestor of Jesus (Matt 1:5).",
+        "names": ["Rahab"]
+    },
+    {
+        "id": "ruth",
+        "title": "Ruth",
+        "is": "A woman from Moab who joins Israel",
+        "about": "When her husband dies, Ruth stays with her Israelite mother-in-law, Naomi, and goes with her to Bethlehem. There she marries a man named Boaz. She is the great-grandmother of King David (Ruth 4:13–17).",
+        "names": ["Ruth"]
+    },
+    {
+        "id": "gideon",
+        "title": "Gideon",
+        "is": "One of the judges who led Israel",
+        "about": "Gideon is afraid and unsure of himself when God calls him (Judg 6:14–15). With only three hundred men, he defeats the army of Midian, which has been raiding Israel (Judg 7:7).",
+        "names": ["Gideon"]
+    },
+    {
+        "id": "samuel",
+        "title": "Samuel",
+        "is": "The prophet who appoints Israel's first kings",
+        "about": "Samuel hears God call him as a boy, and grows up to lead Israel as its last judge (1 Sam 3:10; 1 Sam 7:15). He anoints Saul, and later David, as king.",
+        "names": ["Samuel"]
+    },
+    {
+        "id": "saul",
+        "title": "Saul",
+        "is": "The first king of Israel",
+        "about": "Saul is made king when Israel asks for one. He begins well, but disobeys God and loses the kingdom (1 Sam 15:22–23). He grows jealous of David and tries to kill him.",
+        "names": [],
+        "tagged": ["Saul"]
+    },
+    {
+        "id": "david",
+        "title": "David",
+        "is": "Israel's greatest king",
+        "about": "David is a shepherd who kills the giant Goliath and later becomes king. God promises that his family's throne will last forever (2 Sam 7:16). Jesus is born into his family.",
+        "names": ["David"]
+    },
+    {
+        "id": "solomon",
+        "title": "Solomon",
+        "is": "The king who builds the Temple",
+        "about": "Solomon is David's son. He is known for his wisdom, and builds God's Temple in Jerusalem (1 Kgs 6:1). Late in life he worships other gods, and after his death the kingdom splits in two (1 Kgs 11:9–13).",
+        "names": ["Solomon"]
+    },
+    {
+        "id": "elijah-1131",
+        "title": "Elijah",
+        "is": "A prophet who challenges Israel's king",
+        "about": "Elijah speaks out against King Ahab, who worships the god Baal. On Mount Carmel, God answers Elijah's prayer with fire from heaven (1 Kgs 18:36–39). He is later taken up to heaven in a whirlwind (2 Kgs 2:11).",
+        "names": ["Elijah"]
+    },
+    {
+        "id": "isaiah",
+        "title": "Isaiah",
+        "is": "A prophet in Jerusalem",
+        "about": "Isaiah warns the kingdom of Judah that God will judge its sin, and tells of a coming king and a servant who will suffer for others (Isa 9:6–7; Isa 53:4–6). The New Testament quotes him often when it speaks of Jesus.",
+        "names": ["Isaiah"]
+    },
+    {
+        "id": "jeremiah-853",
+        "title": "Jeremiah",
+        "is": "A prophet who sees Jerusalem fall",
+        "about": "Jeremiah warns Jerusalem for forty years that Babylon will destroy it, but few listen. He also says that God will one day make a new covenant with His people (Jer 31:31–34).",
+        "names": ["Jeremiah"]
+    },
+    {
+        "id": "nebuchadnezzar",
+        "title": "Nebuchadnezzar",
+        "is": "The king of Babylon who destroys Jerusalem",
+        "about": "Nebuchadnezzar captures Jerusalem, burns the Temple, and takes many of its people to Babylon (2 Kgs 25:8–11). Daniel serves at his court.",
+        "names": ["Nebuchadnezzar"]
+    },
+    {
+        "id": "daniel-975",
+        "title": "Daniel",
+        "is": "A young man from Judah taken to Babylon",
+        "about": "Daniel is taken to Babylon as a captive and becomes an adviser to its kings. He stays faithful to God, even when it means being thrown to the lions (Dan 6:10–16).",
+        "names": ["Daniel"]
+    },
+    {
+        "id": "esther",
+        "title": "Esther",
+        "is": "A Jewish woman who becomes queen of Persia",
+        "about": "Esther is chosen as queen by the king of Persia. When one of his officials plots to kill all the Jews, she risks her life by asking the king to save them (Esth 4:14–16).",
+        "names": ["Esther"]
+    },
+    {
+        "id": "mordecai-2107",
+        "title": "Mordecai",
+        "is": "Esther's older cousin",
+        "about": "Mordecai raises Esther after her parents die (Esth 2:7). He learns of the plot to kill the Jews and persuades Esther to speak to the king.",
+        "names": ["Mordecai"]
+    },
+    {
+        "id": "herod",
+        "title": "Herod the Great",
+        "is": "The king of Judea when Jesus is born",
+        "about": "Herod rules Judea for the Romans. He hears that a new king has been born, and orders the baby boys of Bethlehem to be killed (Matt 2:16). Several of his descendants also rule under the name Herod.",
+        "names": ["Herod the Great"],
+        "tagged": ["Herod", "King Herod"],
+        "not": ["Herod Antipas", "Herod Agrippa"]
+    },
+    {
+        "id": "mary-mother-of-jesus",
+        "title": "Mary",
+        "is": "The mother of Jesus",
+        "about": "Mary is a young woman from Nazareth. An angel tells her that, though she is a virgin, she will have a son by the Holy Spirit (Luke 1:26–35).",
+        "names": [],
+        "tagged": ["Mary"],
+        "not": ["Mary Magdalene", "Mary of Bethany"]
+    },
+    {
+        "id": "joseph-marys-husband",
+        "title": "Joseph",
+        "is": "Mary's husband",
+        "about": "Joseph is a carpenter descended from King David. He is engaged to Mary when she becomes pregnant, and an angel tells him to marry her because the child is from the Holy Spirit (Matt 1:18–21).",
+        "names": [],
+        "tagged": ["Joseph"]
+    },
+    {
+        "id": "john-the-baptist",
+        "title": "John the Baptist",
+        "is": "A prophet who prepares people for Jesus",
+        "about": "John preaches in the wilderness and baptises people as a sign that they have turned from their sins (Mark 1:4). He baptises Jesus, and is later put to death by Herod Antipas.",
+        "names": ["John the Baptist"],
+        "tagged": ["John"],
+        "not": ["John Mark"]
+    },
+    {
+        "id": "jesus-christ",
+        "title": "Jesus",
+        "is": "The Son of God, whom Christians worship",
+        "about": "The Bible says that Jesus is God's Son, who became a man (John 1:14). He teaches, heals, is crucified, and rises from the dead. \"Christ\" is a title, the Greek word for \"Messiah\", which means the king God promised to send.",
+        "names": ["Jesus Christ", "Jesus"],
+        "not": ["Bar-Jesus"]
+    },
+    {
+        "id": "simon-peter",
+        "title": "Peter",
+        "is": "One of Jesus' twelve closest followers",
+        "about": "Peter is a fisherman named Simon, and Jesus gives him the name Peter (John 1:42). He denies knowing Jesus on the night Jesus is arrested, but later leads the first Christians in Jerusalem.",
+        "names": ["Simon Peter", "Peter"],
+        "tagged": ["Simon"]
+    },
+    {
+        "id": "john-the-apostle",
+        "title": "John",
+        "is": "One of Jesus' twelve closest followers",
+        "about": "John is a fisherman, and the brother of James (Mark 1:19–20). Christians have long believed that he wrote the Gospel of John. Many also believe that he is the John who wrote Revelation.",
+        "names": ["John the Apostle"],
+        "tagged": ["John"]
+    },
+    {
+        "id": "paul",
+        "title": "Paul",
+        "is": "The missionary who brings the message to the nations",
+        "about": "Paul, also called Saul, persecutes Christians until Jesus appears to him on the road to Damascus (Acts 9:1–6). He then travels across the Roman Empire telling people about Jesus. Thirteen letters in the New Testament bear his name.",
+        "names": ["Paul"],
+        "tagged": ["Saul"]
+    },
+    {
+        "id": "barnabas",
+        "title": "Barnabas",
+        "is": "A church leader who travels with Paul",
+        "about": "Barnabas speaks up for Paul when other Christians are afraid of him (Acts 9:26–27). The church at Antioch sends the two of them out to tell people about Jesus (Acts 13:2–3).",
+        "names": ["Barnabas"]
+    },
+    {
+        "id": "egypt",
+        "title": "Egypt",
+        "is": "A powerful kingdom on the Nile",
+        "about": "Jacob's family moves to Egypt to escape a famine. Their descendants, the people of Israel, are later made slaves there until God frees them (Exod 1:8–14).",
+        "names": ["Egypt"]
+    },
+    {
+        "id": "canaan-272",
+        "title": "Canaan",
+        "is": "The land God promises to Abraham",
+        "about": "Canaan is roughly where Israel and the Palestinian territories are today. God promises it to Abraham's descendants (Gen 17:8), who settle there under Joshua.",
+        "names": ["Canaan"]
+    },
+    {
+        "id": "jordan",
+        "title": "The Jordan River",
+        "is": "The main river of Israel",
+        "about": "The Jordan runs south from the Sea of Galilee to the Dead Sea. Israel crosses it to enter Canaan (Josh 3:14–17), and Jesus is baptised in it (Mark 1:9).",
+        "names": ["Jordan River", "Jordan"]
+    },
+    {
+        "id": "mount-sinai",
+        "title": "Mount Sinai",
+        "is": "The mountain where God gives Israel the Law",
+        "about": "Israel camps at Mount Sinai after leaving Egypt. God gives Moses the Ten Commandments there (Exod 20:1–17). It is also called Horeb, and no one is certain where it was.",
+        "names": ["Mount Sinai", "Sinai", "Horeb"]
+    },
+    {
+        "id": "bethel",
+        "title": "Bethel",
+        "is": "A town north of Jerusalem",
+        "about": "Jacob dreams here of a stairway to heaven, and names the place Bethel, which means \"house of God\" (Gen 28:12–19). Later a king of northern Israel sets up a golden calf here for people to worship (1 Kgs 12:28–29).",
+        "names": ["Bethel"]
+    },
+    {
+        "id": "shechem",
+        "title": "Shechem",
+        "is": "A town in the hills of Canaan",
+        "about": "God appears to Abram at Shechem and promises the land to his descendants (Gen 12:6–7). Joshua later gathers Israel there to renew their promise to serve God (Josh 24:1).",
+        "names": [],
+        "tagged": ["Shechem"]
+    },
+    {
+        "id": "shiloh",
+        "title": "Shiloh",
+        "is": "The home of the tabernacle",
+        "about": "The tabernacle, the tent where Israel worshipped God, stood at Shiloh in the time of the judges (Josh 18:1). Samuel grew up serving God there.",
+        "names": ["Shiloh"]
+    },
+    {
+        "id": "jericho",
+        "title": "Jericho",
+        "is": "A city near the Jordan River",
+        "about": "Jericho is the first city Israel captures in Canaan (Josh 6:20). Jesus later heals a blind man there (Luke 18:35–43).",
+        "names": ["Jericho"]
+    },
+    {
+        "id": "bethlehem",
+        "title": "Bethlehem",
+        "is": "The town where David and Jesus are born",
+        "about": "Bethlehem is a small town just south of Jerusalem. King David comes from there, and the prophet Micah says that a ruler of Israel will too (Mic 5:2).",
+        "names": ["Bethlehem"]
+    },
+    {
+        "id": "jerusalem",
+        "title": "Jerusalem",
+        "is": "The city of David and the home of the Temple",
+        "about": "David captures Jerusalem and makes it his capital (2 Sam 5:6–9). His son Solomon builds God's Temple there. Jesus is crucified just outside the city.",
+        "names": ["Jerusalem"]
+    },
+    {
+        "id": "samaria",
+        "title": "Samaria",
+        "is": "The capital of northern Israel, and the land around it",
+        "about": "King Omri builds the city of Samaria as the capital of the northern kingdom (1 Kgs 16:24). In Jesus' time it is the name of a region. Its people, the Samaritans, and the Jews are on bad terms (John 4:9).",
+        "names": ["Samaria"]
+    },
+    {
+        "id": "assyria",
+        "title": "Assyria",
+        "is": "An empire in what is now northern Iraq",
+        "about": "Assyria conquers the northern kingdom of Israel and takes its people away (2 Kgs 17:6). Its capital in its last years is Nineveh, the city Jonah is sent to.",
+        "names": ["Assyria"]
+    },
+    {
+        "id": "babylon",
+        "title": "Babylon",
+        "is": "A great city and empire in what is now Iraq",
+        "about": "Babylon conquers the kingdom of Judah, destroys Jerusalem and takes many of its people into captivity (2 Kgs 25:8–11). The New Testament uses its name for powers that oppose God (Rev 17:5).",
+        "names": ["Babylon"]
+    },
+    {
+        "id": "galilee",
+        "title": "Galilee",
+        "is": "The northern part of Israel",
+        "about": "Jesus grows up in Galilee and does most of His teaching there. The Sea of Galilee, a large lake, is where several of His followers work as fishermen (Mark 1:16–20).",
+        "names": ["Sea of Galilee", "Galilee"]
+    },
+    {
+        "id": "nazareth",
+        "title": "Nazareth",
+        "is": "The town where Jesus grows up",
+        "about": "Nazareth is a small village in Galilee. When Jesus teaches in its synagogue, the people try to kill Him (Luke 4:16–30).",
+        "names": ["Nazareth"]
+    },
+    {
+        "id": "capernaum",
+        "title": "Capernaum",
+        "is": "A fishing town where Jesus lives",
+        "about": "Capernaum is on the shore of the Sea of Galilee. Jesus makes it His home while He teaches in the region (Matt 4:13).",
+        "names": ["Capernaum"]
+    },
+    {
+        "id": "caesarea",
+        "title": "Caesarea",
+        "is": "A Roman port city",
+        "about": "The Roman governors of Judea live at Caesarea, on the coast. The Roman officer Cornelius becomes a Christian there (Acts 10:1–48), and Paul is later held there as a prisoner (Acts 23:33–35).",
+        "names": ["Caesarea"],
+        "not": ["Caesarea Philippi"]
+    },
+    {
+        "id": "damascus",
+        "title": "Damascus",
+        "is": "A city in Syria",
+        "about": "Paul is on his way to Damascus to arrest Christians when Jesus appears to him (Acts 9:1–6). It is still the capital of Syria today.",
+        "names": ["Damascus"]
+    },
+    {
+        "id": "antioch",
+        "title": "Antioch",
+        "is": "The church that sends Paul out",
+        "about": "Antioch is a large city in Syria, now Antakya in Turkey. Followers of Jesus are first called Christians there (Acts 11:26), and its church sends Paul and Barnabas on their first journey.",
+        "names": [],
+        "tagged": ["Antioch"],
+        "not": ["Pisidian Antioch", "Antioch in Pisidia", "Antioch of Pisidia"]
+    },
+    {
+        "id": "ephesus",
+        "title": "Ephesus",
+        "is": "A great city in what is now Turkey",
+        "about": "Ephesus is famous for its temple of the goddess Artemis. Paul spends more than two years there, and his preaching leads to a riot (Acts 19:8–10; Acts 19:23–29).",
+        "names": ["Ephesus"]
+    }
+]

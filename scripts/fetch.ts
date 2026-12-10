@@ -1,5 +1,5 @@
-// Downloads the sources into data/raw/: Theographic at a pinned commit, the BSB text, and the
-// BSB in USFM for its headings
+// Downloads the sources into data/raw/: Theographic at a pinned commit, the BSB text, the BSB
+// in USFM for its headings, and Natural Earth for the maps
 // Files already there are kept; pass --fresh to fetch them again
 
 import { access, mkdir, writeFile } from 'node:fs/promises';
@@ -21,6 +21,13 @@ const files: [url: string, path: string][] = [
         ],
     ),
     ['https://bereanbible.com/bsb.txt', 'data/raw/bsb.txt'],
+    // Natural Earth's coasts, lakes and rivers, for the maps
+    ...['land', 'lakes', 'rivers_lake_centerlines'].map(
+        (name): [string, string] => [
+            `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_${name}.geojson`,
+            `data/raw/naturalearth/${name}.geojson`,
+        ],
+    ),
     // the STEPBible brief lexicons, for what each Hebrew and Greek word means
     ...(['Hebrew', 'Greek'] as const).map((tongue): [string, string] => [
         `${lexicons}/TBES${tongue[0]}%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20${tongue}%20-%20STEPBible.org%20CC%20BY.txt`,

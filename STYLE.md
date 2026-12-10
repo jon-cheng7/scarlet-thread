@@ -112,7 +112,7 @@ Things move to explain what changed: where something came from, and where it wen
 ## Icons and marks
 
 - Icons are line icons, 1.5px stroke, round caps, sized 16 or 20. One set throughout.
-- Event dots are round; a collection is a ringed dot. Bands and brackets have rounded ends.
+- Event dots are round; a collection is a ringed dot, its label on a small stack of cards. Bands and brackets have rounded ends. Solid along the line is time that passed; dots above it, capped, are doubt about the date.
 - The × to close, ↗ for a link out, and … for "more" are the only text glyphs used as icons.
 
 ## Words

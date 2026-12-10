@@ -1,9 +1,9 @@
 // The strip along the top: the whole timeline in small, with a window over the part on screen.
 // Drag the window to scrub, its edges to zoom, or press anywhere to jump there. It shows only
-// once there's something off screen
+// once there's something off screen, with a button at its end to see it all again
 
 import type { Dated } from '../shared/data.ts';
-import { el } from './dom.ts';
+import { button, el } from './dom.ts';
 import { turned } from './mode.ts';
 import { spot } from './story.ts';
 import { today, unplace, yearLabel } from './ticks.ts';
@@ -70,15 +70,23 @@ export const strip = (move: Mover): Strip => {
     const canvas = el('canvas', 'st-strip-all');
     const frame = el('div', 'st-strip-window');
     const tip = el('div', 'st-strip-tip');
-    const node = el(
+    const track = el(
         'div',
-        'st-strip',
+        'st-strip-track',
         el('div', 'st-strip-clip', frame, canvas),
         tip,
     );
     // all it does, the keys do too
-    node.setAttribute('aria-hidden', 'true');
+    track.setAttribute('aria-hidden', 'true');
     tip.hidden = true;
+    // a span opening out to both ends
+    const all = button('', () => move.fit(), 'st-strip-out');
+    all.innerHTML =
+        '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1.5 3v10M18.5 3v10M5 8h10M7.5 5.5L5 8l2.5 2.5M12.5 5.5L15 8l-2.5 2.5"/></svg>';
+    all.append('All');
+    all.title = 'See the whole timeline';
+    all.setAttribute('aria-label', 'See the whole timeline');
+    const node = el('div', 'st-strip', track, all);
 
     let whole: Whole = { world: { from: 0, until: 1 }, events: [], eras: [] };
     let marks: number[] = [];
@@ -202,16 +210,16 @@ export const strip = (move: Mover): Strip => {
     };
 
     new ResizeObserver(() => {
-        width = node.clientWidth;
+        width = track.clientWidth;
         lay();
         paint();
         look(move.now());
-    }).observe(node);
+    }).observe(track);
     window.addEventListener(turned, paint);
 
     /** where on the strip the pointer is */
     const local = (e: MouseEvent): number =>
-        e.clientX - node.getBoundingClientRect().left;
+        e.clientX - track.getBoundingClientRect().left;
 
     /** the part of the window at a point; a finger's too broad for the edges */
     const partAt = (x: number, finger: boolean): Part => {
@@ -235,10 +243,10 @@ export const strip = (move: Mover): Strip => {
     /** what's held: the part, where it was pressed, and the view when it was */
     let held: { part: Part; x: number; view: View; moved: boolean } | undefined;
 
-    node.addEventListener('pointerdown', (e) => {
+    track.addEventListener('pointerdown', (e) => {
         if (e.button || held) return;
         e.preventDefault();
-        node.setPointerCapture(e.pointerId);
+        track.setPointerCapture(e.pointerId);
         const x = local(e);
         const part = partAt(x, e.pointerType === 'touch');
         let view = move.now();
@@ -251,12 +259,12 @@ export const strip = (move: Mover): Strip => {
         held = { part, x, view, moved: false };
     });
 
-    node.addEventListener('pointermove', (e) => {
+    track.addEventListener('pointermove', (e) => {
         const x = local(e);
         tell(x);
         if (!held) {
             const part = partAt(x, e.pointerType === 'touch');
-            node.style.cursor =
+            track.style.cursor =
                 part === 'off'
                     ? 'pointer'
                     : part === 'body'
@@ -267,7 +275,7 @@ export const strip = (move: Mover): Strip => {
         if (Math.abs(x - held.x) > slop) held.moved = true;
         if (!held.moved) return;
         const { part, view } = held;
-        if (part === 'body' || part === 'off') node.style.cursor = 'grabbing';
+        if (part === 'body' || part === 'off') track.style.cursor = 'grabbing';
         /** a place in the view when it was pressed, moved as far along the strip as the hand */
         const along = (at: number): number => atOf(xOf(at) + x - held!.x);
         // an edge stops a little short of the other
@@ -297,15 +305,15 @@ export const strip = (move: Mover): Strip => {
 
     const drop = (): void => {
         held = undefined;
-        node.style.cursor = '';
+        track.style.cursor = '';
     };
-    node.addEventListener('pointerup', drop);
-    node.addEventListener('pointercancel', drop);
-    node.addEventListener('pointerleave', () => {
+    track.addEventListener('pointerup', drop);
+    track.addEventListener('pointercancel', drop);
+    track.addEventListener('pointerleave', () => {
         tip.hidden = true;
     });
-    node.addEventListener('dblclick', () => move.fit());
-    node.addEventListener(
+    track.addEventListener('dblclick', () => move.fit());
+    track.addEventListener(
         'wheel',
         (e) => {
             e.preventDefault();

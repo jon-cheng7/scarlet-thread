@@ -1,8 +1,8 @@
 // The timeline on one canvas: a single line across the middle, with two slots of events
 // sprouting from it on curved stems, one above and one below. What fits gets a label,
 // crowds too close to label become one "14 more", and every event leaves a notch on the line.
-// A collection or a period is tinted along the line, a short bar when it's too short to see,
-// and grows into a band with its title once there's room; a collection's parts show only then.
+// A period is tinted along the line, a short bar when it's too short to see. A shut collection
+// is a ringed dot, its label a stack of cards with how many it holds; it grows into a band with its title once there's room; a collection's parts show only then.
 // Collections can sit in collections, each opening only inside its open whole
 
 import type { Dated as Event, Flag, Span } from '../shared/data.ts';
@@ -39,7 +39,7 @@ const cardMargin = 8;
 const stemBase = 36;
 /** the height of the curve where a stem swings sideways */
 const swing = 22;
-const rowGap = 24;
+const rowGap = 27;
 const maxRows = 40;
 /** how far a label may stray forward from its year, in pixels. Never back: its text starts at or after its year */
 const maxShift = 80;
@@ -62,8 +62,10 @@ const margin = 48;
 const opens = 1 / 4;
 /** how far below the width it opened at an open collection must shrink before it shuts */
 const stays = 2 / 3;
-/** the width of a period or collection too short to see, drawn as a bar instead */
+/** the width of a period too short to see, drawn as a bar instead */
 const bar = 14;
+/** how far above the line the dots for an uncertain date sit */
+const whiskerRise = 10;
 /** how long a collection's band takes to grow or fade, in ms */
 const growth = 240;
 const headFont = `500 11px ${sans}`;
@@ -116,6 +118,11 @@ const eraDrop = 15;
 const before = 6;
 const textGap = 10;
 const after = 14;
+/** a shut collection's label, a small stack of cards: room inside its ends, how far down and
+ * right the card behind peeks out, and how tall it is */
+const stackPad = 6;
+const stackPeek = 3;
+const stackHeight = 22;
 
 type Ink = {
     paper: string;
@@ -205,7 +212,7 @@ export const dateText = (e: Event): string => {
         (w.earliest !== undefined || w.latest !== undefined) &&
         yearLabel(low) !== yearLabel(high)
     )
-        text += `; between ${pair(low, high, ' and ')}`;
+        text += `, sometime between ${pair(low, high, ' and ')}`;
     return w.by ? `${text} · ${w.by.join(', ')}` : text;
 };
 
@@ -266,6 +273,8 @@ type Mark = {
     title: string;
     font: string;
     e?: Event;
+    /** how many entries a collection holds */
+    held?: number;
     /** the years a crowd covers */
     crowd?: View;
 };
@@ -694,11 +703,34 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     const bold = (m: Mark): boolean => (m.e?.rank ?? 2) <= 1;
 
     /** an event's label, on a stem from its own year or from the point it shares */
+    /** how many entries a collection holds; none for anything else */
+    const heldBy = (e: Event): number =>
+        everything()
+            .find((s) => s.parts.has(e.id))
+            ?.parts.get(e.id)?.length ?? 0;
+    /** a card's second line: when it was, after how much a collection holds */
+    const subline = (e: Event): string => {
+        const n = heldBy(e);
+        return n
+            ? `${n} event${n === 1 ? '' : 's'} · ${dateText(e)}`
+            : dateText(e);
+    };
+    /** how wide a label is, a collection's stack and count with it */
+    const wide = (m: Mark): number =>
+        measure(m.title, m.font) +
+        (m.held
+            ? measure(`${m.held}`, crowdFont) + stackPad * 3 + 8 + stackPeek
+            : 0);
+    /** where a label's text starts, past its stem */
+    const inset = (m: Mark | undefined): number =>
+        textGap + (m?.held ? stackPad : 0);
+
     const markOf = (e: Event, year = dotYear(e)): Mark => ({
         key: e.id,
         year,
         title: e.title,
         font: `${e.rank <= 1 ? 600 : 400} ${nameSize}px ${serif}`,
+        held: heldBy(e),
         e,
     });
 
@@ -878,9 +910,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             const stack = (dir: number): Mark[] =>
                 dir < 0 ? [...marks].reverse() : marks;
             const widths = (dir: number): number[] =>
-                stack(dir).map(
-                    (m) => textGap + measure(m.title, m.font) + after,
-                );
+                stack(dir).map((m) => textGap + wide(m) + after);
             let best: (Found & { dir: number }) | undefined;
             const year = marks[0]!.year;
             const free = marks.every(floats);
@@ -1225,10 +1255,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         s.up = 0;
         s.down = 0;
         for (const n of s.shown.values()) {
-            s.widest = Math.max(
-                s.widest,
-                textGap + measure(n.m.title, n.m.font) + farShift,
-            );
+            s.widest = Math.max(s.widest, textGap + wide(n.m) + farShift);
             if (!n.to.a) continue;
             const out = n.to.d + Math.abs(s.at);
             if (n.dir < 0) s.up = Math.max(s.up, out);
@@ -1795,7 +1822,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
     };
 
-    /** a picked event's span and uncertainty, laid over the line */
+    /** a picked event's span, a bar along the line, and how uncertain its date is, dots above it */
     const range = (e: Event, strong: boolean): void => {
         if (e.back !== undefined) return;
         const w = e.when;
@@ -1811,12 +1838,38 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.stroke();
             ctx.lineCap = 'butt';
         };
+        /** how far off the date could be: dots just above the line, capped at each end, never
+         * mistaken for a bar of time that passed */
+        const whisker = (a: number, b: number): void => {
+            if (b - a < 8) return;
+            const up = y - whiskerRise;
+            const [from, until] = [Math.max(a, -8), Math.min(b, width + 8)];
+            if (from > until) return;
+            ctx.save();
+            ctx.strokeStyle = alpha(colour, 0.8);
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.setLineDash([0, 5]);
+            ctx.beginPath();
+            ctx.moveTo(from, up);
+            ctx.lineTo(until, up);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            for (const end of [a, b])
+                if (end === from || end === until) {
+                    ctx.moveTo(end, up - 4);
+                    ctx.lineTo(end, up + 4);
+                }
+            ctx.stroke();
+            ctx.restore();
+        };
         const x = (year: number): number => scale.x(place(year));
         if (w.earliest !== undefined || w.latest !== undefined)
-            bar(
+            whisker(
                 x(w.earliest ?? w.at),
                 x((w.latest ?? w.until ?? w.at) + 1),
-                alpha(colour, 0.3),
             );
         // a collection's runs over its parts, as its band does
         const holder = everything().find((s) => s.parts.has(e.id));
@@ -1844,13 +1897,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.quadraticCurveTo(it.tx, end, it.tx + side * 6, end);
     };
 
-    /** a period or collection too short on screen to see */
+    /** a period too short on screen to see */
     const short = (e: Event | undefined): boolean => {
-        if (!e || !everything().some((s) => s.parts.has(e.id))) return false;
+        if (!e?.period || !everything().some((s) => s.parts.has(e.id)))
+            return false;
         const r = reach(e, []);
         return span(r) * scale.perYear < bar;
     };
-    /** an event's dot, or a short period's or collection's bar */
+    /** an event's dot, or a short period's bar */
     const dotPath = (x: number, y0: number, m?: Mark): void => {
         if (short(m?.e)) {
             ctx.roundRect(x - bar / 2, y0 - 3, bar, 6, 3);
@@ -1858,6 +1912,52 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
         ctx.moveTo(x + 3, y0);
         ctx.arc(x, y0, 3, 0, Math.PI * 2);
+    };
+
+    /** the ring round a collection's dot */
+    const ring = (x: number, y: number, colour: string): void => {
+        ctx.strokeStyle = colour;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(x, y, 6.5, 0, Math.PI * 2);
+        ctx.stroke();
+    };
+
+    /** the stack of cards round a shut collection's label, outlined, the one behind only where
+     * it peeks out */
+    const stack = (it: Item, edge: string): void => {
+        const x = it.tx + textGap - 4;
+        const y = it.y - stackHeight / 2;
+        const x1 = x + it.w + 4 - stackPeek;
+        const y1 = y + stackHeight;
+        const [px, px1] = [x + stackPeek, x1 + stackPeek];
+        const [py, py1] = [y + stackPeek, y1 + stackPeek];
+        ctx.strokeStyle = edge;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(x, y, x1 - x, stackHeight, 5);
+        ctx.moveTo(x1, py);
+        ctx.arcTo(px1, py, px1, py1, stackPeek);
+        ctx.arcTo(px1, py1, px, py1, 5);
+        ctx.arcTo(px, py1, px, y1, stackPeek);
+        ctx.lineTo(px, y1);
+        ctx.stroke();
+    };
+
+    /** a label's text, a collection's on its stack with how many it holds */
+    const write = (it: Item, lit: boolean): void => {
+        const { m } = it.n;
+        const x = it.tx + inset(m);
+        if (m.held) stack(it, lit ? ink.ink : blend(ink.rule, ink.soft, 0.5));
+        ctx.textBaseline = 'middle';
+        ctx.font = m.font;
+        ctx.fillStyle = m.e ? ink.ink : ink.soft;
+        ctx.fillText(m.title, x, it.y);
+        if (!m.held) return;
+        const past = x + measure(m.title, m.font) + 8;
+        ctx.font = crowdFont;
+        ctx.fillStyle = ink.soft;
+        ctx.fillText(`${m.held}`, past, it.y);
     };
 
     const hollow = (m: Mark): boolean =>
@@ -1919,7 +2019,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const w =
             Math.max(
                 measure(it.n.m.title, pickedFont),
-                measure(dateText(e), dateFont),
+                measure(subline(e), dateFont),
             ) +
             cardPad * 2;
         const right = it.tx + cardGap;
@@ -1944,7 +2044,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const { n, tx, y } = it;
         const to = seat(it, e, y0);
         const side = to.left < tx ? -1 : 1;
-        const small = measure(n.m.title, n.m.font) + cardPad * 2;
+        const small = wide(n.m) + cardPad * 2;
         const top = mix(y - 17, to.top, k);
         return {
             left: mix(
@@ -1956,7 +2056,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             w: mix(small, to.w, k),
             h: mix(34, cardHeight, k),
             row: top + 17,
-            text: mix(tx + textGap, to.left + cardPad, k),
+            text: mix(tx + inset(n.m), to.left + cardPad, k),
             side,
         };
     };
@@ -1966,6 +2066,19 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     const card = ({ it, e, k, f }: Card): void => {
         const { n } = it;
         ctx.save();
+        // a collection's card keeps another behind it
+        if (n.m.held) {
+            ctx.globalAlpha = n.a * (1 - k);
+            stack(it, blend(ink.rule, ink.soft, 0.5));
+            ctx.globalAlpha = n.a * k;
+            ctx.fillStyle = ink.card;
+            ctx.strokeStyle = ink.rule;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(f.left + 5, f.top + 5, f.w, f.h, cardRound);
+            ctx.fill();
+            ctx.stroke();
+        }
         ctx.globalAlpha = n.a * k;
         ctx.shadowColor = ink.shade;
         ctx.shadowBlur = 24 * k;
@@ -1999,7 +2112,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.fillStyle = ink.soft;
         ctx.globalAlpha = n.a * d;
         ctx.textBaseline = 'middle';
-        ctx.fillText(dateText(e), f.text, f.row + mix(10, 20, d));
+        ctx.fillText(subline(e), f.text, f.row + mix(10, 20, d));
         ctx.globalAlpha = 1;
         if (k > 0.5)
             hits.push({
@@ -2087,6 +2200,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.fillStyle = colour;
             ctx.fill();
         }
+        if (n.m.held) ring(px, py, colour);
         // a ripple from the dot as it's picked
         if (strong && k < 1) {
             ctx.strokeStyle = ink.scarlet;
@@ -2099,11 +2213,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
         ctx.textBaseline = 'middle';
         if (e && f) cards.push({ it, e, k, f });
-        else {
-            ctx.font = n.m.font;
-            ctx.fillStyle = e ? ink.ink : ink.soft;
-            ctx.fillText(n.m.title, tx + textGap, y);
-        }
+        else write(it, lit);
         ctx.globalAlpha = 1;
         if (n.a > 0.5) hitOf(it);
     };
@@ -2343,7 +2453,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 x,
                 tx: x + n.s,
                 y,
-                w: measure(n.m.title, n.m.font),
+                w: wide(n.m),
             };
             const e = n.m.e;
             if (
@@ -2389,11 +2499,16 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.stroke();
 
         ctx.textBaseline = 'middle';
+        for (const it of quiet)
+            if (it.n.m.held) {
+                ring(it.x, y0, bold(it.n.m) ? ink.ink : ink.soft);
+                write(it, false);
+            }
         for (const font of new Set(quiet.map((it) => it.n.m.font))) {
             ctx.font = font;
             ctx.fillStyle = font === crowdFont ? ink.soft : ink.ink;
             for (const it of quiet)
-                if (it.n.m.font === font)
+                if (it.n.m.font === font && !it.n.m.held)
                     ctx.fillText(it.n.m.title, it.tx + textGap, it.y);
         }
         ctx.globalAlpha = 1;

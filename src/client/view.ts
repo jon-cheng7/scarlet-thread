@@ -85,7 +85,7 @@ export const mover = (
         const url = new URL(location.href);
         url.searchParams.set('from', String(Math.round(now.from)));
         url.searchParams.set('until', String(Math.round(now.until)));
-        history.replaceState(null, '', url);
+        history.replaceState(history.state, '', url);
     };
 
     const step = (time: number): void => {
