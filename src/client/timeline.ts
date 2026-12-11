@@ -18,7 +18,9 @@ const sans = '"Inter Variable", system-ui, sans-serif';
 const dateFont = `400 12px ${sans}`;
 const pickedFont = `500 17px ${serif}`;
 const crowdFont = `500 12px ${sans}`;
+/** a label's size: the most important, and the rest */
 const nameSize = 15;
+const lesserSize = 13;
 const pickedSize = 17;
 const pickedWeight = 500;
 /** the picked event's card: room inside its edge, and its corners */
@@ -167,8 +169,12 @@ const mix = (a: number, b: number, k: number): number => a + (b - a) * k;
 /** a colour, written as hex or rgba, as its channels */
 const channels = (c: string): [number, number, number, number] => {
     if (c.startsWith('#')) {
-        const n = parseInt(c.slice(1), 16);
-        return [n >> 16, (n >> 8) & 255, n & 255, 1];
+        // the build shortens colours: #abc, and rgba as #rrggbbaa
+        const hex = c.length < 7 ? c.replace(/[^#]/g, '$&$&') : c;
+        const [r = 0, g = 0, b = 0, a = 255] = (
+            hex.slice(1).match(/../g) ?? []
+        ).map((x) => parseInt(x, 16));
+        return [r, g, b, a / 255];
     }
     const [r = 0, g = 0, b = 0, a = 1] = (c.match(/[\d.]+/g) ?? []).map(Number);
     return [r, g, b, a];
@@ -545,18 +551,17 @@ const tracksOf = (lines: Line[]): Map<string, number> => {
     return tracks;
 };
 
+/** in order, a collection leading the parts that share its spot */
+const inTime = (a: Event, b: Event): number =>
+    dotYear(a) - dotYear(b) || Number(!!b.collection) - Number(!!a.collection);
+
 const emptySlot = (
     home: number,
     events: Event[] = [],
     line?: Line,
     track = -1,
 ): Slot => ({
-    // a collection leads the parts that share its spot
-    events: [...events].sort(
-        (a, b) =>
-            dotYear(a) - dotYear(b) ||
-            Number(!!b.collection) - Number(!!a.collection),
-    ),
+    events: [...events].sort(inTime),
     home,
     at: home * branchGap * (track + 1),
     line,
@@ -651,6 +656,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ? [s.home]
             : [s.home, -s.home];
 
+    /** the key entries of branches folded out of sight, which sit on the main line meanwhile */
+    let guests = new Set<Event>();
+
     /** whether half the screen holds a band of labels and this many branches past it */
     const roomFor = (tracks: number): boolean =>
         !tracks ||
@@ -729,7 +737,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         key: e.id,
         year,
         title: e.title,
-        font: `${e.rank <= 1 ? 600 : 400} ${nameSize}px ${serif}`,
+        font: `${e.rank <= 1 ? `600 ${nameSize}` : `400 ${lesserSize}`}px ${serif}`,
         held: heldBy(e),
         e,
     });
@@ -986,6 +994,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         // way down, but for the one picked and a followed thread's stops
         // a shut branch shows only the one picked and, once drawn, its most important
         const shows = (e: Event): boolean =>
+            (!s.line || !guests.has(e)) &&
             (!s.shut || kept(e) || (s.few && e.rank <= 1)) &&
             !s.open.has(e.id) &&
             (!s.hidden.has(e.id) || kept(e)) &&
@@ -1072,6 +1081,29 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     /** whether a shut branch is drawn at a zoom step, so its key and most important entries show */
     const fewAt = (s: Slot, level: number): boolean =>
         !!s.line && shutAt(s, level) && seen(s.line, 2 ** (level / 4)) > 0;
+
+    /** bring the key entries of branches folded at a zoom step onto the main line, and send the
+     * rest back */
+    const host = (level: number): void => {
+        const all = [...lines.above, ...lines.below];
+        const folded = all.filter((s) => shutAt(s, level) && !fewAt(s, level));
+        const now = new Set(
+            folded.flatMap((s) => s.events.filter((e) => e.rank === 0)),
+        );
+        for (const s of both()) {
+            const theirs = new Set(lines[sideOf(s)].flatMap((o) => o.events));
+            const was = s.events.filter((e) => guests.has(e) && theirs.has(e));
+            const is = [...theirs].filter((e) => now.has(e));
+            if (is.length === was.length && is.every((e) => was.includes(e)))
+                continue;
+            s.events = [...s.events.filter((e) => !theirs.has(e)), ...is].sort(
+                inTime,
+            );
+            s.level = NaN;
+            for (const o of lines[sideOf(s)]) o.level = NaN;
+        }
+        guests = now;
+    };
 
     const openAt = (s: Slot, level: number): Set<string> => {
         const perYear = 2 ** (level / 4);
@@ -1951,7 +1983,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (m.held) stack(it, lit ? ink.ink : blend(ink.rule, ink.soft, 0.5));
         ctx.textBaseline = 'middle';
         ctx.font = m.font;
-        ctx.fillStyle = m.e ? ink.ink : ink.soft;
+        ctx.fillStyle = bold(m) || (m.e && lit) ? ink.ink : ink.soft;
         ctx.fillText(m.title, x, it.y);
         if (!m.held) return;
         const past = x + measure(m.title, m.font) + 8;
@@ -2099,10 +2131,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.translate(f.text, f.row);
         // set at its true size, not scaled: the face's shapes change with size, so only the
         // label's own size matches the label on the last frame
-        const size = mix(nameSize, pickedSize, k);
+        const size = mix(bold(n.m) ? nameSize : lesserSize, pickedSize, k);
         const weight = Math.round(mix(parseInt(n.m.font), pickedWeight, k));
         ctx.font = `${weight} ${size}px ${serif}`;
-        ctx.fillStyle = blend(ink.ink, ink.title, k);
+        ctx.fillStyle = blend(bold(n.m) ? ink.ink : ink.soft, ink.title, k);
         ctx.globalAlpha = n.a;
         ctx.fillText(n.m.title, 0, 0);
         ctx.restore();
@@ -2389,7 +2421,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (!s.events.length) return false;
         const y0 = middle() + s.at;
         /** an entry on a branch, drawn faint, whether on its own line or folded onto the main one */
-        const faint = (m: Mark): boolean => !!s.line || !!m.e?.branch;
+        const faint = (m: Mark): boolean =>
+            !!s.line || (!!m.e?.branch && !guests.has(m.e));
         // alone, a slot's notches cross the line, since its labels go both ways
         const [top, bottom] =
             sidesOf(s).length > 1 ? [-3, 3] : s.home < 0 ? [-5, 0] : [0, 5];
@@ -2506,7 +2539,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             }
         for (const font of new Set(quiet.map((it) => it.n.m.font))) {
             ctx.font = font;
-            ctx.fillStyle = font === crowdFont ? ink.soft : ink.ink;
+            ctx.fillStyle = font.startsWith('600') ? ink.ink : ink.soft;
             for (const it of quiet)
                 if (it.n.m.font === font && !it.n.m.held)
                     ctx.fillText(it.n.m.title, it.tx + textGap, it.y);
@@ -2543,6 +2576,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (width) {
             const level = Math.floor(Math.log2(scale.perYear) * 4);
             let waiting = false;
+            host(level);
             for (const s of everything()) {
                 if (!s.events.length || level === s.level) continue;
                 // squeezed labels would overlap, so they move at once; spreading ones wait,

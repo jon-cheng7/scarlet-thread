@@ -3085,6 +3085,38 @@
         ]
     },
     {
+        "id": "judah-turns-to-idols",
+        "title": "Judah Turns to Idols",
+        "when": {
+            "from": "the-kingdom-divides",
+            "after": 3,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "1 Kgs 14:21-24",
+            "2 Chr 11:17",
+            "2 Chr 12:1"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records Rehoboam's reign, but there is sign of the mixed worship it describes. At Motza, about four miles from Jerusalem, archaeologists found a temple in use from around 900 BCE, with an altar and figurines of people and horses that may mean other gods were worshipped there too. Its excavators think Jerusalem's rulers must have approved it ([Times of Israel](https://www.timesofisrael.com/in-first-temple-era-judah-another-massive-temple-was-in-use-outside-jerusalem/)).",
+        "description": "The north has broken away, and Judah is all that David's family still rules. For three years King Rehoboam, Solomon's son, keeps to God's ways, and his kingdom grows strong. Once he feels secure, he and his people abandon God's law. They build shrines on the hills, with stone pillars and wooden poles for Asherah, a Canaanite goddess, and copy the worship of the nations God drove out before them. The Bible says Judah sins more than all its ancestors had.",
+        "basis": "Rehoboam walks in God's ways \"for three years\" (2 Chr 11:17), and by the fifth year of his reign Shishak of Egypt has come because of Judah's unfaithfulness (2 Chr 12:2). So it's placed three years after the kingdom divides, about 927 BC.",
+        "significance": "It isn't only the north that turns from God. This begins the pattern of Judah's history: the king does well while he needs God, then forgets Him once he's secure (2 Chr 12:1). Judah does what Moses had told Israel to tear down in Canaan (Deut 12:2–3).",
+        "thread": "Rehoboam's son Abijam rules after him and sins just as he did. But God keeps David's family on the throne \"for the sake of David\", as \"a lamp in Jerusalem\" (1 Kgs 15:3–4). He had promised David would \"always have a lamp before Me\" (1 Kgs 11:36). Rehoboam and his son are both in Jesus' family tree (Matt 1:7). The line lasts not because its kings are good, but because God keeps His promise.",
+        "people": [
+            "rehoboam"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.timesofisrael.com/in-first-temple-era-judah-another-massive-temple-was-in-use-outside-jerusalem/"
+        ],
+        "partOf": "the-kings"
+    },
+    {
         "id": "shishak-invades-judah",
         "title": "Shishak Invades Judah",
         "when": {
@@ -3105,6 +3137,45 @@
         "cite": [
             "https://www.britannica.com/biography/Sheshonk-I",
             "https://digitalkarnak.ucsc.edu/bubastite-portal/"
+        ],
+        "partOf": "the-kings"
+    },
+    {
+        "id": "asas-reform",
+        "title": "Asa's Reform",
+        "when": {
+            "from": "the-kingdom-divides",
+            "after": 35,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "1 Kgs 15:9-24",
+            "2 Chr 14:1-15",
+            "2 Chr 15:1-19",
+            "2 Chr 16:1-14"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records Asa. Kings and Chronicles both tell of his reform, but only Chronicles tells of the battle with Zerah, whom no one has been able to identify for certain ([Encyclopedia of the Bible](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Asa)).",
+        "description": "Asa, Rehoboam's grandson, is the first good king of Judah. He smashes the idols and tells the people to seek God. When a huge army led by Zerah the Cushite attacks, he prays, and God defeats it. Asa repairs God's altar, removes his own grandmother as queen mother for making an idol, and leads the people in a promise to seek God with all their heart. But years later, when northern Israel threatens him, he buys help from the king of Aram instead of asking God. A prophet rebukes him, and Asa throws him in prison.",
+        "basis": "The people make their promise in the fifteenth year of Asa's reign (2 Chr 15:10). Rehoboam reigns seventeen years and Abijam three before him (1 Kgs 14:21; 15:2), so that's thirty-five years after the kingdom divides, about 895 BC. Edwin Thiele's dates agree, with Asa becoming king in 911 or 910 BC ([Encyclopedia of the Bible](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Asa)).",
+        "significance": "Asa shows Judah can turn back. The prophet Azariah gives the rule that all its later kings are tested by: \"If you seek Him, He will be found by you, but if you forsake Him, He will forsake you\" (2 Chr 15:2). Asa proves both halves of it. Even sick at the end of his life, \"he did not seek the LORD, but only the physicians\" (2 Chr 16:12).",
+        "thread": "Asa clears the idols from the land and restores the altar at God's house, but he can't keep his own heart from drifting, and the shrines come back. Jesus, born from Asa's line (Matt 1:7–8), comes to the Temple and drives out those who misuse it. His disciples remember the words, \"Zeal for Your house will consume Me\" (John 2:17). Asa turns from God when he's threatened. Jesus, facing death, prays, \"not My will, but Yours be done\" (Luke 22:42).",
+        "people": [
+            "asa-318",
+            "azariah-380",
+            "maachah-1841",
+            "hanani-1379",
+            "zerah-3046"
+        ],
+        "places": [
+            "jerusalem",
+            "mareshah",
+            "kidron"
+        ],
+        "cite": [
+            "https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Asa"
         ],
         "partOf": "the-kings"
     },
@@ -3151,7 +3222,7 @@
         },
         "agreement": "conventional",
         "verses": ["1 Kgs 16:29-33", "1 Kgs 17:1", "1 Kgs 18:1-46"],
-        "rank": 1,
+        "rank": 0,
         "branch": "northern-israel",
         "historicity": "plausible",
         "evidence": "Nothing outside the Bible records Elijah. Ahab himself is known from Assyrian records: the Kurkh stele of the Assyrian king Shalmaneser III, now in the British Museum, lists \"2,000 chariots, 10,000 soldiers of Ahab of Israel\" among the allies he fought at Qarqar in 853 BCE, a glimpse of the northern kingdom's power that fits the Bible's picture of Ahab and his marriage to Jezebel, a princess of Tyre ([COJS](https://cojs.org/kurkh_stele-_853_bce/)). Historians see Jezebel as trying to set up the worship of Baal in the capital, Samaria, against the party loyal to the LORD alone, whose voice was Elijah ([Britannica](https://www.britannica.com/biography/Ahab)).",
@@ -3164,6 +3235,42 @@
             "https://cojs.org/kurkh_stele-_853_bce/",
             "https://www.britannica.com/biography/Ahab"
         ]
+    },
+    {
+        "id": "jehoshaphats-victory",
+        "title": "Jehoshaphat's Victory",
+        "when": {
+            "at": -851,
+            "earliest": -852,
+            "latest": -848,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "2 Chr 20:1-30"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records Jehoshaphat or this battle, and only Chronicles tells of it; some historians think the invasion unlikely ([Jewish Virtual Library](https://www.jewishvirtuallibrary.org/jehoshaphat)). But Jehoshaphat's religious reforms and his alliance with the north are accepted ([Britannica](https://www.britannica.com/biography/Jehoshaphat)).",
+        "description": "Asa's son Jehoshaphat sends teachers through Judah with the book of God's law. Then a huge army from Moab, Ammon and Edom invades. Jehoshaphat is afraid, so he calls all Judah to pray at the Temple: \"We do not know what to do, but our eyes are upon You.\" God answers through a Levite named Jahaziel that they won't need to fight. The next day Jehoshaphat sends singers out ahead of his soldiers. As they sing, the invaders turn on one another, and Judah finds only their dead.",
+        "basis": "Chronicles tells it after the death of Ahab of Israel (2 Chr 18:34), who was still alive in 853 BCE. Jehoshaphat's own reign ends about 849 BC ([Britannica](https://www.britannica.com/biography/Jehoshaphat)). So it's placed about 852 BC.",
+        "significance": "Judah at its best: a king who knows he is powerless and trusts God. The answer, \"the battle does not belong to you, but to God\" (2 Chr 20:15), echoes Moses at the Red Sea: \"Stand firm and you will see the LORD's salvation\" (Exod 14:13). But Jehoshaphat has also married his son to Ahab's daughter Athaliah (2 Chr 18:1; 21:6), who will nearly wipe out David's family.",
+        "thread": "Judah is powerless, and God wins the battle for them while they only watch and praise. The New Testament says the same of what Jesus does: \"while we were still powerless, Christ died for the ungodly\" (Rom 5:6). At the cross He defeats the powers of evil, \"triumphing over them\" (Col 2:15), and God \"gives us the victory through our Lord Jesus Christ\" (1 Cor 15:57).",
+        "people": [
+            "jehoshaphat-808",
+            "jahaziel-699"
+        ],
+        "places": [
+            "jerusalem",
+            "engedi",
+            "jeruel",
+            "tekoa"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Jehoshaphat",
+            "https://www.jewishvirtuallibrary.org/jehoshaphat"
+        ],
+        "partOf": "the-kings"
     },
     {
         "id": "elijah-taken-up",
@@ -3188,7 +3295,7 @@
     },
     {
         "id": "naaman-is-healed",
-        "title": "Naaman Is Healed",
+        "title": "Elisha and Naaman",
         "when": {
             "at": -847,
             "earliest": -850,
@@ -3327,6 +3434,76 @@
         ]
     },
     {
+        "id": "joash-repairs-the-temple",
+        "title": "Joash Repairs the Temple",
+        "when": {
+            "from": "athaliah-and-the-hidden-king",
+            "after": 28,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "2 Kgs 12:1-21",
+            "2 Chr 24:1-27"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records Joash or the repairs. Historians accept the repairs, which fit how kings of the time looked after temples, but some doubt the story of Zechariah's murder, which only Chronicles tells ([Jewish Virtual Library](https://www.jewishvirtuallibrary.org/joash)).",
+        "description": "Joash, the boy king hidden from Queen Athaliah, grows up guided by the priest Jehoiada. Athaliah's family had robbed the Temple to worship Baal, so Joash has a chest set out for gifts, and the people gladly fill it. The Temple is restored. But when Jehoiada dies, Joash listens to Judah's officials and goes back to idols. Jehoiada's own son Zechariah warns him, and Joash has him stoned to death in the Temple courtyard. Soon after, Joash is wounded in war, and his own servants kill him.",
+        "basis": "The work was still not done in the twenty-third year of Joash's reign, when he took it in hand (2 Kgs 12:6–7). He became king about 835 BC, so that's about 813 BC. Zechariah's murder comes near the end of the reign, which lasted until about 798 BCE ([Jewish Virtual Library](https://www.jewishvirtuallibrary.org/joash)).",
+        "significance": "Joash does right only \"all the days of Jehoiada the priest\" (2 Chr 24:2): his faith leans on another man's, and falls when that man dies. In one reign he goes from restoring God's house to murdering God's prophet inside it. The same pattern keeps coming back in Judah's kings.",
+        "thread": "God keeps sending prophets to call His people back, and they won't listen (2 Chr 24:19). Jesus names Zechariah, \"killed between the altar and the sanctuary\", among the murdered prophets His own generation will answer for (Luke 11:51). Soon He too is rejected and killed. Zechariah dies saying, \"May the LORD see this and call you to account\" (2 Chr 24:22). Jesus dies praying, \"Father, forgive them\" (Luke 23:34).",
+        "people": [
+            "joash-1632",
+            "jehoiada-793",
+            "zacharias-3011"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.jewishvirtuallibrary.org/joash"
+        ],
+        "partOf": "the-kings"
+    },
+    {
+        "id": "uzziahs-pride",
+        "title": "Uzziah's Pride",
+        "when": {
+            "at": -749,
+            "earliest": -759,
+            "latest": -742,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "2 Chr 26:1-23",
+            "2 Kgs 15:1-7"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Two stone seals, whose find-spots are unknown, name servants of a king Uzziah ([Armstrong Institute](https://armstronginstitute.org/127-uzziah-uncovering-a-king-of-judah/print)), and a plaque from about AD 50 marks where \"the bones of Uzziah, the king of Judah\" were reburied ([COJS](https://cojs.org/king_uzziah_burial_inscription-_c-_50_ce/)). Historians accept his long, prosperous reign ([Britannica](https://www.britannica.com/biography/Uzziah)). That he had leprosy is in both Kings and Chronicles, but only Chronicles tells why.",
+        "description": "Uzziah becomes king of Judah at sixteen, and while he seeks God he succeeds: he beats the Philistines, fortifies Jerusalem and grows famous. But power makes him proud. He goes into the Temple to burn incense to God, a task only priests may do. Eighty-one priests come in to stop him, and as he rages at them, leprosy, a dreaded skin disease, breaks out on his forehead. He lives apart until he dies, shut out of the Temple, while his son Jotham governs.",
+        "basis": "The Bible gives no year, only that Jotham governed for Uzziah from then until he died (2 Chr 26:21). Britannica ends his reign about 742 BC by Assyrian records, or 739 by the Bible's count ([Britannica](https://www.britannica.com/biography/Uzziah)). It's placed a few years before that, about 750 BC.",
+        "significance": "Judah's kings often fall after they succeed: \"when Uzziah became powerful, his arrogance led to his own destruction\" (2 Chr 26:16). Even a good king can't come to God on his own terms. In the year Uzziah dies, Isaiah sees \"the King, the LORD of Hosts\" on His throne in the Temple (Isa 6:1–5).",
+        "thread": "In Israel kings came from Judah's tribe and priests from Levi's, so no king could be both. But God promised one who \"will be a priest on His throne\" (Zech 6:13). Jesus, also from Judah, is that king. Uzziah seized the priest's place; Jesus \"did not take upon Himself the glory of becoming a high priest\" but was called by God (Heb 5:5). Uzziah was shut out, but through Jesus anyone may \"approach the throne of grace with confidence\" (Heb 4:16).",
+        "people": [
+            "uzziah-375",
+            "azariah-385",
+            "jotham-1735",
+            "zechariah-3012"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.britannica.com/biography/Uzziah",
+            "https://cojs.org/king_uzziah_burial_inscription-_c-_50_ce/",
+            "https://armstronginstitute.org/127-uzziah-uncovering-a-king-of-judah/print"
+        ],
+        "partOf": "the-kings"
+    },
+    {
         "id": "isaiahs-call",
         "title": "Isaiah's Call",
         "when": {
@@ -3414,6 +3591,43 @@
         "partOf": "the-kings"
     },
     {
+        "id": "ahaz-shuts-the-temple",
+        "title": "Ahaz Shuts the Temple",
+        "when": {
+            "at": -730,
+            "earliest": -731,
+            "latest": -719,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "2 Kgs 16:1-20",
+            "2 Chr 28:1-27"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Ahaz himself is certain: the Assyrian king Tiglath-pileser III lists \"Jehoahaz of Judah\", Ahaz's full name, among the kings who paid him tribute ([COJS](https://cojs.org/tiglath-pileser_iii_and_the_syro-ephraimite_war-_kalah_palace_summary_inscription-_729_bce/)). Historians also accept that Assyria's gods came into the Temple in his reign ([Britannica](https://www.britannica.com/biography/Ahaz)). Nothing outside the Bible records him shutting its doors.",
+        "description": "Ahaz, king of Judah, worships idols and even sacrifices his own sons in fire. When the kings of Aram and northern Israel attack, the prophet Isaiah tells him to trust God. Instead Ahaz takes the Temple's silver and gold and sends it to the king of Assyria for help. Assyria saves him, but rules him from then on. Ahaz turns to the gods of Damascus, because their armies had beaten him. He has an altar like theirs built in the Temple, then cuts up the Temple's holy things, shuts its doors and sets up altars all over Jerusalem.",
+        "basis": "Ahaz reigned about 735–720 BC ([Britannica](https://www.britannica.com/biography/Ahaz)). He shuts the Temple after Assyria has come to his aid and taken Damascus, in the war ended by Tiglath-pileser III, whose record of Ahaz's tribute dates from 729 BCE ([COJS](https://cojs.org/tiglath-pileser_iii_and_the_syro-ephraimite_war-_kalah_palace_summary_inscription-_729_bce/)). Placed about 731 BC.",
+        "significance": "The house Solomon built for God is closed by a king of David's own line. Trouble usually drives Judah's kings back to God, but \"in the time of his distress, King Ahaz became even more unfaithful to the LORD\" (2 Chr 28:22). His son Hezekiah reopens the doors in the first month of his reign (2 Chr 29:3).",
+        "thread": "Ahaz is one of the worst kings in David's line, yet God doesn't break His promise to David. It's to Ahaz that He gives the sign of Immanuel, the child whose name means \"God with us\" (Isa 7:14). Matthew lists Ahaz among Jesus' ancestors (Matt 1:9). Ahaz gives up his sons to save himself. God \"did not spare His own Son but gave Him up for us all\" (Rom 8:32).",
+        "people": [
+            "ahaz-118",
+            "tilgath-pilneser",
+            "urijah-2903"
+        ],
+        "places": [
+            "jerusalem",
+            "damascus",
+            "valley-of-hinnom"
+        ],
+        "cite": [
+            "https://cojs.org/tiglath-pileser_iii_and_the_syro-ephraimite_war-_kalah_palace_summary_inscription-_729_bce/",
+            "https://www.britannica.com/biography/Ahaz"
+        ],
+        "partOf": "the-kings"
+    },
+    {
         "id": "the-fall-of-samaria",
         "title": "The Fall of Samaria",
         "when": {
@@ -3467,6 +3681,44 @@
         "partOf": "the-kings"
     },
     {
+        "id": "manassehs-evil-reign",
+        "title": "Manasseh's Evil Reign",
+        "when": {
+            "at": -669,
+            "earliest": -696,
+            "latest": -641,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "verses": [
+            "2 Kgs 21:1-18",
+            "2 Chr 33:1-20",
+            "2 Kgs 23:26-27",
+            "2 Kgs 24:3-4"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Manasseh himself is certain: a clay prism of the Assyrian king Esarhaddon, from about 673 BCE, names \"Manasseh, king of Judah\" ([Armstrong Institute](https://armstronginstitute.org/160-esarhaddon-prism-proves-king-manasseh)). Historians accept that idol worship returned in his reign, even in the Temple's courts, and that he was probably taken to Babylon in chains. Many doubt his repentance, which only Chronicles tells ([Britannica](https://www.britannica.com/biography/Manasseh-king-of-Judah)).",
+        "description": "Good king Hezekiah's son Manasseh undoes all his father did. He rebuilds the idols' shrines, puts an idol inside the Temple itself, sacrifices his own sons in fire, and fills Jerusalem with the blood of innocent people. God says through His prophets that Jerusalem will be destroyed for it. Then the Assyrians take Manasseh to Babylon in chains. There he humbles himself and prays, and God brings him home. He clears out the idols and worships God, but the damage to Judah is done.",
+        "basis": "Manasseh reigned fifty-five years (2 Kgs 21:1), the longest of Judah's kings. He died about 642 BCE. Britannica starts his reign about 686 ([Britannica](https://www.britannica.com/biography/Manasseh-king-of-Judah)); counting the full fifty-five years puts its start about 697. Placed near the middle, about 670 BC.",
+        "significance": "Manasseh takes Judah past the point of return. Even Josiah's reform can't undo it: the exile comes \"because of the sins of Manasseh\" (2 Kgs 24:3). Yet when the worst of the kings prays, God listens, and \"then Manasseh knew that the LORD is God\" (2 Chr 33:13).",
+        "thread": "Even Manasseh is in Jesus' family tree (Matt 1:10): the line that leads to the Saviour runs through people who need saving. God forgives the king himself, but the innocent blood he shed still brings Jerusalem down (2 Kgs 24:4). Jesus' blood does the opposite: it \"speaks a better word than the blood of Abel\" (Heb 12:24), and is \"poured out for many for the forgiveness of sins\" (Matt 26:28).",
+        "people": [
+            "manasseh-son-of-hezekiah",
+            "hezekiah-1512"
+        ],
+        "places": [
+            "jerusalem",
+            "babylon",
+            "valley-of-hinnom"
+        ],
+        "cite": [
+            "https://armstronginstitute.org/160-esarhaddon-prism-proves-king-manasseh",
+            "https://www.britannica.com/biography/Manasseh-king-of-Judah"
+        ],
+        "partOf": "the-kings"
+    },
+    {
         "id": "josiahs-reform",
         "title": "Josiah's Reform",
         "when": {
@@ -3497,6 +3749,43 @@
         "cite": [
             "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/",
             "https://www.britannica.com/biography/Josiah"
+        ],
+        "partOf": "the-kings"
+    },
+    {
+        "id": "jehoiakim-burns-the-scroll",
+        "title": "Jehoiakim Burns the Scroll",
+        "when": {
+            "at": -603,
+            "month": 9
+        },
+        "agreement": "accepted",
+        "verses": [
+            "Jer 36:1-32"
+        ],
+        "rank": 2,
+        "historicity": "plausible",
+        "evidence": "Nothing outside the Bible records the burning. But a clay seal impression dug up in Jerusalem, from shortly before the city fell, reads \"Belonging to Gemaryahu son of Shaphan\": the name of the official in whose room the scroll was first read, and who begged the king not to burn it ([COJS](https://cojs.org/gemaryahu_son_of_shaphan_bulla-_586_bce/)). Jehoiakim's reign is accepted as history ([Britannica](https://www.britannica.com/biography/Jehoiakim)).",
+        "description": "Jehoiakim, son of the good king Josiah, does evil. God tells the prophet Jeremiah to write down all his warnings that Babylon will destroy Judah, so that the people might turn and be forgiven. Jeremiah's scribe Baruch reads the scroll at the Temple, and frightened officials take it to the king. As each few columns are read, Jehoiakim cuts them off and burns them in his fire. He orders both men seized, but God hides them, and Jeremiah dictates it all again, with more added.",
+        "basis": "\"In the ninth month of the fifth year of Jehoiakim\" (Jer 36:9), late in 604 BC, the same month Babylon captured Ashkelon, on the coast near Judah ([Jewish Virtual Library](https://www.jewishvirtuallibrary.org/jehoiakim)).",
+        "significance": "When a lost scroll of God's law was read to Josiah, he tore his clothes in grief (2 Kgs 22:11). His son hears God's words and cuts them up, and nobody tears their garments (Jer 36:24). The scroll was a last offer of forgiveness (Jer 36:3). Judah's king refuses it, and within twenty years Jerusalem falls.",
+        "thread": "A king can burn the scroll but can't stop what God has said. \"The word of our God stands forever\" (Isa 40:8), and Jesus says the same of His own: \"Heaven and earth will pass away, but My words will never pass away\" (Matt 24:35). John calls Jesus Himself the Word, who \"became flesh\" (John 1:14). Rulers tried to destroy Him too, and He rose.",
+        "people": [
+            "jehoiakim",
+            "jeremiah-853",
+            "baruch-410",
+            "jehudi",
+            "gemariah-1296",
+            "elnathan-1181",
+            "delaiah-1004"
+        ],
+        "places": [
+            "jerusalem"
+        ],
+        "cite": [
+            "https://www.jewishvirtuallibrary.org/jehoiakim",
+            "https://cojs.org/gemaryahu_son_of_shaphan_bulla-_586_bce/",
+            "https://www.britannica.com/biography/Jehoiakim"
         ],
         "partOf": "the-kings"
     },

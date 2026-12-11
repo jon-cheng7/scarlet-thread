@@ -43,7 +43,7 @@ Main and branch are fixed per dataset, not per view: Judah is always the main li
 
 - **Main-line labels on the branch's side** keep to the band between the lines wherever the branch runs. Elsewhere they reach out as far as now. The limit applies per label, by the years it covers: one whose dot is before the split but whose text would reach over the branch's years keeps to the band too, or gives way, so the main line thins out there while the branch is in view. A timeline alone still spreads its labels to the other side as well.
 - The split and remerge curves cross that band. Labels may sit over them: the line passes beneath every label, card and title, and nearly vanishes where one covers it.
-- **A branch opens like a collection.** Until it takes a quarter of the screen's width, it shows only its line and title, with its key and most important entries (importance 0 and 1) on it once the line is drawn. Then all its entries appear. One picked from elsewhere shows anyway.
+- **A branch opens like a collection.** Until it takes a quarter of the screen's width, it shows only its line and title, with its key and most important entries (importance 0 and 1) on it once the line is drawn. Then all its entries appear. Too small even for its line, it folds away, and its key entries (importance 0) sit on the main line until it's back. One picked from elsewhere shows anyway.
 - **Branch labels go outwards from their own line**, away from the main line. What doesn't fit gathers into "14 more", as on the main line.
 - Labels on different lines never share stems, rows or crowds. Each line lays out on its own.
 - The years stay under the main line only. Both lines are on the same scale, so one axis serves both.

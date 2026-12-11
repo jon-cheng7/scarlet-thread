@@ -37,7 +37,7 @@ Eleven styles, each a token in `style.css`. The timeline's canvas uses the same 
 | `--st-display` | Newsreader | 22 / 500 | sections of the books view, what the site's title means |
 | `--st-heading` | Newsreader | 17 / 500 | the toolbar's sentence, the picked event's card, pane titles, passage references |
 | `--st-reading` | Newsreader | 17 / 400, line height 1.55 | descriptions, passage text |
-| `--st-name` | Newsreader | 15 / 400 (600 for the most important) | event labels, book names, notes in italic |
+| `--st-name` | Newsreader | 15 / 400 (event labels: 15 / 600 for the most important, 13 / 400 in soft ink for the rest) | event labels, book names, notes in italic |
 | `--st-body` | Inter | 13 / 400, line height 1.55 | panel text, inputs, dropdowns, lists |
 | `--st-control` | Inter | 13 / 500 | buttons |
 | `--st-meta` | Inter | 12 / 400 (500 for "14 more" and "Read more") | dates, hints, status |

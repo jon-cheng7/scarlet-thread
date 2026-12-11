@@ -324,8 +324,12 @@
                 "says": "A woman from Moab makes Israel's God her own: \"your people will be my people, and your God will be my God\" (Ruth 1:16)."
             },
             {
+                "at": "elijah-and-the-widow-of-zarephath",
+                "says": "A poor widow in Sidon, outside Israel, is down to her last meal when God sends the prophet Elijah to her. God feeds her through the famine and brings her dead son back to life, and she believes (1 Kgs 17:24). God's plan of redemption, His plan to save people, includes the poor of other nations."
+            },
+            {
                 "at": "naaman-is-healed",
-                "says": "Naaman commands the army of Israel's enemy, Aram. God heals him, and he promises to worship only Israel's God (2 Kgs 5:17). Jesus later reminds His own town that Naaman was a foreigner (Luke 4:27)."
+                "says": "Naaman is rich and powerful, commander of the army of Israel's enemy, Aram. He brings a fortune to pay for healing, but God heals him for free, and he promises to worship only Israel's God (2 Kgs 5:15–17). God's plan of redemption includes the rich too. Jesus later points to both the widow and Naaman (Luke 4:25–27)."
             },
             {
                 "at": "jonah-and-nineveh",
@@ -358,6 +362,77 @@
             {
                 "at": "john-on-patmos",
                 "says": "The promise to Abram is kept: a crowd too large to count, \"from every nation and tribe and people and tongue\" (Rev 7:9)."
+            }
+        ]
+    },
+    {
+        "id": "kings-of-israel",
+        "title": "Kings of Israel",
+        "about": "Every king falls short, and God's people wait for a perfect one.",
+        "stops": [
+            {
+                "at": "israel-asks-for-a-king",
+                "says": "God is Israel's king, but the people want a human one, \"like all the other nations\" (1 Sam 8:5). God warns them what kings will take from them, then lets them have one."
+            },
+            {
+                "at": "saul-rejected",
+                "says": "Saul, the first king, is tall and looks the part, but he won't do what God tells him. God rejects him as king (1 Sam 15:26)."
+            },
+            {
+                "at": "the-davidic-covenant",
+                "says": "David, the second king, loves God. God promises that his family will rule forever: \"your throne will be established forever\" (2 Sam 7:16)."
+            },
+            {
+                "at": "david-and-bathsheba",
+                "says": "But even David, Israel's greatest king, sleeps with another man's wife and has her husband killed. God forgives him, but he isn't the perfect king (2 Sam 12:13)."
+            },
+            {
+                "at": "solomons-fall",
+                "says": "David's son Solomon is the wisest of them all, but in his old age he worships other gods. Because of it, God tears most of the kingdom away from his family (1 Kgs 11:11)."
+            },
+            {
+                "at": "uzziahs-pride",
+                "says": "Solomon's family is left with the south, Judah. Some of its kings are good, like Uzziah, but success makes him proud. He takes the priests' place in the Temple, and God strikes him with leprosy (2 Chr 26:16–19)."
+            },
+            {
+                "at": "isaiahs-immanuel",
+                "says": "The prophet Isaiah tells of a king still to come: a child who will be called \"Mighty God\" and rule from David's throne with justice forever (Isa 9:6–7)."
+            },
+            {
+                "at": "manassehs-evil-reign",
+                "says": "First comes one of the worst. Manasseh fills Jerusalem with idols and innocent blood, and God says Judah will fall for it (2 Kgs 21:12–16)."
+            },
+            {
+                "at": "josiahs-reform",
+                "says": "Josiah turns to God with all his heart, like no king before or after him, and clears out the idols. But even he can't undo what Manasseh did (2 Kgs 23:25–26). Judah needs more than a good king."
+            },
+            {
+                "at": "the-fall-of-jerusalem",
+                "says": "Babylon destroys Jerusalem and takes Zedekiah, Judah's last king, away in chains (2 Kgs 25:7). David's throne is empty."
+            },
+            {
+                "at": "rebuilding-the-temple",
+                "says": "The people come home, but with no king of their own. The prophet Zechariah tells them one is coming, \"righteous and victorious, humble and riding on a donkey\" (Zech 9:9)."
+            },
+            {
+                "at": "the-birth-of-jesus",
+                "says": "The angel Gabriel tells Mary that God will give her son the throne of David, and \"His kingdom will never end\" (Luke 1:32–33)."
+            },
+            {
+                "at": "the-triumphal-entry",
+                "says": "Jesus rides into Jerusalem on a donkey, just as Zechariah said the king would (Matt 21:4–5)."
+            },
+            {
+                "at": "jesus-before-pilate",
+                "says": "The Roman governor asks Jesus if He is a king. He is, but not like the others: \"My kingdom is not of this world\" (John 18:36)."
+            },
+            {
+                "at": "jesus-is-crucified",
+                "says": "The sign on the cross reads \"The King of the Jews\" (John 19:19). Israel's kings sinned, and their people suffered for it. This king never sinned, and He suffers for His people's sins."
+            },
+            {
+                "at": "john-on-patmos",
+                "says": "John sees Jesus, born from David's family, on the throne of heaven (Rev 5:5; 22:1–3). The perfect king has come, and His reign never ends."
             }
         ]
     }
