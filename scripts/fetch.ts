@@ -1,10 +1,11 @@
 // Downloads the sources into data/raw/: Theographic at a pinned commit, the BSB text, the BSB
-// in USFM for its headings, and Natural Earth for the maps
+// in USFM for its headings, and Natural Earth and OpenBible.info's regions for the maps
 // Files already there are kept; pass --fresh to fetch them again
 
 import { access, mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
+import { regionFiles } from './regions.ts';
 
 /** the Theographic commit the build is checked against; moved on purpose, never left floating */
 const commit = '4886c5adb73e2237463cc35d3e97cb4a8614fabd';
@@ -28,6 +29,8 @@ const files: [url: string, path: string][] = [
             `data/raw/naturalearth/${name}.geojson`,
         ],
     ),
+    // OpenBible.info's regions, for the maps
+    ...regionFiles,
     // the STEPBible brief lexicons, for what each Hebrew and Greek word means
     ...(['Hebrew', 'Greek'] as const).map((tongue): [string, string] => [
         `${lexicons}/TBES${tongue[0]}%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20${tongue}%20-%20STEPBible.org%20CC%20BY.txt`,

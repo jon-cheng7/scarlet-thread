@@ -354,7 +354,6 @@ body {
     transition: transform var(--st-slow) var(--st-ease);
 }
 
-/* the Bible: shut, its front board lies over the back; opened, it turns out on the spine */
 .st-bible {
     display: grid;
     place-items: center;
@@ -377,35 +376,14 @@ body {
     stroke-linejoin: round;
 }
 
-.st-bible-whole,
-.st-bible-front {
+.st-bible .st-bible-leaf {
+    opacity: 0;
     transform-origin: 12px 12px;
-    transition: transform var(--st-slow) var(--st-ease);
-}
-
-.st-bible-whole {
-    transform: translateX(-4.5px);
-}
-
-.st-bible-front {
-    transform: scaleX(-1);
-}
-
-.st-bible .st-bible-cross {
-    transition: opacity var(--st-slow) var(--st-ease);
+    vector-effect: non-scaling-stroke;
 }
 
 .st-bible[aria-pressed='true'] {
     color: var(--st-ink);
-}
-
-.st-bible[aria-pressed='true'] .st-bible-whole,
-.st-bible[aria-pressed='true'] .st-bible-front {
-    transform: none;
-}
-
-.st-bible[aria-pressed='true'] .st-bible-cross {
-    opacity: 0;
 }
 
 /* light or dark: the sun's rays draw in and a bite leaves it a moon */
@@ -644,7 +622,7 @@ body {
     color: var(--st-ink);
 }
 
-/* the knowledge base: every person and place, each a card, and a page to each */
+/* the bank: every person and place, each a card, and a page to each */
 .st-lore {
     position: relative;
     flex: 1;
@@ -861,6 +839,17 @@ body {
     overflow: hidden;
     border-radius: var(--st-round-l);
     background: var(--st-water);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.st-map:active {
+    cursor: grabbing;
+}
+
+.st-map.st-in {
+    touch-action: none;
 }
 
 .st-map svg {
@@ -880,6 +869,19 @@ body {
 .st-map .st-map-land {
     fill: var(--st-surface);
     fill-rule: evenodd;
+}
+
+/* a region: no edge, only deeper where it's surer */
+.st-map .st-map-wash path {
+    fill: var(--st-ink);
+    fill-opacity: 0.018;
+    stroke: none;
+}
+
+.st-map .st-map-wash.st-home path,
+.st-map .st-map-wash.st-lit path {
+    fill: var(--st-scarlet);
+    fill-opacity: 0.03;
 }
 
 .st-map .st-map-lakes {
@@ -984,29 +986,73 @@ body {
     opacity: 0.12;
 }
 
+.st-panel .st-map {
+    position: relative;
+    top: 0;
+    height: 240px;
+    margin: 12px 0;
+}
+
+.st-panel-parts.st-some li:not(.st-lit),
 .st-lore-steps.st-some .st-lore-step:not(.st-lit) {
     opacity: 0.35;
 }
 
-.st-map-wider {
+.st-map-credit {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 3;
+    color: var(--st-ink-soft);
+    font: var(--st-label);
+    text-decoration: none;
+}
+
+.st-map-tools {
     position: absolute;
     right: 12px;
     bottom: 12px;
     z-index: 3;
-    min-height: 32px;
-    padding: 4px 12px;
+    display: flex;
+    gap: 4px;
+}
+
+.st-map-tool {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
     border: 0;
     border-radius: var(--st-round-full);
     background: var(--st-surface);
     box-shadow: var(--st-lift-2);
     color: var(--st-ink);
-    font: var(--st-control);
     cursor: pointer;
 }
 
+.st-map-tool:disabled {
+    color: var(--st-rule);
+    cursor: default;
+}
+
+.st-map .st-map-tool svg {
+    position: static;
+    width: 16px;
+    height: 16px;
+}
+
+.st-map .st-map-tool path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
 @media (pointer: coarse) {
-    .st-map-wider {
-        min-height: 44px;
+    .st-map-tool {
+        width: 44px;
+        height: 44px;
     }
 }
 
@@ -2798,25 +2844,42 @@ mark.st-verse {
     font: var(--st-meta);
 }
 
-/* a person or place with a card to open */
-.st-panel-name {
-    padding: 0;
+/* over a highlighted name: the offer to open its card */
+.st-inspect {
+    position: fixed;
+    z-index: 10;
+    display: flex;
+    gap: 4px;
+    max-width: calc(100% - 16px);
+    flex-wrap: wrap;
+}
+
+.st-inspect-name {
+    min-height: 32px;
+    padding: 4px 12px;
     border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    letter-spacing: inherit;
-    text-align: left;
-    text-decoration: underline dotted;
-    text-decoration-color: var(--st-ink-soft);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    border-radius: var(--st-round-full);
+    background: var(--st-ink);
+    box-shadow: var(--st-lift-2);
+    color: var(--st-paper);
+    font: var(--st-control);
     cursor: pointer;
 }
 
 @media (hover: hover) {
-    .st-panel-name:hover {
-        color: var(--st-scarlet);
+    .st-inspect-name:hover {
+        background: var(--st-scarlet);
+        color: var(--st-surface);
+    }
+}
+
+:root[data-st-mode='dark'] .st-inspect-name:hover {
+    color: var(--st-paper);
+}
+
+@media (pointer: coarse) {
+    .st-inspect-name {
+        min-height: 44px;
     }
 }
 

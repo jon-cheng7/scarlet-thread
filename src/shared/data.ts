@@ -250,12 +250,22 @@ export type Spot = {
     lat: number;
     lon: number;
     kind?: string;
+    /** what the text calls it, where that's not its name */
+    names?: string[];
     /** nobody's certain where it was */
     unsure?: boolean;
+    /** a region's rough extent as it lies flat: left, top, right, bottom */
+    box?: [number, number, number, number];
 };
 
 /** the maps' coasts, lakes and rivers, as svg paths */
-export type Land = { land: string; lakes: string; rivers: string };
+export type Land = {
+    land: string;
+    lakes: string;
+    rivers: string;
+    /** regions by id: each a few shapes, widest first, to lay over each other */
+    areas: Record<string, string[]>;
+};
 
 /** what a person or place is, opened from their name in the text; its id is theirs */
 export type Card = {
@@ -270,8 +280,13 @@ export type Card = {
     tagged?: string[];
     /** names that hold theirs but are someone else's */
     not?: string[];
+    /** entries it's in without being tagged there */
+    events?: string[];
     /** a place, not a person: worked out by the build */
     place?: boolean;
+    /** nothing's written on it yet, so it's only a place to see on the map: worked out by the
+     * build */
+    bare?: boolean;
 };
 
 export type ThreadKind =

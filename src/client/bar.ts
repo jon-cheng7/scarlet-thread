@@ -532,7 +532,7 @@ const stories = ({
     return { needle, list, shut: pop.shut };
 };
 
-/** the knowledge base: a pair of cards, which opens its page or goes back to the timeline */
+/** the bank: a pair of cards, which opens its page or goes back to the timeline */
 const lore = (go: () => void): HTMLButtonElement => {
     const svg = drawing(24, 24);
     svg.append(
@@ -543,33 +543,44 @@ const lore = (go: () => void): HTMLButtonElement => {
         shape('path', { d: 'M7 12.5H13M7 15.5H11' }),
     );
     const know = button('', go, 'st-dial st-know');
-    know.append(svg, 'Knowledge');
+    know.append(svg, 'Bank');
     return know;
 };
 
-/** the Bible, lying shut until it's opened: its front board turns on the spine */
+/** the Bible, lying open: a page turns over on the spine as it's opened, and back as it's closed */
 const book = ({ bible, bibles }: Parts): HTMLButtonElement => {
     const svg = drawing(24, 24);
-    const whole = shape('g', { class: 'st-bible-whole' });
-    const front = shape('g', { class: 'st-bible-front' });
-    front.append(
+    const right = 'M12 6.5C14.5 5 18 5 21 6V18.5C18 17.5 14.5 17.5 12 19';
+    const leaf = shape('path', { class: 'st-bible-leaf', d: right });
+    svg.append(
         shape('path', {
             d: 'M12 6.5C9.5 5 6 5 3 6V18.5C6 17.5 9.5 17.5 12 19',
         }),
-        // seen only while it's shut
-        shape('path', {
-            class: 'st-bible-cross',
-            d: 'M7.5 8.5V14.5M5.5 10.5H9.5',
-        }),
-    );
-    whole.append(
-        shape('path', {
-            d: 'M12 6.5C14.5 5 18 5 21 6V18.5C18 17.5 14.5 17.5 12 19',
-        }),
-        front,
+        shape('path', { d: right }),
         shape('path', { d: 'M12 6.5V19' }),
+        leaf,
     );
-    svg.append(whole);
+    const turn = (on: boolean): void => {
+        if (still.matches) return;
+        for (const a of leaf.getAnimations()) a.cancel();
+        const lifted = [
+            'none',
+            'skewY(-16deg) scaleX(0.6)',
+            'scaleX(0.01)',
+            'skewY(16deg) scaleX(-0.6)',
+            'scaleX(-1)',
+        ];
+        leaf.animate(
+            (on ? lifted : lifted.reverse()).map((transform) => ({
+                transform,
+                opacity: 1,
+            })),
+            {
+                duration: 1.5 * parseFloat(token('--st-slow')),
+                easing: token('--st-ease'),
+            },
+        );
+    };
     const node = button('', bible, 'st-bible');
     node.append(svg);
     node.setAttribute('aria-label', 'Bible');
@@ -577,6 +588,8 @@ const book = ({ bible, bibles }: Parts): HTMLButtonElement => {
         const on = bibles.some(
             (b) => b.classList.contains('st-shown') && b.offsetParent !== null,
         );
+        const was = node.getAttribute('aria-pressed');
+        if (was && was !== String(on)) turn(on);
         node.setAttribute('aria-pressed', String(on));
         node.title = on ? 'Close the Bible' : 'Open the Bible';
     };

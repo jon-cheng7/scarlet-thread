@@ -24,8 +24,10 @@ import { canon } from './canon.ts';
 import { bar, threaded, type Pair, type Way } from './bar.ts';
 import { el } from './dom.ts';
 import { steer, type Way as Arrow } from './input.ts';
+import { inspector } from './inspect.ts';
 import { load } from './load.ts';
 import { lore } from './lore.ts';
+import { isIn } from './names.ts';
 import { panel, type Following, type Pathed } from './panel.ts';
 import { reader } from './reader.ts';
 import { spot, story } from './story.ts';
@@ -42,7 +44,7 @@ const [
     tagViews,
     branches,
     paths,
-    cards,
+    inspectable,
     spots,
 ] = await Promise.all([
     load<Event[]>('events.json'),
@@ -58,6 +60,9 @@ const [
     document.fonts.load('17px "Newsreader Variable"'),
     document.fonts.load('13px "Inter Variable"'),
 ]);
+
+/** the people and places with more to read than where they are */
+const cards = inspectable.filter((c) => !c.bare);
 
 /** the datasets a timeline can show */
 type Dataset = { id: string; title: string; source: Source };
@@ -176,7 +181,7 @@ const slotted = (): Record<Side, Dated[]> => {
 const views = [
     { id: 'timeline', title: 'Events' },
     { id: 'books', title: 'Bible' },
-    { id: 'knowledge', title: 'Knowledge' },
+    { id: 'knowledge', title: 'Bank' },
 ];
 /** the lenses the books view can show: those over the text */
 const textLenses = lenses.filter((l) => l.over === 'text');
@@ -389,11 +394,12 @@ const card = panel(
         };
     },
     (e) => visit(e),
-    cards,
     (id) =>
         [...shown.above, ...shown.below]
-            .filter((e) => e.people.includes(id) || e.places.includes(id))
+            .filter((e) => inspectable.some((c) => c.id === id && isIn(c, e)))
             .sort((a, b) => spot(a) - spot(b)),
+    inspectable,
+    spots,
 );
 const pick = (e: Dated | undefined): void => {
     picked = e?.id;
@@ -892,10 +898,30 @@ app.append(
     stage,
     library,
     knowledge.node,
+    inspector({
+        cards: inspectable,
+        tags: () => (chosen.view === 'timeline' ? card.tags() : new Set()),
+        now: () => (chosen.view === 'knowledge' ? knowledge.card() : undefined),
+        open: (c) => {
+            if (chosen.view === 'timeline') return card.tell(c);
+            // no page of its own, so it's told of beside the timeline
+            if (c.bare) {
+                toolbar.turn('timeline');
+                requestAnimationFrame(() =>
+                    requestAnimationFrame(() => card.tell(c)),
+                );
+                return;
+            }
+            if (chosen.view === 'knowledge') return knowledge.open(c);
+            toolbar.turn('knowledge');
+            knowledge.show(c.id);
+            remember();
+        },
+    }),
 );
 lay();
 
-// on the knowledge base the keys aren't the timeline's, and Escape goes back
+// on the bank the keys aren't the timeline's, and Escape goes back
 window.addEventListener(
     'keydown',
     (e) => {

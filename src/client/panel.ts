@@ -12,10 +12,12 @@ import {
     type Historicity,
     type Lens,
     type Span,
+    type Spot,
     type TagView,
 } from '../shared/data.ts';
 import { spanLabel } from '../shared/refs.ts';
 import { button, el } from './dom.ts';
+import { chart, whereabouts } from './map.ts';
 import { linker } from './prose.ts';
 import { reader, type Motion } from './reader.ts';
 import { dateText, type Milestone } from './timeline.ts';
@@ -107,6 +109,10 @@ export type Panel = {
     read: (span: Span) => void;
     /** tell of a lens's milestone: its story, its part in the whole, and its sources */
     mark: (m: Milestone, lens?: string) => void;
+    /** tell of a person or place */
+    tell: (c: Card) => void;
+    /** who and where the entry shown is tagged with */
+    tags: () => Set<string>;
     /** how boxes slide and fade, for a reader elsewhere */
     motion: Motion;
 };
@@ -210,9 +216,11 @@ export const panel = (
     kin: (e: Dated) => Kin,
     /** pick an entry and bring it into sight, a collection opened */
     visit: (e: Dated) => void,
-    cards: Card[],
     /** the entries a person or place is in, in order */
     appears: (id: string) => Dated[],
+    cards: Card[],
+    /** where the places are */
+    spots: Spot[],
 ): Panel => {
     const byOrder = new Map(books.map((b) => [b.order, b]));
     const textLenses = lenses.filter((l) => l.over === 'text');
@@ -329,13 +337,10 @@ export const panel = (
         tags = new Set(e ? [...e.people, ...e.places] : []);
         home = e && { title: e.title, back };
     };
-    const links = linker(books, cards, read, (c) => card(c));
-    /** prose made live; a name isn't linked again once met */
-    const para = (
-        text: string,
-        className: string,
-        met = new Set<string>(),
-    ): HTMLElement[] => paragraphs(text, className, (t) => links(t, tags, met));
+    const links = linker(books, read);
+    /** prose made live */
+    const para = (text: string, className: string): HTMLElement[] =>
+        paragraphs(text, className, links);
 
     // the tab on the panel's edge that opens the thread, there only when the entry has one
     const tab = button('', () => toggle(), 'st-thread-tab');
@@ -706,6 +711,7 @@ export const panel = (
         const from = home;
         const down = node.scrollTop;
         const id = ` card ${c.id}`;
+        if (current === id) return;
         open(id);
         passage.shut();
         slideOut(tab);
@@ -726,6 +732,37 @@ export const panel = (
             },
         };
         const list = appears(c.id);
+        /** each event's row, to point out from the map */
+        const rows = new Map(
+            list.map((e) => [e.id, el('li', '', link(e))] as const),
+        );
+        const events = el('ul', 'st-panel-parts', ...rows.values());
+        const map = chart({
+            spots,
+            of: whereabouts(c, list),
+            home: c.place ? c.id : undefined,
+            cardOf: (id) => cards.find((x) => x.id === id),
+            open: card,
+            light: (some) => {
+                events.classList.toggle('st-some', !!some);
+                for (const [x, row] of rows)
+                    row.classList.toggle('st-lit', !!some?.includes(x));
+            },
+            press: (some) =>
+                rows.get(some[0] ?? '')?.scrollIntoView({
+                    block: 'center',
+                    behavior: still.matches ? 'auto' : 'smooth',
+                }),
+        });
+        if (map && !c.place)
+            for (const [x, row] of rows) {
+                const on = (): void => map.light(x);
+                const off = (): void => map.light(undefined);
+                row.addEventListener('pointerenter', on);
+                row.addEventListener('focusin', on);
+                row.addEventListener('pointerleave', off);
+                row.addEventListener('focusout', off);
+            }
         body.replaceChildren(
             from
                 ? button(from.title, back, 'st-reader-step st-reader-back')
@@ -736,18 +773,12 @@ export const panel = (
                 el('h2', 'st-panel-title', c.title),
                 closer,
             ),
-            el('p', 'st-panel-date', c.is),
-            ...para(c.about, 'st-panel-description', new Set([c.id])),
-            list.length
-                ? section(
-                      'Events',
-                      el(
-                          'ul',
-                          'st-panel-parts',
-                          ...list.map((e) => el('li', '', link(e))),
-                      ),
-                  )
-                : '',
+            // somewhere is first of all where it is
+            (c.place && map?.node) || '',
+            c.is ? el('p', 'st-panel-date', c.is) : '',
+            ...(c.about ? para(c.about, 'st-panel-description') : []),
+            (!c.place && map?.node) || '',
+            list.length ? section('Events', events) : '',
         );
         node.scrollTop = 0;
     };
@@ -761,6 +792,8 @@ export const panel = (
         bible,
         read,
         mark,
+        tell: card,
+        tags: () => tags,
         motion: { slideIn, slideOut, fade },
     };
 };

@@ -12,6 +12,7 @@ import type {
     DateSpec,
     Event,
     Lens,
+    Land,
     LensRange,
     MineEvent,
     MinePerson,
@@ -34,6 +35,7 @@ import type {
 import { agreements, historicities } from '../src/shared/data.ts';
 import { defaults, under, type Unsettled } from '../src/shared/dating.ts';
 import { land } from './land.ts';
+import { regions } from './regions.ts';
 import { bookFinder, loose, parseRef } from '../src/shared/refs.ts';
 
 const out = 'public/data';
@@ -661,6 +663,8 @@ for (const c of cards) {
         fail(`${where}: needs a title, an 'is' and an 'about'`);
     if (!c.names?.length && !c.tagged?.length)
         fail(`${where}: needs a name to find it by`);
+    for (const e of c.events ?? [])
+        if (!events.some((x) => x.id === e)) fail(`${where}: no entry '${e}'`);
     for (const bare of loose(c.about, findBook))
         fail(`${where}: '${bare}' needs its book, like 'Gen ${bare}'`);
 }
@@ -891,14 +895,52 @@ const named = new Set([
     ...placed.flatMap((e) => e.places),
     ...cards.map((c) => c.id),
 ]);
+const areas = await regions();
 const spots = places
     .filter((x) => named.has(x.id))
     .flatMap(({ id, name, lat, lon, kind }): Spot[] => {
         const mend = mends.find((m) => m.id === id);
-        const s = { id, name, lat, lon, kind, ...mend };
+        const box = areas.get(id)?.box;
+        const s = { id, name, lat, lon, kind, box, ...mend };
         return s.lat === undefined || s.lon === undefined
             ? []
             : [{ ...s, lat: s.lat, lon: s.lon }];
+    });
+
+/** names that could be a person's, another place's, or a plain word */
+const doubtful = (n: string): boolean =>
+    n.length <= 3 ||
+    people.some((x) => x.name === n) ||
+    places.filter((x) => !x.canonical && plain(x.name) === n).length > 1 ||
+    cards.some((c) => c.tagged?.includes(n));
+/** 'Antioch (Pisidia)' is Antioch */
+const plain = (name: string): string => name.replace(/ \(.*\)$/, '');
+// the places entries are tagged with that have no card, only somewhere on the map
+const bare = spots
+    .filter((s) => !carded.has(s.id))
+    .flatMap((s): Card[] => {
+        const all = [plain(s.name), ...(s.names ?? [])].filter(
+            (n) =>
+                !cards.some(
+                    (c) =>
+                        places.some((x) => x.id === c.id) &&
+                        c.names.includes(n),
+                ),
+        );
+        return all.length
+            ? [
+                  {
+                      id: s.id,
+                      title: s.name,
+                      is: '',
+                      about: '',
+                      names: all.filter((n) => !doubtful(n)),
+                      tagged: all.filter(doubtful),
+                      place: true,
+                      bare: true,
+                  },
+              ]
+            : [];
     });
 
 await rm(out, { recursive: true, force: true });
@@ -913,16 +955,19 @@ await Promise.all([
     write('mentions.json', mentions),
     write('places.json', places),
     write('spots.json', spots),
-    write('land.json', await land()),
+    write('land.json', {
+        ...(await land()),
+        areas: Object.fromEntries([...areas].map(([id, r]) => [id, r.washes])),
+    } satisfies Land),
     write('threads.json', threads),
     write('paths.json', paths),
-    write(
-        'cards.json',
-        cards.map((c) => ({
+    write('cards.json', [
+        ...cards.map((c) => ({
             ...c,
             place: places.some((x) => x.id === c.id),
         })),
-    ),
+        ...bare,
+    ]),
     write('lenses.json', lenses),
     write('dating.json', questions),
     write('tags.json', tagViews),

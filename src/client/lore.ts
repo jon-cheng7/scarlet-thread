@@ -1,9 +1,10 @@
-// The knowledge base: a page of every person and place with a card, in the order the story meets
+// The bank: a page of every person and place with a card, in the order the story meets
 // them or by name. Each opens out to a page of its own
 
 import type { Book, Card, Dated, Span, Spot } from '../shared/data.ts';
 import { button, el } from './dom.ts';
-import { chart } from './map.ts';
+import { chart, whereabouts } from './map.ts';
+import { isIn } from './names.ts';
 import { paragraphs } from './panel.ts';
 import { linker } from './prose.ts';
 import { spot } from './story.ts';
@@ -35,6 +36,8 @@ export type Lore = {
     fill: () => void;
     /** back from a card's own page to them all */
     back: () => void;
+    /** open a card's page, so that Back returns here */
+    open: (c: Card) => void;
     /** the card whose page is open */
     card: () => string | undefined;
     /** turn to a card's page, or to them all */
@@ -94,7 +97,7 @@ export const lore = ({
     out,
     visit,
 }: Parts): Lore => {
-    const links = linker(books, cards, read, (c) => open(c));
+    const links = linker(books, read);
     let kind: Kind = 'all';
     let order: Order = 'story';
     /** the card whose page is open, and how far down they all were left */
@@ -153,8 +156,7 @@ export const lore = ({
     const scroller = node.firstElementChild!;
     node.hidden = true;
 
-    const eventsOf = (c: Card): Dated[] =>
-        all.filter((e) => e.people.includes(c.id) || e.places.includes(c.id));
+    const eventsOf = (c: Card): Dated[] => all.filter((e) => isIn(c, e));
 
     /** the whole story as a line, with a notch at each of some entries. Evenly spread, or the
      * longest ages would squeeze the rest together */
@@ -176,7 +178,7 @@ export const lore = ({
         b.append(
             el('span', 'st-lore-name', c.title),
             el('span', 'st-lore-is', c.is),
-            el('span', 'st-lore-count', count(of.length)),
+            of.length ? el('span', 'st-lore-count', count(of.length)) : '',
             line(of),
         );
         return b;
@@ -245,9 +247,7 @@ export const lore = ({
             .filter((o) => o !== c)
             .map((o) => ({
                 o,
-                n: of.filter(
-                    (e) => e.people.includes(o.id) || e.places.includes(o.id),
-                ).length,
+                n: of.filter((e) => isIn(o, e)).length,
             }))
             .filter(({ n }) => n)
             .sort((a, b) => b.n - a.n)
@@ -260,20 +260,9 @@ export const lore = ({
         const rows = el('ol', 'st-lore-steps');
         /** each event's row, to point out from the map */
         const steps = new Map<string, HTMLElement>();
-        /** where the events are, each place with its own */
-        const at = new Map<string, string[]>();
-        if (c.place)
-            at.set(
-                c.id,
-                of.map((e) => e.id),
-            );
-        else
-            for (const e of of)
-                for (const p of e.places)
-                    at.set(p, [...(at.get(p) ?? []), e.id]);
         const map = chart({
             spots,
-            of: at,
+            of: whereabouts(c, of),
             home: c.place ? c.id : undefined,
             cardOf: (id) => cards.find((x) => x.id === id),
             open,
@@ -321,9 +310,7 @@ export const lore = ({
                     el('p', 'st-panel-label', c.place ? 'Place' : 'Person'),
                     el('h2', 'st-lore-feature', c.title),
                     el('p', 'st-lore-tag', c.is),
-                    ...paragraphs(c.about, 'st-lore-text', (t) =>
-                        links(t, new Set(), new Set([c.id])),
-                    ),
+                    ...paragraphs(c.about, 'st-lore-text', links),
                     others.length
                         ? el(
                               'section',
@@ -410,6 +397,7 @@ export const lore = ({
             if (shown) tell(shown);
         },
         back,
+        open,
         card: () => shown?.id,
         show: (id) => {
             shown = cards.find((c) => c.id === id);

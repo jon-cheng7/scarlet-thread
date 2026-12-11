@@ -1,15 +1,21 @@
 // The people and places named in a piece of prose that have a card to open
 
-import type { Card } from '../shared/data.ts';
+import type { Card, Event } from '../shared/data.ts';
 
-/** a name met in the text: where it sits, and whose it is */
-export type Name = { from: number; to: number; card: Card };
+/** whether an entry has someone or somewhere in it */
+export const isIn = (c: Card, e: Event): boolean =>
+    e.people.includes(c.id) ||
+    e.places.includes(c.id) ||
+    !!c.events?.includes(e.id);
 
-/** finds each card's name the first time it comes up, given the ids the entry is tagged with. A
- * name more than one of them could mean is left alone */
+/** a name met in the text: where it sits, and whose it is or could be */
+export type Name = { from: number; to: number; cards: Card[] };
+
+/** finds each card's names, given the ids the entry is tagged with to tell who's meant by a
+ * shared one */
 export const namer = (
     cards: Card[],
-): ((text: string, tags: Set<string>, met: Set<string>) => Name[]) => {
+): ((text: string, tags: Set<string>) => Name[]) => {
     /** whose each name could be, and whether only where they're tagged */
     const owners = new Map<string, { card: Card; tagged: boolean }[]>();
     const add = (names: string[], card?: Card, tagged = false): void => {
@@ -33,14 +39,16 @@ export const namer = (
         String.raw`(?<![\p{L}\p{N}]|\d )(?:${any})(?![\p{L}\p{N}]| \d)`,
         'gu',
     );
-    return (text, tags, met) =>
+    return (text, tags) =>
         [...text.matchAll(pattern)].flatMap((m): Name[] => {
-            const could = (owners.get(m[0]) ?? []).filter(
-                (o) => !o.tagged || tags.has(o.card.id),
-            );
-            const card = could[0]?.card;
-            if (!card || could.length > 1 || met.has(card.id)) return [];
-            met.add(card.id);
-            return [{ from: m.index, to: m.index + m[0].length, card }];
+            const all = owners.get(m[0]) ?? [];
+            const sure = all.filter((o) => !o.tagged || tags.has(o.card.id));
+            // somewhere with no more than a map isn't guessed at
+            const could = (
+                sure.length ? sure : all.filter((o) => !o.card.bare)
+            ).map((o) => o.card);
+            return could.length
+                ? [{ from: m.index, to: m.index + m[0].length, cards: could }]
+                : [];
         });
 };

@@ -1,4 +1,27 @@
 [
+    { "id": "adam-21", "name": "Adam (town)" },
+    {
+        "id": "antioch-pisidia",
+        "names": [
+            "Pisidian Antioch",
+            "Antioch in Pisidia",
+            "Antioch of Pisidia"
+        ]
+    },
+    { "id": "cenchreae", "names": ["Cenchrea"] },
+    { "id": "chebar", "names": ["Kebar"] },
+    { "id": "engedi", "names": ["En-gedi"] },
+    { "id": "kedesh-naphtali", "names": ["Kedesh"] },
+    { "id": "melita", "names": ["Malta"] },
+    { "id": "negeb", "names": ["Negev"] },
+    { "id": "phenice", "names": ["Phoenix"] },
+    { "id": "hiddekel", "names": ["Tigris"] },
+    { "id": "ur-of-the-chaldees", "names": ["Ur of the Chaldeans", "Ur"] },
+    {
+        "id": "united-kingdom-of-israel",
+        "lat": 32.1,
+        "lon": 35.2
+    },
     { "id": "greece", "lat": 39, "lon": 22 },
     { "id": "sheba", "lat": 15.43, "lon": 45.33 },
     { "id": "persia", "lat": 29.93, "lon": 52.89 },

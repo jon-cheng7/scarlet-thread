@@ -134,7 +134,7 @@ const draw = (lines: Point[][], end = ''): string =>
         })
         .join('');
 
-export const land = async (): Promise<Land> => {
+export const land = async (): Promise<Omit<Land, 'areas'>> => {
     const [coasts, lakes, streams] = await Promise.all([
         read('land'),
         read('lakes'),
