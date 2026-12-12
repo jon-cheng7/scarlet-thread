@@ -16,7 +16,7 @@ import {
     type TagView,
 } from '../shared/data.ts';
 import { spanLabel } from '../shared/refs.ts';
-import { button, el } from './dom.ts';
+import { button, el, time } from './dom.ts';
 import { chart, whereabouts } from './map.ts';
 import { linker } from './prose.ts';
 import { reader, type Motion } from './reader.ts';
@@ -202,8 +202,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const token = (name: string): string =>
     getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 /** a motion token's length in ms, or none when motion is reduced */
-const ms = (name: string): number =>
-    still.matches ? 0 : parseFloat(token(name)) || 0;
+const ms = (name: string): number => (still.matches ? 0 : time(token(name)));
 
 /** how far a sheet is dragged before it lets go, or grows */
 const pull = 80;

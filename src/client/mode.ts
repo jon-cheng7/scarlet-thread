@@ -1,6 +1,8 @@
 // Light or dark: the system's until it's switched here, then kept for next time. The pages set it
 // before anything is drawn
 
+import { time } from './dom.ts';
+
 export type Mode = 'light' | 'dark';
 
 const root = document.documentElement;
@@ -45,7 +47,7 @@ export const flip = (x: number, y: number): void => {
                     ),
                 },
                 {
-                    duration: parseFloat(css.getPropertyValue('--st-slow')),
+                    duration: time(css.getPropertyValue('--st-slow')),
                     easing: css.getPropertyValue('--st-ease').trim(),
                     pseudoElement: '::view-transition-new(root)',
                 },

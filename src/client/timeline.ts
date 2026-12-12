@@ -6,6 +6,7 @@
 // Collections can sit in collections, each opening only inside its open whole
 
 import type { Dated as Event, Flag, Span } from '../shared/data.ts';
+import { time } from './dom.ts';
 import { turned } from './mode.ts';
 import { even, type Scale } from './scale.ts';
 import { spot } from './story.ts';
@@ -154,7 +155,7 @@ const readInk = (): Ink => {
         rule: v('--st-rule'),
         scarlet: v('--st-scarlet'),
         shade: v('--st-shade'),
-        slow: still.matches ? 0 : parseFloat(v('--st-slow')) || 0,
+        slow: still.matches ? 0 : time(v('--st-slow')),
     };
 };
 

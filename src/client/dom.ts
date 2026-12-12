@@ -21,3 +21,7 @@ export function button(
     node.addEventListener('click', onClick);
     return node;
 }
+
+/** a CSS time in ms, whether written in ms or s, as the build may shorten it */
+export const time = (value: string): number =>
+    (parseFloat(value) || 0) * (/\ds\s*$/.test(value) ? 1000 : 1);

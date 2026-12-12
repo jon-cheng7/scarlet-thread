@@ -3,7 +3,7 @@
 // and with two timelines, how they share the line
 
 import type { Choice, Question } from '../shared/data.ts';
-import { button, el } from './dom.ts';
+import { button, el, time } from './dom.ts';
 import { flip, mode, turned } from './mode.ts';
 import { wheel, type Option } from './wheel.ts';
 
@@ -81,7 +81,7 @@ const rise = (nodes: HTMLElement[]): void =>
                 { opacity: 1, transform: 'none' },
             ],
             {
-                duration: parseFloat(token('--st-calm')),
+                duration: time(token('--st-calm')),
                 delay: i * 25,
                 easing: token('--st-ease-out'),
                 fill: 'backwards',
@@ -166,9 +166,9 @@ const drop = (
             transform: still.matches ? 'none' : 'scale(0.96)',
         };
         const here = { opacity: 1, transform: 'none' };
-        const time = parseFloat(token('--st-calm'));
+        const length = time(token('--st-calm'));
         const anim = tray.animate(on ? [away, here] : [here, away], {
-            duration: on ? time : (time * 2) / 3,
+            duration: on ? length : (length * 2) / 3,
             easing: token(on ? '--st-ease-out' : '--st-ease-in'),
         });
         void anim.finished.then(() => {
@@ -576,7 +576,7 @@ const book = ({ bible, bibles }: Parts): HTMLButtonElement => {
                 opacity: 1,
             })),
             {
-                duration: 1.5 * parseFloat(token('--st-slow')),
+                duration: 1.5 * time(token('--st-slow')),
                 easing: token('--st-ease'),
             },
         );
