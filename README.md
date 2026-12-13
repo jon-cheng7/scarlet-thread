@@ -2,7 +2,7 @@
 
 A visual way through the Bible: when things happened, who was there, and how it all connects. Made for leading fellowship and for personal study.
 
-The timeline comes first. For now it shows only what I place by hand in `data/mine/`, dated as I study the passages myself. The Bible dataset is only supplementary (books, people and places to link to); its events stay off the timeline. The history set is kept aside the same way. Everything shown is something I have seen and can defend.
+The timeline comes first. For now it shows only what I place by hand in `data/mine/`, dated as I study the passages myself. The Bible dataset is only supplementary (books, people and places to link to); its events stay off the timeline. The Ancient Near East is a second timeline to show beside it, dated but not rated. Everything shown is something I have seen and can defend.
 
 ## Running it
 
@@ -12,6 +12,7 @@ Needs Node 22.18 or later, and pnpm.
 pnpm install
 pnpm data     # fetch the sources (first time only) and build public/data/ and public/words/
 pnpm dev      # the site, on a local server
+pnpm phone    # the same, open to phones and tablets on the same Wi-Fi
 pnpm build    # typecheck, build the data, then the site into dist/
 ```
 
@@ -23,7 +24,8 @@ The timeline runs along the middle of the screen. Events grow from it on curved 
 
 - **The title** lies large and faint behind everything, at the bottom left, with what the scarlet thread is to its right.
 - **The toolbar** is a sentence saying what's on screen, like "Events of The Bible through the Redemptive lens", its changeable words to turn or open. The timelines and the lens, underlined, open a menu. The view is a wheel, as are the dating answers: the one chosen faces front, with its neighbours curving away above and below. Scroll a wheel, drag it, tap a neighbour, tap the word itself for the next, or use the arrow keys. The first word picks the view, **Events**, **Bible** or **Bank**, and the rest of the sentence follows from it. The pieces: `src/client/bar.ts` and `src/client/wheel.ts`.
-- **Choose what shows:** up to two timelines. Click their names in the sentence for a menu of all there are. A second joins the sentence with "and"; a third takes the second's place, and the last one can't be taken out. (For now there's only The Bible.) With two, the dating dial's tray also holds their layout, a pair of strands to click: **Split** puts one above the line and one below, and **Together**, the strands braided, runs both along both sides. One alone spreads over both sides.
+- **Choose what shows:** up to two timelines. Click their names in the sentence for a menu of all there are. A second joins the sentence with "and"; a third takes the second's place, and the last one can't be taken out. (The Bible, and The Ancient Near East.) With two, the dating dial's tray also holds their layout, a pair of strands to click: **Split** puts one above the line and one below, and **Together**, the strands braided, runs both along both sides. One alone spreads over both sides.
+- **On a phone:** the timeline runs down the page instead, earliest at the top, one entry to a row with its date beneath. Long empty stretches shrink to a note of how long they were, like "400 years". With two timelines chosen, each has a tab. Tap an entry to open its panel as a sheet. The toolbar becomes a dock along the bottom, in the thumb's reach: Timeline, Bible and Bank to go to, Threads to follow a story, and Options for the timelines, lens, dating and dark mode, each rising as a sheet.
 - **The Bible:** the book in the toolbar opens the reader in either view, where it was last or at Genesis 1, and the book opens and shuts with it. Opened this way, it stays until it's closed, whatever's picked.
 - **People and places:** highlight a name in a panel, the reader or the bank, and if it has a card, a button over it offers to inspect it: more about it and every event it's in, with the way back at the top. A place shows its map first of all, and one an entry is tagged with can be inspected for its map and events even with no card; only those with cards are in the bank. **Bank** in the toolbar opens a page of them all, in story order under their eras or A to Z, each with a line showing where in the story it comes; one opens to a page of its own, with its events to go to on the timeline who it's often alongside, and a map of where they happened: a place's with the others around it, a person's framed to everywhere their events are. Pointing at an event lights up its places, and at a place its events; a hollow dot is one nobody's certain of. Scroll or pinch to zoom, from the whole of the Bible's world down to a few towns, and drag to move. The maps are in `src/client/map.ts`, drawn from Natural Earth by `scripts/land.ts` with the regions' soft washes by `scripts/regions.ts`, with corrections to where places are in `data/mine/spots.json`, where `names` are what the text calls a place if not its own name. The cards are in `data/mine/cards.json`, where a card's `events` adds any it's in without being tagged there, as Israel's does; where two share a name, the entry's tags say which is meant, or both are offered. The pieces: `src/client/inspect.ts`, `src/client/names.ts`, `src/client/prose.ts` and `src/client/lore.ts`.
 - **Search the Bible:** the magnifying glass by the reader's pin looks for words in the passage open, lit where they fall, with Enter and the arrows to go from verse to verse. **Whole Bible** lists every verse in it that matches, and a click opens one in its chapter. Several words find them together, or else anywhere in the same verse; a word is found from its start, so "ark" won't find "dark". Escape ends it. The pieces: `src/client/find.ts`.
@@ -56,7 +58,7 @@ The toolbar's first word switches between **Events**, the timeline, **Bank**, th
 
 ## Editing, at `/dev`
 
-With `pnpm dev` running, `/dev` opens the editor for my own entries. It exists only on the dev server: the public build has neither the page nor its save endpoint.
+With `pnpm dev` running, `/dev` opens the editor for my own entries. It exists only on the dev server: the public build has neither the page nor its save endpoint. With `pnpm phone`, other devices can open it but only this computer can save.
 
 - **The timeline** runs across the top. Click an empty spot to start an entry at that year, or click an entry to edit it.
 - **Entries** lists everything in `data/mine/events.json`, by year.
@@ -83,7 +85,8 @@ The pieces: `dev.html` and `src/client/dev.ts` for the page, and the save endpoi
   - `threads.json`: connections between any two things.
   - `overrides.json`: changes to dataset entries, such as a re-dated event. The original is kept.
   - `lenses/`: groupings over time or over the text, one file each. A section may leave out both ends while it has no passages or years yet. `flags` lists the lens's milestones for the timeline, each with an `id`, a `title`, and the entry it flies from in `at`, or `yet: true` to fly from the stretch still to come. Its write-up is `description` (its story), `significance` (its part in the whole, citing as `[text](url)`) and `cite`; it needs no historicity or date.
-- **`data/drafts/history/`** holds well-attested history from outside the Bible, set aside for now: events (`events.json`) and a lens of the great empires. They take the same shape as own entries, and each has a `cite` link to check it against.
+- **`data/history/events.json`** is The Ancient Near East: the nations around Israel, from the first writing to the Bar Kokhba revolt, grouped by power (Ancient Egypt, Sumer and Babylon, the Assyrian, Babylonian and Persian Empires, Ancient Greece and Ancient Rome). An event goes in if it shaped the land of Israel or the powers that ruled it, or if it's famous enough to give a sense of time, like the Great Pyramid. Entries take the same shape as own ones, with a date, its basis and `cite` links, but no historicity and no tags: no view places them, not even the eras their years fall in.
+- **`data/drafts/history/`** holds the older draft of that set and a lens of the great empires, set aside.
 - **`data/drafts/`** holds drafts that aren't built yet. Moving a file into `data/mine/` puts it in.
 - **`data/drafts/archive/`** keeps the first round of entries, the Northern Israel branch, Redemptive's milestones and the lens drafts, set aside while the entries are rewritten from single events up. Their write-ups are there to reuse.
 
@@ -91,7 +94,7 @@ The pieces: `dev.html` and `src/client/dev.ts` for the page, and the save endpoi
 
 `TO-ADD.md` lists events still to add, with their drafts in `data/drafts/events/`.
 
-`STYLE.md` is the style guide: colour, type, space, shape, depth and motion. `UX.md` is the UI and UX guide: gestures over buttons, states, motion, responsive layout, accessibility, and a polish checklist.
+`STYLE.md` is the style guide: colour, type, space, shape, depth and motion. `MOBILE.md` is the guide for phones: the thumb's reach, the dock, sheets and touch. `UX.md` is the UI and UX guide: gestures over buttons, states, motion, responsive layout, accessibility, and a polish checklist.
 
 Verse refs can be written as `Gen.22.1-19`, `John 3:16`, `2 Kings 18` or `Obad 2`. In an entry's text, every reference names its book, like `(Gen 21:5; 25:26)`, so it can be linked: after a comma or a semicolon the same book carries on, and the build refuses a chapter and verse with no book before it. A blank line starts a new paragraph, and a paragraph whose every line starts with a number and a full stop, like `1. Frogs`, shows as a numbered list.
 
@@ -131,4 +134,4 @@ The build refuses to write anything while `data/mine/` has a problem, and says w
 - The maps' coasts, lakes and rivers: [Natural Earth](https://www.naturalearthdata.com), in the public domain.
 - The maps' regions: adapted from [OpenBible.info](https://www.openbible.info/geo/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - The meanings of Hebrew and Greek words: the [STEPBible](https://STEPBible.github.io/STEPBible-Data) brief lexicons, by Tyndale House and STEPBible.org, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), reformatted from html to plain text.
-- History dates (set aside for now) checked against Wikipedia; each entry links its page.
+- The Ancient Near East's dates checked against Britannica and Wikipedia; each entry links its pages.

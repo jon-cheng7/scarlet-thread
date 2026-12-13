@@ -1,0 +1,820 @@
+[
+    {
+        "id": "ancient-egypt",
+        "title": "Ancient Egypt",
+        "collection": true,
+        "rank": 0,
+        "description": "The kingdom of the Nile, ruled by pharaohs for about three thousand years. Egypt is where Joseph rises, where Israel is enslaved, and where it is freed in the Exodus."
+    },
+    {
+        "id": "egypt-is-united",
+        "title": "Egypt Is United",
+        "when": {
+            "at": -3099,
+            "rough": true,
+            "earliest": -3149,
+            "latest": -2899
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Upper and Lower Egypt become one kingdom under a single king, and the line of pharaohs begins.",
+        "basis": "Many scholars name Narmer as the first king of a united Egypt, at the end of the 4th millennium BC ([Wikipedia](https://en.wikipedia.org/wiki/Narmer)). Britannica places the legendary first king, Menes, about 2900 BC ([Britannica](https://www.britannica.com/biography/Menes)). Placed about 3100 BC.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Narmer",
+            "https://www.britannica.com/biography/Menes"
+        ],
+        "partOf": "ancient-egypt"
+    },
+    {
+        "id": "the-great-pyramid",
+        "title": "The Great Pyramid",
+        "when": {
+            "at": -2559,
+            "rough": true,
+            "earliest": -2588,
+            "latest": -2449
+        },
+        "agreement": "conventional",
+        "rank": 1,
+        "description": "King Khufu builds the largest of the pyramids at Giza as his tomb. It stood about 147 metres tall, and it is the last of the Seven Wonders of the ancient world still standing.",
+        "basis": "Khufu reigned in the 26th century BC ([Wikipedia](https://en.wikipedia.org/wiki/Khufu)). Britannica dates his dynasty about 2543–2436 BC and puts the pyramid's completion in the early 25th century BC ([Britannica](https://www.britannica.com/place/Great-Pyramid-of-Giza)). Placed about 2560 BC, the usual date.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Khufu",
+            "https://www.britannica.com/place/Great-Pyramid-of-Giza"
+        ],
+        "partOf": "ancient-egypt"
+    },
+    {
+        "id": "the-hyksos-rule-egypt",
+        "title": "The Hyksos Rule Egypt",
+        "when": {
+            "at": -1629,
+            "rough": true,
+            "until": -1529
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Kings of Syro-Palestinian origin, most with Semitic names, rule northern Egypt from Avaris in the Nile Delta. Their name means \"rulers of foreign lands\".",
+        "basis": "Britannica dates their dynasty from about 1630 to 1530 BC ([Britannica](https://www.britannica.com/topic/Hyksos-Egyptian-dynasty)).",
+        "cite": [
+            "https://www.britannica.com/topic/Hyksos-Egyptian-dynasty",
+            "https://en.wikipedia.org/wiki/Hyksos"
+        ],
+        "partOf": "ancient-egypt"
+    },
+    {
+        "id": "the-amarna-letters",
+        "title": "The Amarna Letters",
+        "when": {
+            "at": -1359,
+            "rough": true,
+            "until": -1329
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Clay tablets from the court of Egypt record letters with the great powers and with the kings of Canaan's cities, who ask Pharaoh for help against their enemies.",
+        "basis": "The letters date from about 1360 to 1330 BC ([Wikipedia](https://en.wikipedia.org/wiki/Amarna_letters)), in the reigns of Amenhotep III and Akhenaten ([Britannica](https://www.britannica.com/topic/Amarna-Letters)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Amarna_letters",
+            "https://www.britannica.com/topic/Amarna-Letters"
+        ],
+        "partOf": "ancient-egypt"
+    },
+    {
+        "id": "tutankhamun",
+        "title": "Tutankhamun",
+        "when": {
+            "at": -1332,
+            "rough": true,
+            "until": -1323
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "The boy king Tutankhamun rules Egypt. His tomb, found nearly untouched in the Valley of the Kings in 1922, makes him the best known of the pharaohs.",
+        "basis": "Britannica dates his reign about 1333–1324 BC ([Britannica](https://www.britannica.com/biography/Tutankhamun)).",
+        "cite": ["https://www.britannica.com/biography/Tutankhamun"],
+        "partOf": "ancient-egypt"
+    },
+    {
+        "id": "ramesses-the-great",
+        "title": "Ramesses the Great",
+        "when": {
+            "at": -1278,
+            "until": -1212
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "Ramesses II reigns for 66 years, the second longest reign in Egypt's history. He fights the Hittites and fills Egypt with temples and giant statues of himself. Many take him for the pharaoh of the Exodus.",
+        "basis": "Britannica dates his reign 1279–1213 BC ([Britannica](https://www.britannica.com/biography/Ramses-II-king-of-Egypt)).",
+        "cite": [
+            "https://www.britannica.com/biography/Ramses-II-king-of-Egypt"
+        ],
+        "partOf": "ancient-egypt"
+    },
+    {
+        "id": "the-merneptah-stele",
+        "title": "The Merneptah Stele",
+        "when": {
+            "at": -1207,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "Pharaoh Merneptah, Ramesses' son, carves a list of his victories in stone. Among the peoples he claims to have beaten is \"Israel\", the oldest mention of Israel outside the Bible.",
+        "basis": "Merneptah reigned 1213–1203 BC ([Britannica](https://www.britannica.com/biography/Merneptah)), and the stele dates from about 1208 BC, his fifth year ([Wikipedia](https://en.wikipedia.org/wiki/Merneptah_Stele)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Merneptah_Stele",
+            "https://www.britannica.com/biography/Merneptah"
+        ],
+        "partOf": "ancient-egypt"
+    },
+    {
+        "id": "shoshenq-invades-canaan",
+        "title": "Shoshenq Invades Canaan",
+        "when": {
+            "at": -924,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Pharaoh Shoshenq I, the Bible's Shishak, marches into Canaan and celebrates his victories on the walls of the temple at Karnak.",
+        "basis": "Shoshenq reigned about 943–923 BC, and the Bible's account of Shishak's attack on Jerusalem is dated about 930 BC ([Britannica](https://www.britannica.com/biography/Sheshonk-I)). Placed about 925 BC.",
+        "cite": ["https://www.britannica.com/biography/Sheshonk-I"],
+        "partOf": "ancient-egypt"
+    },
+    {
+        "id": "the-battle-of-megiddo",
+        "title": "The Battle of Megiddo",
+        "when": {
+            "at": -608
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Pharaoh Necho II marches north to help the failing Assyrians against Babylon. King Josiah of Judah blocks his way at Megiddo and is killed.",
+        "basis": "Fought in 609 BC ([Wikipedia](https://en.wikipedia.org/wiki/Battle_of_Megiddo_(609_BC))), the year Josiah died ([Britannica](https://www.britannica.com/biography/Josiah)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Battle_of_Megiddo_(609_BC)",
+            "https://www.britannica.com/biography/Josiah"
+        ],
+        "partOf": "ancient-egypt"
+    },
+    {
+        "id": "cleopatra-dies",
+        "title": "Cleopatra Dies",
+        "when": {
+            "at": -29
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "Cleopatra, the last queen of Egypt, dies after Octavian's Roman armies defeat her and Mark Antony. Egypt becomes part of the Roman Empire.",
+        "basis": "She died in August 30 BC ([Britannica](https://www.britannica.com/biography/Cleopatra-queen-of-Egypt)).",
+        "cite": [
+            "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+        ],
+        "partOf": "ancient-egypt"
+    },
+    {
+        "id": "sumer-and-babylon",
+        "title": "Sumer and Babylon",
+        "collection": true,
+        "rank": 1,
+        "description": "The first cities, kingdoms and empires of Mesopotamia, the land between the Tigris and Euphrates rivers, where Abraham's family came from."
+    },
+    {
+        "id": "writing-begins",
+        "title": "Writing Begins",
+        "when": {
+            "at": -3199,
+            "rough": true,
+            "earliest": -3299,
+            "latest": -3099
+        },
+        "agreement": "conventional",
+        "rank": 1,
+        "description": "In Sumer, in southern Mesopotamia, scribes begin pressing signs into clay tablets. It grows into cuneiform, the earliest known writing.",
+        "basis": "The earliest tablets come from Uruk at the end of the 4th millennium BC, about 3300–3100 BC ([Wikipedia](https://en.wikipedia.org/wiki/Cuneiform)). Placed about 3200 BC.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Cuneiform",
+            "https://www.britannica.com/topic/cuneiform"
+        ],
+        "partOf": "sumer-and-babylon"
+    },
+    {
+        "id": "sargon-of-akkad",
+        "title": "Sargon of Akkad",
+        "when": {
+            "at": -2333,
+            "rough": true,
+            "until": -2278
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Sargon conquers all of southern Mesopotamia and parts of Syria, Anatolia and Iran, building one of the world's first empires.",
+        "basis": "Britannica dates his reign about 2334–2279 BC ([Britannica](https://www.britannica.com/biography/Sargon)).",
+        "cite": ["https://www.britannica.com/biography/Sargon"],
+        "partOf": "sumer-and-babylon"
+    },
+    {
+        "id": "ur-at-its-height",
+        "title": "Ur at Its Height",
+        "when": {
+            "at": -2111,
+            "rough": true,
+            "until": -2003
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "The kings of Ur rule Mesopotamia for about a century from their city, the Ur of the Chaldeans that Abraham's family later leaves for Canaan.",
+        "basis": "The Third Dynasty of Ur ruled about 2112–2004 BC by the middle chronology ([Wikipedia](https://en.wikipedia.org/wiki/Third_Dynasty_of_Ur)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Third_Dynasty_of_Ur",
+            "https://www.britannica.com/place/Ur"
+        ],
+        "partOf": "sumer-and-babylon"
+    },
+    {
+        "id": "hammurabis-laws",
+        "title": "Hammurabi's Laws",
+        "when": {
+            "at": -1753,
+            "rough": true,
+            "earliest": -1791,
+            "latest": -1749
+        },
+        "agreement": "conventional",
+        "rank": 1,
+        "description": "King Hammurabi of Babylon carves nearly three hundred laws on a stone pillar, once thought the oldest set of laws in history.",
+        "basis": "Hammurabi reigned about 1792–1750 BC ([Britannica](https://www.britannica.com/biography/Hammurabi)). Placed about 1754 BC, late in his reign.",
+        "cite": ["https://www.britannica.com/biography/Hammurabi"],
+        "partOf": "sumer-and-babylon"
+    },
+    {
+        "id": "the-assyrian-empire",
+        "title": "Assyria",
+        "collection": true,
+        "rank": 1,
+        "description": "The empire of northern Mesopotamia, ruled from Nineveh. It destroys the northern kingdom of Israel and nearly takes Jerusalem."
+    },
+    {
+        "id": "the-battle-of-qarqar",
+        "title": "The Battle of Qarqar",
+        "when": {
+            "at": -852
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Shalmaneser III of Assyria fights a coalition of kings that includes King Ahab of Israel. Assyrian records give Ahab two thousand chariots.",
+        "basis": "Fought in 853 BC ([Britannica](https://www.britannica.com/biography/Shalmaneser-III); [Wikipedia](https://en.wikipedia.org/wiki/Battle_of_Qarqar)).",
+        "cite": [
+            "https://www.britannica.com/biography/Shalmaneser-III",
+            "https://en.wikipedia.org/wiki/Battle_of_Qarqar"
+        ],
+        "partOf": "the-assyrian-empire"
+    },
+    {
+        "id": "the-black-obelisk",
+        "title": "The Black Obelisk",
+        "when": {
+            "at": -840,
+            "rough": true,
+            "earliest": -841,
+            "latest": -823
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Shalmaneser III's black stone monument shows King Jehu of Israel bowing before him and bringing tribute. It is the only known picture of a king of Israel.",
+        "basis": "Shalmaneser reigned 858–824 BC and Jehu 842–815 BC ([Britannica](https://www.britannica.com/topic/Black-Obelisk)). Placed about 841 BC, early in Jehu's reign.",
+        "cite": ["https://www.britannica.com/topic/Black-Obelisk"],
+        "partOf": "the-assyrian-empire"
+    },
+    {
+        "id": "tiglath-pileser-iii",
+        "title": "Tiglath-pileser III",
+        "when": {
+            "at": -744,
+            "until": -726
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Tiglath-pileser III makes Assyria the greatest power of its time and brings Syria and Palestine under its control. Israel and Judah both pay him tribute.",
+        "basis": "Britannica dates his reign 745–727 BC ([Britannica](https://www.britannica.com/biography/Tiglath-pileser-III)).",
+        "cite": ["https://www.britannica.com/biography/Tiglath-pileser-III"],
+        "partOf": "the-assyrian-empire"
+    },
+    {
+        "id": "assyria-takes-samaria",
+        "title": "Assyria Takes Samaria",
+        "when": {
+            "at": -721,
+            "rough": true,
+            "earliest": -724,
+            "latest": -719
+        },
+        "agreement": "conventional",
+        "rank": 1,
+        "description": "After a siege of several years, Assyria captures Samaria, the capital of northern Israel. Its people are scattered across the empire, and the northern kingdom ends.",
+        "basis": "Samaria fell some time in the 720s, to Shalmaneser V or Sargon II ([Wikipedia](https://en.wikipedia.org/wiki/Sargon_II)). Usually dated 722 BC.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Sargon_II",
+            "https://en.wikipedia.org/wiki/Shalmaneser_V"
+        ],
+        "partOf": "the-assyrian-empire"
+    },
+    {
+        "id": "the-siege-of-lachish",
+        "title": "The Siege of Lachish",
+        "when": {
+            "at": -700
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "Sennacherib of Assyria invades Judah and takes the walled town of Lachish. He covers the walls of his palace in Nineveh with carvings of the siege.",
+        "basis": "The siege was in 701 BC ([Wikipedia](https://en.wikipedia.org/wiki/Siege_of_Lachish)), in the reign of Sennacherib, 705–681 BC ([Britannica](https://www.britannica.com/biography/Sennacherib)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Siege_of_Lachish",
+            "https://www.britannica.com/biography/Sennacherib"
+        ],
+        "partOf": "the-assyrian-empire"
+    },
+    {
+        "id": "the-fall-of-nineveh",
+        "title": "The Fall of Nineveh",
+        "when": {
+            "at": -611
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "The Medes and Babylonians besiege and take Nineveh, Assyria's capital, one of the greatest cities in the world. The Assyrian Empire collapses.",
+        "basis": "Nineveh fell in 612 BC ([Wikipedia](https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC))).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC)",
+            "https://www.britannica.com/place/Nineveh-ancient-city-Iraq"
+        ],
+        "partOf": "the-assyrian-empire"
+    },
+    {
+        "id": "the-babylonian-empire",
+        "title": "Babylon",
+        "collection": true,
+        "rank": 1,
+        "description": "The Chaldean kings of Babylon, who take Assyria's place, destroy Jerusalem and carry Judah into exile."
+    },
+    {
+        "id": "the-battle-of-carchemish",
+        "title": "The Battle of Carchemish",
+        "when": {
+            "at": -604
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Nebuchadnezzar of Babylon defeats the Egyptians at Carchemish on the Euphrates and drives them out of Syria. Judah falls under Babylon.",
+        "basis": "Fought in 605 BC ([Britannica](https://www.britannica.com/event/Battle-of-Carchemish)).",
+        "cite": ["https://www.britannica.com/event/Battle-of-Carchemish"],
+        "partOf": "the-babylonian-empire"
+    },
+    {
+        "id": "babylon-takes-jerusalem",
+        "title": "Babylon Takes Jerusalem",
+        "when": {
+            "at": -596
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Nebuchadnezzar takes Jerusalem and carries its young king and its leading people off to Babylon.",
+        "basis": "Babylon's first conquest of Judah came in 598/7 BC ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)).",
+        "cite": [
+            "https://www.britannica.com/event/Babylonian-Captivity",
+            "https://www.britannica.com/biography/Nebuchadnezzar-II"
+        ],
+        "partOf": "the-babylonian-empire"
+    },
+    {
+        "id": "babylon-destroys-jerusalem",
+        "title": "Babylon Destroys Jerusalem",
+        "when": {
+            "at": -585,
+            "earliest": -586,
+            "latest": -585
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "After a long siege, the Babylonians burn Jerusalem and its Temple and take most of its people into exile.",
+        "basis": "Britannica dates the second conquest 587/6 BC ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)).",
+        "cite": ["https://www.britannica.com/event/Babylonian-Captivity"],
+        "partOf": "the-babylonian-empire"
+    },
+    {
+        "id": "the-fall-of-babylon",
+        "title": "The Fall of Babylon",
+        "when": {
+            "at": -538
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "Cyrus the Great of Persia conquers Babylon, ending the last Mesopotamian kingdom. The Cyrus Cylinder records how he let the peoples Babylon had taken return to their gods' temples.",
+        "basis": "Babylon fell in 539 BC ([Wikipedia](https://en.wikipedia.org/wiki/Fall_of_Babylon); [Wikipedia](https://en.wikipedia.org/wiki/Cyrus_Cylinder)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Fall_of_Babylon",
+            "https://en.wikipedia.org/wiki/Cyrus_Cylinder"
+        ],
+        "partOf": "the-babylonian-empire"
+    },
+    {
+        "id": "the-persian-empire",
+        "title": "Persia",
+        "collection": true,
+        "rank": 1,
+        "description": "The Achaemenid Empire of Persia, the largest of its time, which lets the Jews go home and rebuild."
+    },
+    {
+        "id": "cyrus-founds-persia",
+        "title": "Cyrus Founds Persia",
+        "when": {
+            "at": -549
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Cyrus the Great founds the Persian Empire. It grows to stretch from Greece to the Indus River.",
+        "basis": "Cyrus founded the Achaemenid Empire in 550 BC ([Wikipedia](https://en.wikipedia.org/wiki/Achaemenid_Empire); [Britannica](https://www.britannica.com/biography/Cyrus-the-Great)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Achaemenid_Empire",
+            "https://www.britannica.com/biography/Cyrus-the-Great"
+        ],
+        "partOf": "the-persian-empire"
+    },
+    {
+        "id": "the-battle-of-marathon",
+        "title": "The Battle of Marathon",
+        "when": {
+            "at": -489
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "On the plain of Marathon, the Athenians beat back the first Persian invasion of Greece in a single afternoon.",
+        "basis": "Fought in September 490 BC ([Britannica](https://www.britannica.com/event/Battle-of-Marathon)).",
+        "cite": ["https://www.britannica.com/event/Battle-of-Marathon"],
+        "partOf": "the-persian-empire"
+    },
+    {
+        "id": "xerxes-invades-greece",
+        "title": "Xerxes Invades Greece",
+        "when": {
+            "at": -479
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Xerxes of Persia, the Ahasuerus of the book of Esther, invades Greece. He wins at Thermopylae, but the Greek fleet destroys his navy at Salamis.",
+        "basis": "Xerxes reigned 486–465 BC and invaded Greece in 480 BC ([Britannica](https://www.britannica.com/biography/Xerxes-I); [Britannica](https://www.britannica.com/event/Battle-of-Salamis)).",
+        "cite": [
+            "https://www.britannica.com/biography/Xerxes-I",
+            "https://www.britannica.com/event/Battle-of-Salamis"
+        ],
+        "partOf": "the-persian-empire"
+    },
+    {
+        "id": "ancient-greece",
+        "title": "Greece",
+        "collection": true,
+        "rank": 1,
+        "description": "The Greek world, from the first Olympics to Alexander the Great and the kings who split his empire. Greek becomes the common language of the east, and of the New Testament."
+    },
+    {
+        "id": "the-first-olympic-games",
+        "title": "The First Olympic Games",
+        "when": {
+            "at": -775
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "The Greeks hold games at Olympia in honour of Zeus, every four years. Later Greeks count their years from them.",
+        "basis": "The first Games are traditionally dated to 776 BC ([Wikipedia](https://en.wikipedia.org/wiki/Ancient_Olympic_Games)).",
+        "cite": ["https://en.wikipedia.org/wiki/Ancient_Olympic_Games"],
+        "partOf": "ancient-greece"
+    },
+    {
+        "id": "the-parthenon",
+        "title": "The Parthenon",
+        "when": {
+            "at": -446,
+            "until": -431
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Athens builds the Parthenon, a temple to the goddess Athena on the Acropolis, at the height of its power.",
+        "basis": "Begun in 447 BC and finished in 438 BC, with its decoration done by 432 BC ([Wikipedia](https://en.wikipedia.org/wiki/Parthenon)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Parthenon",
+            "https://www.britannica.com/place/Parthenon"
+        ],
+        "partOf": "ancient-greece"
+    },
+    {
+        "id": "the-death-of-socrates",
+        "title": "The Death of Socrates",
+        "when": {
+            "at": -398
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Athens puts the philosopher Socrates to death. His pupil Plato, and Plato's pupil Aristotle, carry on his work.",
+        "basis": "Socrates died in 399 BC ([Britannica](https://www.britannica.com/biography/Socrates)).",
+        "cite": ["https://www.britannica.com/biography/Socrates"],
+        "partOf": "ancient-greece"
+    },
+    {
+        "id": "alexander-takes-tyre",
+        "title": "Alexander Takes Tyre",
+        "when": {
+            "at": -331
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Alexander the Great besieges and takes the island city of Tyre, then marches through Judea to Egypt, where he founds Alexandria.",
+        "basis": "Tyre fell in 332 BC ([Wikipedia](https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC))), and Alexandria was founded the same year ([Britannica](https://www.britannica.com/place/Alexandria-Egypt)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC)",
+            "https://www.britannica.com/place/Alexandria-Egypt"
+        ],
+        "partOf": "ancient-greece"
+    },
+    {
+        "id": "the-battle-of-gaugamela",
+        "title": "The Battle of Gaugamela",
+        "when": {
+            "at": -330
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Alexander defeats Darius III of Persia near Nineveh, and the Persian Empire falls to him.",
+        "basis": "Fought on 1 October 331 BC ([Britannica](https://www.britannica.com/event/Battle-of-Gaugamela)).",
+        "cite": ["https://www.britannica.com/event/Battle-of-Gaugamela"],
+        "partOf": "ancient-greece"
+    },
+    {
+        "id": "the-death-of-alexander",
+        "title": "The Death of Alexander",
+        "when": {
+            "at": -322
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "Alexander dies in Babylon at 32. His generals split his empire, and Judea passes between the Ptolemies of Egypt and the Seleucids of Syria.",
+        "basis": "He died on 13 June 323 BC ([Britannica](https://www.britannica.com/biography/Alexander-the-Great)).",
+        "cite": ["https://www.britannica.com/biography/Alexander-the-Great"],
+        "partOf": "ancient-greece"
+    },
+    {
+        "id": "the-septuagint",
+        "title": "The Septuagint",
+        "when": {
+            "at": -249,
+            "rough": true,
+            "earliest": -284,
+            "latest": -200
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Jews in Alexandria translate the Hebrew Scriptures into Greek, starting with the five books of Moses. Most of the New Testament's quotations of the Old come from it.",
+        "basis": "The Torah was likely translated about the middle of the 3rd century BC, and the rest in the 2nd century ([Britannica](https://www.britannica.com/topic/Septuagint)). Tradition ties it to Ptolemy II, 285–247 BC ([Wikipedia](https://en.wikipedia.org/wiki/Septuagint)).",
+        "cite": [
+            "https://www.britannica.com/topic/Septuagint",
+            "https://en.wikipedia.org/wiki/Septuagint"
+        ],
+        "partOf": "ancient-greece"
+    },
+    {
+        "id": "the-battle-of-panium",
+        "title": "The Battle of Panium",
+        "when": {
+            "at": -199
+        },
+        "agreement": "accepted",
+        "rank": 3,
+        "description": "The Seleucid king Antiochus III defeats the Ptolemies near the source of the Jordan and takes control of Judea.",
+        "basis": "Fought in 200 BC ([Britannica](https://www.britannica.com/biography/Antiochus-III-the-Great)).",
+        "cite": [
+            "https://www.britannica.com/biography/Antiochus-III-the-Great"
+        ],
+        "partOf": "ancient-greece"
+    },
+    {
+        "id": "antiochus-defiles-the-temple",
+        "title": "Antiochus Defiles the Temple",
+        "when": {
+            "at": -166
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Antiochus IV tries to stamp out Judaism. The priest Mattathias refuses to sacrifice to other gods and flees to the hills with his sons, starting the Maccabean revolt.",
+        "basis": "Mattathias defied Antiochus's decree in 167 BC ([Britannica](https://www.britannica.com/topic/Maccabees)).",
+        "cite": [
+            "https://www.britannica.com/topic/Maccabees",
+            "https://www.britannica.com/biography/Antiochus-IV-Epiphanes"
+        ],
+        "partOf": "ancient-greece"
+    },
+    {
+        "id": "the-temple-is-rededicated",
+        "title": "The Temple Is Rededicated",
+        "when": {
+            "at": -163,
+            "month": 9
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Judas Maccabeus retakes Jerusalem and rededicates the Temple. Jews remember it every year at Hanukkah.",
+        "basis": "Rededicated on Kislev 25, 164 BC ([Britannica](https://www.britannica.com/topic/Maccabees)).",
+        "cite": [
+            "https://www.britannica.com/topic/Maccabees",
+            "https://www.britannica.com/topic/Hanukkah"
+        ],
+        "partOf": "ancient-greece"
+    },
+    {
+        "id": "ancient-rome",
+        "title": "Rome",
+        "collection": true,
+        "rank": 1,
+        "description": "Rome, from its legendary founding to the empire that rules Judea in the time of Jesus and destroys the Temple."
+    },
+    {
+        "id": "rome-is-founded",
+        "title": "Rome Is Founded",
+        "when": {
+            "at": -752
+        },
+        "agreement": "disputed",
+        "rank": 2,
+        "description": "Roman legend tells of the twins Romulus and Remus, and of Romulus founding Rome. Romans later count their years from this date.",
+        "basis": "The founding was traditionally dated to 753 BC, the date most later Roman reckoning used ([Wikipedia](https://en.wikipedia.org/wiki/Founding_of_Rome)). The city itself grew from hilltop villages over centuries.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Founding_of_Rome",
+            "https://www.britannica.com/topic/Romulus-and-Remus"
+        ],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "pompey-takes-jerusalem",
+        "title": "Pompey Takes Jerusalem",
+        "when": {
+            "at": -62
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "The Roman general Pompey is asked to settle a quarrel over Judea's throne, and takes Jerusalem instead. The Jews' independent state ends, and Rome rules Judea.",
+        "basis": "In 63 BC ([Wikipedia](https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(63_BC))).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(63_BC)",
+            "https://www.britannica.com/biography/Pompey-the-Great"
+        ],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "julius-caesar-is-killed",
+        "title": "Julius Caesar Is Killed",
+        "when": {
+            "at": -43
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "Senators stab Julius Caesar to death in Rome, on the Ides of March. His great-nephew Octavian will become the first emperor.",
+        "basis": "He died on 15 March 44 BC ([Britannica](https://www.britannica.com/biography/Julius-Caesar-Roman-ruler)).",
+        "cite": [
+            "https://www.britannica.com/biography/Julius-Caesar-Roman-ruler"
+        ],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "herod-the-great",
+        "title": "Herod the Great",
+        "when": {
+            "at": -36,
+            "until": -3
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "Rome makes Herod king of Judea. He builds lavishly and rules ruthlessly, and Jesus is born near the end of his reign.",
+        "basis": "King of Judea from 37 to 4 BC ([Britannica](https://www.britannica.com/biography/Herod-king-of-Judaea)).",
+        "cite": ["https://www.britannica.com/biography/Herod-king-of-Judaea"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "augustus-becomes-emperor",
+        "title": "Augustus Becomes Emperor",
+        "when": {
+            "at": -26
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "Octavian, now called Augustus, becomes Rome's first emperor. His census later brings Joseph and Mary to Bethlehem.",
+        "basis": "He ruled as emperor from 27 BC to AD 14 ([Wikipedia](https://en.wikipedia.org/wiki/Augustus); [Britannica](https://www.britannica.com/biography/Augustus-Roman-emperor)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Augustus",
+            "https://www.britannica.com/biography/Augustus-Roman-emperor"
+        ],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "herod-rebuilds-the-temple",
+        "title": "Herod Rebuilds the Temple",
+        "when": {
+            "at": -17,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Herod rebuilds and greatly enlarges the Temple in Jerusalem. It is the Temple Jesus knows.",
+        "basis": "Herod enlarged the Second Temple from about 18 BC ([Wikipedia](https://en.wikipedia.org/wiki/Herod%27s_Temple)).",
+        "cite": ["https://en.wikipedia.org/wiki/Herod%27s_Temple"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "tiberius-reigns",
+        "title": "Tiberius",
+        "when": {
+            "at": 14,
+            "until": 37
+        },
+        "agreement": "accepted",
+        "rank": 3,
+        "description": "Tiberius rules as Rome's second emperor. Luke dates John the Baptist's preaching to his fifteenth year.",
+        "basis": "Emperor from AD 14 to 37 ([Britannica](https://www.britannica.com/biography/Tiberius)).",
+        "cite": ["https://www.britannica.com/biography/Tiberius"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "pilate-governs-judea",
+        "title": "Pilate Governs Judea",
+        "when": {
+            "at": 26,
+            "until": 36
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "Pontius Pilate rules Judea as Rome's governor. He orders Jesus' crucifixion.",
+        "basis": "Governor of Judea from AD 26 to 36 ([Britannica](https://www.britannica.com/biography/Pontius-Pilate)).",
+        "cite": ["https://www.britannica.com/biography/Pontius-Pilate"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "the-great-fire-of-rome",
+        "title": "The Great Fire of Rome",
+        "when": {
+            "at": 64
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Fire destroys much of Rome. Emperor Nero blames the Christians, beginning Rome's first great persecution of them.",
+        "basis": "In AD 64 ([Britannica](https://www.britannica.com/event/Great-Fire-of-Rome)).",
+        "cite": ["https://www.britannica.com/event/Great-Fire-of-Rome"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "the-jewish-revolt",
+        "title": "The Jewish Revolt",
+        "when": {
+            "at": 66,
+            "until": 73,
+            "earliest": 66,
+            "latest": 74
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Judea rises against Rome. After years of war, Rome destroys Jerusalem and the last rebels die at the fortress of Masada.",
+        "basis": "The war ran from AD 66 to 73/74 ([Wikipedia](https://en.wikipedia.org/wiki/First_Jewish%E2%80%93Roman_War)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/First_Jewish%E2%80%93Roman_War",
+            "https://en.wikipedia.org/wiki/Siege_of_Masada"
+        ],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "the-temple-is-destroyed",
+        "title": "The Temple Is Destroyed",
+        "when": {
+            "at": 70
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "The Roman army takes Jerusalem and destroys the Temple, as Jesus foretold. It has never been rebuilt.",
+        "basis": "In AD 70 ([Britannica](https://www.britannica.com/event/Siege-of-Jerusalem-70)).",
+        "cite": ["https://www.britannica.com/event/Siege-of-Jerusalem-70"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "the-bar-kokhba-revolt",
+        "title": "The Bar Kokhba Revolt",
+        "when": {
+            "at": 132,
+            "until": 135
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Simeon bar Kokhba leads a last great Jewish revolt against Rome. It fails, and Jews are banned from Jerusalem.",
+        "basis": "From AD 132 to 135 ([Britannica](https://www.britannica.com/biography/Bar-Kokhba-Jewish-leader)).",
+        "cite": [
+            "https://www.britannica.com/biography/Bar-Kokhba-Jewish-leader"
+        ],
+        "partOf": "ancient-rome"
+    }
+]

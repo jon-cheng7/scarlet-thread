@@ -8,6 +8,7 @@
     },
     "scripts": {
         "dev": "vite",
+        "phone": "vite --host",
         "fetch": "node scripts/fetch.ts",
         "data": "node scripts/fetch.ts && node scripts/build-data.ts && node scripts/build-words.ts",
         "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.scripts.json",

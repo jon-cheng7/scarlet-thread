@@ -2,6 +2,8 @@
    The palette is #474143, #a69e9d, #e7e2da, #f6f1e7 and #e7e8e7; the rest are mixed from it */
 
 :root {
+    /* the phone's dock, before the home bar's room */
+    --st-dock: 56px;
     --st-paper: #e7e2da;
     --st-surface: #f6f1e7;
     /* the picked event's card on the timeline and its panel, and their title */
@@ -1166,12 +1168,18 @@ body {
     line-height: 1.3;
 }
 
-/* no room beside the title on a phone, so it goes above */
+/* no room beside the title on a phone, so it goes above, both to the right and clear of the dock */
 @media (max-width: 639px) {
     .st-backdrop {
+        bottom: calc(var(--st-dock) + 16px + env(safe-area-inset-bottom));
         flex-direction: column-reverse;
-        align-items: flex-start;
+        align-items: flex-end;
         gap: 12px;
+        text-align: right;
+    }
+
+    .st-backdrop-title {
+        margin: 0 -0.039em -0.254em 0;
     }
 
     .st-about {
@@ -3222,4 +3230,352 @@ ol.st-panel-list {
             opacity: 0;
         }
     }
+}
+
+/* the timeline on a phone, read top to bottom; anything wider has the canvas */
+.st-scroll {
+    display: none;
+}
+
+@media (max-width: 639px) {
+    .st-scroll {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .st-timeline,
+    .st-strip,
+    .st-teach {
+        display: none;
+    }
+}
+
+.st-scroll-tabs {
+    flex: none;
+    display: flex;
+    border-bottom: 1px solid var(--st-rule);
+}
+
+.st-scroll-tabs:empty {
+    display: none;
+}
+
+.st-scroll-tab {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 12px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--st-ink-soft);
+    font: var(--st-control);
+    cursor: pointer;
+}
+
+.st-scroll-tab.st-on {
+    border-bottom-color: var(--st-scarlet);
+    color: var(--st-ink);
+}
+
+/* the line runs down the left, and scrolls with the rows */
+.st-scroll-list {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 12px 0 55vh;
+    list-style: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: linear-gradient(var(--st-rule), var(--st-rule)) 27px 0 / 1px
+        100% no-repeat local;
+}
+
+.st-scroll-row {
+    position: relative;
+}
+
+.st-scroll-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 16px 8px 48px;
+    border: none;
+    background: none;
+    color: var(--st-ink-soft);
+    font: var(--st-name);
+    text-align: left;
+    cursor: pointer;
+}
+
+/* its dot on the line */
+.st-scroll-entry::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 24px;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--st-round-full);
+    background: var(--st-rule);
+}
+
+.st-scroll-date {
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+}
+
+.st-scroll-key .st-scroll-entry {
+    color: var(--st-ink);
+    font-weight: 600;
+}
+
+.st-scroll-key .st-scroll-entry::before {
+    background: var(--st-ink);
+}
+
+/* a collection heads its stretch: a bar on the line, its name in capitals */
+.st-scroll-whole .st-scroll-title {
+    font: var(--st-label);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.st-scroll-whole .st-scroll-entry::before {
+    top: 10px;
+    left: 25px;
+    width: 5px;
+    height: 18px;
+    border-radius: var(--st-round-s);
+}
+
+.st-scroll-part .st-scroll-entry {
+    padding-left: 60px;
+}
+
+.st-scroll-row.st-on .st-scroll-entry {
+    background: var(--st-surface);
+    color: var(--st-ink);
+}
+
+.st-scroll-row.st-on .st-scroll-entry::before {
+    background: var(--st-scarlet);
+}
+
+/* a long empty stretch, shrunk: the line breaks, and says how long */
+.st-scroll-gap {
+    position: relative;
+    padding: 14px 16px 14px 48px;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    font-style: italic;
+}
+
+.st-scroll-gap::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 26px;
+    width: 3px;
+    background:
+        repeating-linear-gradient(var(--st-rule) 0 3px, transparent 3px 6px) 1px
+            0 / 1px 100% no-repeat,
+        var(--st-paper);
+}
+
+/* the dock: the toolbar on a phone, along the bottom; see MOBILE.md */
+.st-dock {
+    display: none;
+}
+
+@media (max-width: 639px) {
+    .st-app {
+        height: 100dvh;
+    }
+
+    .st-bar {
+        display: none;
+    }
+
+    .st-dock {
+        flex: none;
+        display: flex;
+        justify-content: space-around;
+        min-height: var(--st-dock);
+        padding: 0 8px env(safe-area-inset-bottom);
+        border-top: 1px solid var(--st-rule);
+        background: var(--st-paper);
+    }
+}
+
+.st-dock-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 44px;
+    min-height: var(--st-dock);
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--st-ink-soft);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.st-dock-tab svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.st-dock-name {
+    font: var(--st-label);
+}
+
+.st-dock-tab:active {
+    background: var(--st-hover);
+}
+
+.st-dock-tab[aria-current='page'],
+.st-dock-tab.st-on {
+    color: var(--st-ink);
+}
+
+.st-dock-tab[aria-current='page'] .st-dock-name {
+    font-weight: 700;
+}
+
+.st-dock-tab.st-on svg {
+    color: var(--st-scarlet);
+}
+
+/* what a sheet rises over, dimmed; a tap on it puts the sheet away */
+.st-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: var(--st-shade);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--st-calm) var(--st-ease);
+}
+
+.st-scrim.st-shown {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* a sheet from the bottom, as tall as it needs up to nine tenths of the screen */
+.st-sheet {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 21;
+    display: flex;
+    flex-direction: column;
+    max-height: 90dvh;
+    border-radius: var(--st-round-l) var(--st-round-l) 0 0;
+    background: var(--st-surface);
+    box-shadow: var(--st-lift-2);
+    visibility: hidden;
+    transform: translateY(100%);
+    transition:
+        transform calc(var(--st-slow) * 2 / 3) var(--st-ease-in),
+        visibility 0s calc(var(--st-slow) * 2 / 3);
+}
+
+.st-sheet.st-shown {
+    visibility: visible;
+    transform: none;
+    transition: transform var(--st-slow) var(--st-ease-out);
+}
+
+.st-sheet-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 4px 0 16px;
+}
+
+.st-sheet-title {
+    margin: 0;
+    font: var(--st-heading);
+}
+
+.st-sheet-close {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: none;
+    color: var(--st-ink-soft);
+    font: 400 24px var(--st-sans);
+    cursor: pointer;
+}
+
+.st-sheet-body {
+    display: grid;
+    gap: 16px;
+    padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.st-sheet-part {
+    display: grid;
+}
+
+.st-sheet-part .st-pick-label {
+    padding: 0 0 4px;
+}
+
+.st-sheet-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 4px;
+    border: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--st-rule) 35%, transparent);
+    background: none;
+    color: var(--st-ink-soft);
+    font: var(--st-reading);
+    text-align: left;
+    cursor: pointer;
+}
+
+.st-sheet-row[aria-checked='true'] {
+    color: var(--st-ink);
+}
+
+.st-sheet-row:active,
+.st-sheet-story:active {
+    background: var(--st-hover);
+}
+
+.st-sheet-story {
+    display: grid;
+    gap: 4px;
+    padding: 12px 4px;
+    border: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--st-rule) 35%, transparent);
+    background: none;
+    color: var(--st-ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.st-sheet-story[aria-current='true'] .st-story-title {
+    color: var(--st-scarlet);
 }

@@ -22,6 +22,12 @@ const body = async (req: IncomingMessage): Promise<string> => {
     return text;
 };
 
+/** whether a request comes from this computer, not another device on the network */
+const local = (req: IncomingMessage): boolean =>
+    ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(
+        req.socket.remoteAddress ?? '',
+    );
+
 const send = (res: ServerResponse, status: number, data: unknown): void => {
     res.statusCode = status;
     res.setHeader('Content-Type', 'application/json');
@@ -72,6 +78,12 @@ const editor = (): Plugin => {
                     );
                     return;
                 }
+                // a phone on the network may look, but only this computer saves
+                if (req.method === 'PUT' && !local(req))
+                    return send(res, 403, {
+                        ok: false,
+                        log: 'saves only from this computer',
+                    });
                 if (req.method !== 'PUT')
                     return send(res, 405, {
                         ok: false,

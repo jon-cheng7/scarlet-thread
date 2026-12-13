@@ -1,4 +1,4 @@
-// Builds public/data/ from the downloads in data/raw/ and the hand-written files in data/mine/ (and data/history/, set aside for now).
+// Builds public/data/ from the downloads in data/raw/ and the hand-written files in data/mine/ and data/history/.
 // Fails loudly on anything hand-written that doesn't line up; dataset glitches are counted and skipped
 
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -404,8 +404,7 @@ const places: Place[] = tPlaces.map(({ id, fields: p }): Place => ({
     canonical: one('places', p.canonicalPlace),
 }));
 
-// the hand-written sources: the owner's own entries, and well-attested history
-// (set aside in data/drafts/history for now, so nothing is read from data/history)
+// the hand-written sources: the owner's own entries, and the Ancient Near East beside them
 const dirs: Record<Exclude<Source, 'theographic'>, string> = {
     mine: 'data/mine',
     history: 'data/history',

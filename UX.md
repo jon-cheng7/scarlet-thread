@@ -82,7 +82,7 @@ The app works fully at every width from 320px up, with touch, mouse, trackpad or
 
 | Width | Layout |
 |---|---|
-| under 640px (phone) | The panel is a bottom sheet: it rises to half height, drags up to full and down to close. Controls collapse into one bar. |
+| under 640px (phone) | The timeline runs down the page instead, one entry to a row, read by scrolling; long empty stretches shrink to a note of how long they were, and a second timeline has a tab. The panel is a bottom sheet: it rises to half height, drags up to full and down to close. The toolbar becomes a dock along the bottom; see [MOBILE.md](MOBILE.md). |
 | 640–1024px (tablet) | The panel is a side sheet over the timeline, about 360px wide. |
 | over 1024px (desktop) | The panel sits on the right, about 400px wide, and the timeline keeps clear of it. |
 

@@ -3,6 +3,7 @@
 // and with two timelines, how they share the line
 
 import type { Choice, Question } from '../shared/data.ts';
+import { dock } from './dock.ts';
 import { button, el, time } from './dom.ts';
 import { flip, mode, turned } from './mode.ts';
 import { wheel, type Option } from './wheel.ts';
@@ -32,7 +33,7 @@ type Threaded = {
 /** told when a story thread is taken up or let go */
 export const threaded = 'st-threaded';
 
-type Parts = {
+export type Parts = {
     views: Option[];
     view: string;
     pickView: (id: string) => void;
@@ -269,7 +270,7 @@ const listed = (
 const naming = (
     { timelines, pair, pickPair }: Parts,
     share: () => void,
-): Listed => {
+): Listed & { pick: (id: string) => void } => {
     /** put one in, or take it out: a third takes the second's place, and the last one stays */
     const pick = (id: string): void => {
         if (id === pair.second) pair.second = '';
@@ -294,7 +295,7 @@ const naming = (
         );
     };
     tell();
-    return list;
+    return { ...list, pick };
 };
 
 /** a view's lens, or none */
@@ -608,6 +609,8 @@ export const bar = (
     p: Parts,
 ): {
     node: HTMLElement;
+    /** the toolbar on a phone */
+    dock: HTMLElement;
     /** go to another view */
     turn: (view: string) => void;
 } => {
@@ -628,6 +631,11 @@ export const bar = (
         ),
     );
     const { needle, list, shut } = stories(p);
+    const docked = dock({
+        ...p,
+        go: (id) => turn(id),
+        pickTimeline: named.pick,
+    });
     const side = el('div', 'st-bar-side', needle, dial, know, book(p), lamp());
 
     /** the words that go with a view, each rising in after the last */
@@ -643,6 +651,7 @@ export const bar = (
                 : []),
         ];
         tools.replaceChildren(...parts);
+        docked.tell(view);
         needle.hidden = dial.hidden = !onTimeline;
         const known = view === 'knowledge';
         know.setAttribute('aria-pressed', String(known));
@@ -671,5 +680,5 @@ export const bar = (
         list,
         tray,
     );
-    return { node, turn };
+    return { node, dock: docked.node, turn };
 };

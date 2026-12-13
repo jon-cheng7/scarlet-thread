@@ -31,6 +31,7 @@ import { isIn } from './names.ts';
 import { panel, type Following, type Pathed } from './panel.ts';
 import { reader } from './reader.ts';
 import { spot, story } from './story.ts';
+import { scroll, type Strand } from './scroll.ts';
 import { strip } from './strip.ts';
 import { fold, place, today } from './ticks.ts';
 import { timeline, type Line, type Milestone, type Side } from './timeline.ts';
@@ -68,7 +69,7 @@ const cards = inspectable.filter((c) => !c.bare);
 type Dataset = { id: string; title: string; source: Source };
 const datasets: Dataset[] = (
     [
-        { id: 'history', title: 'History', source: 'history' },
+        { id: 'history', title: 'The Ancient Near East', source: 'history' },
         { id: 'bible', title: 'Bible dataset', source: 'theographic' },
         { id: 'mine', title: 'The Bible', source: 'mine' },
     ] satisfies Dataset[]
@@ -141,6 +142,8 @@ const withEras = (told: Dated[]): Dated[] => {
         const own = (e.tags ?? []).filter(
             (t) => !eraViews.some((v) => t.startsWith(`${v.id}/`)),
         );
+        // the nations around Israel stay untagged: the eras are the Bible's
+        if (e.source === 'history') return e;
         const fallen = runs.flatMap(({ list }) =>
             list
                 .filter((r) => r.from <= e.when.at && e.when.at < r.until)
@@ -240,6 +243,8 @@ const worldOf = (): View => {
 };
 
 const canvas = el('canvas', 'st-timeline');
+/** the timeline on a phone, read top to bottom */
+const phone = scroll((e) => pick(e));
 const view = timeline(canvas);
 /** the view the address asks for; without one, it opens on all there is */
 const asked = fromUrl();
@@ -407,6 +412,7 @@ const pick = (e: Dated | undefined): void => {
     if (!e || !following?.stops.some((s) => s.at === e.id)) follow(undefined);
     view.mark(undefined);
     card.show(e);
+    phone.mark(e?.id);
 };
 /** pick an entry from the panel and bring it into sight in the open part of the timeline:
  * a collection, or a part of one, with the collection wide enough to open */
@@ -502,6 +508,23 @@ const step = (way: Arrow): boolean => {
 /** what each slot shows now: the very objects the timeline holds, so a pick can be found again */
 const shown: Record<Side, Dated[]> = { above: [], below: [] };
 
+/** each chosen timeline and what it shows, for the phone's tabs */
+const strandsOf = (): Strand[] => {
+    const all = [...new Set([...shown.above, ...shown.below])];
+    return [chosen.above, chosen.below].flatMap((id) => {
+        const d = datasets.find((x) => x.id === id);
+        return d
+            ? [
+                  {
+                      id,
+                      title: d.title,
+                      entries: all.filter((e) => e.source === d.source),
+                  },
+              ]
+            : [];
+    });
+};
+
 /** fly the chosen lens's milestones, each at its entry if it's shown */
 const plant = (): void => {
     const all = [...shown.above, ...shown.below];
@@ -579,6 +602,7 @@ const show = (side: Side): void => {
     );
     plant();
     weave();
+    phone.fill(strandsOf());
     const e = picked
         ? [...shown.above, ...shown.below].find((x) => x.id === picked)
         : undefined;
@@ -798,6 +822,7 @@ const pickLens = (id: string): void => {
 const stage = el(
     'div',
     'st-stage',
+    phone.node,
     canvas,
     card.node,
     card.thread,
@@ -898,6 +923,7 @@ app.append(
     stage,
     library,
     knowledge.node,
+    toolbar.dock,
     inspector({
         cards: inspectable,
         tags: () => (chosen.view === 'timeline' ? card.tags() : new Set()),
