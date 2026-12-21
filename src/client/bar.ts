@@ -53,6 +53,8 @@ export type Parts = {
     bible: () => void;
     /** where it opens, in either view */
     bibles: HTMLElement[];
+    /** whether a phone's timeline is the guide or the list, and the switch between them */
+    guided: { on: () => boolean; flip: () => void };
 };
 
 /** the two strands, upper and lower, apart and braided: the same curves, so one eases into the

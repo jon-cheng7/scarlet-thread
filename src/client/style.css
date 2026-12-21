@@ -4,6 +4,8 @@
 :root {
     /* the phone's dock, before the home bar's room */
     --st-dock: 56px;
+    /* the guide's bar between the canvas and the card */
+    --st-guide: 52px;
     --st-paper: #e7e2da;
     --st-surface: #f6f1e7;
     /* the picked event's card on the timeline and its panel, and their title */
@@ -125,12 +127,16 @@ body {
     background: var(--st-paper);
     color: var(--st-ink);
     font-family: var(--st-sans);
+    /* no double-tap zoom on a phone, so quick taps on the steps stay taps */
+    touch-action: manipulation;
 }
 
 .st-app {
     display: flex;
     flex-direction: column;
     height: 100%;
+    /* the panel slides in from just past the edge; that never scrolls the page sideways */
+    overflow-x: clip;
 }
 
 .st-head {
@@ -3001,6 +3007,13 @@ mark.st-verse {
     padding-left: 18px;
 }
 
+/* where a covenant's promise is kept, under its name */
+.st-panel-kept {
+    display: block;
+    color: var(--st-ink-soft);
+    font: var(--st-label);
+}
+
 .st-panel-description {
     margin: 14px 0 0;
     font: var(--st-reading);
@@ -3252,6 +3265,150 @@ ol.st-panel-list {
     }
 }
 
+/* the guide on a phone: the canvas over a bar to step stop to stop, the wheel at its edge */
+.st-guide {
+    display: none;
+}
+
+@media (max-width: 639px) {
+    .st-guided .st-scroll {
+        display: none;
+    }
+
+    .st-guided .st-timeline {
+        display: block;
+    }
+
+    /* the canvas keeps above the card, the bar between them */
+    .st-guided:has(.st-panel.st-shown:not(.st-tall)) .st-timeline {
+        flex: none;
+        height: calc(45% - var(--st-guide));
+    }
+
+    .st-guided .st-guide {
+        position: relative;
+        flex: none;
+        display: flex;
+        align-items: center;
+        height: var(--st-guide);
+        padding: 0 4px;
+        border-top: 1px solid color-mix(in srgb, var(--st-rule) 35%, transparent);
+    }
+}
+
+.st-guide-says {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.st-guide-title {
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--st-ink);
+    font: var(--st-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.st-guide-count {
+    color: var(--st-ink-soft);
+    font: var(--st-label);
+    font-variant-numeric: tabular-nums;
+}
+
+.st-guide-step {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--st-ink);
+    cursor: pointer;
+}
+
+.st-guide-step::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: translateX(2px) rotate(45deg);
+}
+
+.st-guide-on::before {
+    transform: translateX(-2px) rotate(-135deg);
+}
+
+.st-guide-on:not(:disabled) {
+    color: var(--st-scarlet);
+}
+
+.st-guide-step:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.st-guide-step:active:not(:disabled) {
+    background: color-mix(in srgb, var(--st-rule) 25%, transparent);
+}
+
+/* a ridged thumb wheel, rolled up and down: its ridges follow the thumb */
+.st-guide-wheel {
+    position: absolute;
+    right: 8px;
+    bottom: calc(100% + 12px);
+    width: 28px;
+    height: 132px;
+    border: 1px solid color-mix(in srgb, var(--st-rule) 60%, transparent);
+    border-radius: 14px;
+    background:
+        linear-gradient(var(--st-paper), transparent 30%, transparent 70%, var(--st-paper)),
+        repeating-linear-gradient(
+                transparent 0 7px,
+                color-mix(in srgb, var(--st-ink-soft) 55%, transparent) 7px 8px
+            )
+            0 var(--st-rolled, 0px) / 100% 8px,
+        color-mix(in srgb, var(--st-paper) 85%, transparent);
+    touch-action: none;
+    cursor: ns-resize;
+}
+
+.st-guide-wheel:focus-visible {
+    outline-offset: 2px;
+}
+
+/* the level's name, beside the wheel while it turns */
+.st-guide-level {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 8px);
+    padding: 4px 8px;
+    border-radius: var(--st-round-s);
+    background: var(--st-paper);
+    color: var(--st-ink);
+    font: var(--st-label);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: opacity var(--st-quick) var(--st-ease);
+    pointer-events: none;
+}
+
+.st-turning .st-guide-level,
+.st-guide-wheel:focus-visible .st-guide-level {
+    opacity: 1;
+}
+
 .st-scroll-tabs {
     flex: none;
     display: flex;
@@ -3279,22 +3436,87 @@ ol.st-panel-list {
     color: var(--st-ink);
 }
 
-/* the line runs down the left, and scrolls with the rows */
+/* the line runs down the page, round years to its left and labels to its right */
 .st-scroll-list {
+    --st-line: 80px;
     position: relative;
     flex: 1;
     min-height: 0;
     margin: 0;
-    padding: 12px 0 55vh;
+    padding: 0;
     list-style: none;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: linear-gradient(var(--st-rule), var(--st-rule)) 27px 0 / 1px
-        100% no-repeat local;
+    touch-action: pan-y;
+}
+
+/* with the years hidden, the whole timeline slides over into their room */
+.st-scroll-list > * {
+    transform: translateX(calc(16px - var(--st-line)));
+    transition: transform var(--st-calm) var(--st-ease);
+}
+
+.st-scroll-list.st-dated > * {
+    transform: none;
+    transition-duration: var(--st-calm);
+}
+
+/* the line itself */
+.st-scroll-marks::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--st-line) - 0.5px);
+    width: 1px;
+    background: var(--st-rule);
+}
+
+/* the dots, the breaks and round years, all placed by time */
+.st-scroll-marks {
+    position: relative;
+    pointer-events: none;
+}
+
+.st-scroll-marks > * > *,
+.st-scroll-marks > * {
+    position: absolute;
+}
+
+.st-scroll-dot {
+    left: calc(var(--st-line) - 3.5px);
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: var(--st-round-full);
+    background: var(--st-rule);
+}
+
+.st-scroll-dot.st-scroll-key {
+    background: var(--st-ink);
+}
+
+/* a collection's dot is a bar */
+.st-scroll-dot.st-scroll-whole {
+    left: calc(var(--st-line) - 2.5px);
+    width: 5px;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: var(--st-round-s);
+}
+
+.st-scroll-dot.st-on {
+    background: var(--st-scarlet);
 }
 
 .st-scroll-row {
-    position: relative;
+    position: absolute;
+    right: 12px;
+    left: calc(var(--st-line) + 12px);
+}
+
+.st-scroll-row.st-scroll-part {
+    left: calc(var(--st-line) + 20px);
 }
 
 .st-scroll-entry {
@@ -3303,25 +3525,14 @@ ol.st-panel-list {
     gap: 2px;
     width: 100%;
     min-height: 44px;
-    padding: 8px 16px 8px 48px;
+    padding: 8px 8px;
     border: none;
+    border-radius: var(--st-round-m);
     background: none;
     color: var(--st-ink-soft);
     font: var(--st-name);
     text-align: left;
     cursor: pointer;
-}
-
-/* its dot on the line */
-.st-scroll-entry::before {
-    content: '';
-    position: absolute;
-    top: 15px;
-    left: 24px;
-    width: 7px;
-    height: 7px;
-    border-radius: var(--st-round-full);
-    background: var(--st-rule);
 }
 
 .st-scroll-date {
@@ -3334,27 +3545,10 @@ ol.st-panel-list {
     font-weight: 600;
 }
 
-.st-scroll-key .st-scroll-entry::before {
-    background: var(--st-ink);
-}
-
-/* a collection heads its stretch: a bar on the line, its name in capitals */
 .st-scroll-whole .st-scroll-title {
     font: var(--st-label);
     text-transform: uppercase;
     letter-spacing: 0.1em;
-}
-
-.st-scroll-whole .st-scroll-entry::before {
-    top: 10px;
-    left: 25px;
-    width: 5px;
-    height: 18px;
-    border-radius: var(--st-round-s);
-}
-
-.st-scroll-part .st-scroll-entry {
-    padding-left: 60px;
 }
 
 .st-scroll-row.st-on .st-scroll-entry {
@@ -3362,30 +3556,68 @@ ol.st-panel-list {
     color: var(--st-ink);
 }
 
-.st-scroll-row.st-on .st-scroll-entry::before {
-    background: var(--st-scarlet);
+/* the breaks and round years, as wide as the list */
+.st-scroll-years {
+    top: 0;
+    right: 0;
+    left: 0;
 }
 
-/* a long empty stretch, shrunk: the line breaks, and says how long */
+/* a squashed stretch: the line runs dashed */
 .st-scroll-gap {
-    position: relative;
-    padding: 14px 16px 14px 48px;
-    color: var(--st-ink-soft);
-    font: var(--st-meta);
-    font-style: italic;
-}
-
-.st-scroll-gap::before {
-    content: '';
-    position: absolute;
-    top: 6px;
-    bottom: 6px;
-    left: 26px;
+    left: calc(var(--st-line) - 1.5px);
     width: 3px;
     background:
         repeating-linear-gradient(var(--st-rule) 0 3px, transparent 3px 6px) 1px
             0 / 1px 100% no-repeat,
         var(--st-paper);
+}
+
+/* how long it was, and the round years, left of the line */
+.st-scroll-note,
+.st-scroll-mark span {
+    right: calc(100% - var(--st-line) + 12px);
+    left: 16px;
+    transform: translateY(-50%);
+    color: var(--st-ink-soft);
+    text-align: right;
+}
+
+.st-scroll-note {
+    font: var(--st-label);
+    font-style: italic;
+}
+
+.st-scroll-mark {
+    left: 0;
+    width: 100%;
+    height: 0;
+}
+
+/* only while a swipe to the right is held, as they'd sit off the edge otherwise */
+.st-scroll-note,
+.st-scroll-mark {
+    opacity: 0;
+    transition: opacity var(--st-quick) var(--st-ease);
+}
+
+.st-dated .st-scroll-note,
+.st-dated .st-scroll-mark {
+    opacity: 1;
+    transition-duration: var(--st-quick);
+}
+
+/* a tick against the line, its year beside it */
+.st-scroll-mark::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--st-line) - 6px);
+    width: 6px;
+    border-top: 1px solid var(--st-rule);
+}
+
+.st-scroll-mark span {
+    font: var(--st-label);
 }
 
 /* the dock: the toolbar on a phone, along the bottom; see MOBILE.md */

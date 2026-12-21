@@ -301,6 +301,12 @@ export type Thread = {
     kind: ThreadKind;
     label?: string;
     note?: string;
+    /** the covenant whose promise it keeps, by its milestone's id in the Covenantal lens */
+    covenant?: string;
+    /** still to be kept: it runs on past today, its end a verse ref */
+    yet?: boolean;
+    verses?: Span[];
+    cite?: string[];
 };
 
 /** a story thread to follow: entries that belong together, in order, each with what it adds */
@@ -397,4 +403,6 @@ export type MinePerson = Omit<
     rank?: number;
 };
 
-export type MineThread = Omit<Thread, 'source'>;
+export type MineThread = Omit<Thread, 'source' | 'verses'> & {
+    verses?: string[];
+};

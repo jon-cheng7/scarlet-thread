@@ -18,11 +18,13 @@ import type {
     Span,
     Spot,
     TagView,
+    Thread,
 } from '../shared/data.ts';
 import { defaults, startOf, under } from '../shared/dating.ts';
 import { canon } from './canon.ts';
 import { bar, threaded, type Pair, type Way } from './bar.ts';
 import { el } from './dom.ts';
+import { guide, type Tour } from './guide.ts';
 import { steer, type Way as Arrow } from './input.ts';
 import { inspector } from './inspect.ts';
 import { load } from './load.ts';
@@ -34,7 +36,13 @@ import { spot, story } from './story.ts';
 import { scroll, type Strand } from './scroll.ts';
 import { strip } from './strip.ts';
 import { fold, place, today } from './ticks.ts';
-import { timeline, type Line, type Milestone, type Side } from './timeline.ts';
+import {
+    timeline,
+    type Arc,
+    type Line,
+    type Milestone,
+    type Side,
+} from './timeline.ts';
 import { fromUrl, mover, spanOf, type View } from './view.ts';
 
 const [
@@ -47,6 +55,7 @@ const [
     paths,
     inspectable,
     spots,
+    threads,
 ] = await Promise.all([
     load<Event[]>('events.json'),
     load<Book[]>('books.json'),
@@ -57,6 +66,7 @@ const [
     load<Path[]>('paths.json'),
     load<Card[]>('cards.json'),
     load<Spot[]>('spots.json'),
+    load<Thread[]>('threads.json'),
     // the canvas can't wait for a font the way text does, so they're loaded first
     document.fonts.load('17px "Newsreader Variable"'),
     document.fonts.load('13px "Inter Variable"'),
@@ -252,6 +262,13 @@ const move = mover(worldOf(), asked ?? worldOf(), (v) => {
     view.draw(v);
     overview.look(v);
 });
+/** the canvas on a phone, taken stop to stop */
+const guided = guide(move, (e) => {
+    view.focus(e);
+    pick(e);
+});
+/** a phone shows the guide, unless the list's been chosen */
+let listed = localStorage.getItem('st-listed') === '1';
 /** the whole timeline in small */
 const overview = strip(move);
 
@@ -287,6 +304,7 @@ const follow = (p: Path | undefined, e?: Dated): void => {
     window.dispatchEvent(new CustomEvent(threaded));
     plant();
     weave(e);
+    guided.fill(tour());
     if (!e) return;
     card.show(e);
     // where the thread's told
@@ -411,8 +429,10 @@ const pick = (e: Dated | undefined): void => {
     // letting go of the entry lets go of the thread, and so does picking one that's not on it
     if (!e || !following?.stops.some((s) => s.at === e.id)) follow(undefined);
     view.mark(undefined);
+    view.markArc(undefined);
     card.show(e);
     phone.mark(e?.id);
+    guided.mark(e);
 };
 /** pick an entry from the panel and bring it into sight in the open part of the timeline:
  * a collection, or a part of one, with the collection wide enough to open */
@@ -525,6 +545,46 @@ const strandsOf = (): Strand[] => {
     });
 };
 
+/** the guide's stops: the followed thread's, or else the key moments not inside a collection */
+const tour = (): Tour => {
+    if (following)
+        return {
+            title: following.title,
+            stops: stopsOf(following).map((s) => s.e),
+        };
+    const all = [...new Set([...shown.above, ...shown.below])];
+    return {
+        title: 'Key moments',
+        stops: all
+            .filter((e) => e.rank <= 1 && !e.partOf)
+            .sort((a, b) => spot(a) - spot(b)),
+    };
+};
+
+/** the chosen lens's promises kept, each with its arc and its covenant's name */
+let kept = new Map<string, { t: Thread; arc: Arc; title: string }>();
+
+/** tell of a promise kept, lighting its arc */
+const tellKept = (id: string): void => {
+    const k = kept.get(id);
+    if (!k) return;
+    const a = k.arc;
+    picked = undefined;
+    view.focus(undefined);
+    view.mark(undefined);
+    view.markArc(a);
+    card.keep({
+        id,
+        title: k.t.label ?? k.title,
+        covenant: k.title,
+        note: k.t.note,
+        from: a.from,
+        to: a.to,
+        verses: k.t.verses ?? [],
+        cite: k.t.cite ?? [],
+    });
+};
+
 /** fly the chosen lens's milestones, each at its entry if it's shown */
 const plant = (): void => {
     const all = [...shown.above, ...shown.below];
@@ -542,6 +602,32 @@ const plant = (): void => {
     });
     // a followed thread has the scarlet to itself
     view.flag(following ? [] : flown);
+    kept = new Map(
+        (following ? [] : threads).flatMap((t) => {
+            const f = lens?.flags?.find((x) => x.id === t.covenant);
+            const from = all.find((x) => x.id === t.from);
+            const to = t.yet ? undefined : all.find((x) => x.id === t.to);
+            return f?.at && from && (t.yet || to)
+                ? [
+                      [
+                          t.id,
+                          {
+                              t,
+                              arc: {
+                                  id: t.id,
+                                  from,
+                                  to,
+                                  key: f.at,
+                                  title: t.label,
+                              },
+                              title: f.title,
+                          },
+                      ],
+                  ]
+                : [];
+        }),
+    );
+    view.arcs([...kept.values()].map((k) => k.arc));
     overview.mark(
         following
             ? stopsOf(following).map((s) => spot(s.e))
@@ -603,6 +689,7 @@ const show = (side: Side): void => {
     plant();
     weave();
     phone.fill(strandsOf());
+    guided.fill(tour());
     const e = picked
         ? [...shown.above, ...shown.below].find((x) => x.id === picked)
         : undefined;
@@ -824,11 +911,13 @@ const stage = el(
     'st-stage',
     phone.node,
     canvas,
+    guided.node,
     card.node,
     card.thread,
     card.tab,
     card.reader,
 );
+stage.classList.toggle('st-guided', !listed);
 
 // how to move, told once on a first visit and gone after the first move
 if (!localStorage.getItem('st-taught')) {
@@ -915,6 +1004,14 @@ const toolbar = bar({
     },
     bible: () => (chosen.view === 'timeline' ? card.bible() : leaf.toggle()),
     bibles: [card.reader, leaf.node],
+    guided: {
+        on: () => !listed,
+        flip: () => {
+            listed = !listed;
+            localStorage.setItem('st-listed', listed ? '1' : '0');
+            stage.classList.toggle('st-guided', !listed);
+        },
+    },
 });
 app.append(
     backdrop,
@@ -967,10 +1064,22 @@ steer(canvas, view, move, {
     pick: choose,
     step,
     read: card.read,
+    keep: (a) => tellKept(a.id),
     mark: (m) => {
         picked = undefined;
+        view.markArc(undefined);
         view.mark(m);
-        card.mark(m, flagLenses.find((l) => l.id === chosen.flags)?.title);
+        card.mark(
+            m,
+            flagLenses.find((l) => l.id === chosen.flags)?.title,
+            [...kept.values()]
+                .filter((k) => k.t.covenant === m.flag?.id)
+                .map((k) => ({
+                    title: k.t.label ?? k.title,
+                    to: k.arc.to,
+                    open: () => tellKept(k.arc.id),
+                })),
+        );
     },
 });
 rebuildWorld();

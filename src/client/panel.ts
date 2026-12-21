@@ -79,6 +79,22 @@ export type Pathed = {
     follow: () => void;
 };
 
+/** a promise a milestone's covenant makes, as its panel lists it: where it's kept, if it is yet */
+export type Promised = { title: string; to?: Dated; open: () => void };
+
+/** a promise kept, as its panel tells it: none `to` while it's still to come */
+export type Kept = {
+    id: string;
+    title: string;
+    /** the covenant's name */
+    covenant: string;
+    note?: string;
+    from: Dated;
+    to?: Dated;
+    verses: Span[];
+    cite: string[];
+};
+
 /** the story thread being followed, from an entry's place on it: `at` is 0 when it's not a stop */
 export type Following = {
     title: string;
@@ -108,7 +124,9 @@ export type Panel = {
     /** open a passage in the reader, with no entry needed */
     read: (span: Span) => void;
     /** tell of a lens's milestone: its story, its part in the whole, and its sources */
-    mark: (m: Milestone, lens?: string) => void;
+    mark: (m: Milestone, lens?: string, promises?: Promised[]) => void;
+    /** tell of a promise kept */
+    keep: (k: Kept) => void;
     /** tell of a person or place */
     tell: (c: Card) => void;
     /** who and where the entry shown is tagged with */
@@ -644,11 +662,15 @@ export const panel = (
         if (!same) node.scrollTop = 0;
     };
 
-    const mark = (m: Milestone, lens?: string): void => {
+    const mark = (
+        m: Milestone,
+        lens?: string,
+        promises: Promised[] = [],
+    ): void => {
         const f = m.flag;
         if (!f) return;
         told(undefined, () => {});
-        home = { title: f.title, back: () => mark(m, lens) };
+        home = { title: f.title, back: () => mark(m, lens, promises) };
         const id = ` milestone ${f.id}`;
         open(id);
         const same = id === current;
@@ -677,6 +699,29 @@ export const panel = (
                       ...para(f.significance, 'st-panel-text'),
                   )
                 : '',
+            promises.length
+                ? section(
+                      'Promises',
+                      el(
+                          'ul',
+                          'st-panel-parts',
+                          ...promises.map((p) =>
+                              el(
+                                  'li',
+                                  '',
+                                  button(p.title, p.open, 'st-panel-entry'),
+                                  el(
+                                      'span',
+                                      'st-panel-kept',
+                                      p.to
+                                          ? `kept at ${p.to.title}`
+                                          : 'still to come',
+                                  ),
+                              ),
+                          ),
+                      ),
+                  )
+                : '',
             m.span
                 ? section(
                       'Passages',
@@ -699,6 +744,64 @@ export const panel = (
                 ? section(
                       'Sources',
                       el('ul', 'st-panel-sources', ...f.cite.map(source)),
+                  )
+                : '',
+        );
+        if (!same) node.scrollTop = 0;
+    };
+
+    /** tell of a promise kept: where it was made, where it's kept, and how */
+    const keep = (k: Kept): void => {
+        told(undefined, () => {});
+        home = { title: k.title, back: () => keep(k) };
+        const id = ` arc ${k.id}`;
+        open(id);
+        const same = id === current;
+        if (!same) passage.shut();
+        slideOut(tab);
+        slideOut(thread);
+        current = id;
+        shown = undefined;
+        folds = [];
+        body.replaceChildren(
+            el(
+                'header',
+                'st-panel-head',
+                el('h2', 'st-panel-title', k.title),
+                closer,
+            ),
+            el(
+                'p',
+                'st-panel-date',
+                `${k.covenant} · ${k.to ? 'a promise kept' : 'still to come'}`,
+            ),
+            ...(k.note ? para(k.note, 'st-panel-description') : []),
+            el('p', 'st-panel-whole', 'Promised at ', link(k.from)),
+            k.to ? el('p', 'st-panel-whole', 'Kept at ', link(k.to)) : '',
+            k.verses.length
+                ? section(
+                      'Passages',
+                      el(
+                          'ul',
+                          'st-panel-passages',
+                          ...k.verses.map((s) =>
+                              el(
+                                  'li',
+                                  '',
+                                  button(
+                                      spanLabel(s, byOrder),
+                                      () => read(s),
+                                      'st-panel-verse',
+                                  ),
+                              ),
+                          ),
+                      ),
+                  )
+                : '',
+            k.cite.length
+                ? section(
+                      'Sources',
+                      el('ul', 'st-panel-sources', ...k.cite.map(source)),
                   )
                 : '',
         );
@@ -791,6 +894,7 @@ export const panel = (
         bible,
         read,
         mark,
+        keep,
         tell: card,
         tags: () => tags,
         motion: { slideIn, slideOut, fade },

@@ -93,6 +93,35 @@ const yetAt = 120;
 /** a milestone: flown from an entry, or with none from the stretch still to come. A click tells
  * of it, if it's written up, or else opens its entry or reads its passage */
 export type Milestone = { title: string; e?: Event; span?: Span; flag?: Flag };
+/** a promise kept: an arc over the line from the entry where it's made to the one where it's
+ * kept, or on to the stretch still to come. `key` is its milestone's, so they light together */
+export type Arc = {
+    id: string;
+    from: Event;
+    to?: Event;
+    key: string;
+    /** what a loose end's tag says */
+    title?: string;
+};
+/** how faint an arc rests, unnamed, and how faint while others are lit; how far one may stray
+ * from the pointer and still be on it, and how much of one a label hides */
+const arcRest = 0.4;
+const arcAside = 0.15;
+const arcReach = 6;
+const arcHidden = 0.85;
+/** each lit arc's name, over its peak, once it's drawn out this far */
+const peakFont = `italic 500 12px ${serif}`;
+const peakFrom = 0.5;
+/** the steps an arc's height tries, out and in from its own, to clear the other arcs' names;
+ * and the least it stands out */
+const riseStep = 14;
+const riseLeast = 16;
+/** a promise still to keep: its loose end floats in a tag past today, so far along the dotted
+ * stretch and so high, each next one a row higher */
+const tagFont = `italic 500 13px ${serif}`;
+const looseAt = 36;
+const looseLow = 40;
+const looseRow = 28;
 /** how much of a branch's line a label over it hides */
 const branchHidden = 0.85;
 /** how much of the stems passing under a hovering label it hides */
@@ -142,6 +171,9 @@ type Ink = {
 };
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+/** on a phone it's all drawn smaller, as on a wider screen, so more of the line shows at once */
+const phone = matchMedia('(max-width: 639px)');
+export const phoneSize = 0.75;
 
 const readInk = (): Ink => {
     const css = getComputedStyle(document.documentElement);
@@ -289,7 +321,11 @@ type Mark = {
 /** what a click can land on: an event, a crowd to zoom into, a passage to read, or a milestone
  * to tell of */
 export type Target =
-    { e: Event } | { years: View } | { span: Span } | { milestone: Milestone };
+    | { e: Event }
+    | { years: View }
+    | { span: Span }
+    | { milestone: Milestone }
+    | { arc: Arc };
 
 export type Side = 'above' | 'below';
 
@@ -330,6 +366,10 @@ export type Timeline = {
     flag: (flags: Milestone[]) => void;
     /** the milestone open in the panel, kept lit; none once it closes */
     mark: (m: Milestone | undefined) => void;
+    /** the chosen lens's promises kept; none to take them down */
+    arcs: (list: Arc[]) => void;
+    /** the arc open in the panel, kept lit; none once it closes */
+    markArc: (a: Arc | undefined) => void;
     /** follow a story thread: its stops joined in scarlet, drawn out from one of them, and the
      * rest faded back; none to let it go */
     follow: (stops: Event[], from?: Event) => void;
@@ -593,6 +633,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     let width = 0;
     let height = 0;
     let offset = 0;
+    /** how much smaller than its own size it's drawn: less than 1 on a phone */
+    let shrink = 1;
     let focused: Event | undefined;
     /** when the picked event was picked, for its card's opening */
     let opened = 0;
@@ -611,6 +653,19 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     let flagHits: (Hit & { key: string })[] = [];
     let lit: string | undefined;
     let marked: string | undefined;
+    /** the promises kept, the one the pointer is on and the one open in the panel, and how far
+     * each lit one has drawn itself out, from where it's made */
+    let arcs: Arc[] = [];
+    let arcOn: string | undefined;
+    let arcMarked: string | undefined;
+    const out = new Map<string, number>();
+    /** where each loose end's tag and each lit arc's name was drawn */
+    let tagHits: { a: Arc; x0: number; y0: number; x1: number; y1: number }[] =
+        [];
+    /** the open arc's ends, which stay while the rest fades back, and the ends of every arc
+     * lit, which come back to full strength while it's lit */
+    let ends = new Set<string>();
+    let spared = new Set<string>();
     /** the Biblical-Historical eras along the line, in places on the axis */
     let eras: Era[] = [];
     /** the era under the pointer, lit */
@@ -701,13 +756,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         return w;
     };
 
-    /** shown whatever else isn't: the one picked, and a followed thread's stops */
-    const kept = (e: Event): boolean => e === focused || stops.has(e.id);
+    /** shown whatever else isn't: the one picked, a followed thread's stops, and the open arc's
+     * ends */
+    const kept = (e: Event): boolean =>
+        e === focused || stops.has(e.id) || ends.has(e.id);
     const matters = (e: Event): number =>
-        e === focused ? 2 : stops.has(e.id) ? 1 : 0;
-    /** how strong everything off the thread is */
+        e === focused ? 2 : stops.has(e.id) || ends.has(e.id) ? 1 : 0;
+    /** how strong everything off the thread, or off the open arc, is */
     const aside = (): number => mix(1, hushed, easeBoth(hush));
-    const onThread = (e: Event): boolean => thread.some((x) => x.id === e.id);
+    /** on the thread followed, or an end of the arc open or of one lit */
+    const onThread = (e: Event): boolean =>
+        ends.has(e.id) || spared.has(e.id) || thread.some((x) => x.id === e.id);
 
     const bold = (m: Mark): boolean => (m.e?.rank ?? 2) <= 1;
 
@@ -1347,11 +1406,12 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
     const resize = (): void => {
         const dpr = window.devicePixelRatio || 1;
-        width = canvas.clientWidth;
-        height = canvas.clientHeight;
-        canvas.width = Math.round(width * dpr);
-        canvas.height = Math.round(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        shrink = phone.matches ? phoneSize : 1;
+        width = canvas.clientWidth / shrink;
+        height = canvas.clientHeight / shrink;
+        canvas.width = Math.round(canvas.clientWidth * dpr);
+        canvas.height = Math.round(canvas.clientHeight * dpr);
+        ctx.setTransform(dpr * shrink, 0, 0, dpr * shrink, 0, 0);
         // the row budget follows the height, and so does the room for branches
         for (const side of ['above', 'below'] as const) {
             const had = lines[side].length > 0;
@@ -1774,6 +1834,334 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.globalCompositeOperation = 'destination-over';
         ctx.drawImage(back, 0, 0);
         ctx.restore();
+    };
+
+    /** an arc lights with its milestone, either end, or itself */
+    const shining = (a: Arc): boolean =>
+        a.id === arcOn ||
+        a.id === arcMarked ||
+        a.key === lit ||
+        a.key === marked ||
+        [focused, hovered].some((e) => !!e && (e === a.from || e === a.to));
+
+    /** which way each arc bows, -1 up or 1 down: out on its own timeline's side, or with both
+     * sides its own, each covenant's longest up, its next down and so on, so they spread */
+    const ways = (): Map<string, number> => {
+        const long = (a: Arc): number =>
+            Math.abs((a.to ? dotYear(a.to) : place(today)) - dotYear(a.from));
+        // each covenant's own, so they spread when it lights, and none moves as others do
+        const turns = new Map<string, number>();
+        const m = new Map<string, number>();
+        for (const a of [...arcs].sort((a, b) => long(b) - long(a))) {
+            const s = slotOf(a.from);
+            if (!s) continue;
+            const sides = sidesOf(s).length > 1 ? [-1, 1] : [s.home];
+            const n = turns.get(a.key) ?? 0;
+            turns.set(a.key, n + 1);
+            m.set(a.id, sides[n % sides.length]!);
+        }
+        return m;
+    };
+
+    /** where a loose end floats, its tag's left edge: past today, out on its arc's side, the
+     * first nearest the line */
+    const loose = (a: Arc, way: Map<string, number>): [number, number] => {
+        const d = way.get(a.id) ?? -1;
+        const i = arcs
+            .filter((x) => !x.to && (way.get(x.id) ?? -1) === d)
+            .indexOf(a);
+        return [
+            scale.x(place(today)) + looseAt,
+            Math.min(
+                height - 16,
+                Math.max(16, middle() + d * (looseLow + i * looseRow)),
+            ),
+        ];
+    };
+
+    /** an arc's ends and the pulls between: out from where it's made and over, then back to
+     * where it's kept, or on sideways into a loose end's tag. The further apart, the further
+     * out, but slowly */
+    const bow = (
+        a: Arc,
+        way: Map<string, number> = ways(),
+    ): [number, number][] | undefined => {
+        const s = slotOf(a.from);
+        const t = a.to && slotOf(a.to);
+        if (!s || (a.to && !t)) return undefined;
+        const d = way.get(a.id) ?? -1;
+        const x0 = scale.x(dotYear(a.from));
+        const y0 = middle() + s.at;
+        const [x1, y1] = a.to
+            ? [scale.x(dotYear(a.to)), middle() + (t ? t.at : 0)]
+            : loose(a, way);
+        const room = Math.max(
+            d < 0 ? Math.min(y0, y1) - 16 : height - Math.max(y0, y1) - 16,
+            20,
+        );
+        const h = Math.min(
+            room,
+            rise.get(a.id) ?? 18 + 30 * Math.log1p(Math.abs(x1 - x0) / 60),
+        );
+        const k = (d * h * 4) / 3;
+        if (a.to)
+            return [
+                [x0, y0],
+                [x0, y0 + k],
+                [x1, y1 + k],
+                [x1, y1],
+            ];
+        const lean = Math.min(160, Math.abs(x1 - x0) * 0.35);
+        return [
+            [x0, y0],
+            [x0, d < 0 ? Math.min(y0 + k, y1) : Math.max(y0 + k, y1)],
+            [x1 - lean, y1],
+            [x1, y1],
+        ];
+    };
+    /** how far out each arc stands at its peak, easing towards the height nearest its own where
+     * its name, were it shown, would clear every other arc's name; true while any still eases */
+    const rise = new Map<string, number>();
+    const raise = (): boolean => {
+        const way = ways();
+        const taken: [number, number, number, number][] = [];
+        let moving = false;
+        const long = (a: Arc): number =>
+            a.to ? Math.abs(dotYear(a.to) - dotYear(a.from)) : Infinity;
+        // the shortest choose first: they have the least room to move
+        for (const a of [...arcs].sort((a, b) => long(a) - long(b))) {
+            const s = slotOf(a.from);
+            const t = a.to && slotOf(a.to);
+            if (!a.to || !a.title || !s || !t) {
+                rise.delete(a.id);
+                continue;
+            }
+            const d = way.get(a.id) ?? -1;
+            const [x0, x1] = [scale.x(dotYear(a.from)), scale.x(dotYear(a.to))];
+            const [y0, y1] = [middle() + s.at, middle() + t.at];
+            const room = Math.max(
+                d < 0 ? Math.min(y0, y1) - 16 : height - Math.max(y0, y1) - 16,
+                20,
+            );
+            const own = Math.min(
+                room,
+                18 + 30 * Math.log1p(Math.abs(x1 - x0) / 60),
+            );
+            const w = measure(a.title, peakFont) + 8;
+            const mid = (x0 + x1) / 2;
+            // its name's box beyond the peak, at a height
+            const box = (h: number): [number, number, number, number] => {
+                const y = (y0 + y1) / 2 + d * (h + 5);
+                return [
+                    mid - w / 2,
+                    d < 0 ? y - 15 : y,
+                    mid + w / 2,
+                    d < 0 ? y : y + 15,
+                ];
+            };
+            const clear = ([a0, b0, a1, b1]: number[]): boolean =>
+                taken.every(
+                    ([c0, d0, c1, d1]) =>
+                        a1! < c0 || a0! > c1 || b1! < d0 || b0! > d1,
+                );
+            let goal = own;
+            if (!clear(box(own)))
+                for (let i = 1; i < 40; i++) {
+                    const h =
+                        own + Math.ceil(i / 2) * riseStep * (i % 2 ? 1 : -1);
+                    if (h < riseLeast || h > room) continue;
+                    if (clear(box(h))) {
+                        goal = h;
+                        break;
+                    }
+                }
+            taken.push(box(goal));
+            const now = rise.get(a.id);
+            const next =
+                now === undefined || !ink.slow || Math.abs(goal - now) < 0.5
+                    ? goal
+                    : now + (goal - now) * 0.2;
+            if (next !== goal) moving = true;
+            rise.set(a.id, next);
+        }
+        return moving;
+    };
+
+    /** points along an arc */
+    const along = (
+        a: Arc,
+        n = 64,
+        way: Map<string, number> = ways(),
+    ): [number, number][] => {
+        const b = bow(a, way);
+        if (!b) return [];
+        const [p0, p1, p2, p3] = b as [
+            [number, number],
+            [number, number],
+            [number, number],
+            [number, number],
+        ];
+        return Array.from({ length: n + 1 }, (_, i) => {
+            const t = i / n;
+            const u = 1 - t;
+            const w = [u ** 3, 3 * u * u * t, 3 * u * t * t, t ** 3] as const;
+            return [
+                w[0] * p0[0] + w[1] * p1[0] + w[2] * p2[0] + w[3] * p3[0],
+                w[0] * p0[1] + w[1] * p1[1] + w[2] * p2[1] + w[3] * p3[1],
+            ];
+        });
+    };
+
+    /** the promises: unlit, faint and unnamed, a loose end stopping at a ring; lit, each drawn
+     * out in scarlet from where it's made, named at its furthest out, a loose end in its tag.
+     * Lines passing under a name or a tag fade */
+    const bows = (c: CanvasRenderingContext2D, lit: boolean): void => {
+        const way = ways();
+        const any = arcs.some(shining);
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        const trace = (pts: [number, number][]): void => {
+            c.beginPath();
+            pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+            c.stroke();
+        };
+        /** the names to write once every line is down */
+        const names: { a: Arc; x: number; y: number; d: number; k: number }[] =
+            [];
+        for (const a of arcs.filter((a) => shining(a) === lit)) {
+            const pts = along(a, 64, way);
+            const xs = pts.map((p) => p[0]);
+            if (
+                !pts.length ||
+                Math.max(...xs) < -8 ||
+                Math.min(...xs) > width + 8
+            )
+                continue;
+            c.globalAlpha = !lit && any ? arcAside : arcRest;
+            c.strokeStyle = ink.soft;
+            c.lineWidth = 1;
+            trace(pts);
+            if (!lit) {
+                if (!a.to) {
+                    const [x, y] = pts.at(-1)!;
+                    c.beginPath();
+                    c.arc(x + 3, y, 3, 0, Math.PI * 2);
+                    c.stroke();
+                }
+                continue;
+            }
+            const k = out.get(a.id) ?? 0;
+            const reach = easeBoth(k) * (pts.length - 1);
+            const whole = Math.floor(reach);
+            const part = pts.slice(0, whole + 1);
+            const [p, q] = [pts[whole], pts[whole + 1]];
+            if (p && q)
+                part.push([
+                    mix(p[0], q[0], reach - whole),
+                    mix(p[1], q[1], reach - whole),
+                ]);
+            c.globalAlpha = 1;
+            c.strokeStyle = ink.scarlet;
+            c.lineWidth = 1.5;
+            trace(part);
+            if (!a.to || !a.title || k < peakFrom) continue;
+            const d = way.get(a.id) ?? -1;
+            const [x, y] = pts.reduce((m, p) => (d * p[1] > d * m[1] ? p : m));
+            names.push({ a, x, y: y + d * 5, d, k });
+            // a click on its name opens it, as on the arc
+            const w = measure(a.title, peakFont) / 2 + 4;
+            tagHits.push({
+                a,
+                x0: x - w,
+                y0: d < 0 ? y + d * 5 - 16 : y + d * 5,
+                x1: x + w,
+                y1: d < 0 ? y + d * 5 : y + d * 5 + 16,
+            });
+        }
+        const tags = (lit ? arcs.filter(shining) : []).flatMap((a) => {
+            if (a.to || !a.title || !bow(a, way)) return [];
+            const [x, y] = loose(a, way);
+            const w = measure(a.title, tagFont) + 16;
+            if (x > width || x + w < 0) return [];
+            tagHits.push({ a, x0: x, y0: y - 11, x1: x + w, y1: y + 11 });
+            return [{ a, x, y, w }];
+        });
+
+        // the lines under every name and tag fade, the lit ones' and the rest's
+        c.save();
+        c.globalCompositeOperation = 'destination-out';
+        c.globalAlpha = arcHidden;
+        c.fillStyle = '#000';
+        for (const h of tagHits) {
+            c.beginPath();
+            c.roundRect(
+                h.x0 - 2,
+                h.y0 - 1,
+                h.x1 - h.x0 + 4,
+                h.y1 - h.y0 + 2,
+                6,
+            );
+            c.fill();
+        }
+        c.restore();
+
+        c.font = peakFont;
+        c.textAlign = 'center';
+        c.fillStyle = ink.scarlet;
+        for (const n of names) {
+            c.globalAlpha = (n.k - peakFrom) / (1 - peakFrom);
+            c.textBaseline = n.d < 0 ? 'bottom' : 'top';
+            c.fillText(n.a.title!, n.x, n.y);
+        }
+        c.textAlign = 'left';
+        c.font = tagFont;
+        c.textBaseline = 'middle';
+        for (const { a, x, y, w } of tags) {
+            // scarlet once its thread has drawn out to it
+            const there = (out.get(a.id) ?? 0) >= 1;
+            c.globalAlpha = 1;
+            c.beginPath();
+            c.roundRect(x, y - 11, w, 22, 11);
+            c.fillStyle = ink.paper;
+            c.fill();
+            c.strokeStyle = there ? ink.scarlet : ink.soft;
+            c.lineWidth = 1;
+            c.stroke();
+            c.fillStyle = there ? ink.scarlet : ink.soft;
+            c.fillText(a.title!, x + 8, y + 0.5);
+        }
+        c.globalAlpha = 1;
+    };
+
+    /** the arc at a point, its loose end's tag or its thread, if any: the last drawn first */
+    const arcAt = (x: number, y: number): Arc | undefined => {
+        const way = ways();
+        return (
+            tagHits.find(
+                (h) => x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1,
+            )?.a ??
+            [...arcs.filter((a) => !shining(a)), ...arcs.filter(shining)]
+                .reverse()
+                .find((a) =>
+                    along(a, 48, way).some(([px, py], i, pts) => {
+                        const q = pts[i + 1];
+                        if (!q) return false;
+                        const [dx, dy] = [q[0] - px, q[1] - py];
+                        const k = Math.max(
+                            0,
+                            Math.min(
+                                1,
+                                ((x - px) * dx + (y - py) * dy) /
+                                    (dx * dx + dy * dy || 1),
+                            ),
+                        );
+                        return (
+                            Math.hypot(x - (px + k * dx), y - (py + k * dy)) <
+                            arcReach
+                        );
+                    }),
+                )
+        );
     };
 
     /** the milestone at a point that opens something, if any */
@@ -2564,8 +2952,14 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         last = now;
         hits = [];
         cards = [];
-        // the rest fades back as a thread is followed, and the thread draws itself out
-        const away = stops.size ? 1 : 0;
+        // the rest fades back as a thread is followed, an arc opened, or under a lens with arcs,
+        // all but the lit arcs' ends; and the thread draws itself out
+        const away = stops.size || ends.size || arcs.length ? 1 : 0;
+        spared = new Set(
+            arcs
+                .filter(shining)
+                .flatMap((a) => [a.from.id, ...(a.to ? [a.to.id] : [])]),
+        );
         const pace = ink.slow ? dt / ink.slow : 1;
         hush =
             away > hush
@@ -2573,6 +2967,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 : Math.max(away, hush - pace);
         drawn = Math.min(1, drawn + pace / 3);
         if (!hush) thread = [];
+        let drawing = false;
+        for (const a of arcs)
+            if (shining(a)) {
+                const k = Math.min(1, (out.get(a.id) ?? 0) + pace / 2);
+                out.set(a.id, k);
+                if (k < 1) drawing = true;
+            } else out.delete(a.id);
 
         if (width) {
             const level = Math.floor(Math.log2(scale.perYear) * 4);
@@ -2638,6 +3039,19 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         // the branches' lines pass under the labels, the milestones under them
         if (lines.above.length || lines.below.length)
             beneath(branchLines, branchHidden);
+        // the promises kept pass under the labels, over the milestones
+        // the lit over the rest, and only labels still at full strength cover them
+        tagHits = [];
+        if (arcs.length && canvas.width && canvas.height) {
+            if (raise()) easing = true;
+            beneath(
+                (c) => bows(c, true),
+                arcHidden,
+                (t) => !hush || !('e' in t) || t.e === focused || onThread(t.e),
+            );
+            beneath((c) => bows(c, false), arcHidden);
+        }
+        if (drawing) easing = true;
         if (under()) easing = true;
         if (hush !== away || (thread.length && drawn < 1)) easing = true;
 
@@ -2660,7 +3074,12 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
     return {
         draw,
-        scale: () => scale,
+        // in the page's pixels, not the drawing's
+        scale: () => ({
+            x: (year) => scale.x(year) * shrink,
+            year: (x) => scale.year(x / shrink),
+            perYear: scale.perYear * shrink,
+        }),
         fill: (side, events, list = []) => {
             given[side] = { events, lines: list };
             share(side);
@@ -2677,7 +3096,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             draw(view);
         },
         lift: (dy) => {
-            offset += dy;
+            offset += dy / shrink;
             draw(view);
         },
         begin: (at) => {
@@ -2691,14 +3110,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             return undefined;
         },
         opened: (e) => everything().some((s) => s.open.has(e.id)),
-        hit: (x, y) => {
+        hit: (px, py) => {
+            const [x, y] = [px / shrink, py / shrink];
             // the last drawn is on top
             for (let i = hits.length - 1; i >= 0; i--) {
                 const h = hits[i]!;
                 if (x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1)
                     return h.t;
             }
-            // milestones lie under everything else
+            // arcs lie under everything else, and milestones under them
+            const a = arcAt(x, y);
+            if (a) return { arc: a };
             return flagAt(x, y)?.t;
         },
         focus: (e) => {
@@ -2735,6 +3157,21 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             marked = key;
             draw(view);
         },
+        arcs: (list) => {
+            arcs = list;
+            out.clear();
+            tagHits = [];
+            draw(view);
+        },
+        markArc: (a) => {
+            if (a?.id === arcMarked) return;
+            arcMarked = a?.id;
+            ends = new Set(a ? [a.from.id, ...(a.to ? [a.to.id] : [])] : []);
+            // its ends get labels, whatever else goes without
+            for (const s of everything())
+                if (!Number.isNaN(s.level)) relayout(s, s.level);
+            draw(view);
+        },
         follow: (list, from) => {
             const same =
                 list.length === stops.size &&
@@ -2764,12 +3201,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             const on =
                 x === undefined || y === undefined
                     ? undefined
-                    : flagAt(x, y)?.key;
-            if (on !== lit) {
+                    : flagAt(x / shrink, y / shrink)?.key;
+            const over =
+                x === undefined || y === undefined
+                    ? undefined
+                    : arcAt(x / shrink, y / shrink)?.id;
+            if (on !== lit || over !== arcOn) {
                 lit = on;
+                arcOn = over;
                 draw(view);
             }
-            const at = x === undefined ? undefined : scale.year(x);
+            const at = x === undefined ? undefined : scale.year(x / shrink);
             const r =
                 at === undefined
                     ? undefined

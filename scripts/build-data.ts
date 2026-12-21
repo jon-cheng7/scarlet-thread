@@ -631,7 +631,20 @@ const threads: Thread[] = mineThreads.map((t): Thread => {
     for (const end of [t.from, t.to])
         if (!byId.has(end) && !parseRef(end, findBook))
             fail(`${where}: '${end}' is neither an id nor a verse ref`);
-    return { ...t, source: 'mine' };
+    // a covenant's arc runs from an entry, to an entry or, still to come, to a passage
+    if (t.covenant !== undefined) {
+        if (!byId.has(t.from))
+            fail(`${where}: a covenant's arc starts at an entry`);
+        if (t.yet === byId.has(t.to))
+            fail(
+                `${where}: a covenant's arc ends at an entry, or at a passage if it's yet to come`,
+            );
+    }
+    return {
+        ...t,
+        source: 'mine',
+        verses: t.verses && refVerses(t.verses, where),
+    };
 });
 
 const paths = await readOwn<Path>('data/mine/paths.json');
@@ -732,6 +745,15 @@ for (const [source, where] of [
     }
     lenses.push({ ...lens, source, ranges: lens.ranges.map(build) });
 }
+// a covenant's arc hangs from one of the Covenantal lens's milestones
+const covenants = new Set(
+    lenses.find((l) => l.id === 'covenantal')?.flags?.map((f) => f.id),
+);
+for (const t of threads)
+    if (t.covenant !== undefined && !covenants.has(t.covenant))
+        fail(
+            `data/mine/threads.json '${t.id}': no Covenantal milestone '${t.covenant}'`,
+        );
 
 // a tag names a tagged view and a place in it, or overrides a section of a lens over the text
 const tagged = new Set(

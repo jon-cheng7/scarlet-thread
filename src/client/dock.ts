@@ -15,6 +15,7 @@ type Docked = Pick<
     | 'pickAnswer'
     | 'threads'
     | 'unthread'
+    | 'guided'
 > & {
     /** go to a view */
     go: (view: string) => void;
@@ -163,6 +164,13 @@ export const dock = (
         body.replaceChildren(
             ...(onTimeline
                 ? [
+                      part(
+                          'Timeline view',
+                          choice('Guided tour', d.guided.on(), 'switch', () => {
+                              d.guided.flip();
+                              redraw();
+                          }),
+                      ),
                       part(
                           'Timelines, up to two',
                           ...d.timelines.map((t) =>

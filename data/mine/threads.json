@@ -1,1 +1,285 @@
-[]
+[
+    {
+        "id": "noahic-the-world-kept",
+        "from": "the-noahic-covenant",
+        "to": "Rev 21:1-5",
+        "kind": "fulfilment",
+        "covenant": "noahic",
+        "label": "The world kept until it is made new",
+        "note": "God promised Noah that \"as long as the earth endures\", its seasons would never cease (Gen 8:22). The prophet Isaiah leans on that oath to promise Israel His lasting kindness (Isa 54:9). Peter writes that the present world is being \"kept for the day of judgment\", and looks beyond it to \"a new heaven and a new earth, where righteousness dwells\" (2 Pet 3:7, 13), which Revelation sees at the very end (Rev 21:1).",
+        "verses": [
+            "Gen 8:20-22",
+            "Gen 9:8-17",
+            "Isa 54:9-10",
+            "2 Pet 3:5-13",
+            "Rev 21:1-5"
+        ],
+        "cite": [
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/",
+            "https://www.gcu.edu/blog/theology-ministry/theology-thursday-what-are-biblical-covenants"
+        ],
+        "yet": true
+    },
+    {
+        "id": "abrahamic-a-son",
+        "from": "the-abrahamic-covenant",
+        "to": "the-birth-of-isaac",
+        "kind": "fulfilment",
+        "covenant": "abrahamic",
+        "label": "A son of his own",
+        "note": "Childless and old, Abram was told his heir would be \"one who comes from your own body\" (Gen 15:4). Some twenty-five years after God first called him, Sarah bore Isaac: \"the LORD did for Sarah what He had promised\" (Gen 21:1). Paul holds Abraham up for trusting God when it looked impossible (Rom 4:18–21).",
+        "verses": [
+            "Gen 15:1-6",
+            "Gen 21:1-7",
+            "Rom 4:18-21"
+        ],
+        "cite": [
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/",
+            "https://en.wikipedia.org/wiki/Covenant_(biblical)"
+        ]
+    },
+    {
+        "id": "abrahamic-out-of-egypt",
+        "from": "the-abrahamic-covenant",
+        "to": "the-exodus",
+        "kind": "fulfilment",
+        "covenant": "abrahamic",
+        "label": "Out of slavery",
+        "note": "God told Abram that his descendants would be \"enslaved and mistreated four hundred years\" in a land not their own, and that He would judge that nation, and \"afterward they will depart with many possessions\" (Gen 15:13–14). After four centuries in Egypt, Israel left after the ten plagues, laden with silver and gold from the Egyptians (Exod 12:35–41).",
+        "verses": [
+            "Gen 15:13-14",
+            "Exod 2:23-25",
+            "Exod 12:35-41"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Covenant_(biblical)",
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    },
+    {
+        "id": "abrahamic-the-land",
+        "from": "the-abrahamic-covenant",
+        "to": "entering-canaan",
+        "kind": "fulfilment",
+        "covenant": "abrahamic",
+        "label": "The land",
+        "note": "God swore to give Abram's descendants the land of Canaan (Gen 15:18–21, 17:8). Under Joshua, Moses's successor, Israel crossed the Jordan and took it. The book of Joshua sums it up: \"the LORD gave Israel all the land He had sworn to give their fathers… everything was fulfilled\" (Josh 21:43–45).",
+        "verses": [
+            "Gen 15:18-21",
+            "Gen 17:8",
+            "Josh 1:1-6",
+            "Josh 21:43-45"
+        ],
+        "cite": [
+            "https://www.gcu.edu/blog/theology-ministry/theology-thursday-what-are-biblical-covenants",
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    },
+    {
+        "id": "abrahamic-the-offspring",
+        "from": "the-abrahamic-covenant",
+        "to": "the-birth-of-jesus",
+        "kind": "fulfilment",
+        "covenant": "abrahamic",
+        "label": "The offspring",
+        "note": "Matthew opens his Gospel by naming Jesus \"the son of Abraham\" (Matt 1:1). Paul reads the promise made \"to your seed\" as pointing to one descendant above all, \"who is Christ\" (Gal 3:16). BibleProject sees Jesus as the descendant of Abraham who trusted God even to death and became the blessing promised to the nations.",
+        "verses": [
+            "Gen 22:15-18",
+            "Matt 1:1-17",
+            "Gal 3:16"
+        ],
+        "cite": [
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    },
+    {
+        "id": "abrahamic-all-nations",
+        "from": "the-abrahamic-covenant",
+        "to": "peter-and-cornelius",
+        "kind": "fulfilment",
+        "covenant": "abrahamic",
+        "label": "All nations blessed",
+        "note": "God promised that \"all the families of the earth will be blessed through you\" (Gen 12:3). When Peter preached to Cornelius, a Roman officer, and his household, \"the gift of the Holy Spirit had been poured out even on the Gentiles\", people who were not Jews (Acts 10:45). Paul calls the promise to Abraham the gospel told in advance, now reaching the Gentiles in Christ (Gal 3:8, 14).",
+        "verses": [
+            "Gen 12:1-3",
+            "Acts 10:34-48",
+            "Gal 3:6-14"
+        ],
+        "cite": [
+            "https://www.gcu.edu/blog/theology-ministry/theology-thursday-what-are-biblical-covenants",
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    },
+    {
+        "id": "mosaic-the-curses",
+        "from": "the-mount-sinai",
+        "to": "the-fall-of-jerusalem",
+        "kind": "fulfilment",
+        "covenant": "mosaic",
+        "label": "Exile for breaking it",
+        "note": "The covenant at Sinai set out blessings for keeping God's law and curses for breaking it, ending with this warning: \"the LORD will scatter you among all the nations\" (Deut 28:64). After centuries of turning to other gods, Jerusalem fell to the Babylonians. The temple was burned and the people were carried into exile (2 Kgs 25:9–11).",
+        "verses": [
+            "Deut 28:15",
+            "Deut 28:36",
+            "Deut 28:63-68",
+            "2 Kgs 17:7-23",
+            "2 Kgs 25:1-21"
+        ],
+        "cite": [
+            "https://www.gcu.edu/blog/theology-ministry/theology-thursday-what-are-biblical-covenants",
+            "https://en.wikipedia.org/wiki/Covenant_(biblical)"
+        ]
+    },
+    {
+        "id": "mosaic-the-return",
+        "from": "the-mount-sinai",
+        "to": "the-return-from-exile",
+        "kind": "fulfilment",
+        "covenant": "mosaic",
+        "label": "Home again",
+        "note": "The same law looked past the curse: if the scattered people turned back, God \"will restore you from captivity… and gather you from all the nations\" (Deut 30:3). Jeremiah gave the exile seventy years (Jer 29:10). In the first year of his rule over Babylon, Cyrus, king of Persia, let the Jews go home to rebuild the temple, \"to fulfill the word of the LORD spoken through Jeremiah\" (Ezra 1:1).",
+        "verses": [
+            "Deut 30:1-5",
+            "Jer 29:10-14",
+            "Ezra 1:1-4"
+        ]
+    },
+    {
+        "id": "mosaic-a-prophet-like-moses",
+        "from": "the-death-of-moses",
+        "to": "jesus-is-transfigured",
+        "kind": "fulfilment",
+        "covenant": "mosaic",
+        "label": "A prophet like Moses",
+        "note": "Before he died, Moses told Israel that God would \"raise up for you a prophet like me… You must listen to him\" (Deut 18:15). On the mountain where Jesus was transfigured, with Moses himself beside Him, a voice from the cloud said, \"This is My beloved Son… Listen to Him!\" (Matt 17:5). Peter later names Jesus as that prophet (Acts 3:22).",
+        "verses": [
+            "Deut 18:15-19",
+            "Matt 17:1-8",
+            "Acts 3:19-26"
+        ],
+        "cite": [
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    },
+    {
+        "id": "mosaic-the-final-sacrifice",
+        "from": "the-day-of-atonement",
+        "to": "jesus-is-crucified",
+        "kind": "fulfilment",
+        "covenant": "mosaic",
+        "label": "The final sacrifice",
+        "note": "Once a year, on the Day of Atonement, the high priest went into the Most Holy Place with blood to cover the people's sins (Lev 16). The letter to the Hebrews calls the law \"only a shadow of the good things to come\" (Heb 10:1), and sees Jesus entering \"once for all by His own blood\" to do away with sin (Heb 9:12, 26).",
+        "verses": [
+            "Lev 16:1-34",
+            "Heb 9:11-28",
+            "Heb 10:1-14"
+        ]
+    },
+    {
+        "id": "davidic-the-house",
+        "from": "the-davidic-covenant",
+        "to": "building-the-temple",
+        "kind": "fulfilment",
+        "covenant": "davidic",
+        "label": "A son builds the house",
+        "note": "God promised David that his son \"will build a house for My Name\" (2 Sam 7:13). David's son Solomon built the temple in Jerusalem, and at its dedication he said, \"the LORD has fulfilled the word that He spoke… I have built the house for the Name of the LORD\" (1 Kgs 8:20). The promise of a throne for ever still waited.",
+        "verses": [
+            "2 Sam 7:12-13",
+            "1 Kgs 6:1",
+            "1 Kgs 8:15-21"
+        ],
+        "cite": [
+            "https://www.gcu.edu/blog/theology-ministry/theology-thursday-what-are-biblical-covenants"
+        ]
+    },
+    {
+        "id": "davidic-the-throne",
+        "from": "the-davidic-covenant",
+        "to": "the-birth-of-jesus",
+        "kind": "fulfilment",
+        "covenant": "davidic",
+        "label": "The throne of David",
+        "note": "After the exile no son of David sat on a throne, but the promise held. The angel Gabriel told Mary, a young woman engaged to Joseph of David's line, that her son would have \"the throne of His father David, and He will reign over the house of Jacob forever. His kingdom will never end!\" (Luke 1:32–33).",
+        "verses": [
+            "2 Sam 7:16",
+            "Isa 9:6-7",
+            "Luke 1:26-33"
+        ],
+        "cite": [
+            "https://www.gcu.edu/blog/theology-ministry/theology-thursday-what-are-biblical-covenants",
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    },
+    {
+        "id": "davidic-enthroned",
+        "from": "the-davidic-covenant",
+        "to": "the-ascension",
+        "kind": "fulfilment",
+        "covenant": "davidic",
+        "label": "Raised to reign",
+        "note": "At Pentecost Peter told the crowd that David knew God had sworn \"to place one of his descendants on his throne\", and foresaw the resurrection. Jesus, he said, was now \"exalted… to the right hand of God\", made \"both Lord and Christ\" (Acts 2:30–36). BibleProject sees Him as the royal son of David who began God's kingdom and reigns now.",
+        "verses": [
+            "2 Sam 7:12-16",
+            "Ps 110:1",
+            "Acts 2:29-36"
+        ],
+        "cite": [
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    },
+    {
+        "id": "new-the-cup",
+        "from": "jeremiahs-lament",
+        "to": "last-supper-with-the-twelve",
+        "kind": "fulfilment",
+        "covenant": "new-covenant",
+        "label": "The new covenant made",
+        "note": "Jeremiah promised \"a new covenant with the house of Israel and with the house of Judah\" (Jer 31:31). At the Last Supper Jesus took the cup and said, \"This cup is the new covenant in My blood\" (Luke 22:20). The letter to the Hebrews quotes Jeremiah in full and names Jesus the mediator of that covenant (Heb 8:8–12, 9:15).",
+        "verses": [
+            "Jer 31:31-34",
+            "Luke 22:14-20",
+            "Heb 8:6-13",
+            "Heb 9:15"
+        ],
+        "cite": [
+            "https://www.gcu.edu/blog/theology-ministry/theology-thursday-what-are-biblical-covenants",
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    },
+    {
+        "id": "new-on-the-heart",
+        "from": "jeremiahs-lament",
+        "to": "the-day-of-pentecost",
+        "kind": "fulfilment",
+        "covenant": "new-covenant",
+        "label": "Written on the heart",
+        "note": "God promised to write His law on His people's hearts (Jer 31:33), and through Ezekiel, \"I will put My Spirit within you\" (Ezek 36:27). At Pentecost, fifty days after the resurrection, the Holy Spirit came on Jesus's followers in Jerusalem (Acts 2:4). Paul calls them a letter written \"with the Spirit of the living God… on tablets of human hearts\" (2 Cor 3:3).",
+        "verses": [
+            "Jer 31:33",
+            "Ezek 36:25-27",
+            "Acts 2:1-21",
+            "2 Cor 3:3-6"
+        ],
+        "cite": [
+            "https://www.gcu.edu/blog/theology-ministry/theology-thursday-what-are-biblical-covenants",
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    },
+    {
+        "id": "new-god-with-them",
+        "from": "jeremiahs-lament",
+        "to": "Rev 21:3",
+        "kind": "fulfilment",
+        "covenant": "new-covenant",
+        "label": "God with His people",
+        "note": "The new covenant ends where every covenant aimed: \"I will be their God, and they will be My people\" (Jer 31:33). Revelation's last vision sees it whole: \"the dwelling place of God is with man… They will be His people, and God Himself will be with them as their God\" (Rev 21:3).",
+        "verses": [
+            "Gen 17:7",
+            "Jer 31:33",
+            "Rev 21:1-4"
+        ],
+        "cite": [
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    }
+]
