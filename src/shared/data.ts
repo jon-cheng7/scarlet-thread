@@ -38,8 +38,9 @@ export type Meaning = [gloss: string, definition?: string];
 /** a book's text: its verses by chapter, and its headings in order */
 export type BookText = { verses: string[][]; heads: Heading[] };
 
-/** where an entry comes from: the dataset, the owner, or well-attested history outside the Bible */
-export type Source = 'theographic' | 'mine' | 'history';
+/** where an entry comes from: the dataset, the owner, well-attested history outside the Bible,
+ * or the church's story after it */
+export type Source = 'theographic' | 'mine' | 'history' | 'church';
 
 /** a date as best known: the chosen year, and how far it may be off */
 export type When = {
@@ -305,6 +306,8 @@ export type Thread = {
     covenant?: string;
     /** still to be kept: it runs on past today, its end a verse ref */
     yet?: boolean;
+    /** the one reading of its lens it's shown under; none for all of them */
+    reading?: string;
     verses?: Span[];
     cite?: string[];
 };
@@ -336,6 +339,10 @@ export type Lens<At = Year | string> = {
     ranges: LensRange<At>[];
     /** the lens's milestones on the timeline: the very biggest turns, each flying from an entry */
     flags?: Flag[];
+    /** the ways its promises are read, the first the one shown unless another is chosen */
+    readings?: { id: string; title: string }[];
+    /** the entries that stay at full strength while the rest of the timeline fades under it */
+    unfaded?: string[];
 };
 
 /** a second line beside the main one, on the same years: see BRANCHES.md. Its ends are years,

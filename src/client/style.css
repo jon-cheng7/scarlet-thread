@@ -509,6 +509,12 @@ body {
     cursor: pointer;
 }
 
+.st-menu-row:disabled,
+.st-sheet-row:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
 .st-menu-row[aria-checked='true'] {
     color: var(--st-ink);
 }

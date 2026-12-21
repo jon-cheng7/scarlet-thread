@@ -19,11 +19,19 @@ const sans = '"Inter Variable", system-ui, sans-serif';
 const dateFont = `400 12px ${sans}`;
 const pickedFont = `500 17px ${serif}`;
 const crowdFont = `500 12px ${sans}`;
-/** a label's size: the most important, and the rest */
+/** a label's size: the very biggest turns, the most important, and the rest */
+const topSize = 17;
 const nameSize = 15;
 const lesserSize = 13;
+/** a label's size and weight by its rank */
+const sizeOf = (rank: number): number =>
+    rank <= 0 ? topSize : rank <= 1 ? nameSize : lesserSize;
+const weightOf = (rank: number): number =>
+    rank <= 0 ? 700 : rank <= 1 ? 600 : 400;
 const pickedSize = 17;
 const pickedWeight = 500;
+/** how far a rank-1 label's ink goes from soft towards full */
+const nameInk = 0.6;
 /** the picked event's card: room inside its edge, and its corners */
 const cardPad = 10;
 const cardRound = 10;
@@ -370,6 +378,8 @@ export type Timeline = {
     arcs: (list: Arc[]) => void;
     /** the arc open in the panel, kept lit; none once it closes */
     markArc: (a: Arc | undefined) => void;
+    /** the entries the lens keeps at full strength while the rest fades */
+    unfade: (ids: string[]) => void;
     /** follow a story thread: its stops joined in scarlet, drawn out from one of them, and the
      * rest faded back; none to let it go */
     follow: (stops: Event[], from?: Event) => void;
@@ -443,7 +453,15 @@ type Frame = {
 };
 /** a card to draw once all else is drawn: its label, how far it's open, and where */
 type Card = { it: Item; e: Event; k: number; f: Frame };
-type Hit = { t: Target; x0: number; y0: number; x1: number; y1: number };
+type Hit = {
+    t: Target;
+    x0: number;
+    y0: number;
+    x1: number;
+    y1: number;
+    /** only somewhere to point, with nothing drawn there to keep clear */
+    bare?: boolean;
+};
 /** an era on the line: its name, and where it runs, in places on the axis */
 export type Era = { title: string; from: number; until: number };
 
@@ -764,11 +782,26 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         e === focused ? 2 : stops.has(e.id) || ends.has(e.id) ? 1 : 0;
     /** how strong everything off the thread, or off the open arc, is */
     const aside = (): number => mix(1, hushed, easeBoth(hush));
-    /** on the thread followed, or an end of the arc open or of one lit */
+    /** the entries the lens keeps at full strength */
+    let unfaded = new Set<string>();
+    /** on the thread followed, an end of the arc open or of one lit, or kept by the lens */
     const onThread = (e: Event): boolean =>
-        ends.has(e.id) || spared.has(e.id) || thread.some((x) => x.id === e.id);
+        ends.has(e.id) ||
+        spared.has(e.id) ||
+        unfaded.has(e.id) ||
+        thread.some((x) => x.id === e.id);
 
     const bold = (m: Mark): boolean => (m.e?.rank ?? 2) <= 1;
+    /** a label's ink by its rank: full for the very biggest turns, a step softer for the most
+     * important, soft for the rest */
+    const inkOf = (m: Mark): string => {
+        const rank = m.e?.rank ?? 2;
+        return rank <= 0
+            ? ink.ink
+            : rank <= 1
+              ? blend(ink.soft, ink.ink, nameInk)
+              : ink.soft;
+    };
 
     /** an event's label, on a stem from its own year or from the point it shares */
     /** how many entries a collection holds; none for anything else */
@@ -797,7 +830,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         key: e.id,
         year,
         title: e.title,
-        font: `${e.rank <= 1 ? `600 ${nameSize}` : `400 ${lesserSize}`}px ${serif}`,
+        font: `${weightOf(e.rank)} ${sizeOf(e.rank)}px ${serif}`,
         held: heldBy(e),
         e,
     });
@@ -1667,7 +1700,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
      * fade it. True while any still eases */
     const fly = (): boolean => {
         const y0 = Math.round(middle());
-        const boxes: [number, number, number, number][] = hits.map(
+        const boxes: [number, number, number, number][] = painted().map(
             (h): [number, number, number, number] => [
                 h.x0 - 4,
                 h.y0 - 4,
@@ -1795,13 +1828,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         c.globalAlpha = 1;
     };
 
+    /** the hits where something is drawn */
+    const painted = (): Hit[] => hits.filter((h) => !h.bare);
+
     /** paint something under everything already drawn: drawn apart, faded wherever a label,
      * card or title sits, then slipped beneath. Veils already drawn, like the years', show it
-     * through only faintly */
+     * through only faintly. Over the labels `atop` picks, it lies on top instead */
     const beneath = (
         paint: (c: CanvasRenderingContext2D) => void,
         hidden: number,
         under: (t: Target) => boolean = () => true,
+        atop: (t: Target) => boolean = () => false,
     ): void => {
         const dpr = canvas.width / (width || 1);
         if (back.width !== canvas.width || back.height !== canvas.height) {
@@ -1810,14 +1847,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
         const b = back.getContext('2d')!;
         b.setTransform(dpr, 0, 0, dpr, 0, 0);
-        b.clearRect(0, 0, width, height);
-        paint(b);
-        b.globalCompositeOperation = 'destination-out';
-        b.globalAlpha = hidden;
-        b.fillStyle = '#000';
-        for (const h of hits) {
-            if (!under(h.t)) continue;
-            b.beginPath();
+        const box = (h: Hit): void =>
             b.roundRect(
                 h.x0 - 3,
                 h.y0 - 2,
@@ -1825,6 +1855,29 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 h.y1 - h.y0 + 4,
                 6,
             );
+        b.fillStyle = '#000';
+        const over = painted().filter((h) => atop(h.t));
+        if (over.length) {
+            b.clearRect(0, 0, width, height);
+            paint(b);
+            b.globalCompositeOperation = 'destination-in';
+            b.beginPath();
+            over.forEach(box);
+            b.fill();
+            b.globalCompositeOperation = 'source-over';
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.drawImage(back, 0, 0);
+            ctx.restore();
+        }
+        b.clearRect(0, 0, width, height);
+        paint(b);
+        b.globalCompositeOperation = 'destination-out';
+        for (const h of painted()) {
+            if (!under(h.t) && !atop(h.t)) continue;
+            b.globalAlpha = atop(h.t) ? 1 : hidden;
+            b.beginPath();
+            box(h);
             b.fill();
         }
         b.globalCompositeOperation = 'source-over';
@@ -2372,7 +2425,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         if (m.held) stack(it, lit ? ink.ink : blend(ink.rule, ink.soft, 0.5));
         ctx.textBaseline = 'middle';
         ctx.font = m.font;
-        ctx.fillStyle = bold(m) || (m.e && lit) ? ink.ink : ink.soft;
+        ctx.fillStyle = m.e && lit ? ink.ink : inkOf(m);
         ctx.fillText(m.title, x, it.y);
         if (!m.held) return;
         const past = x + measure(m.title, m.font) + 8;
@@ -2520,10 +2573,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.translate(f.text, f.row);
         // set at its true size, not scaled: the face's shapes change with size, so only the
         // label's own size matches the label on the last frame
-        const size = mix(bold(n.m) ? nameSize : lesserSize, pickedSize, k);
+        const size = mix(sizeOf(n.m.e?.rank ?? 2), pickedSize, k);
         const weight = Math.round(mix(parseInt(n.m.font), pickedWeight, k));
         ctx.font = `${weight} ${size}px ${serif}`;
-        ctx.fillStyle = blend(bold(n.m) ? ink.ink : ink.soft, ink.title, k);
+        ctx.fillStyle = blend(inkOf(n.m), ink.title, k);
         ctx.globalAlpha = n.a;
         ctx.fillText(n.m.title, 0, 0);
         ctx.restore();
@@ -2765,6 +2818,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                         y0: height / 3,
                         x1: b,
                         y1: (height * 2) / 3,
+                        bare: true,
                     });
                 continue;
             }
@@ -2926,12 +2980,16 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 ring(it.x, y0, bold(it.n.m) ? ink.ink : ink.soft);
                 write(it, false);
             }
+        // a font to a rank, so each batch takes its rank's ink
         for (const font of new Set(quiet.map((it) => it.n.m.font))) {
+            const them = quiet.filter(
+                (it) => it.n.m.font === font && !it.n.m.held,
+            );
+            if (!them.length) continue;
             ctx.font = font;
-            ctx.fillStyle = font.startsWith('600') ? ink.ink : ink.soft;
-            for (const it of quiet)
-                if (it.n.m.font === font && !it.n.m.held)
-                    ctx.fillText(it.n.m.title, it.tx + textGap, it.y);
+            ctx.fillStyle = inkOf(them[0]!.n.m);
+            for (const it of them)
+                ctx.fillText(it.n.m.title, it.tx + textGap, it.y);
         }
         ctx.globalAlpha = 1;
         for (const it of quiet) hitOf(it);
@@ -3042,14 +3100,23 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         // the promises kept pass under the labels, over the milestones
         // the lit over the rest, and only labels still at full strength cover them
         tagHits = [];
+        // the arcs pass under the labels at full strength, and over the faded
+        const lively = (t: Target): boolean =>
+            !hush || !('e' in t) || t.e === focused || onThread(t.e);
+        const faded = (t: Target): boolean => !lively(t);
         if (arcs.length && canvas.width && canvas.height) {
             if (raise()) easing = true;
+            // one layer, the lit over the rest; the lit names fade every line beneath them
             beneath(
-                (c) => bows(c, true),
+                (c) => {
+                    tagHits = [];
+                    bows(c, false);
+                    bows(c, true);
+                },
                 arcHidden,
-                (t) => !hush || !('e' in t) || t.e === focused || onThread(t.e),
+                lively,
+                faded,
             );
-            beneath((c) => bows(c, false), arcHidden);
         }
         if (drawing) easing = true;
         if (under()) easing = true;
@@ -3161,6 +3228,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             arcs = list;
             out.clear();
             tagHits = [];
+            draw(view);
+        },
+        unfade: (ids) => {
+            unfaded = new Set(ids);
             draw(view);
         },
         markArc: (a) => {

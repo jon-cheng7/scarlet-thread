@@ -80,6 +80,7 @@ type Dataset = { id: string; title: string; source: Source };
 const datasets: Dataset[] = (
     [
         { id: 'history', title: 'The Ancient Near East', source: 'history' },
+        { id: 'church', title: 'The Church', source: 'church' },
         { id: 'bible', title: 'Bible dataset', source: 'theographic' },
         { id: 'mine', title: 'The Bible', source: 'mine' },
     ] satisfies Dataset[]
@@ -107,10 +108,15 @@ type Era = {
 };
 
 /** the entries with their eras, each taking the one its year falls in, and the eras set for
- * drawing: the last runs to the end of the last entry, or of its period */
+ * drawing: the last runs to the end of the last entry of its own timeline, or of its period */
 const withEras = (told: Dated[]): Dated[] => {
     const byId = new Map(told.map((e) => [e.id, e]));
-    const last = Math.max(...told.map((e) => (e.when.until ?? e.when.at) + 1));
+    const lastOf = (source: string | undefined): number =>
+        Math.max(
+            ...told
+                .filter((e) => e.source === source)
+                .map((e) => (e.when.until ?? e.when.at) + 1),
+        );
     const runs = eraViews.map((v) => {
         const starts = v.tags
             .flatMap((t) => {
@@ -129,6 +135,7 @@ const withEras = (told: Dated[]): Dated[] => {
                     : [];
             })
             .sort((a, b) => a.x - b.x);
+        const last = lastOf(byId.get(starts[0]?.t.from ?? '')?.source);
         return {
             v,
             list: starts.map(({ t, year, x, stop }, i) => {
@@ -145,15 +152,16 @@ const withEras = (told: Dated[]): Dated[] => {
             }),
         };
     });
-    eras =
-        (runs.find((r) => r.v.id === 'biblical-historical') ?? runs[0])?.list ??
-        [];
+    // the Bible's eras, and the church's after them
+    eras = ['biblical-historical', 'church-history'].flatMap(
+        (id) => runs.find((r) => r.v.id === id)?.list ?? [],
+    );
     return told.map((e) => {
         const own = (e.tags ?? []).filter(
             (t) => !eraViews.some((v) => t.startsWith(`${v.id}/`)),
         );
-        // the nations around Israel stay untagged: the eras are the Bible's
-        if (e.source === 'history') return e;
+        // the nations around Israel and the church after stay untagged: the eras are the Bible's
+        if (e.source === 'history' || e.source === 'church') return e;
         const fallen = runs.flatMap(({ list }) =>
             list
                 .filter((r) => r.from <= e.when.at && e.when.at < r.until)
@@ -212,6 +220,8 @@ const chosen = {
     lens: params.get('lens') ?? textLenses[0]?.id ?? '',
     /** the lens whose milestones fly on the timeline */
     flags: params.get('flags') ?? flagLenses[0]?.id ?? '',
+    /** how its promises are read, if it reads them more than one way */
+    reading: params.get('reading') ?? '',
 };
 // an old address may name none, or the second alone, or one twice
 const there = (id: string): boolean => datasets.some((d) => d.id === id);
@@ -588,7 +598,7 @@ const tellKept = (id: string): void => {
 /** fly the chosen lens's milestones, each at its entry if it's shown */
 const plant = (): void => {
     const all = [...shown.above, ...shown.below];
-    const lens = flagLenses.find((l) => l.id === chosen.flags);
+    const lens = flagLens();
     const flown = (lens?.flags ?? []).flatMap((f): Milestone[] => {
         // each reads its section of the lens, if it has one
         const r = lens?.ranges.find((x) => x.id === f.id);
@@ -605,6 +615,7 @@ const plant = (): void => {
     kept = new Map(
         (following ? [] : threads).flatMap((t) => {
             const f = lens?.flags?.find((x) => x.id === t.covenant);
+            if (t.reading && t.reading !== reading()) return [];
             const from = all.find((x) => x.id === t.from);
             const to = t.yet ? undefined : all.find((x) => x.id === t.to);
             return f?.at && from && (t.yet || to)
@@ -628,6 +639,7 @@ const plant = (): void => {
         }),
     );
     view.arcs([...kept.values()].map((k) => k.arc));
+    view.unfade(following ? [] : (lens?.unfaded ?? []));
     overview.mark(
         following
             ? stopsOf(following).map((s) => spot(s.e))
@@ -789,8 +801,35 @@ const pickAnswer = (question: string, id: string): void => {
     refill();
 };
 
+/** whether a lens's milestones fly from anything on the timelines shown */
+const usable = (id: string): boolean => {
+    const here = new Set([...shown.above, ...shown.below].map((e) => e.id));
+    return !!flagLenses
+        .find((l) => l.id === id)
+        ?.flags?.some((f) => f.at && here.has(f.at));
+};
+/** the milestones' lens, if it has anything to show */
+const flagLens = (): Lens<number> | undefined =>
+    usable(chosen.flags)
+        ? flagLenses.find((l) => l.id === chosen.flags)
+        : undefined;
+
 const pickFlags = (id: string): void => {
     chosen.flags = id;
+    remember();
+    plant();
+};
+
+/** the ways the milestones' lens reads its promises, and the one chosen: its first unless
+ * another of them is */
+const readingsOf = (): { id: string; title: string }[] =>
+    flagLens()?.readings ?? [];
+const reading = (): string => {
+    const all = readingsOf();
+    return all.find((r) => r.id === chosen.reading)?.id ?? all[0]?.id ?? '';
+};
+const pickReading = (id: string): void => {
+    chosen.reading = id;
     remember();
     plant();
 };
@@ -968,7 +1007,8 @@ const toolbar = bar({
     lenses: {
         timeline: {
             options: flagLenses,
-            value: () => chosen.flags,
+            value: () => flagLens()?.id ?? '',
+            usable,
             pick: pickFlags,
         },
         books: {
@@ -976,6 +1016,14 @@ const toolbar = bar({
             value: () => chosen.lens,
             pick: pickLens,
         },
+    },
+    reading: {
+        options: flagLenses
+            .flatMap((l) => l.readings ?? [])
+            .filter((r, i, all) => all.findIndex((x) => x.id === r.id) === i),
+        shown: () => readingsOf().length > 1,
+        value: reading,
+        pick: pickReading,
     },
     questions,
     answers,
@@ -1071,7 +1119,7 @@ steer(canvas, view, move, {
         view.mark(m);
         card.mark(
             m,
-            flagLenses.find((l) => l.id === chosen.flags)?.title,
+            flagLens()?.title,
             [...kept.values()]
                 .filter((k) => k.t.covenant === m.flag?.id)
                 .map((k) => ({

@@ -18,6 +18,8 @@ type Lensed = {
     options: Option[];
     value: () => string;
     pick: (id: string) => void;
+    /** whether a lens has anything to show on the timelines chosen; all do if not given */
+    usable?: (id: string) => boolean;
 };
 
 /** a story thread, and how to set off along it */
@@ -42,6 +44,14 @@ export type Parts = {
     pickPair: (pair: Pair) => void;
     /** each view's lenses, by view id */
     lenses: Record<string, Lensed>;
+    /** the ways the timelines' lenses read their promises, and whether the chosen one reads
+     * them more than one way */
+    reading: {
+        options: Option[];
+        shown: () => boolean;
+        value: () => string;
+        pick: (id: string) => void;
+    };
     questions: Question[];
     answers: Choice;
     pickAnswer: (question: string, id: string) => void;
@@ -206,8 +216,8 @@ type Listed = {
     names: HTMLButtonElement;
     menu: HTMLElement;
     shut: () => void;
-    /** what the sentence says, and which of the menu are chosen */
-    tell: (said: (Node | string)[], on: string[]) => void;
+    /** what the sentence says, which of the menu are chosen, and which can't be */
+    tell: (said: (Node | string)[], on: string[], off?: string[]) => void;
 };
 
 /** words in the sentence that open a menu to choose from */
@@ -256,14 +266,15 @@ const listed = (
         names,
         menu,
         shut: pop.shut,
-        tell: (words, on) => {
+        tell: (words, on, off = []) => {
             said.replaceChildren(...words);
-            options.forEach((o, i) =>
+            options.forEach((o, i) => {
                 rows[i]!.setAttribute(
                     'aria-checked',
                     String(on.includes(o.id)),
-                ),
-            );
+                );
+                rows[i]!.disabled = off.includes(o.id);
+            });
         },
     };
 };
@@ -301,7 +312,12 @@ const naming = (
 };
 
 /** a view's lens, or none */
-const lensing = ({ options, value, pick }: Lensed): Listed => {
+const lensing = ({
+    options,
+    value,
+    pick,
+    usable = () => true,
+}: Lensed): Listed & { say: () => void } => {
     const list = listed(
         'Choose a lens',
         [{ id: '', title: 'None' }, ...options],
@@ -315,12 +331,32 @@ const lensing = ({ options, value, pick }: Lensed): Listed => {
     );
     const tell = (): void => {
         const on = options.find((o) => o.id === value());
-        list.tell([on ? `the ${on.title}` : 'no'], [on?.id ?? '']);
+        list.tell(
+            [on ? `the ${on.title}` : 'no'],
+            [on?.id ?? ''],
+            options.filter((o) => !usable(o.id)).map((o) => o.id),
+        );
     };
     tell();
-    return list;
+    return { ...list, say: tell };
 };
 
+/** how the timeline's lens reads its promises, for a lens that reads them more than one way */
+const reading = ({ reading: r }: Parts): Listed & { say: () => void } => {
+    const all = r.options;
+    const list = listed('Read the promises as', all, 'radio', (id) => {
+        list.shut();
+        if (id === r.value()) return;
+        r.pick(id);
+        say();
+    });
+    const say = (): void => {
+        const on = all.find((o) => o.id === r.value());
+        list.tell([on?.title ?? ''], [on?.id ?? '']);
+    };
+    say();
+    return { ...list, say };
+};
 /** the dating questions: a small dial, a ring to each with a bead at its answer, that opens
  * their wheels. With two timelines it opens how they share the line too, which share() keeps up */
 const dating = ({
@@ -618,11 +654,34 @@ export const bar = (
 } => {
     const { dial, tray, share } = dating(p);
 
-    const named = naming(p, share);
-    const lenses = Object.fromEntries(
-        Object.entries(p.lenses).map(([id, l]) => [id, lensing(l)]),
+    // the lenses that can be had follow the timelines chosen
+    const named = naming(
+        {
+            ...p,
+            pickPair: (pair) => {
+                p.pickPair(pair);
+                for (const l of Object.values(lenses)) l.say();
+                if (now === 'timeline') words(now);
+            },
+        },
+        share,
     );
-    const lists = [named, ...Object.values(lenses)];
+    const lenses = Object.fromEntries(
+        Object.entries(p.lenses).map(([id, l]) => [
+            id,
+            lensing({
+                ...l,
+                // another lens may read its promises another way, or only one
+                pick: (x) => {
+                    l.pick(x);
+                    lay(now, false);
+                },
+            }),
+        ]),
+    );
+    const reads = reading(p);
+    const lists = [named, ...Object.values(lenses), reads];
+    let now = p.view;
 
     const tools = el('div', 'st-bar-tools');
     const know = lore(() =>
@@ -644,13 +703,22 @@ export const bar = (
     const lay = (view: string, rises: boolean): void => {
         for (const l of lists) l.shut();
         shut();
+        const parts = words(view);
+        if (rises) rise([...parts, needle, dial]);
+    };
+    /** the sentence for a view */
+    const words = (view: string): HTMLElement[] => {
+        now = view;
         const onTimeline = view === 'timeline';
+        const ways = onTimeline && p.reading.shown();
+        if (ways) reads.say();
         const parts = [
             ...(onTimeline ? [word('of'), named.names] : []),
             ...(view === 'knowledge' ? [word('of people and places')] : []),
             ...(lenses[view]
                 ? [word('through'), lenses[view].names, word('lens')]
                 : []),
+            ...(ways ? [word('in a'), reads.names, word('reading')] : []),
         ];
         tools.replaceChildren(...parts);
         docked.tell(view);
@@ -660,7 +728,7 @@ export const bar = (
         know.title = known
             ? 'Back to the timeline'
             : 'Look up a person or place';
-        if (rises) rise([...parts, needle, dial]);
+        return parts;
     };
 
     const view = wheel('View', p.views, p.view, (id) => {

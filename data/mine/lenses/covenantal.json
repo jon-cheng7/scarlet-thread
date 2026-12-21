@@ -3,7 +3,34 @@
     "title": "Covenantal",
     "over": "time",
     "ranges": [],
+    "readings": [
+        {
+            "id": "covenant",
+            "title": "Covenant theology"
+        },
+        {
+            "id": "dispensational",
+            "title": "Dispensational"
+        }
+    ],
+    "unfaded": [
+        "the-birth-of-christ",
+        "the-ministry-of-christ",
+        "the-passion-of-christ",
+        "the-risen-christ"
+    ],
     "flags": [
+        {
+            "id": "adamic",
+            "title": "Adamic Covenant",
+            "at": "adam-and-eve",
+            "description": "God places Adam, the first man, in the garden of Eden to work it and keep it, and gives him one command: not to eat from the tree of the knowledge of good and evil, \"for in the day that you eat of it, you will surely die\" (Gen 2:17). Adam and his wife Eve eat, and are sent out of the garden. Before they go, God tells the serpent who tempted them that the woman's offspring \"will crush your head, and you will strike his heel\" (Gen 3:15).",
+            "significance": "Genesis never calls this a covenant, and not every tradition counts one here. Covenant theology does: it sees a covenant of works with Adam, life promised for obedience, and points to Hosea 6:7, \"they, like Adam, have transgressed the covenant\" ([Wikipedia](https://en.wikipedia.org/wiki/Covenant_theology)). It reads Genesis 3:15 as the start of the covenant of grace. Christians since Irenaeus, around AD 180, have read that verse as the first promise of the gospel ([Wikipedia](https://en.wikipedia.org/wiki/Seed_of_the_woman)).",
+            "cite": [
+                "https://en.wikipedia.org/wiki/Covenant_theology",
+                "https://en.wikipedia.org/wiki/Seed_of_the_woman"
+            ]
+        },
         {
             "id": "noahic",
             "title": "Noahic Covenant",

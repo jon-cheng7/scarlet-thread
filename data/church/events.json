@@ -1,0 +1,750 @@
+[
+    {
+        "id": "the-martyrdom-of-polycarp",
+        "title": "The Martyrdom of Polycarp",
+        "when": {
+            "at": 155,
+            "rough": true,
+            "earliest": 155,
+            "latest": 167
+        },
+        "rank": 2,
+        "description": "Polycarp, the aged bishop of Smyrna, in what is now Turkey, is burned for refusing to burn incense to the emperor. Told to deny Christ, he answers: \"Eighty and six years I have served Him, and He has done me no wrong.\"",
+        "basis": "An account added to his martyrdom puts it on 23 February, about 155 or 156; Eusebius places it under Marcus Aurelius, about 166 or 167 ([Wikipedia](https://en.wikipedia.org/wiki/Polycarp)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Polycarp"
+        ],
+        "agreement": "disputed"
+    },
+    {
+        "id": "justin-martyrs-apology",
+        "title": "Justin Martyr’s Apology",
+        "when": {
+            "at": 155,
+            "rough": true,
+            "earliest": 147,
+            "latest": 161
+        },
+        "rank": 2,
+        "description": "Justin, a philosopher born in Samaria, writes a defence of the Christian faith addressed to the emperor Antoninus Pius. About ten years later he is tried in Rome and beheaded with six companions.",
+        "basis": "His First Apology is dated about 155; he died about 165 ([Wikipedia](https://en.wikipedia.org/wiki/Justin_Martyr)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Justin_Martyr"
+        ]
+    },
+    {
+        "id": "against-heresies",
+        "title": "Against Heresies",
+        "when": {
+            "at": 180,
+            "rough": true,
+            "earliest": 174,
+            "latest": 189
+        },
+        "rank": 2,
+        "description": "Irenaeus, bishop of Lyon in Gaul, writes against the Gnostics and the followers of Marcion, teachers he holds have strayed from the apostles' faith. Until a find of Gnostic writings in 1945, it was the fullest description of them that survived.",
+        "basis": "Usually dated about 180, and written sometime between 174 and 189 ([Wikipedia](https://en.wikipedia.org/wiki/Against_Heresies)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Against_Heresies"
+        ]
+    },
+    {
+        "id": "perpetua-and-felicity",
+        "title": "Perpetua and Felicity",
+        "when": {
+            "at": 203,
+            "rough": true
+        },
+        "rank": 2,
+        "description": "In Carthage, in North Africa, five new believers preparing for baptism are put to death in the arena at games for the emperor's son's birthday. Among them are Perpetua, a young noblewoman whose own account of her imprisonment survives, and Felicity, a pregnant enslaved woman.",
+        "basis": "Died about 203 ([Wikipedia](https://en.wikipedia.org/wiki/Perpetua_and_Felicity)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Perpetua_and_Felicity"
+        ]
+    },
+    {
+        "id": "the-hexapla",
+        "title": "The Hexapla",
+        "when": {
+            "at": 240,
+            "rough": true
+        },
+        "rank": 2,
+        "description": "The scholar Origen sets out the Old Testament in six columns side by side: the Hebrew, the Hebrew in Greek letters, and four Greek translations. It is an early critical edition of the Hebrew Bible.",
+        "basis": "Compiled sometime before 240 ([Wikipedia](https://en.wikipedia.org/wiki/Hexapla)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Hexapla"
+        ]
+    },
+    {
+        "id": "anthony-goes-into-the-desert",
+        "title": "Anthony Goes into the Desert",
+        "when": {
+            "at": 270,
+            "rough": true
+        },
+        "rank": 2,
+        "description": "Anthony, an Egyptian, withdraws into the desert to live alone, some twenty years of it in an abandoned fort. The life of him that Athanasius writes about 360 spreads his example of the monk's life.",
+        "basis": "He went into the desert about 270, and died in 356 ([Wikipedia](https://en.wikipedia.org/wiki/Anthony_the_Great)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Anthony_the_Great"
+        ]
+    },
+    {
+        "id": "the-great-persecution",
+        "title": "The Great Persecution",
+        "when": {
+            "at": 303,
+            "until": 313
+        },
+        "rank": 1,
+        "description": "The emperor Diocletian and his co-rulers order Christians across the Roman Empire to give up their faith. It runs for ten years, hardest in the East.",
+        "basis": "Called on 23 February 303, and easing from 311, when Galerius ended it in the East, until the Edict of Milan in 313 ([Wikipedia](https://en.wikipedia.org/wiki/Diocletianic_Persecution)). It had no single end date.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Diocletianic_Persecution"
+        ]
+    },
+    {
+        "id": "the-edict-of-milan",
+        "title": "The Edict of Milan",
+        "when": {
+            "at": 313
+        },
+        "rank": 0,
+        "description": "The emperors Constantine and Licinius meet at Milan and agree to let everyone in the Roman Empire worship as they choose. Christians, persecuted under earlier emperors, are given back the property taken from them.",
+        "basis": "Agreed early in 313, and set out in a letter Licinius posted at Nicomedia that June ([Wikipedia](https://en.wikipedia.org/wiki/Edict_of_Milan)). It made Christianity legal, not the empire's religion, which came in 380.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Edict_of_Milan"
+        ]
+    },
+    {
+        "id": "eusebiuss-church-history",
+        "title": "Eusebius’s Church History",
+        "when": {
+            "at": 313,
+            "rough": true,
+            "earliest": 313,
+            "latest": 324
+        },
+        "rank": 2,
+        "description": "Eusebius, bishop of Caesarea, writes the first history of the church, in ten books, from the apostles to his own day.",
+        "basis": "A first edition may date from 313; its present form was finished about 323 or 324 ([Wikipedia](https://en.wikipedia.org/wiki/Ecclesiastical_History_(Eusebius))).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Ecclesiastical_History_(Eusebius)"
+        ]
+    },
+    {
+        "id": "the-council-of-nicaea",
+        "title": "The Council of Nicaea",
+        "when": {
+            "at": 325
+        },
+        "rank": 0,
+        "description": "Constantine calls the church's bishops together at Nicaea, in what is now Turkey. They reject the teaching of Arius, a priest who held that the Son was created, and write the first form of the Nicene Creed: the Son is of one being with the Father.",
+        "basis": "Met from about May to August 325 ([Wikipedia](https://en.wikipedia.org/wiki/First_Council_of_Nicaea)). Tradition counts 318 bishops; estimates run from 250.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/First_Council_of_Nicaea"
+        ]
+    },
+    {
+        "id": "codex-sinaiticus",
+        "title": "Codex Sinaiticus",
+        "when": {
+            "at": 340,
+            "rough": true,
+            "earliest": 325,
+            "latest": 360
+        },
+        "rank": 2,
+        "description": "A handwritten Greek Bible, with the Old and New Testaments, is copied out. It was found at St Catherine's Monastery on Mount Sinai in 1844.",
+        "basis": "Dated about 325 to 360; where it was copied is disputed ([Wikipedia](https://en.wikipedia.org/wiki/Codex_Sinaiticus)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Codex_Sinaiticus"
+        ]
+    },
+    {
+        "id": "the-new-testament-canon",
+        "title": "The New Testament Canon",
+        "when": {
+            "at": 367
+        },
+        "rank": 0,
+        "description": "Athanasius, bishop of Alexandria in Egypt, sends out his yearly Easter letter. In it he lists the books of the New Testament, exactly the 27 read today, and calls them \"canonized\": the first known use of the word for them.",
+        "basis": "Athanasius's Easter letter of 367 ([Wikipedia](https://en.wikipedia.org/wiki/Development_of_the_New_Testament_canon)). Other lists before and after it differ; this is the first that matches the canon read today.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Development_of_the_New_Testament_canon"
+        ]
+    },
+    {
+        "id": "the-edict-of-thessalonica",
+        "title": "The Edict of Thessalonica",
+        "when": {
+            "at": 380
+        },
+        "rank": 1,
+        "description": "The emperor Theodosius I, with his co-emperors, declares the faith of the Council of Nicaea the religion of the Roman Empire. Those who hold other teachings, such as Arius's, are branded heretics and may be punished.",
+        "basis": "Issued on 27 February 380 ([Wikipedia](https://en.wikipedia.org/wiki/Edict_of_Thessalonica)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Edict_of_Thessalonica"
+        ]
+    },
+    {
+        "id": "the-council-of-constantinople",
+        "title": "The Council of Constantinople",
+        "when": {
+            "at": 381
+        },
+        "rank": 1,
+        "description": "Theodosius calls about 150 bishops of the East to Constantinople, his capital. They again reject the teaching of Arius and set out the Nicene Creed in its fuller form of 381.",
+        "basis": "Met in 381, from about May to July ([Wikipedia](https://en.wikipedia.org/wiki/First_Council_of_Constantinople)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/First_Council_of_Constantinople"
+        ]
+    },
+    {
+        "id": "the-vulgate",
+        "title": "The Vulgate",
+        "when": {
+            "at": 382,
+            "until": 405,
+            "rough": true
+        },
+        "rank": 1,
+        "description": "Pope Damasus asks the scholar Jerome to revise the Latin Gospels. Jerome goes on to translate the Old Testament from the Hebrew. His Latin Bible, the Vulgate, becomes the Bible of the Western church for over a thousand years.",
+        "basis": "Commissioned in 382; Jerome's work from the Hebrew ran to about 405 ([Wikipedia](https://en.wikipedia.org/wiki/Vulgate)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Vulgate"
+        ]
+    },
+    {
+        "id": "augustines-conversion",
+        "title": "Augustine’s Conversion",
+        "when": {
+            "at": 386
+        },
+        "rank": 1,
+        "description": "Augustine, born in North Africa, turns to Christ in Milan at 31. He becomes bishop of Hippo, in what is now Algeria, and writes the Confessions, the story of his conversion, and The City of God.",
+        "basis": "His conversion fell in 386; he was made bishop in 395 and died in 430 ([Wikipedia](https://en.wikipedia.org/wiki/Augustine_of_Hippo)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Augustine_of_Hippo"
+        ]
+    },
+    {
+        "id": "the-council-of-ephesus",
+        "title": "The Council of Ephesus",
+        "when": {
+            "at": 431
+        },
+        "rank": 2,
+        "description": "Called by the emperor Theodosius II and led by Cyril of Alexandria, some 200 bishops condemn Nestorius, bishop of Constantinople. They call Mary \"Theotokos\", the bearer of God.",
+        "basis": "Met from 22 June 431 ([Wikipedia](https://en.wikipedia.org/wiki/Council_of_Ephesus)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Council_of_Ephesus"
+        ]
+    },
+    {
+        "id": "patricks-mission-to-ireland",
+        "title": "Patrick’s Mission to Ireland",
+        "when": {
+            "at": 432,
+            "rough": true
+        },
+        "rank": 2,
+        "description": "Patrick, a Briton once captured by raiders and enslaved in Ireland for six years, returns there as a bishop to preach. He becomes known as the Apostle of Ireland, and his own account of his life, the Confessio, survives.",
+        "basis": "Irish annals put his arrival in 432, but his dates cannot be fixed with certainty ([Wikipedia](https://en.wikipedia.org/wiki/Saint_Patrick)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Saint_Patrick"
+        ],
+        "agreement": "disputed"
+    },
+    {
+        "id": "the-council-of-chalcedon",
+        "title": "The Council of Chalcedon",
+        "when": {
+            "at": 451
+        },
+        "rank": 0,
+        "description": "About 520 bishops meet at Chalcedon, across the water from Constantinople, called by the emperor Marcian. They agree that Christ is one person in two natures, fully God and fully human. The churches now called Oriental Orthodox reject it, and part ways with the rest.",
+        "basis": "Met from 8 October to 1 November 451, the fourth of the ecumenical councils ([Wikipedia](https://en.wikipedia.org/wiki/Council_of_Chalcedon)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Council_of_Chalcedon"
+        ]
+    },
+    {
+        "id": "the-rule-of-saint-benedict",
+        "title": "The Rule of Saint Benedict",
+        "when": {
+            "at": 530,
+            "rough": true,
+            "earliest": 516,
+            "latest": 550
+        },
+        "rank": 1,
+        "description": "Benedict of Nursia writes a rule for the monks of his monastery at Monte Cassino, in Italy: 73 short chapters on prayer, work, obedience and life together. It becomes the pattern for monasteries across Western Europe.",
+        "basis": "Usually dated about 530, near the end of Benedict's life; one date given is 516 ([Wikipedia](https://en.wikipedia.org/wiki/Rule_of_Saint_Benedict)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Rule_of_Saint_Benedict"
+        ]
+    },
+    {
+        "id": "the-mission-to-england",
+        "title": "The Mission to England",
+        "when": {
+            "at": 597
+        },
+        "rank": 1,
+        "description": "Pope Gregory the Great sends Augustine, a monk of Rome, with about forty others to the English. They land in Kent, where King Æthelberht, whose Frankish wife Bertha is already a Christian, receives them and is baptised.",
+        "basis": "Sent in 596, they arrived in 597; the king's baptism came before 601 ([Wikipedia](https://en.wikipedia.org/wiki/Gregorian_mission)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Gregorian_mission"
+        ]
+    },
+    {
+        "id": "charlemagne-crowned-emperor",
+        "title": "Charlemagne Crowned Emperor",
+        "when": {
+            "at": 800
+        },
+        "rank": 1,
+        "description": "On Christmas Day, Pope Leo III crowns Charlemagne, king of the Franks, emperor in St Peter's in Rome: the first emperor in the West since Rome's fell in 476.",
+        "basis": "Crowned on 25 December 800 ([Wikipedia](https://en.wikipedia.org/wiki/Charlemagne)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Charlemagne"
+        ]
+    },
+    {
+        "id": "the-baptism-of-kievan-rus",
+        "title": "The Baptism of Kievan Rus’",
+        "when": {
+            "at": 988,
+            "rough": true
+        },
+        "rank": 2,
+        "description": "Vladimir, prince of Kiev, is baptised and marries Anna, sister of the Byzantine emperor. He then has his family and people baptised, in the river at Kiev.",
+        "basis": "Traditionally 988, though the year is disputed ([Wikipedia](https://en.wikipedia.org/wiki/Christianization_of_Kievan_Rus%27)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Christianization_of_Kievan_Rus%27"
+        ],
+        "agreement": "conventional"
+    },
+    {
+        "id": "the-great-schism",
+        "title": "The Great Schism",
+        "when": {
+            "at": 1054
+        },
+        "rank": 0,
+        "description": "Cardinal Humbert, the Pope's envoy, excommunicates Michael Cerularius, the Patriarch of Constantinople, who excommunicates the envoys in return. The church of the Latin West and the church of the Greek East, long drifting apart, split into what are now the Catholic and Orthodox churches.",
+        "basis": "The excommunications fell in July 1054, the conventional date of a split with deeper roots ([Wikipedia](https://en.wikipedia.org/wiki/East%E2%80%93West_Schism)). Scholars have proposed other dates, from 1009 to 1484. The excommunications were lifted in 1965.",
+        "agreement": "conventional",
+        "cite": [
+            "https://en.wikipedia.org/wiki/East%E2%80%93West_Schism"
+        ]
+    },
+    {
+        "id": "the-first-crusade",
+        "title": "The First Crusade",
+        "when": {
+            "at": 1096,
+            "until": 1099
+        },
+        "rank": 1,
+        "description": "Pope Urban II calls Western Christians to march east, answering a plea for help from the Byzantine emperor. Armies cross into Asia, take Antioch and in 1099 capture Jerusalem, founding four crusader states.",
+        "basis": "From the planned setting out on 15 August 1096 to August 1099; Jerusalem fell on 15 July 1099 ([Wikipedia](https://en.wikipedia.org/wiki/First_Crusade)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/First_Crusade"
+        ]
+    },
+    {
+        "id": "cur-deus-homo",
+        "title": "Why God Became Man",
+        "when": {
+            "at": 1096,
+            "rough": true,
+            "earliest": 1094,
+            "latest": 1098
+        },
+        "rank": 2,
+        "description": "Anselm, archbishop of Canterbury, writes Cur Deus Homo, \"Why God Became Man\". He argues that Christ's death made satisfaction for human sin, rather than paying a debt to the devil.",
+        "basis": "Written between 1094 and 1098 ([Wikipedia](https://en.wikipedia.org/wiki/Cur_Deus_Homo)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Cur_Deus_Homo"
+        ]
+    },
+    {
+        "id": "the-franciscans",
+        "title": "The Franciscans",
+        "when": {
+            "at": 1209
+        },
+        "rank": 1,
+        "description": "Francis of Assisi goes to Rome with his first followers and wins Pope Innocent III's approval. His order of friars is vowed to poverty.",
+        "basis": "Founded in 1209; its rule was revised and approved in 1223 ([Wikipedia](https://en.wikipedia.org/wiki/Franciscans)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Franciscans"
+        ]
+    },
+    {
+        "id": "the-summa-theologica",
+        "title": "The Summa Theologica",
+        "when": {
+            "at": 1265,
+            "until": 1274
+        },
+        "rank": 2,
+        "description": "Thomas Aquinas, a friar teaching in Rome, begins a summary of all Christian teaching. He dies with it unfinished.",
+        "basis": "Composed from 1265 until his death in 1274 ([Wikipedia](https://en.wikipedia.org/wiki/Summa_Theologica)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Summa_Theologica"
+        ]
+    },
+    {
+        "id": "wycliffes-bible",
+        "title": "Wycliffe’s Bible",
+        "when": {
+            "at": 1382,
+            "until": 1395,
+            "rough": true
+        },
+        "rank": 1,
+        "description": "Followers of John Wycliffe, an Oxford scholar, translate the whole Bible from the Latin into English, copied out by hand. In 1408 the church in England forbids new translations without approval; about 250 copies survive.",
+        "basis": "Completed about 1382, and revised until about 1395 ([Wikipedia](https://en.wikipedia.org/wiki/Wycliffe%27s_Bible)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Wycliffe%27s_Bible"
+        ]
+    },
+    {
+        "id": "jan-hus-is-burned",
+        "title": "Jan Hus Is Burned",
+        "when": {
+            "at": 1415
+        },
+        "rank": 2,
+        "description": "Jan Hus, a Czech theologian, comes to the Council of Constance under a promise of safe conduct. He is arrested, condemned as a heretic and, refusing to recant, burned at the stake.",
+        "basis": "Burned on 6 July 1415 ([Wikipedia](https://en.wikipedia.org/wiki/Jan_Hus)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Jan_Hus"
+        ]
+    },
+    {
+        "id": "the-fall-of-constantinople",
+        "title": "The Fall of Constantinople",
+        "when": {
+            "at": 1453
+        },
+        "rank": 2,
+        "description": "The Ottoman sultan Mehmed II takes Constantinople after a siege of almost two months, and the last Byzantine emperor, Constantine XI, dies in its defence. Hagia Sophia, the great church of the Christian East, becomes a mosque.",
+        "basis": "Besieged from 6 April, it fell on 29 May 1453 ([Wikipedia](https://en.wikipedia.org/wiki/Fall_of_Constantinople)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+        ]
+    },
+    {
+        "id": "the-gutenberg-bible",
+        "title": "The Gutenberg Bible",
+        "when": {
+            "at": 1455,
+            "rough": true,
+            "earliest": 1454,
+            "latest": 1455
+        },
+        "rank": 0,
+        "description": "Johannes Gutenberg prints a Latin Bible in Mainz, in Germany: the first major book printed in Europe with movable metal type. About 160 to 180 copies are made, and 49 survive at least in part.",
+        "basis": "Finished in 1454 or 1455; a letter of March 1455 is the earliest mention of it ([Wikipedia](https://en.wikipedia.org/wiki/Gutenberg_Bible)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Gutenberg_Bible"
+        ]
+    },
+    {
+        "id": "erasmuss-greek-new-testament",
+        "title": "Erasmus’s Greek New Testament",
+        "when": {
+            "at": 1516
+        },
+        "rank": 2,
+        "description": "The scholar Erasmus publishes the first printed Greek New Testament, beside his own Latin, in Basel. Rushed out with many errors, it sells as many as 300,000 copies in his lifetime.",
+        "basis": "Printed in 1516 ([Wikipedia](https://en.wikipedia.org/wiki/Novum_Instrumentum_omne)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Novum_Instrumentum_omne"
+        ]
+    },
+    {
+        "id": "the-ninety-five-theses",
+        "title": "The Ninety-five Theses",
+        "when": {
+            "at": 1517
+        },
+        "rank": 0,
+        "description": "Martin Luther, a professor at Wittenberg in Germany, writes 95 points for debate against the sale of indulgences, pardons the church sold to raise money for St Peter's in Rome. Printed and spread across Germany, they set off the Protestant Reformation.",
+        "basis": "Sent to the Archbishop of Mainz on 31 October 1517 ([Wikipedia](https://en.wikipedia.org/wiki/Ninety-five_Theses)). Whether Luther also nailed them to the church door is not firmly documented.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Ninety-five_Theses"
+        ]
+    },
+    {
+        "id": "the-diet-of-worms",
+        "title": "The Diet of Worms",
+        "when": {
+            "at": 1521
+        },
+        "rank": 2,
+        "description": "Luther stands before the emperor Charles V at Worms and refuses to take back his writings. Declared an outlaw and a heretic, he is hidden at Wartburg Castle.",
+        "basis": "The diet met from January to May 1521; Luther appeared on 17 and 18 April ([Wikipedia](https://en.wikipedia.org/wiki/Diet_of_Worms)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Diet_of_Worms"
+        ]
+    },
+    {
+        "id": "tyndales-new-testament",
+        "title": "Tyndale’s New Testament",
+        "when": {
+            "at": 1526
+        },
+        "rank": 1,
+        "description": "William Tyndale prints the New Testament in English, the first translation into English from the Greek. He is arrested in 1535 and executed the next year.",
+        "basis": "Printed in 1526, and revised in 1534 and 1535 ([Wikipedia](https://en.wikipedia.org/wiki/Tyndale_Bible)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Tyndale_Bible"
+        ]
+    },
+    {
+        "id": "the-schleitheim-confession",
+        "title": "The Schleitheim Confession",
+        "when": {
+            "at": 1527
+        },
+        "rank": 2,
+        "description": "Swiss Anabaptists meet at Schleitheim and agree seven articles, probably written by Michael Sattler. They hold baptism for believers only, not infants, separation from the world, and refusal of violence and oaths.",
+        "basis": "Drawn up in 1527 ([Wikipedia](https://en.wikipedia.org/wiki/Schleitheim_Confession)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Schleitheim_Confession"
+        ]
+    },
+    {
+        "id": "the-act-of-supremacy",
+        "title": "The Act of Supremacy",
+        "when": {
+            "at": 1534
+        },
+        "rank": 1,
+        "description": "England's Parliament declares King Henry VIII \"the only supreme head on Earth of the Church of England\", breaking with the Pope. Those who refuse to accept it, such as Thomas More, are executed.",
+        "basis": "Passed in November 1534 ([Wikipedia](https://en.wikipedia.org/wiki/Acts_of_Supremacy)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Acts_of_Supremacy"
+        ]
+    },
+    {
+        "id": "calvins-institutes",
+        "title": "Calvin’s Institutes",
+        "when": {
+            "at": 1536
+        },
+        "rank": 2,
+        "description": "John Calvin publishes the Institutes of the Christian Religion in Basel. He enlarges it for over twenty years, until its final edition of 1559.",
+        "basis": "First published in March 1536; the final edition came in 1559 ([Wikipedia](https://en.wikipedia.org/wiki/Institutes_of_the_Christian_Religion)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Institutes_of_the_Christian_Religion"
+        ]
+    },
+    {
+        "id": "the-jesuits",
+        "title": "The Jesuits",
+        "when": {
+            "at": 1540
+        },
+        "rank": 2,
+        "description": "Ignatius of Loyola and his companions, who had vowed themselves to God in Paris, are approved by Pope Paul III as the Society of Jesus. A later pope suppresses them in 1773, and they are restored in 1814.",
+        "basis": "Approved on 27 September 1540 ([Wikipedia](https://en.wikipedia.org/wiki/Jesuits)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Jesuits"
+        ]
+    },
+    {
+        "id": "the-council-of-trent",
+        "title": "The Council of Trent",
+        "when": {
+            "at": 1545,
+            "until": 1563
+        },
+        "rank": 1,
+        "description": "The Catholic Church's bishops meet at Trent, in northern Italy, over three periods to answer the Reformation. They set out Catholic teaching on Scripture and tradition, the sacraments and salvation, and declare the Vulgate the official Bible.",
+        "basis": "Met from 13 December 1545 to 4 December 1563 ([Wikipedia](https://en.wikipedia.org/wiki/Council_of_Trent)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Council_of_Trent"
+        ]
+    },
+    {
+        "id": "the-king-james-bible",
+        "title": "The King James Bible",
+        "when": {
+            "at": 1611
+        },
+        "rank": 1,
+        "description": "Commissioned by King James I in 1604, 47 scholars in six teams at Oxford, Cambridge and Westminster translate the Bible into English. A revision of 1769 is the text most printed today.",
+        "basis": "Published in 1611 ([Wikipedia](https://en.wikipedia.org/wiki/King_James_Version)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/King_James_Version"
+        ]
+    },
+    {
+        "id": "the-mayflower",
+        "title": "The Mayflower",
+        "when": {
+            "at": 1620
+        },
+        "rank": 2,
+        "description": "About 102 passengers, among them the Pilgrims, sail from Plymouth to America. Before landing they sign the Mayflower Compact, and half of them die in the first winter.",
+        "basis": "Sailed in September 1620 and reached Cape Cod that November ([Wikipedia](https://en.wikipedia.org/wiki/Mayflower)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Mayflower"
+        ]
+    },
+    {
+        "id": "the-westminster-confession",
+        "title": "The Westminster Confession",
+        "when": {
+            "at": 1646
+        },
+        "rank": 2,
+        "description": "An assembly of 121 Puritan ministers, called by Parliament to Westminster Abbey, sets out the Reformed faith of the churches of England and Scotland. The Church of Scotland adopts it the next year.",
+        "basis": "Completed in 1646, after work begun in 1643 ([Wikipedia](https://en.wikipedia.org/wiki/Westminster_Confession_of_Faith)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Westminster_Confession_of_Faith"
+        ]
+    },
+    {
+        "id": "the-great-awakening",
+        "title": "The Great Awakening",
+        "when": {
+            "at": 1730,
+            "until": 1755,
+            "rough": true
+        },
+        "rank": 0,
+        "description": "A wave of revivals sweeps Britain and its American colonies. Preachers such as George Whitefield, John Wesley and Jonathan Edwards draw huge crowds and call for personal faith. Methodism grows out of it, and in the colonies Congregational and Presbyterian churches split over it.",
+        "basis": "Usually dated about 1730 to 1755, at its height in the 1740s ([Wikipedia](https://en.wikipedia.org/wiki/First_Great_Awakening)). Its start and end are loose.",
+        "cite": [
+            "https://en.wikipedia.org/wiki/First_Great_Awakening"
+        ]
+    },
+    {
+        "id": "william-carey-sails-to-india",
+        "title": "William Carey Sails to India",
+        "when": {
+            "at": 1793
+        },
+        "rank": 1,
+        "description": "William Carey, an English Baptist preacher, sails for India with the new Baptist Missionary Society. He spends the rest of his life there, translating the Bible, and is called the father of modern missions.",
+        "basis": "Sailed in 1793 and reached Calcutta that November ([Wikipedia](https://en.wikipedia.org/wiki/William_Carey_(missionary))).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/William_Carey_(missionary)"
+        ]
+    },
+    {
+        "id": "the-slave-trade-act",
+        "title": "The Slave Trade Act",
+        "when": {
+            "at": 1807
+        },
+        "rank": 2,
+        "description": "After a long campaign led by William Wilberforce, Britain's Parliament abolishes the slave trade in its empire. It does not yet free those already enslaved.",
+        "basis": "Given royal assent on 25 March 1807 ([Wikipedia](https://en.wikipedia.org/wiki/Slave_Trade_Act_1807)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Slave_Trade_Act_1807"
+        ]
+    },
+    {
+        "id": "the-china-inland-mission",
+        "title": "The China Inland Mission",
+        "when": {
+            "at": 1865
+        },
+        "rank": 2,
+        "description": "Hudson Taylor, an English missionary, founds the China Inland Mission to take the gospel to China's interior. The next year he sails with the first party.",
+        "basis": "Founded on 25 June 1865 ([Wikipedia](https://en.wikipedia.org/wiki/OMF_International)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/OMF_International"
+        ]
+    },
+    {
+        "id": "the-azusa-street-revival",
+        "title": "The Azusa Street Revival",
+        "when": {
+            "at": 1906
+        },
+        "rank": 1,
+        "description": "In Los Angeles, William J. Seymour, an African-American preacher, leads meetings where people speak in tongues. The revival runs for years, and historians see it as the main spark of Pentecostalism.",
+        "basis": "Began on 9 April 1906, and ran until about 1915 ([Wikipedia](https://en.wikipedia.org/wiki/Azusa_Street_Revival)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Azusa_Street_Revival"
+        ]
+    },
+    {
+        "id": "the-edinburgh-missionary-conference",
+        "title": "The Edinburgh Missionary Conference",
+        "when": {
+            "at": 1910
+        },
+        "rank": 2,
+        "description": "Over 1,200 delegates of Protestant missions meet in Edinburgh, under the watchword \"The Evangelization of the World in This Generation\". It gives rise to the movement that forms the World Council of Churches in 1948.",
+        "basis": "Met from 14 to 23 June 1910 ([Wikipedia](https://en.wikipedia.org/wiki/1910_World_Missionary_Conference)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/1910_World_Missionary_Conference"
+        ]
+    },
+    {
+        "id": "the-barmen-declaration",
+        "title": "The Barmen Declaration",
+        "when": {
+            "at": 1934
+        },
+        "rank": 2,
+        "description": "German Protestants opposed to the Nazis' hold over the church meet at Barmen and reject the German Christian movement and Nazi ideology in the church. Written mostly by the theologian Karl Barth, it becomes the founding statement of the Confessing Church.",
+        "basis": "Adopted in May 1934 ([Wikipedia](https://en.wikipedia.org/wiki/Barmen_Declaration)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Barmen_Declaration"
+        ]
+    },
+    {
+        "id": "the-dead-sea-scrolls",
+        "title": "The Dead Sea Scrolls",
+        "when": {
+            "at": 1947,
+            "until": 1956,
+            "rough": true
+        },
+        "rank": 1,
+        "description": "Bedouin shepherds find ancient scrolls in caves at Qumran, by the Dead Sea, and more turn up over the next decade. Written between the 3rd century BC and the 1st century AD, they hold the oldest known copies of the books of the Hebrew Bible, among them a nearly complete scroll of Isaiah.",
+        "basis": "First found between late 1946 and early 1947; the last caves were searched in 1956 ([Wikipedia](https://en.wikipedia.org/wiki/Dead_Sea_Scrolls)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Dead_Sea_Scrolls"
+        ]
+    },
+    {
+        "id": "the-second-vatican-council",
+        "title": "The Second Vatican Council",
+        "when": {
+            "at": 1962,
+            "until": 1965
+        },
+        "rank": 0,
+        "description": "Pope John XXIII calls the Catholic Church's bishops to Rome, and some 2,500 take part over four sessions. Under him and Pope Paul VI the council issues sixteen documents, among them letting the Mass be said in local languages instead of Latin.",
+        "basis": "Met from 11 October 1962 to 8 December 1965 ([Wikipedia](https://en.wikipedia.org/wiki/Second_Vatican_Council)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Second_Vatican_Council"
+        ]
+    },
+    {
+        "id": "the-lausanne-congress",
+        "title": "The Lausanne Congress",
+        "when": {
+            "at": 1974
+        },
+        "rank": 2,
+        "description": "More than 2,500 evangelical leaders from 150 nations meet in Lausanne, in Switzerland, at Billy Graham's call. They adopt the Lausanne Covenant, drafted by John Stott, on the church's mission to the world.",
+        "basis": "Met in July 1974 ([Wikipedia](https://en.wikipedia.org/wiki/Lausanne_Committee_for_World_Evangelization)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Lausanne_Committee_for_World_Evangelization"
+        ]
+    }
+]

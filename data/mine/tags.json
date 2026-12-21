@@ -96,5 +96,52 @@
                 "from": "the-day-of-pentecost"
             }
         ]
+    },
+    {
+        "id": "church-history",
+        "title": "Church History",
+        "note": "The church's story after the Bible's, in the periods historians usually give it, each from the entry nearest its start.",
+        "tags": [
+            {
+                "id": "early-church",
+                "title": "Early Church",
+                "from": "the-martyrdom-of-polycarp"
+            },
+            {
+                "id": "imperial-church",
+                "title": "Imperial Church",
+                "from": "the-edict-of-milan"
+            },
+            {
+                "id": "early-middle-ages",
+                "title": "Early Middle Ages",
+                "from": "the-rule-of-saint-benedict"
+            },
+            {
+                "id": "high-middle-ages",
+                "title": "High Middle Ages",
+                "from": "charlemagne-crowned-emperor"
+            },
+            {
+                "id": "late-middle-ages",
+                "title": "Late Middle Ages",
+                "from": "wycliffes-bible"
+            },
+            {
+                "id": "reformation",
+                "title": "Reformation",
+                "from": "the-ninety-five-theses"
+            },
+            {
+                "id": "revivals-and-missions",
+                "title": "Revivals and Missions",
+                "from": "the-great-awakening"
+            },
+            {
+                "id": "modern-church",
+                "title": "Modern Church",
+                "from": "the-azusa-street-revival"
+            }
+        ]
     }
 ]

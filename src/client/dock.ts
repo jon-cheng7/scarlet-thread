@@ -16,6 +16,7 @@ type Docked = Pick<
     | 'threads'
     | 'unthread'
     | 'guided'
+    | 'reading'
 > & {
     /** go to a view */
     go: (view: string) => void;
@@ -64,8 +65,10 @@ const choice = (
     on: boolean,
     role: 'checkbox' | 'radio' | 'switch',
     act: () => void,
+    off = false,
 ): HTMLButtonElement => {
     const row = button('', act, 'st-sheet-row');
+    row.disabled = off;
     row.append(el('span', 'st-menu-bead'), title);
     row.setAttribute('role', role);
     row.setAttribute('aria-checked', String(on));
@@ -202,7 +205,27 @@ export const dock = (
                                               lens.pick(o.id);
                                           redraw();
                                       },
+                                      !!o.id && !(lens.usable?.(o.id) ?? true),
                                   ),
+                          ),
+                      ),
+                  ]
+                : []),
+            ...(onTimeline && d.reading.shown()
+                ? [
+                      part(
+                          'Read the promises as',
+                          ...d.reading.options.map((o) =>
+                              choice(
+                                  o.title,
+                                  o.id === d.reading.value(),
+                                  'radio',
+                                  () => {
+                                      if (o.id !== d.reading.value())
+                                          d.reading.pick(o.id);
+                                      redraw();
+                                  },
+                              ),
                           ),
                       ),
                   ]

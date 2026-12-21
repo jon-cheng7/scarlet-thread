@@ -1,4 +1,4 @@
-// Builds public/data/ from the downloads in data/raw/ and the hand-written files in data/mine/ and data/history/.
+// Builds public/data/ from the downloads in data/raw/ and the hand-written files in data/mine/, data/history/ and data/church/.
 // Fails loudly on anything hand-written that doesn't line up; dataset glitches are counted and skipped
 
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -408,15 +408,23 @@ const places: Place[] = tPlaces.map(({ id, fields: p }): Place => ({
 const dirs: Record<Exclude<Source, 'theographic'>, string> = {
     mine: 'data/mine',
     history: 'data/history',
+    church: 'data/church',
 };
-const [mineEvents, historyEvents, minePeople, mineThreads, overrides] =
-    await Promise.all([
-        readOwn<MineEvent>('data/mine/events.json'),
-        readOwn<MineEvent>('data/history/events.json'),
-        readOwn<MinePerson>('data/mine/people.json'),
-        readOwn<MineThread>('data/mine/threads.json'),
-        readOwn<Override>('data/mine/overrides.json'),
-    ]);
+const [
+    mineEvents,
+    historyEvents,
+    churchEvents,
+    minePeople,
+    mineThreads,
+    overrides,
+] = await Promise.all([
+    readOwn<MineEvent>('data/mine/events.json'),
+    readOwn<MineEvent>('data/history/events.json'),
+    readOwn<MineEvent>('data/church/events.json'),
+    readOwn<MinePerson>('data/mine/people.json'),
+    readOwn<MineThread>('data/mine/threads.json'),
+    readOwn<Override>('data/mine/overrides.json'),
+]);
 const questions = await readOwn<Question>('data/mine/dating.json');
 const branches = (
     await readOwn<Omit<Branch, 'source'>>('data/mine/branches.json')
@@ -472,6 +480,7 @@ const prose = [
 for (const [source, list] of [
     ['mine', mineEvents],
     ['history', historyEvents],
+    ['church', churchEvents],
 ] as const)
     for (const e of list) {
         const where = `${dirs[source]}/events.json '${e.id}'`;
@@ -746,14 +755,24 @@ for (const [source, where] of [
     lenses.push({ ...lens, source, ranges: lens.ranges.map(build) });
 }
 // a covenant's arc hangs from one of the Covenantal lens's milestones
-const covenants = new Set(
-    lenses.find((l) => l.id === 'covenantal')?.flags?.map((f) => f.id),
-);
-for (const t of threads)
+const covenantal = lenses.find((l) => l.id === 'covenantal');
+const covenants = new Set(covenantal?.flags?.map((f) => f.id));
+const readings = new Set(covenantal?.readings?.map((r) => r.id));
+for (const t of threads) {
     if (t.covenant !== undefined && !covenants.has(t.covenant))
         fail(
             `data/mine/threads.json '${t.id}': no Covenantal milestone '${t.covenant}'`,
         );
+    if (t.reading !== undefined && !readings.has(t.reading))
+        fail(
+            `data/mine/threads.json '${t.id}': no Covenantal reading '${t.reading}'`,
+        );
+}
+// what a lens leaves unfaded is among the entries
+for (const l of lenses)
+    for (const id of l.unfaded ?? [])
+        if (!events.some((e) => e.id === id))
+            fail(`data/mine/lenses '${l.id}' unfaded: no entry '${id}'`);
 
 // a tag names a tagged view and a place in it, or overrides a section of a lens over the text
 const tagged = new Set(

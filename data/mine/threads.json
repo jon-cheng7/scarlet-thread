@@ -1,5 +1,22 @@
 [
     {
+        "id": "adamic-the-serpent-crushed",
+        "from": "adam-and-eve",
+        "to": "jesus-is-crucified",
+        "kind": "fulfilment",
+        "covenant": "adamic",
+        "label": "The serpent's head crushed",
+        "note": "God told the serpent in Eden that the woman's offspring \"will crush your head, and you will strike his heel\" (Gen 3:15). Christians have long read the struck heel as Christ's death on the cross, and the crushed head as the defeat of Satan it won. Paul echoes the verse: \"The God of peace will soon crush Satan under your feet\" (Rom 16:20).",
+        "verses": [
+            "Gen 3:14-15",
+            "Rom 16:20"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Seed_of_the_woman",
+            "https://bibleproject.com/articles/covenants-the-backbone-bible/"
+        ]
+    },
+    {
         "id": "noahic-the-world-kept",
         "from": "the-noahic-covenant",
         "to": "Rev 21:1-5",
@@ -74,6 +91,26 @@
             "https://www.gcu.edu/blog/theology-ministry/theology-thursday-what-are-biblical-covenants",
             "https://bibleproject.com/articles/covenants-the-backbone-bible/"
         ]
+    },
+    {
+        "id": "abrahamic-the-land-forever",
+        "from": "the-abrahamic-covenant",
+        "to": "Ezek 37:21-25",
+        "kind": "fulfilment",
+        "covenant": "abrahamic",
+        "reading": "dispensational",
+        "label": "The land for good",
+        "note": "Dispensationalists hold that Joshua's conquest did not exhaust the promise. Ezekiel foresaw Israel gathered from the nations and brought \"into their own land\", to live there \"forever\" (Ezek 37:21, 25), and Amos promised they would never again be uprooted from it (Amos 9:15). They expect Christ at His return to restore Israel to her land, as the doctrinal statement of Dallas Theological Seminary puts it.",
+        "verses": [
+            "Gen 17:8",
+            "Ezek 37:21-25",
+            "Amos 9:14-15"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Dispensationalism",
+            "https://www.dts.edu/about/doctrinal-statement/"
+        ],
+        "yet": true
     },
     {
         "id": "abrahamic-the-offspring",
@@ -216,6 +253,7 @@
         "to": "the-ascension",
         "kind": "fulfilment",
         "covenant": "davidic",
+        "reading": "covenant",
         "label": "Raised to reign",
         "note": "At Pentecost Peter told the crowd that David knew God had sworn \"to place one of his descendants on his throne\", and foresaw the resurrection. Jesus, he said, was now \"exalted… to the right hand of God\", made \"both Lord and Christ\" (Acts 2:30–36). BibleProject sees Him as the royal son of David who began God's kingdom and reigns now.",
         "verses": [
@@ -226,6 +264,28 @@
         "cite": [
             "https://bibleproject.com/articles/covenants-the-backbone-bible/"
         ]
+    },
+    {
+        "id": "davidic-the-kingdom",
+        "from": "the-davidic-covenant",
+        "to": "Rev 20:4-6",
+        "kind": "fulfilment",
+        "covenant": "davidic",
+        "reading": "dispensational",
+        "label": "On David's throne on earth",
+        "note": "Classic dispensationalists hold that Jesus does not yet sit on David's throne. He sits at His Father's right hand, and will take David's throne when He returns to reign on earth for a thousand years (Matt 25:31, Rev 20:4). Ezekiel foresaw \"My servant David\" as king over a reunited Israel in its land (Ezek 37:24). Progressive dispensationalists hold that His reign as David's son began at the Ascension and will be completed then.",
+        "verses": [
+            "2 Sam 7:12-16",
+            "Ezek 37:24-25",
+            "Matt 25:31",
+            "Acts 1:6",
+            "Rev 20:4-6"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Dispensationalism",
+            "https://www.dts.edu/about/doctrinal-statement/"
+        ],
+        "yet": true
     },
     {
         "id": "new-the-cup",
@@ -264,6 +324,25 @@
             "https://www.gcu.edu/blog/theology-ministry/theology-thursday-what-are-biblical-covenants",
             "https://bibleproject.com/articles/covenants-the-backbone-bible/"
         ]
+    },
+    {
+        "id": "new-all-israel",
+        "from": "jeremiahs-lament",
+        "to": "Rom 11:25-27",
+        "kind": "fulfilment",
+        "covenant": "new-covenant",
+        "reading": "dispensational",
+        "label": "All Israel saved",
+        "note": "Jeremiah addressed the new covenant to \"the house of Israel and the house of Judah\" (Jer 31:31). Dispensationalists hold that the church shares in it now, but that it will be kept to the nation of Israel when Christ returns. Then, as Paul writes, \"all Israel will be saved\", when God takes away their sins (Rom 11:26-27).",
+        "verses": [
+            "Jer 31:31-34",
+            "Rom 11:25-27"
+        ],
+        "cite": [
+            "https://en.wikipedia.org/wiki/Dispensationalism",
+            "https://www.dts.edu/about/doctrinal-statement/"
+        ],
+        "yet": true
     },
     {
         "id": "new-god-with-them",
