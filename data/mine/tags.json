@@ -143,5 +143,52 @@
                 "from": "the-azusa-street-revival"
             }
         ]
+    },
+    {
+        "id": "near-eastern",
+        "title": "Ancient Near Eastern",
+        "note": "The periods archaeologists give the lands around Israel, each from the entry that begins it, or its usual year where none does.",
+        "tags": [
+            {
+                "id": "early-bronze",
+                "title": "Early Bronze Age",
+                "from": "writing-begins"
+            },
+            {
+                "id": "middle-bronze",
+                "title": "Middle Bronze Age",
+                "at": -1999
+            },
+            {
+                "id": "late-bronze",
+                "title": "Late Bronze Age",
+                "at": -1549
+            },
+            {
+                "id": "iron",
+                "title": "Iron Age",
+                "at": -1199
+            },
+            {
+                "id": "babylonian",
+                "title": "Babylonian Period",
+                "from": "babylon-destroys-jerusalem"
+            },
+            {
+                "id": "persian",
+                "title": "Persian Period",
+                "from": "the-fall-of-babylon"
+            },
+            {
+                "id": "hellenistic",
+                "title": "Hellenistic Period",
+                "from": "alexander-takes-tyre"
+            },
+            {
+                "id": "roman",
+                "title": "Roman Period",
+                "from": "herod-the-great"
+            }
+        ]
     }
 ]

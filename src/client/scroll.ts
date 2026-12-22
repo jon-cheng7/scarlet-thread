@@ -305,7 +305,13 @@ export const scroll = (
             .sort((a, b) => spot(a) - spot(b))
             .map(rowOf);
         marks.replaceChildren(years, ...rows.map((r) => r.dot));
-        list.replaceChildren(marks, ...rows.map((r) => r.node));
+        list.replaceChildren(
+            marks,
+            ...rows.map((r) => r.node),
+            ...(strand
+                ? []
+                : [el('li', 'st-scroll-none', 'No timeline chosen')]),
+        );
         showing = new Set();
         measure();
         layout(true);

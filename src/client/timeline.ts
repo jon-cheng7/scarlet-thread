@@ -154,6 +154,8 @@ const edge = 16;
 const yearDrop = 15;
 /** how far under the years the eras' names sit */
 const eraDrop = 15;
+/** how far above the line an upper timeline's eras' names sit */
+const eraRise = 15;
 /** room kept left of a stem, from the stem to its text, and after the text */
 const before = 6;
 const textGap = 10;
@@ -174,6 +176,8 @@ type Ink = {
     rule: string;
     scarlet: string;
     shade: string;
+    /** two merged timelines' colours, the first's and the second's */
+    pair: [string, string];
     /** how long a card takes to open, in ms; none when motion is reduced */
     slow: number;
 };
@@ -195,6 +199,7 @@ const readInk = (): Ink => {
         rule: v('--st-rule'),
         scarlet: v('--st-scarlet'),
         shade: v('--st-shade'),
+        pair: [v('--st-first'), v('--st-second')],
         slow: still.matches ? 0 : time(v('--st-slow')),
     };
 };
@@ -378,6 +383,8 @@ export type Timeline = {
     arcs: (list: Arc[]) => void;
     /** the arc open in the panel, kept lit; none once it closes */
     markArc: (a: Arc | undefined) => void;
+    /** which of two merged timelines an entry is from, to take its colour; none for no colours */
+    tint: (of: ((e: Event) => 0 | 1 | undefined) | undefined) => void;
     /** the entries the lens keeps at full strength while the rest fades */
     unfade: (ids: string[]) => void;
     /** follow a story thread: its stops joined in scarlet, drawn out from one of them, and the
@@ -430,6 +437,8 @@ type Slot = {
     /** room for labels below the line to keep clear of what sits under the years: the eras'
      * names on the main line, and collection titles where the slot keeps below */
     drop: number;
+    /** the same above the line, for collection titles past an upper timeline's eras' names */
+    lift: number;
     /** the lesser entries let go at the zoom step laid out for, to keep the labels off the edge */
     hidden: Set<string>;
     /** how far each collection's band has grown, 0 to 1, while it's open or fading out */
@@ -463,7 +472,15 @@ type Hit = {
     bare?: boolean;
 };
 /** an era on the line: its name, and where it runs, in places on the axis */
-export type Era = { title: string; from: number; until: number };
+export type Era = {
+    title: string;
+    from: number;
+    until: number;
+    /** the side of the line it keeps to, -1 above, when two timelines have eras of their own */
+    side?: -1 | 1;
+    /** which of two merged timelines' colours it takes */
+    hue?: 0 | 1;
+};
 
 /** how long a reach is for opening and shutting: never less than a year, so one of a month
  * opens with the others that year */
@@ -636,6 +653,7 @@ const emptySlot = (
     beyond: '',
     room: 0,
     drop: 0,
+    lift: 0,
     hidden: new Set(),
     grown: new Map(),
     widest: 0,
@@ -792,10 +810,26 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         thread.some((x) => x.id === e.id);
 
     const bold = (m: Mark): boolean => (m.e?.rank ?? 2) <= 1;
+    let tinted: ((e: Event) => 0 | 1 | undefined) | undefined;
+    /** the colour an entry takes from its timeline, when two are merged */
+    const hue = (e: Event | undefined): string | undefined => {
+        const i = e && tinted?.(e);
+        return i === undefined ? undefined : ink.pair[i];
+    };
+    const dotInk = (m: Mark): string =>
+        hue(m.e) ?? (bold(m) ? ink.ink : ink.soft);
+    const stemInk = (m: Mark): string => {
+        const c = hue(m.e);
+        if (c) return blend(ink.rule, c, bold(m) ? 0.8 : 0.4);
+        return bold(m) ? ink.soft : ink.rule;
+    };
     /** a label's ink by its rank: full for the very biggest turns, a step softer for the most
      * important, soft for the rest */
     const inkOf = (m: Mark): string => {
         const rank = m.e?.rank ?? 2;
+        const c = hue(m.e);
+        if (c)
+            return blend(c, ink.soft, rank <= 0 ? 0 : rank <= 1 ? 0.15 : 0.35);
         return rank <= 0
             ? ink.ink
             : rank <= 1
@@ -858,7 +892,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                         Math.abs(s.at) -
                         stemBase -
                         s.room -
-                        s.drop -
+                        Math.max(s.drop, s.lift) -
                         margin / 2) /
                         rowGap,
                 ) + 1,
@@ -1041,7 +1075,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 const old = s.shown.get(`${dir} ${stack(dir)[0]!.key}`);
                 if (!old?.to.a) continue;
                 const row = Math.round(
-                    (old.to.d - stemBase - s.room - (dir > 0 ? s.drop : 0)) /
+                    (old.to.d -
+                        stemBase -
+                        s.room -
+                        (dir > 0 ? s.drop : s.lift)) /
                         rowGap,
                 );
                 const at = x + old.to.s;
@@ -1222,9 +1259,11 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         );
     };
 
-    /** whether the eras' names sit under the years on a slot's line, in the way of its labels below */
-    const named = (s: Slot): boolean =>
-        s.track === -1 && eras.length > 0 && sidesOf(s).includes(1);
+    /** whether eras' names sit on this side of a slot's line, in the way of its labels there */
+    const named = (s: Slot, dir: 1 | -1): boolean =>
+        s.track === -1 &&
+        sidesOf(s).includes(dir) &&
+        eras.some((r) => (r.side ?? 1) === dir);
 
     /** a slot's lanes and labels for the collections open in it, letting lesser entries go while
      * the labels would reach the screen's edge */
@@ -1238,10 +1277,12 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ...lanes,
         ]);
         s.drop =
-            (named(s) ? laneTitle : 0) +
+            (named(s, 1) ? laneTitle : 0) +
             (s.home > 0 && sidesOf(s).length === 1 && s.open.size
                 ? laneTitle
                 : 0);
+        // above, a name alone fits under the first row
+        s.lift = named(s, -1) && s.open.size ? laneTitle : 0;
         // while the labels would reach the screen's edge, lesser entries go, a few more each
         // step out: the least important first, and the most crowded of those. Each screen's
         // width of the line is judged on its own, so a crowd in one stretch leaves the rest be
@@ -1357,7 +1398,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 d:
                     stemBase +
                     s.room +
-                    (spot.dir > 0 ? s.drop : 0) +
+                    (spot.dir > 0 ? s.drop : s.lift) +
                     spot.row * rowGap,
                 s: spot.shift,
                 a: 1,
@@ -1581,25 +1622,30 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
     };
 
+    const eraInk = (r: Era): string =>
+        r.hue === undefined ? ink.ink : ink.pair[r.hue];
+
     const line = (): void => {
         const y = Math.round(middle()) + 0.5;
         // the era under the pointer, tinted along the line; a tall tick where each begins
         if (pointed) {
             const a = Math.max(scale.x(pointed.from), startX());
             const b = Math.min(scale.x(pointed.until), width);
-            ctx.fillStyle = alpha(ink.ink, 0.2);
-            if (b > a) ctx.fillRect(a, y - 4, b - a, 8);
+            ctx.fillStyle = alpha(eraInk(pointed), 0.2);
+            const { side } = pointed;
+            if (b > a)
+                ctx.fillRect(a, side === 1 ? y : y - 4, b - a, side ? 4 : 8);
         }
         ctx.lineWidth = 1;
-        ctx.strokeStyle = ink.ink;
-        ctx.beginPath();
         for (const r of eras) {
             const x = scale.x(r.from);
             if (x < startX() || x > width) continue;
-            ctx.moveTo(Math.round(x) + 0.5, y - 11);
-            ctx.lineTo(Math.round(x) + 0.5, y + 11);
+            ctx.strokeStyle = eraInk(r);
+            ctx.beginPath();
+            ctx.moveTo(Math.round(x) + 0.5, r.side === 1 ? y : y - 11);
+            ctx.lineTo(Math.round(x) + 0.5, r.side === -1 ? y : y + 11);
+            ctx.stroke();
         }
-        ctx.stroke();
         ctx.strokeStyle = ink.soft;
         ctx.lineWidth = 1.5;
         // solid where time runs to scale, dotted where deep time is squeezed, and past today
@@ -1659,7 +1705,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.fillStyle = t.major ? ink.ink : ink.soft;
             ctx.fillText(t.label, x, y);
         }
-        // each era's name under the years, at its left, kept in sight while it's on screen
+        // each era's name under the years, or just above the line, at its left, kept in sight
+        // while it's on screen
         ctx.textAlign = 'left';
         ctx.font = headFont;
         for (const r of eras) {
@@ -1669,10 +1716,17 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             const w = measure(title, headFont);
             const x = Math.min(Math.max(a + 6, startX() + edge), b - w - 6);
             if (x < a || x > width) continue;
+            const at =
+                r.side === -1 ? Math.round(middle()) - eraRise : y + eraDrop;
             ctx.fillStyle = veil;
-            ctx.fillRect(x - 3, y + eraDrop - 7, w + 6, 14);
-            ctx.fillStyle = r === pointed ? ink.ink : alpha(ink.soft, 0.55);
-            ctx.fillText(title, x, y + eraDrop);
+            ctx.fillRect(x - 3, at - 7, w + 6, 14);
+            ctx.fillStyle =
+                r === pointed
+                    ? eraInk(r)
+                    : r.hue === undefined
+                      ? alpha(ink.soft, 0.55)
+                      : alpha(eraInk(r), 0.75);
+            ctx.fillText(title, x, at);
         }
         ctx.textAlign = 'center';
         ctx.font = `400 11px ${sans}`;
@@ -2502,7 +2556,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 ? it.tx - cardGap - w
                 : right;
         let top = above ? it.y + cardNear - cardHeight : it.y - cardNear;
-        const room = Math.max(...everything().map((s) => s.room + s.drop));
+        const room = Math.max(
+            ...everything().map((s) => s.room + Math.max(s.drop, s.lift)),
+        );
         top = above
             ? Math.min(top, y0 - clearAbove - room - cardHeight)
             : Math.max(top, y0 + clearBelow + room);
@@ -2632,7 +2688,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
         ctx.globalAlpha = a;
         // a carded event's stem and dot redden as its card opens, and fade back as it folds
-        const stem = lit && !strong ? ink.ink : bold(n.m) ? ink.soft : ink.rule;
+        const stem = lit && !strong ? ink.ink : stemInk(n.m);
         ctx.strokeStyle = f
             ? blend(stem, ink.scarlet, k)
             : strong
@@ -2656,7 +2712,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         }
         ctx.setLineDash([]);
 
-        const dot = (lit && !strong) || bold(n.m) ? ink.ink : ink.soft;
+        const dot = lit && !strong ? ink.ink : dotInk(n.m);
         const colour = f
             ? blend(dot, ink.scarlet, k)
             : strong
@@ -2702,8 +2758,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const alone = sidesOf(s).length > 1;
         const [top, bottom] = alone ? [-3, 3] : s.home < 0 ? [-6, 0] : [0, 6];
         const down = s.home > 0 && !alone;
-        // below the line, the eras' names come first, under the years
-        const under = named(s) ? laneTitle : 0;
+        // the eras' names come first: under the years, or just above the line
+        const under = named(s, down ? 1 : -1) ? laneTitle : 0;
         // lanes stack out from the line, each title just past its own band; below it, the first
         // title sits under the years, and the second lane starts past it
         const shift = (lane: number): number =>
@@ -2711,13 +2767,13 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 ? 0
                 : down
                   ? 36 + under + laneRoom * (lane - 1)
-                  : -laneRoom * lane;
+                  : -under - laneRoom * lane;
         const ty = (lane: number): number =>
             down
                 ? lane
                     ? ly + shift(lane) + bottom + 8
                     : ly + 28 + under
-                : ly + shift(lane) + top - 8;
+                : ly + shift(lane) + top - 8 - (lane ? 0 : under);
         /** the band along the line in its lane, and its ends */
         const band = (
             a: number,
@@ -2795,7 +2851,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             const on = steps < Infinity;
             const colour = on
                 ? shade(ink.scarlet, steps)
-                : shade(ink.ink, depth);
+                : shade(hue(whole) ?? ink.ink, depth);
             // a shut one has no lane of its own: it tints the lane of what holds it
             const lane =
                 (s.open.has(whole.id) || s.grown.has(whole.id)
@@ -2845,7 +2901,12 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             const y = ty(lane);
             ctx.fillStyle = alpha(ink.paper, 0.75);
             ctx.fillRect(x - 3, y - 7, w + 6, 14);
-            ctx.fillStyle = on ? colour : ink.soft;
+            const plain = hue(whole);
+            ctx.fillStyle = on
+                ? colour
+                : plain
+                  ? blend(plain, ink.soft, 0.35)
+                  : ink.soft;
             ctx.fillText(title, x, y);
             if (s.open.has(whole.id))
                 hits.push({
@@ -2874,25 +2935,25 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         // a notch for every event in sight, labelled or not; on a shut branch, only its most
         // important, and those only once it's drawn
         ctx.globalAlpha = s.line ? branchFade : 1;
-        ctx.strokeStyle = ink.rule;
         ctx.lineWidth = 1;
-        ctx.beginPath();
         const stop =
             s.shut && !s.few
                 ? 0
                 : seek(s.events, dotYear, scale.year(width + 2), true);
-        for (
-            let i = seek(s.events, dotYear, scale.year(-2), false);
-            i < stop;
-            i++
-        ) {
-            if (s.shut && s.events[i]!.rank > 1) continue;
-            const x = Math.round(scale.x(dotYear(s.events[i]!))) + 0.5;
-            const on = s.line ? lineAt(s, x) : ly;
-            ctx.moveTo(x, on + top);
-            ctx.lineTo(x, on + bottom);
+        const first = seek(s.events, dotYear, scale.year(-2), false);
+        for (const c of tinted ? [undefined, ...ink.pair] : [undefined]) {
+            ctx.strokeStyle = c ? blend(ink.rule, c, 0.6) : ink.rule;
+            ctx.beginPath();
+            for (let i = first; i < stop; i++) {
+                const e = s.events[i]!;
+                if ((s.shut && e.rank > 1) || hue(e) !== c) continue;
+                const x = Math.round(scale.x(dotYear(e))) + 0.5;
+                const on = s.line ? lineAt(s, x) : ly;
+                ctx.moveTo(x, on + top);
+                ctx.lineTo(x, on + bottom);
+            }
+            ctx.stroke();
         }
-        ctx.stroke();
         // each collection's band grows as it opens and fades as it shuts
         let growing = false;
         for (const id of new Set([...s.open, ...s.grown.keys()])) {
@@ -2946,51 +3007,70 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             else quiet.push(it);
         }
 
+        // a batch to each timeline's colour, or just the one
+        const batches = [...new Set(quiet.map((it) => hue(it.n.m.e)))].map(
+            (c) => quiet.filter((it) => hue(it.n.m.e) === c),
+        );
+        const each = (
+            which: (m: Mark) => boolean,
+            paint: (them: Item[], like: Mark) => void,
+        ): void => {
+            for (const batch of batches) {
+                const them = batch.filter((it) => which(it.n.m));
+                if (them[0]) paint(them, them[0].n.m);
+            }
+        };
         ctx.globalAlpha = aside();
         ctx.lineWidth = 1;
         for (const strong of [false, true])
-            for (const dashed of [false, true]) {
-                ctx.strokeStyle = strong ? ink.soft : ink.rule;
-                ctx.setLineDash(dashed ? [3, 3] : []);
-                ctx.beginPath();
-                for (const it of quiet)
-                    if (bold(it.n.m) === strong && disputed(it.n.m) === dashed)
-                        stemPath(it, y0);
-                ctx.stroke();
-            }
+            for (const dashed of [false, true])
+                each(
+                    (m) => bold(m) === strong && disputed(m) === dashed,
+                    (them, like) => {
+                        ctx.strokeStyle = stemInk(like);
+                        ctx.setLineDash(dashed ? [3, 3] : []);
+                        ctx.beginPath();
+                        for (const it of them) stemPath(it, y0);
+                        ctx.stroke();
+                    },
+                );
         ctx.setLineDash([]);
-        for (const strong of [false, true]) {
-            ctx.fillStyle = strong ? ink.ink : ink.soft;
+        for (const strong of [false, true])
+            each(
+                (m) => !hollow(m) && bold(m) === strong,
+                (them, like) => {
+                    ctx.fillStyle = dotInk(like);
+                    ctx.beginPath();
+                    for (const it of them) dotPath(it.x, y0, it.n.m);
+                    ctx.fill();
+                },
+            );
+        each(hollow, (them, like) => {
+            ctx.fillStyle = ink.paper;
+            ctx.strokeStyle = hue(like.e) ?? ink.soft;
             ctx.beginPath();
-            for (const it of quiet)
-                if (!hollow(it.n.m) && bold(it.n.m) === strong)
-                    dotPath(it.x, y0, it.n.m);
+            for (const it of them) dotPath(it.x, y0, it.n.m);
             ctx.fill();
-        }
-        ctx.fillStyle = ink.paper;
-        ctx.strokeStyle = ink.soft;
-        ctx.beginPath();
-        for (const it of quiet) if (hollow(it.n.m)) dotPath(it.x, y0, it.n.m);
-        ctx.fill();
-        ctx.stroke();
+            ctx.stroke();
+        });
 
         ctx.textBaseline = 'middle';
         for (const it of quiet)
             if (it.n.m.held) {
-                ring(it.x, y0, bold(it.n.m) ? ink.ink : ink.soft);
+                ring(it.x, y0, dotInk(it.n.m));
                 write(it, false);
             }
         // a font to a rank, so each batch takes its rank's ink
-        for (const font of new Set(quiet.map((it) => it.n.m.font))) {
-            const them = quiet.filter(
-                (it) => it.n.m.font === font && !it.n.m.held,
+        for (const font of new Set(quiet.map((it) => it.n.m.font)))
+            each(
+                (m) => m.font === font && !m.held,
+                (them, like) => {
+                    ctx.font = font;
+                    ctx.fillStyle = inkOf(like);
+                    for (const it of them)
+                        ctx.fillText(it.n.m.title, it.tx + textGap, it.y);
+                },
             );
-            if (!them.length) continue;
-            ctx.font = font;
-            ctx.fillStyle = inkOf(them[0]!.n.m);
-            for (const it of them)
-                ctx.fillText(it.n.m.title, it.tx + textGap, it.y);
-        }
         ctx.globalAlpha = 1;
         for (const it of quiet) hitOf(it);
 
@@ -3078,7 +3158,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             ctx.fillStyle = ink.soft;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('Nothing placed yet', width / 2, middle() - 28);
+            ctx.fillText('No timeline chosen', width / 2, middle() - 28);
             ctx.textAlign = 'left';
         }
         years();
@@ -3230,6 +3310,10 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
             tagHits = [];
             draw(view);
         },
+        // drawn with the fill that follows
+        tint: (of) => {
+            tinted = of;
+        },
         unfade: (ids) => {
             unfaded = new Set(ids);
             draw(view);
@@ -3283,10 +3367,16 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 draw(view);
             }
             const at = x === undefined ? undefined : scale.year(x / shrink);
+            const side = y !== undefined && y / shrink < middle() ? -1 : 1;
             const r =
                 at === undefined
                     ? undefined
-                    : eras.find((r) => r.from <= at && at < r.until);
+                    : eras.find(
+                          (r) =>
+                              (r.side ?? side) === side &&
+                              r.from <= at &&
+                              at < r.until,
+                      );
             if (r === pointed) return;
             pointed = r;
             draw(view);

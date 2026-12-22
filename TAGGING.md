@@ -76,7 +76,7 @@ So the scale reads one honest step at a time: it fits what can be checked; there
 | Archaeological | The date, against fixed conventional spans | The event does | No |
 | Geopolitical | The date, against the spans of the powers | The event does | No |
 
-- **Biblical-Historical** follows the order of the story, which a change of framework stretches but almost never reorders. Each era names the entry it starts at with `from` in `data/mine/tags.json`, and runs to the next era's start; the last runs to the end of the last entry. So it has no years of its own and moves with the chosen answers, and every entry takes the era its year falls in. Eras are never typed on entries; the build refuses one. An era with no `from` yet isn't drawn.
+- **Biblical-Historical** follows the order of the story, which a change of framework stretches but almost never reorders. Each era names the entry it starts at with `from` in `data/mine/tags.json`, and runs to the next era's start; the last runs to the end of the last entry. So it has no years of its own and moves with the chosen answers, and every entry takes the era its year falls in. Eras are never typed on entries; the build refuses one. An era with no `from` yet isn't drawn. The Church and The Ancient Near East have eras of their own the same way (`church-history`, `near-eastern`), drawn along the line but not given to entries; one that no entry marks starts at a year, `at`.
 - **Archaeological** means *when it happened*: Abraham at c. 2000 BC falls in the Bronze Age. What the text's details reflect (camels, Philistines) belongs to the Literary view, not here. The spans keep their conventional dates under every framework.
 
 ## Vocabulary

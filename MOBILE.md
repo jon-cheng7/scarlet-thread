@@ -9,7 +9,7 @@ How Scarlet Thread works on a phone. A phone is not a small desktop: it's held i
 3. **Guide, don't pinch.** The timeline is shown, not hunted through. The guide steps from stop to stop and moves the view itself; the thumb wheel sets how close. The list runs down the page at one scale for looking things up. Nothing needs two fingers.
 4. **Show less, not smaller.** When there isn't room, leave things out or put them behind a tap. Never shrink text or targets to fit.
 5. **Say what a control is.** Icons on the dock carry a word beneath. A bare icon is a guess.
-6. **Settings are not destinations.** Places to go (the timeline, the books, the Bank) are tabs in the dock. Choices about how they show (timelines, lens and its reading, dating, dark mode) wait together in one sheet.
+6. **Settings are not destinations.** Places to go (the timeline, the books, the Bank) are tabs in the dock, and Search opens over the whole screen. Choices about how they show (timelines, lens and its reading, dating, dark mode) wait together in one sheet.
 
 ## Layout
 
@@ -19,7 +19,7 @@ From top to bottom:
 | -------- | -------------------------------------------------------------------------------- |
 | The view | The timeline, the books or the Bank, filling the screen and scrolling on its own |
 | Sheets   | The panel, the threads and the options, rising from the bottom over the view     |
-| The dock | Always there: Timeline, Threads, Bible, Bank and Options                         |
+| The dock | Always there: Timeline, Threads, Bible, Bank, Search and Options                 |
 
 - **The dock** is 56px tall, plus the home bar's safe area. It sits in the page's flow, so the view ends above it and nothing hides behind it.
 - **The toolbar's sentence** is desktop only. On a phone the dock and the options sheet do its work.

@@ -1,6 +1,7 @@
 // The strip along the top: the whole timeline in small, with a window over the part on screen.
 // Drag the window to scrub, its edges to zoom, or press anywhere to jump there. It shows only
-// once there's something off screen, with a button at its end to see it all again
+// once there's something off screen, with a button at its end to see it all again. Two timelines
+// take a row each, as they share the line below
 
 import type { Dated } from '../shared/data.ts';
 import { button, el } from './dom.ts';
@@ -9,11 +10,19 @@ import { spot } from './story.ts';
 import { today, unplace, yearLabel } from './ticks.ts';
 import type { Mover, View } from './view.ts';
 
+type Span = { title: string; start: number; end: number };
+/** a timeline on the strip */
+export type Row = {
+    events: Dated[];
+    eras: Span[];
+    /** its colour, a style token's name, when it's merged with another */
+    hue?: string;
+};
 /** what there is to see, all in places on the axis */
 export type Whole = {
     world: View;
-    events: Dated[];
-    eras: { title: string; start: number; end: number }[];
+    /** the one timeline, or the upper and the lower */
+    rows: Row[];
 };
 
 export type Strip = {
@@ -26,7 +35,7 @@ export type Strip = {
 };
 
 /** the strip's height, as style.css has it */
-const tall = 40;
+const tall = 52;
 /** the eras' names, and the room either side of one */
 const font = '500 11px "Inter Variable", system-ui, sans-serif';
 const pad = 6;
@@ -88,19 +97,23 @@ export const strip = (move: Mover): Strip => {
     all.setAttribute('aria-label', 'See the whole timeline');
     const node = el('div', 'st-strip', track, all);
 
-    let whole: Whole = { world: { from: 0, until: 1 }, events: [], eras: [] };
+    let whole: Whole = {
+        world: { from: 0, until: 1 },
+        rows: [],
+    };
     let marks: number[] = [];
     let width = 0;
 
     /** where the eras' edges fall on the strip, its two ends among them, left to right */
     let stops: { at: number; x: number }[] = [];
 
-    /** share the strip out: room for each era's name, and the rest by how long they last,
-     * evened out, or the longest would squeeze the others to nothing */
-    const lay = (): void => {
-        const { world, eras } = whole;
-        const c = canvas.getContext('2d')!;
-        c.font = font;
+    /** a row's own share of the strip: room for each era's name, and the rest by how long they
+     * last, evened out, or the longest would squeeze the others to nothing */
+    const shares = (
+        c: CanvasRenderingContext2D,
+        { eras }: Row,
+    ): { from: number; until: number; w: number }[] => {
+        const { world } = whole;
         const parts: { from: number; until: number; name: number }[] = [];
         let at = world.from;
         const add = (until: number, name: number): void => {
@@ -120,12 +133,50 @@ export const strip = (move: Mover): Strip => {
         const fit = Math.min(1, (width * named) / (names || 1));
         const weigh = (q: View): number => Math.sqrt(q.until - q.from);
         const weight = parts.reduce((n, q) => n + weigh(q), 0);
+        return parts.map((q) => ({
+            from: q.from,
+            until: q.until,
+            w:
+                q.name * fit +
+                ((width - names * fit) * weigh(q)) / (weight || 1),
+        }));
+    };
+
+    /** share the strip out: where two rows want different room for the same years, the most
+     * either wants, so both rows' names fit as well as they can and the years stay in line */
+    const lay = (): void => {
+        const { world, rows } = whole;
+        const c = canvas.getContext('2d')!;
+        c.font = font;
+        // one with no eras has no names to make room for
+        const wanting = rows.filter((r) => r.eras.length);
+        const lists = (
+            wanting.length ? wanting : [{ events: [], eras: [] }]
+        ).map((r) => shares(c, r));
+        const cuts = [
+            ...new Set([world.from, ...lists.flat().map((q) => q.until)]),
+        ].sort((a, b) => a - b);
+        const parts = cuts.slice(1).map((until, i) => {
+            const from = cuts[i]!;
+            return {
+                until,
+                w: Math.max(
+                    ...lists.map((list) => {
+                        const q = list.find(
+                            (x) => x.from <= from && until <= x.until,
+                        );
+                        return q
+                            ? (q.w * (until - from)) / (q.until - q.from)
+                            : 0;
+                    }),
+                ),
+            };
+        });
+        const total = parts.reduce((n, q) => n + q.w, 0);
         let x = 0;
         stops = [{ at: world.from, x }];
         for (const q of parts) {
-            x +=
-                q.name * fit +
-                ((width - names * fit) * weigh(q)) / (weight || 1);
+            x += (q.w * width) / (total || 1);
             stops.push({ at: q.until, x });
         }
     };
@@ -158,7 +209,8 @@ export const strip = (move: Mover): Strip => {
         const { from, until } = whole.world;
         node.classList.toggle(
             'st-shown',
-            v.until - v.from < (until - from) * nearly,
+            whole.rows.some((r) => r.events.length) &&
+                v.until - v.from < (until - from) * nearly,
         );
         const [a, b] = edges(v);
         frame.style.width = `${b - a}px`;
@@ -177,34 +229,73 @@ export const strip = (move: Mover): Strip => {
 
         c.font = font;
         c.textBaseline = 'middle';
-        for (const [i, r] of whole.eras.entries()) {
-            const a = xOf(r.start);
-            const b = xOf(r.end);
-            c.fillStyle = v('--st-ink');
-            c.globalAlpha = 0.06;
-            if (i % 2 === 0) c.fillRect(a, 0, b - a, tall);
-            c.globalAlpha = 1;
-            c.fillStyle = v('--st-ink-soft');
-            c.fillText(cut(c, r.title, b - a - pad - 2), a + pad, 12);
+        const { rows } = whole;
+        const two = rows.length > 1;
+        const mid = tall / 2;
+        for (const [n, row] of rows.entries()) {
+            const top = n * mid;
+            const deep = two ? mid : tall;
+            for (const [i, r] of row.eras.entries()) {
+                const a = xOf(r.start);
+                const b = xOf(r.end);
+                c.fillStyle = v(row.hue ?? '--st-ink');
+                c.globalAlpha = row.hue ? 0.12 : 0.06;
+                if (i % 2 === 0) c.fillRect(a, top, b - a, deep);
+                c.globalAlpha = 1;
+                c.fillStyle = v(row.hue ?? '--st-ink-soft');
+                c.fillText(
+                    cut(c, r.title, b - a - pad - 2),
+                    a + pad,
+                    !two ? 14 : n ? tall - 10 : 10,
+                );
+            }
         }
 
-        // see-through, so the busy stretches come out darker
-        c.fillStyle = v('--st-ink');
-        c.globalAlpha = 0.4;
-        for (const e of whole.events) {
-            const long = e.rank === 0 ? 14 : 8;
-            c.fillRect(Math.round(xOf(spot(e))), tall - 2 - long, 1, long);
+        // see-through, so the busy stretches come out darker. Two timelines' stand on a line
+        // between them, each on its own side, or both across it when they're merged
+        if (two) {
+            c.fillStyle = v('--st-rule');
+            c.globalAlpha = 0.5;
+            c.fillRect(0, mid - 0.5, width, 1);
+        }
+        for (const [n, row] of rows.entries()) {
+            c.fillStyle = v(row.hue ?? '--st-ink');
+            c.globalAlpha = row.hue ? 0.6 : 0.4;
+            for (const e of row.events) {
+                const key = e.rank === 0;
+                const long = !two
+                    ? key
+                        ? 18
+                        : 11
+                    : row.hue
+                      ? key
+                          ? 16
+                          : 10
+                      : key
+                        ? 9
+                        : 6;
+                const y = !two
+                    ? tall - 2 - long
+                    : row.hue
+                      ? mid - long / 2
+                      : n
+                        ? mid
+                        : mid - long;
+                c.fillRect(Math.round(xOf(spot(e))), y, 1, long);
+            }
         }
 
         c.fillStyle = v('--st-scarlet');
         c.globalAlpha = 0.8;
+        const high = two ? 17 : 26;
+        const low = two ? 35 : tall - 2;
         for (const at of marks) {
             const x = Math.round(xOf(at));
-            c.fillRect(x, 20, 1, tall - 22);
+            c.fillRect(x, high, 1, low - high);
             c.beginPath();
-            c.moveTo(x, 20);
-            c.lineTo(x + 6, 23);
-            c.lineTo(x, 26);
+            c.moveTo(x, high);
+            c.lineTo(x + 6, high + 3);
+            c.lineTo(x, high + 6);
             c.fill();
         }
     };
@@ -233,8 +324,13 @@ export const strip = (move: Mover): Strip => {
 
     const tell = (x: number): void => {
         const at = atOf(x);
-        const era = whole.eras.find((r) => r.start <= at && at < r.end);
-        tip.textContent = [era?.title, roughly(at)].filter(Boolean).join(' · ');
+        // both timelines' eras there, the upper's first
+        const on = whole.rows.flatMap((row) =>
+            row.eras.filter((r) => r.start <= at && at < r.end),
+        );
+        tip.textContent = [...on.map((r) => r.title), roughly(at)]
+            .filter(Boolean)
+            .join(' · ');
         tip.hidden = false;
         const half = tip.offsetWidth / 2 + 8;
         tip.style.left = `${Math.max(half, Math.min(width - half, x))}px`;

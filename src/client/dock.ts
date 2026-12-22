@@ -17,6 +17,7 @@ type Docked = Pick<
     | 'unthread'
     | 'guided'
     | 'reading'
+    | 'find'
 > & {
     /** go to a view */
     go: (view: string) => void;
@@ -57,6 +58,7 @@ const icons = {
         'M7 12.5H13M7 15.5H11',
     ],
     options: ['M4 7H20M4 12H20M4 17H20', 'M9 5V9M15 10V14M7 15V19'],
+    find: ['M10.5 4.5A6 6 0 1 1 10.5 16.5A6 6 0 1 1 10.5 4.5Z', 'M15 15L20 20'],
 };
 
 /** a row to tap in a sheet, its bead lit when it's chosen */
@@ -283,6 +285,10 @@ export const dock = (
         go('timeline');
         raise('Follow a story', stories);
     });
+    const seek = tab('find', 'Search', () => {
+        shut();
+        d.find();
+    });
     const more = tab('options', 'Options', () => {
         if (showing === options) return shut();
         raise('Options', options);
@@ -309,6 +315,7 @@ export const dock = (
         threads,
         places.books,
         places.knowledge,
+        seek,
         more,
         scrim,
         sheet,

@@ -34,8 +34,10 @@ import { panel, type Following, type Pathed } from './panel.ts';
 import { reader } from './reader.ts';
 import { spot, story } from './story.ts';
 import { scroll, type Strand } from './scroll.ts';
+import { pairing } from './pairing.ts';
+import { search } from './search.ts';
 import { strip } from './strip.ts';
-import { fold, place, today } from './ticks.ts';
+import { fold, place, today, yearLabel } from './ticks.ts';
 import {
     timeline,
     type Arc,
@@ -95,8 +97,10 @@ const entriesOf = (id: string): Event[] => {
 /** the views run as eras: each tag from the year of the entry it names to the next one's, drawn
  * from that entry's dot so it stands right at the tick */
 const eraViews = tagViews.filter((v) => v.tags.some((t) => t.from));
-/** the eras drawn along the line, from the last time the slots were filled */
-let eras: Era[] = [];
+/** each chosen timeline's own eras, the first's and the second's */
+let erasOf: [Era[], Era[]] = [[], []];
+/** the eras the bank gathers people and places under: the Bible's, if it's here */
+let ages: Era[] = [];
 type Era = {
     id: string;
     title: string;
@@ -118,8 +122,14 @@ const withEras = (told: Dated[]): Dated[] => {
                 .map((e) => (e.when.until ?? e.when.at) + 1),
         );
     const runs = eraViews.map((v) => {
+        // the timeline it's of, if any of its entries is here
+        const source = v.tags
+            .map((t) => byId.get(t.from ?? '')?.source)
+            .find(Boolean);
         const starts = v.tags
             .flatMap((t) => {
+                if (source && t.at !== undefined)
+                    return [{ t, year: t.at, x: place(t.at), stop: undefined }];
                 const e = t.from === undefined ? undefined : byId.get(t.from);
                 // an era begun by a period spans it, start to end
                 const period = e?.period && e.when.until !== undefined;
@@ -135,9 +145,10 @@ const withEras = (told: Dated[]): Dated[] => {
                     : [];
             })
             .sort((a, b) => a.x - b.x);
-        const last = lastOf(byId.get(starts[0]?.t.from ?? '')?.source);
+        const last = lastOf(source);
         return {
             v,
+            source,
             list: starts.map(({ t, year, x, stop }, i) => {
                 const until =
                     starts[i + 1]?.year ?? stop ?? Math.max(last, year + 1);
@@ -152,21 +163,23 @@ const withEras = (told: Dated[]): Dated[] => {
             }),
         };
     });
-    // the Bible's eras, and the church's after them
-    eras = ['biblical-historical', 'church-history'].flatMap(
-        (id) => runs.find((r) => r.v.id === id)?.list ?? [],
-    );
+    const [first = [], second = []] = [chosen.above, chosen.below].map((id) => {
+        const source = datasets.find((d) => d.id === id)?.source;
+        return runs.find((r) => source && r.source === source)?.list ?? [];
+    });
+    erasOf = [first, second];
+    const biblical =
+        runs.find((r) => r.v.id === 'biblical-historical')?.list ?? [];
+    ages = biblical.length ? biblical : first;
     return told.map((e) => {
         const own = (e.tags ?? []).filter(
             (t) => !eraViews.some((v) => t.startsWith(`${v.id}/`)),
         );
         // the nations around Israel and the church after stay untagged: the eras are the Bible's
         if (e.source === 'history' || e.source === 'church') return e;
-        const fallen = runs.flatMap(({ list }) =>
-            list
-                .filter((r) => r.from <= e.when.at && e.when.at < r.until)
-                .map((r) => r.id),
-        );
+        const fallen = biblical
+            .filter((r) => r.from <= e.when.at && e.when.at < r.until)
+            .map((r) => r.id);
         return { ...e, tags: [...own, ...fallen] };
     });
 };
@@ -227,7 +240,9 @@ const chosen = {
 const there = (id: string): boolean => datasets.some((d) => d.id === id);
 if (!there(chosen.below)) chosen.below = '';
 if (!there(chosen.above)) {
-    chosen.above = chosen.below || (datasets.at(-1)?.id ?? '');
+    // empty in the address is none, by choice
+    const none = params.get('above') === '';
+    chosen.above = chosen.below || (none ? '' : 'mine');
     chosen.below = '';
 }
 if (chosen.above === chosen.below) chosen.below = '';
@@ -596,6 +611,9 @@ const tellKept = (id: string): void => {
 };
 
 /** fly the chosen lens's milestones, each at its entry if it's shown */
+/** the milestones flying now */
+let flying: Milestone[] = [];
+
 const plant = (): void => {
     const all = [...shown.above, ...shown.below];
     const lens = flagLens();
@@ -612,6 +630,7 @@ const plant = (): void => {
     });
     // a followed thread has the scarlet to itself
     view.flag(following ? [] : flown);
+    flying = flown;
     kept = new Map(
         (following ? [] : threads).flatMap((t) => {
             const f = lens?.flags?.find((x) => x.id === t.covenant);
@@ -688,15 +707,29 @@ const linesOf = (side: Side): Line[] => {
         });
 };
 
+const merged = (): boolean => !!chosen.below && chosen.way === 'together';
+/** a merged timeline's colour: by its order among them all, so a swap leaves it be */
+const hueOf = (side: Side): 0 | 1 =>
+    turned(chosen) === (side === 'above') ? 1 : 0;
+/** whether the upper of two comes later among them all */
+const turned = ({ above, below }: { above: string; below: string }): boolean =>
+    datasets.findIndex((d) => d.id === above) >
+    datasets.findIndex((d) => d.id === below);
+
 const show = (side: Side): void => {
     shown[side] = slotted()[side];
     view.fill(side, shown[side], linesOf(side));
+    // two timelines' eras keep each to its own side
     view.eras(
-        eras.map((r) => ({
-            title: r.title,
-            from: r.start,
-            until: r.end,
-        })),
+        erasOf.flatMap((list, i) =>
+            list.map((r) => ({
+                title: r.title,
+                from: r.start,
+                until: r.end,
+                side: chosen.below ? (i ? 1 : -1) : undefined,
+                hue: merged() ? hueOf(i ? 'below' : 'above') : undefined,
+            })),
+        ),
     );
     plant();
     weave();
@@ -721,23 +754,68 @@ const rebuildWorld = (): void => {
     view.begin(start);
     const world = worldOf();
     const { above, below } = slotted();
-    overview.fill({ world, events: [...above, ...below], eras });
+    overview.fill({
+        world,
+        rows: chosen.below
+            ? (['above', 'below'] as const).map((side, i) => {
+                  const source = datasets.find(
+                      (d) => d.id === chosen[side],
+                  )?.source;
+                  return {
+                      // merged, they're all on one side
+                      events: [...above, ...below].filter(
+                          (e) => e.source === source,
+                      ),
+                      eras: erasOf[i]!,
+                      hue: merged()
+                          ? (['--st-first', '--st-second'] as const)[
+                                hueOf(side)
+                            ]
+                          : undefined,
+                  };
+              })
+            : [{ events: above, eras: erasOf[0] }],
+    });
     move.reworld(world, start !== undefined);
+};
+
+/** merged, each entry in its timeline's colour */
+const colour = (): void => {
+    const ofPair = [chosen.above, chosen.below].map(
+        (id) => datasets.find((d) => d.id === id)?.source,
+    );
+    view.tint(
+        merged()
+            ? (e) =>
+                  e.source === ofPair[0]
+                      ? hueOf('above')
+                      : e.source === ofPair[1]
+                        ? hueOf('below')
+                        : undefined
+            : undefined,
+    );
 };
 
 /** lay out both sides afresh: the folds hang on what both show */
 const refill = (): void => {
+    colour();
     show('above');
     show('below');
     rebuildWorld();
 };
 
 const pickPair = ({ first, second, way }: Pair): void => {
+    const bare = !chosen.above;
     chosen.above = first;
     chosen.below = second;
     chosen.way = way;
+    corner.tell({ first, second, way });
     remember();
     refill();
+    // a thread with no stops left to follow is let go
+    if (following && stopsOf(following).length < 2) follow(undefined);
+    // from none, there was nothing to keep in view
+    if (bare && first) move.fit();
 };
 
 /** the reader the books view opens a chapter in */
@@ -762,7 +840,7 @@ const knowledge = lore({
                 [...shown.above, ...shown.below].map((e) => [e.id, e]),
             ).values(),
         ].sort((a, b) => spot(a) - spot(b)),
-    eras: () => eras,
+    eras: () => ages,
     read: leaf.read,
     go: (turn, inward) => {
         leave(inward);
@@ -945,11 +1023,19 @@ const pickLens = (id: string): void => {
     shelf = next;
 };
 
+/** how two timelines share the line, on the background at its corner */
+const corner = pairing(
+    (id) => datasets.find((d) => d.id === id)?.title ?? '',
+    (pair) => turned({ above: pair.first, below: pair.second }),
+    (pair) => toolbar.arrange(pair),
+);
+corner.tell({ first: chosen.above, second: chosen.below, way: chosen.way });
 const stage = el(
     'div',
     'st-stage',
     phone.node,
     canvas,
+    corner.node,
     guided.node,
     card.node,
     card.thread,
@@ -1052,6 +1138,7 @@ const toolbar = bar({
     },
     bible: () => (chosen.view === 'timeline' ? card.bible() : leaf.toggle()),
     bibles: [card.reader, leaf.node],
+    find: () => finder.open(),
     guided: {
         on: () => !listed,
         flip: () => {
@@ -1061,6 +1148,141 @@ const toolbar = bar({
         },
     },
 });
+/** a person or place: told of beside the timeline, or on its own page in the bank */
+function openCard(c: Card): void {
+    if (chosen.view === 'timeline') return card.tell(c);
+    // no page of its own, so it's told of beside the timeline
+    if (c.bare) {
+        toolbar.turn('timeline');
+        requestAnimationFrame(() => requestAnimationFrame(() => card.tell(c)));
+        return;
+    }
+    if (chosen.view === 'knowledge') return knowledge.open(c);
+    toolbar.turn('knowledge');
+    knowledge.show(c.id);
+    remember();
+}
+
+/** to the timeline with this one in, then whatever's next once it's laid out */
+const onTimeline = (source: string | undefined, then: () => void): void => {
+    const d = datasets.find((x) => x.source === source);
+    if (d) toolbar.include(d.id);
+    if (chosen.view !== 'timeline') toolbar.turn('timeline');
+    requestAnimationFrame(() => requestAnimationFrame(then));
+};
+const sourceOf = (id: string | undefined): string | undefined =>
+    events.find((e) => e.id === id)?.source;
+/** under the milestones' lens, read this way if it says */
+const lensTo = (id: string, way?: string): void => {
+    chosen.flags = id;
+    if (way) chosen.reading = way;
+    remember();
+    plant();
+    toolbar.retell();
+};
+/** the timelines' own entries, with their years under the chosen answers */
+const ownEvents = events.filter((e) => e.source !== 'theographic');
+
+const finder = search({
+    books,
+    read: (span) =>
+        chosen.view === 'books' ? leaf.read(span) : card.read(span),
+    kinds: [
+        {
+            title: 'Events',
+            items: () => {
+                const years = new Map(
+                    under(ownEvents, questions, answers).map((e) => [
+                        e.id,
+                        e.when.at,
+                    ]),
+                );
+                return ownEvents.map((e) => {
+                    const at = years.get(e.id);
+                    return {
+                        title: e.title,
+                        about: [
+                            datasets.find((d) => d.source === e.source)?.title,
+                            at === undefined ? undefined : yearLabel(at),
+                        ]
+                            .filter(Boolean)
+                            .join(' · '),
+                        go: () =>
+                            onTimeline(e.source, () => {
+                                const x = [...shown.above, ...shown.below].find(
+                                    (y) => y.id === e.id,
+                                );
+                                if (x) visit(x);
+                            }),
+                    };
+                });
+            },
+        },
+        {
+            title: 'People and places',
+            items: () =>
+                inspectable.map((c) => ({
+                    title: c.title,
+                    names: c.names,
+                    about: c.is,
+                    go: () => openCard(c),
+                })),
+        },
+        {
+            title: 'Milestones',
+            items: () =>
+                flagLenses.flatMap((l) =>
+                    (l.flags ?? []).map((f) => ({
+                        title: f.title,
+                        about: `${l.title} lens`,
+                        go: () =>
+                            onTimeline(sourceOf(f.at), () => {
+                                lensTo(l.id);
+                                const m = flying.find(
+                                    (x) => x.flag?.id === f.id,
+                                );
+                                if (m) markFlag(m);
+                            }),
+                    })),
+                ),
+        },
+        {
+            title: 'Promises',
+            items: () =>
+                threads.flatMap((t) => {
+                    const l = flagLenses.find((x) =>
+                        x.flags?.some((f) => f.id === t.covenant),
+                    );
+                    return l && t.label
+                        ? [
+                              {
+                                  title: t.label,
+                                  about: l.flags?.find(
+                                      (f) => f.id === t.covenant,
+                                  )?.title,
+                                  go: () =>
+                                      onTimeline(sourceOf(t.from), () => {
+                                          lensTo(l.id, t.reading);
+                                          tellKept(t.id);
+                                      }),
+                              },
+                          ]
+                        : [];
+                }),
+        },
+        {
+            title: 'Threads',
+            items: () =>
+                paths.map((p) => ({
+                    title: p.title,
+                    about: p.about,
+                    go: () =>
+                        onTimeline(sourceOf(p.stops[0]?.at), () => begin(p)),
+                })),
+        },
+    ],
+});
+
 app.append(
     backdrop,
     toolbar.node,
@@ -1073,22 +1295,9 @@ app.append(
         cards: inspectable,
         tags: () => (chosen.view === 'timeline' ? card.tags() : new Set()),
         now: () => (chosen.view === 'knowledge' ? knowledge.card() : undefined),
-        open: (c) => {
-            if (chosen.view === 'timeline') return card.tell(c);
-            // no page of its own, so it's told of beside the timeline
-            if (c.bare) {
-                toolbar.turn('timeline');
-                requestAnimationFrame(() =>
-                    requestAnimationFrame(() => card.tell(c)),
-                );
-                return;
-            }
-            if (chosen.view === 'knowledge') return knowledge.open(c);
-            toolbar.turn('knowledge');
-            knowledge.show(c.id);
-            remember();
-        },
+        open: openCard,
     }),
+    finder.node,
 );
 lay();
 
@@ -1108,30 +1317,34 @@ window.addEventListener(
     true,
 );
 
+/** open a milestone's panel, its promises listed, and keep it lit */
+const markFlag = (m: Milestone): void => {
+    picked = undefined;
+    view.markArc(undefined);
+    view.mark(m);
+    card.mark(
+        m,
+        flagLens()?.title,
+        [...kept.values()]
+            .filter((k) => k.t.covenant === m.flag?.id)
+            .map((k) => ({
+                title: k.t.label ?? k.title,
+                to: k.arc.to,
+                open: () => tellKept(k.arc.id),
+            })),
+    );
+};
+
 steer(canvas, view, move, {
     pick: choose,
     step,
     read: card.read,
     keep: (a) => tellKept(a.id),
-    mark: (m) => {
-        picked = undefined;
-        view.markArc(undefined);
-        view.mark(m);
-        card.mark(
-            m,
-            flagLens()?.title,
-            [...kept.values()]
-                .filter((k) => k.t.covenant === m.flag?.id)
-                .map((k) => ({
-                    title: k.t.label ?? k.title,
-                    to: k.arc.to,
-                    open: () => tellKept(k.arc.id),
-                })),
-        );
-    },
+    mark: markFlag,
 });
 rebuildWorld();
 
+colour();
 show('above');
 show('below');
 move.go(asked ?? worldOf(), 'jump');

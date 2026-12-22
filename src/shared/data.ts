@@ -152,6 +152,8 @@ export type TagView = {
         /** the entry an era starts at: a view whose tags have these is a run of eras along the
          * timeline, each to the next one's start, and entries take theirs from where they fall */
         from?: string;
+        /** or the year it starts, where no entry marks it */
+        at?: Year;
     }[];
 };
 

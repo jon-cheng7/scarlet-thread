@@ -781,13 +781,17 @@ const tagged = new Set(
 for (const l of lenses)
     if (l.over === 'text')
         for (const r of l.ranges) tagged.add(`${l.id}/${r.id}`);
-/** the views run as eras, each tag from an entry */
+/** the views run as eras, each tag from an entry, or a year where none marks it */
 const eraViews = new Set(
     tagViews.filter((v) => v.tags.some((t) => t.from)).map((v) => v.id),
 );
 for (const v of tagViews)
     for (const t of v.tags)
-        if (
+        if (t.from !== undefined && t.at !== undefined)
+            fail(
+                `data/mine/tags.json '${v.id}/${t.id}': starts at an entry or a year, not both`,
+            );
+        else if (
             t.from !== undefined &&
             !events.some((e) => e.id === t.from && e.source !== 'theographic')
         )

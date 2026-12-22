@@ -1,10 +1,9 @@
 // The toolbar: a sentence saying what's on screen, its changeable words to turn or open. The first
-// word picks the view, and the rest follow from it. The dating questions wait behind a small dial,
-// and with two timelines, how they share the line
+// word picks the view, and the rest follow from it. The dating questions wait behind a small dial
 
 import type { Choice, Question } from '../shared/data.ts';
 import { dock } from './dock.ts';
-import { button, el, time } from './dom.ts';
+import { button, drawing, el, shape, still, time, token } from './dom.ts';
 import { flip, mode, turned } from './mode.ts';
 import { wheel, type Option } from './wheel.ts';
 
@@ -44,6 +43,8 @@ export type Parts = {
     pickPair: (pair: Pair) => void;
     /** each view's lenses, by view id */
     lenses: Record<string, Lensed>;
+    /** open the search over everything */
+    find: () => void;
     /** the ways the timelines' lenses read their promises, and whether the chosen one reads
      * them more than one way */
     reading: {
@@ -67,21 +68,6 @@ export type Parts = {
     guided: { on: () => boolean; flip: () => void };
 };
 
-/** the two strands, upper and lower, apart and braided: the same curves, so one eases into the
- * other */
-const strands: Record<Way, [string, string]> = {
-    split: [
-        'M2 6C12 6 18 6 28 6C38 6 44 6 54 6',
-        'M2 22C12 22 18 22 28 22C38 22 44 22 54 22',
-    ],
-    together: [
-        'M2 8C12 8 18 20 28 20C38 20 44 8 54 8',
-        'M2 20C12 20 18 8 28 8C38 8 44 20 54 20',
-    ],
-};
-
-const ways: Record<Way, string> = { split: 'Split', together: 'Together' };
-
 /** nodes rising into place, each after the last */
 const rise = (nodes: HTMLElement[]): void =>
     nodes.forEach((x, i) =>
@@ -102,64 +88,7 @@ const rise = (nodes: HTMLElement[]): void =>
         ),
     );
 
-const shape = <K extends keyof SVGElementTagNameMap>(
-    tag: K,
-    given: Record<string, string | number>,
-): SVGElementTagNameMap[K] => {
-    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    for (const [k, v] of Object.entries(given)) node.setAttribute(k, String(v));
-    return node;
-};
-
-const drawing = (w: number, h: number): SVGSVGElement =>
-    shape('svg', {
-        viewBox: `0 0 ${w} ${h}`,
-        width: w,
-        height: h,
-        'aria-hidden': 'true',
-    });
-
-const token = (name: string): string =>
-    getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-
 const word = (text: string): HTMLElement => el('span', 'st-bar-word', text);
-
-/** the switch between two timelines apart and together, drawn as two strands */
-const strand = (way: Way, onPick: (way: Way) => void): HTMLButtonElement => {
-    const svg = drawing(56, 28);
-    const paths = [
-        shape('path', { class: 'st-strand-first' }),
-        shape('path', { class: 'st-strand-second' }),
-    ];
-    svg.append(...paths);
-    const name = el('span', 'st-strand-name');
-    const node = button(
-        '',
-        () => {
-            way = way === 'split' ? 'together' : 'split';
-            draw();
-            onPick(way);
-        },
-        'st-strand',
-    );
-    node.append(svg, name);
-    const draw = (): void => {
-        paths.forEach((p, i) => {
-            const d = strands[way][i]!;
-            p.setAttribute('d', d);
-            // the one that eases
-            p.style.setProperty('d', `path("${d}")`);
-        });
-        name.textContent = ways[way];
-        node.title =
-            way === 'split'
-                ? 'One above the line, one below'
-                : 'Both together along the line';
-    };
-    draw();
-    return node;
-};
 
 /** a tray let down from a button: a press anywhere else puts it away, and so does Escape */
 const drop = (
@@ -280,25 +209,30 @@ const listed = (
 };
 
 /** the timelines, up to two */
-const naming = (
-    { timelines, pair, pickPair }: Parts,
-    share: () => void,
-): Listed & { pick: (id: string) => void } => {
-    /** put one in, or take it out: a third takes the second's place, and the last one stays */
+const naming = ({
+    timelines,
+    pair,
+    pickPair,
+}: Parts): Listed & { pick: (id: string) => void; set: (to: Pair) => void } => {
+    /** put one in, or take it out: a third takes the second's place */
     const pick = (id: string): void => {
         if (id === pair.second) pair.second = '';
-        else if (id !== pair.first) pair.second = id;
-        else if (pair.second) {
+        else if (id === pair.first) {
             pair.first = pair.second;
             pair.second = '';
-        } else return;
+        } else if (pair.first) pair.second = id;
+        else pair.first = id;
+        set(pair);
+    };
+    const set = (to: Pair): void => {
+        Object.assign(pair, to);
         tell();
-        share();
         pickPair({ ...pair });
     };
     const list = listed('Choose up to two', timelines, 'checkbox', pick);
     const tell = (): void => {
         const on = [pair.first, pair.second].filter(Boolean);
+        if (!on.length) return list.tell(['no timeline'], on);
         list.tell(
             on.flatMap((id, i) => [
                 ...(i ? [el('span', 'st-names-and', 'and')] : []),
@@ -308,7 +242,7 @@ const naming = (
         );
     };
     tell();
-    return { ...list, pick };
+    return { ...list, pick, set };
 };
 
 /** a view's lens, or none */
@@ -358,17 +292,14 @@ const reading = ({ reading: r }: Parts): Listed & { say: () => void } => {
     return { ...list, say };
 };
 /** the dating questions: a small dial, a ring to each with a bead at its answer, that opens
- * their wheels. With two timelines it opens how they share the line too, which share() keeps up */
+ * their wheels */
 const dating = ({
     questions,
     answers,
     pickAnswer,
-    pair,
-    pickPair,
 }: Parts): {
     dial: HTMLButtonElement;
     tray: HTMLElement;
-    share: () => void;
 } => {
     const svg = drawing(32, 32);
     const beads = questions.map((_, i) => {
@@ -394,15 +325,6 @@ const dating = ({
         });
     set();
 
-    const sharing = el(
-        'div',
-        'st-tray-part',
-        el('span', 'st-pick-label', 'Layout'),
-        strand(pair.way, (way) => {
-            pair.way = way;
-            pickPair({ ...pair });
-        }),
-    );
     const tray = el(
         'div',
         'st-tray',
@@ -417,22 +339,15 @@ const dating = ({
                 }).node,
             ),
         ),
-        sharing,
     );
     tray.setAttribute('role', 'group');
     tray.setAttribute('aria-label', 'Dating');
 
     const dial = button('', () => pop.toggle(), 'st-dial');
     const pop = drop(dial, tray);
-    const name = el('span', '');
-    dial.append(svg, name);
-    const share = (): void => {
-        sharing.hidden = !pair.second;
-        name.textContent = pair.second ? 'Dating and layout' : 'Dating';
-    };
-    share();
+    dial.append(svg, 'Dating');
     dial.title = questions.map((q) => q.title).join(', ');
-    return { dial, tray, share };
+    return { dial, tray };
 };
 
 /** the switch between light and dark: a sun that a bite turns into a moon */
@@ -525,6 +440,9 @@ const stories = ({
         const all = threads();
         list.replaceChildren(
             el('span', 'st-pick-label', 'Follow a story'),
+            ...(all.length
+                ? []
+                : [el('span', 'st-story-about', 'None on what’s shown')]),
             ...all.map((t) => {
                 const row = button(
                     '',
@@ -584,6 +502,22 @@ const lore = (go: () => void): HTMLButtonElement => {
     const know = button('', go, 'st-dial st-know');
     know.append(svg, 'Bank');
     return know;
+};
+
+/** a glass that opens the search over everything */
+const seeker = (find: () => void): HTMLButtonElement => {
+    const svg = drawing(24, 24);
+    svg.append(
+        shape('path', {
+            d: 'M10.5 4.5A6 6 0 1 1 10.5 16.5A6 6 0 1 1 10.5 4.5Z',
+        }),
+        shape('path', { d: 'M15 15L20 20' }),
+    );
+    const b = button('', find, 'st-dial st-seeker');
+    b.append(svg);
+    b.title = 'Search everything (Ctrl+F)';
+    b.setAttribute('aria-label', 'Search everything');
+    return b;
 };
 
 /** the Bible, lying open: a page turns over on the spine as it's opened, and back as it's closed */
@@ -651,21 +585,24 @@ export const bar = (
     dock: HTMLElement;
     /** go to another view */
     turn: (view: string) => void;
+    /** put a timeline in, as the second, unless it's in already */
+    include: (id: string) => void;
+    /** set the pair from outside: swapped, or sharing the line another way */
+    arrange: (pair: Pair) => void;
+    /** say again what's chosen, after it's changed from outside */
+    retell: () => void;
 } => {
-    const { dial, tray, share } = dating(p);
+    const { dial, tray } = dating(p);
 
     // the lenses that can be had follow the timelines chosen
-    const named = naming(
-        {
-            ...p,
-            pickPair: (pair) => {
-                p.pickPair(pair);
-                for (const l of Object.values(lenses)) l.say();
-                if (now === 'timeline') words(now);
-            },
+    const named = naming({
+        ...p,
+        pickPair: (pair) => {
+            p.pickPair(pair);
+            for (const l of Object.values(lenses)) l.say();
+            if (now === 'timeline') words(now);
         },
-        share,
-    );
+    });
     const lenses = Object.fromEntries(
         Object.entries(p.lenses).map(([id, l]) => [
             id,
@@ -697,7 +634,16 @@ export const bar = (
         go: (id) => turn(id),
         pickTimeline: named.pick,
     });
-    const side = el('div', 'st-bar-side', needle, dial, know, book(p), lamp());
+    const side = el(
+        'div',
+        'st-bar-side',
+        needle,
+        dial,
+        seeker(p.find),
+        know,
+        book(p),
+        lamp(),
+    );
 
     /** the words that go with a view, each rising in after the last */
     const lay = (view: string, rises: boolean): void => {
@@ -750,5 +696,17 @@ export const bar = (
         list,
         tray,
     );
-    return { node, dock: docked.node, turn };
+    return {
+        node,
+        dock: docked.node,
+        turn,
+        arrange: named.set,
+        include: (id) => {
+            if (id !== p.pair.first && id !== p.pair.second) named.pick(id);
+        },
+        retell: () => {
+            for (const l of Object.values(lenses)) l.say();
+            if (now === 'timeline') words(now);
+        },
+    };
 };

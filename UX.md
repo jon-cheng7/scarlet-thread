@@ -34,6 +34,8 @@ These draw on well-known design principles: Nielsen's usability heuristics, Appl
 | Scrub or jump across it all | drag the strip's window, or press anywhere on the strip | — | no |
 | See it all | double-click the strip | `0`, `Home` | one quiet "All" control |
 | Close the panel | drag it away on a phone, `Escape` | `Escape` | the × |
+| Swap, merge or split two timelines | — | `Tab` to it, `Enter` | the control on the background, only with two |
+| Search everything | — | `Ctrl+F` / `Cmd+F`, arrows, `Enter`, `Escape` | a quiet glass in the toolbar; Search in the dock |
 
 - A button stays only when there's no natural gesture for its job, or when hiding it would leave the action undiscoverable. Then it's small and quiet, and the gesture still works.
 - Teach a gesture once, gently: a soft hint the first time ("Scroll to zoom"), fading after first use, never shown again.
