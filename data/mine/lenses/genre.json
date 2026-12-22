@@ -1,0 +1,100 @@
+{
+    "id": "genre",
+    "title": "Genre",
+    "by": "genre",
+    "over": "text",
+    "ranges": [
+        {
+            "id": "law",
+            "title": "Law",
+            "from": "Gen",
+            "until": "Deut",
+            "note": "The first five books, also called the Torah or the Pentateuch. They run from the making of the world to Israel at the edge of the promised land, with the laws God gives them on the way."
+        },
+        {
+            "id": "history",
+            "title": "History",
+            "from": "Josh",
+            "until": "Esth",
+            "note": "Israel in the land: taking it, living under judges and then kings, losing it to Assyria and Babylon, and coming home from exile. Acts carries on after Jesus, as the church spreads from Jerusalem to Rome.",
+            "also": [
+                {
+                    "from": "Acts",
+                    "until": "Acts"
+                }
+            ]
+        },
+        {
+            "id": "poetry",
+            "title": "Poetry",
+            "from": "Ps",
+            "until": "Ps",
+            "also": [
+                {
+                    "from": "Song",
+                    "until": "Song"
+                }
+            ],
+            "note": "Songs and prayers to God, and a love song between a man and a woman."
+        },
+        {
+            "id": "wisdom",
+            "title": "Wisdom",
+            "from": "Job",
+            "until": "Job",
+            "also": [
+                {
+                    "from": "Prov",
+                    "until": "Eccl"
+                }
+            ],
+            "note": "How to live well, why people suffer, and what life is for. Much of it is written as poetry too."
+        },
+        {
+            "id": "major-prophets",
+            "title": "Major Prophets",
+            "from": "Isa",
+            "until": "Dan",
+            "note": "Prophets who warn God's people of judgement and promise that He will rescue them. They're called major for the length of their books, not their importance. Lamentations, much shorter, is here because tradition says Jeremiah wrote it.",
+            "cite": "https://en.wikipedia.org/wiki/Major_prophet"
+        },
+        {
+            "id": "minor-prophets",
+            "title": "Minor Prophets",
+            "from": "Hos",
+            "until": "Mal",
+            "note": "Twelve more prophets, called minor only because their books are shorter. In the Hebrew Bible they make up a single book, the Twelve.",
+            "cite": "https://en.wikipedia.org/wiki/Twelve_Minor_Prophets"
+        },
+        {
+            "id": "gospels",
+            "title": "Gospels",
+            "from": "Matt",
+            "until": "John",
+            "note": "Four accounts of Jesus' life, death and resurrection."
+        },
+        {
+            "id": "pauline-epistles",
+            "title": "Pauline Epistles",
+            "from": "Rom",
+            "until": "Phlm",
+            "note": "Thirteen epistles, or letters, that bear Paul's name: first those to churches, then those to people.",
+            "cite": "https://en.wikipedia.org/wiki/Pauline_epistles"
+        },
+        {
+            "id": "general-epistles",
+            "title": "General Epistles",
+            "from": "Heb",
+            "until": "Jude",
+            "note": "Letters mostly named after their writers, where Paul's are named after their readers. Hebrews doesn't say who wrote it.",
+            "cite": "https://en.wikipedia.org/wiki/Catholic_epistles"
+        },
+        {
+            "id": "prophecy",
+            "title": "Prophecy",
+            "from": "Rev",
+            "until": "Rev",
+            "note": "The visions John is shown on Patmos, ending with a new heaven and a new earth."
+        }
+    ]
+}

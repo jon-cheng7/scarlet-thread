@@ -75,6 +75,23 @@ export type Book = {
     aliases: string[];
 };
 
+/** a book, or more of one, that Catholic Bibles have and Protestant ones don't; there's no text
+ * of it here to read */
+export type ExtraBook = {
+    id: string;
+    name: string;
+    /** the book it comes after */
+    after: string;
+    /** the book whose kind it is, when that isn't the one it comes after */
+    with?: string;
+    /** more chapters of the book it comes after, not a book of its own */
+    adds?: boolean;
+    first: number;
+    last: number;
+    /** what's in it, in a line */
+    about: string;
+};
+
 /** what a dataset entry said before an override changed it */
 type Was = { was?: Record<string, unknown> };
 
@@ -335,6 +352,8 @@ export type Override = {
 export type Lens<At = Year | string> = {
     id: string;
     title: string;
+    /** how the toolbar says it over the books: 'by genre', not 'through the Genre lens' */
+    by?: string;
     over: 'time' | 'text';
     /** set by the build, from the folder the lens is in */
     source: Source;
@@ -386,6 +405,8 @@ export type LensRange<At = Year | string> = {
     /** none for a section with no passages or years yet, like one still to come */
     from?: At;
     until?: At;
+    /** more of the text it takes in, away from the rest: Acts, under History */
+    also?: { from: At; until: At }[];
     parts?: LensRange<At>[];
     note?: string;
     /** a page to check it against */

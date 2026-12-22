@@ -11,6 +11,7 @@ import type {
     Choice,
     DateSpec,
     Event,
+    ExtraBook,
     Lens,
     Land,
     LensRange,
@@ -404,7 +405,7 @@ const places: Place[] = tPlaces.map(({ id, fields: p }): Place => ({
     canonical: one('places', p.canonicalPlace),
 }));
 
-// the hand-written sources: the owner's own entries, and the Ancient Near East beside them
+// the hand-written sources: the owner's own entries, and The Ancient World beside them
 const dirs: Record<Exclude<Source, 'theographic'>, string> = {
     mine: 'data/mine',
     history: 'data/history',
@@ -656,6 +657,15 @@ const threads: Thread[] = mineThreads.map((t): Thread => {
     };
 });
 
+const extraBooks = await readOwn<ExtraBook>('data/mine/extra-books.json');
+for (const b of extraBooks) {
+    const where = `data/mine/extra-books.json '${b.id}'`;
+    for (const x of [b.after, b.with])
+        if (x !== undefined && !books.some((y) => y.osis === x))
+            fail(`${where}: no book '${x}'`);
+    if (!(b.first >= 1 && b.first <= b.last))
+        fail(`${where}: its chapters run backwards`);
+}
 const paths = await readOwn<Path>('data/mine/paths.json');
 for (const p of paths) {
     const where = `data/mine/paths.json '${p.id}'`;
@@ -730,6 +740,10 @@ for (const [source, where] of [
             ...r,
             from: r.from === undefined ? undefined : at(r.from, 0),
             until: r.until === undefined ? undefined : at(r.until, 1),
+            also: r.also?.map((x) => ({
+                from: at(x.from, 0),
+                until: at(x.until, 1),
+            })),
             parts: r.parts?.map(build),
         };
     };
@@ -994,6 +1008,7 @@ const write = (name: string, data: unknown): Promise<void> =>
 
 await Promise.all([
     write('books.json', books),
+    write('extra-books.json', extraBooks),
     write('events.json', placed),
     write('people.json', people),
     write('mentions.json', mentions),

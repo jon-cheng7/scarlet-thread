@@ -76,7 +76,7 @@ So the scale reads one honest step at a time: it fits what can be checked; there
 | Archaeological | The date, against fixed conventional spans | The event does | No |
 | Geopolitical | The date, against the spans of the powers | The event does | No |
 
-- **Biblical-Historical** follows the order of the story, which a change of framework stretches but almost never reorders. Each era names the entry it starts at with `from` in `data/mine/tags.json`, and runs to the next era's start; the last runs to the end of the last entry. So it has no years of its own and moves with the chosen answers, and every entry takes the era its year falls in. Eras are never typed on entries; the build refuses one. An era with no `from` yet isn't drawn. The Church and The Ancient Near East have eras of their own the same way (`church-history`, `near-eastern`), drawn along the line but not given to entries; one that no entry marks starts at a year, `at`.
+- **Biblical-Historical** follows the order of the story, which a change of framework stretches but almost never reorders. Each era names the entry it starts at with `from` in `data/mine/tags.json`, and runs to the next era's start; the last runs to the end of the last entry. So it has no years of its own and moves with the chosen answers, and every entry takes the era its year falls in. Eras are never typed on entries; the build refuses one. An era with no `from` yet isn't drawn. The Church and The Ancient World have eras of their own the same way (`church-history`, `near-eastern`), drawn along the line but not given to entries; one that no entry marks starts at a year, `at`.
 - **Archaeological** means *when it happened*: Abraham at c. 2000 BC falls in the Bronze Age. What the text's details reflect (camels, Philistines) belongs to the Literary view, not here. The spans keep their conventional dates under every framework.
 
 ## Vocabulary
@@ -193,7 +193,7 @@ A collection is an entry that holds others: from Egypt to Canaan, the Judges, Da
 - **Hides** (`hides: true`). Once open, it leaves only its parts: no rail, title or span of its own. For one so short its band would only crowd its parts, like the Exodus.
 - **Nesting.** A collection can be part of another, as each king sits in the Monarchy. It opens only once the one holding it is open, and a part's panel names only the collection nearest it.
 - **One line.** A collection and all its parts sit on the same line: the main line, or one branch (`BRANCHES.md`).
-- **Its date:** written where the text gives one, often counted with a length: From Egypt to Canaan is `from` the Exodus, `after` 0, `lasting` 39 (to Moses' death in the fortieth year), so its end moves with its start. Otherwise none, and it runs from its first part to its last.
+- **Its date:** written where the text gives one, often counted with a length: From Egypt to Canaan is `from` the Exodus, `after` 0, `lasting` 39 (to Moses' death in the fortieth year), so its end moves with its start. Otherwise none, and it runs from its first part to its last. One whose real span is well known and runs past its parts, like Egypt's New Kingdom, is given it, and its line covers both.
 - **Importance:** the collection carries the importance it has zoomed out; its parts usually sit a level lower.
 
 ## Periods

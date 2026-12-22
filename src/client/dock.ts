@@ -282,7 +282,8 @@ export const dock = (
     };
     const threads = tab('threads', 'Threads', () => {
         if (showing === stories) return shut();
-        go('timeline');
+        // the books light one where they are
+        if (view !== 'books') go('timeline');
         raise('Follow a story', stories);
     });
     const seek = tab('find', 'Search', () => {

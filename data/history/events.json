@@ -1,10 +1,10 @@
 [
     {
-        "id": "ancient-egypt",
-        "title": "Ancient Egypt",
+        "id": "early-egypt",
+        "title": "Early Egypt",
         "collection": true,
-        "rank": 0,
-        "description": "The kingdom of the Nile, ruled by pharaohs for about three thousand years. Egypt is where Joseph rises, where Israel is enslaved, and where it is freed in the Exodus."
+        "rank": 1,
+        "description": "Egypt from its first pharaohs to the foreign kings of the Hyksos. The Nile valley becomes one kingdom and its kings build the pyramids."
     },
     {
         "id": "egypt-is-united",
@@ -23,7 +23,7 @@
             "https://en.wikipedia.org/wiki/Narmer",
             "https://www.britannica.com/biography/Menes"
         ],
-        "partOf": "ancient-egypt"
+        "partOf": "early-egypt"
     },
     {
         "id": "the-great-pyramid",
@@ -42,7 +42,7 @@
             "https://en.wikipedia.org/wiki/Khufu",
             "https://www.britannica.com/place/Great-Pyramid-of-Giza"
         ],
-        "partOf": "ancient-egypt"
+        "partOf": "early-egypt"
     },
     {
         "id": "the-hyksos-rule-egypt",
@@ -60,7 +60,22 @@
             "https://www.britannica.com/topic/Hyksos-Egyptian-dynasty",
             "https://en.wikipedia.org/wiki/Hyksos"
         ],
-        "partOf": "ancient-egypt"
+        "partOf": "early-egypt"
+    },
+    {
+        "id": "egypts-new-kingdom",
+        "title": "Egypt's New Kingdom",
+        "when": {
+            "at": -1569,
+            "until": -1068,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "collection": true,
+        "rank": 0,
+        "basis": "Usually dated from about 1570–1544 BC to about 1069 BC ([Wikipedia](https://en.wikipedia.org/wiki/New_Kingdom_of_Egypt)).",
+        "cite": ["https://en.wikipedia.org/wiki/New_Kingdom_of_Egypt"],
+        "description": "Egypt at the peak of its power, about 1570 to 1069 BC. Its pharaohs push north and rule more land than Egypt ever has. Many scholars place Israel's slavery and the Exodus in this time."
     },
     {
         "id": "the-amarna-letters",
@@ -78,7 +93,7 @@
             "https://en.wikipedia.org/wiki/Amarna_letters",
             "https://www.britannica.com/topic/Amarna-Letters"
         ],
-        "partOf": "ancient-egypt"
+        "partOf": "egypts-new-kingdom"
     },
     {
         "id": "tutankhamun",
@@ -93,7 +108,7 @@
         "description": "The boy king Tutankhamun rules Egypt. His tomb, found nearly untouched in the Valley of the Kings in 1922, makes him the best known of the pharaohs.",
         "basis": "Britannica dates his reign about 1333–1324 BC ([Britannica](https://www.britannica.com/biography/Tutankhamun)).",
         "cite": ["https://www.britannica.com/biography/Tutankhamun"],
-        "partOf": "ancient-egypt"
+        "partOf": "egypts-new-kingdom"
     },
     {
         "id": "ramesses-the-great",
@@ -109,7 +124,7 @@
         "cite": [
             "https://www.britannica.com/biography/Ramses-II-king-of-Egypt"
         ],
-        "partOf": "ancient-egypt"
+        "partOf": "egypts-new-kingdom"
     },
     {
         "id": "the-merneptah-stele",
@@ -126,7 +141,25 @@
             "https://en.wikipedia.org/wiki/Merneptah_Stele",
             "https://www.britannica.com/biography/Merneptah"
         ],
-        "partOf": "ancient-egypt"
+        "partOf": "egypts-new-kingdom"
+    },
+    {
+        "id": "late-egypt",
+        "title": "Late Egypt",
+        "when": {
+            "at": -1068,
+            "until": -331,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "collection": true,
+        "rank": 1,
+        "description": "Egypt after its empire is gone. The kingdom divides, and foreign kings rule it for long stretches. Its pharaohs still march into Israel and Judah, until Persia conquers Egypt in 525 BC.",
+        "basis": "From the end of the New Kingdom in about 1069 BC ([Wikipedia](https://en.wikipedia.org/wiki/New_Kingdom_of_Egypt)) to Alexander's conquest in 332 BC ([Wikipedia](https://en.wikipedia.org/wiki/Late_Period_of_ancient_Egypt)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/New_Kingdom_of_Egypt",
+            "https://en.wikipedia.org/wiki/Late_Period_of_ancient_Egypt"
+        ]
     },
     {
         "id": "shoshenq-invades-canaan",
@@ -136,11 +169,11 @@
             "rough": true
         },
         "agreement": "conventional",
-        "rank": 2,
+        "rank": 1,
         "description": "Pharaoh Shoshenq I, the Bible's Shishak, marches into Canaan and celebrates his victories on the walls of the temple at Karnak.",
         "basis": "Shoshenq reigned about 943–923 BC, and the Bible's account of Shishak's attack on Jerusalem is dated about 930 BC ([Britannica](https://www.britannica.com/biography/Sheshonk-I)). Placed about 925 BC.",
         "cite": ["https://www.britannica.com/biography/Sheshonk-I"],
-        "partOf": "ancient-egypt"
+        "partOf": "late-egypt"
     },
     {
         "id": "the-battle-of-megiddo",
@@ -156,7 +189,56 @@
             "https://en.wikipedia.org/wiki/Battle_of_Megiddo_(609_BC)",
             "https://www.britannica.com/biography/Josiah"
         ],
-        "partOf": "ancient-egypt"
+        "partOf": "late-egypt"
+    },
+    {
+        "id": "greek-egypt",
+        "title": "Greek Egypt",
+        "when": {
+            "at": -331,
+            "until": -29
+        },
+        "agreement": "accepted",
+        "collection": true,
+        "rank": 1,
+        "description": "Egypt under Greek rule. Alexander the Great takes it from Persia, and after his death his general Ptolemy founds a line of Greek pharaohs. They rule from Alexandria, home to a large Jewish community, until Rome takes over.",
+        "basis": "From Alexander's conquest in 332 BC to Cleopatra's death in 30 BC ([Wikipedia](https://en.wikipedia.org/wiki/Ptolemaic_Kingdom)).",
+        "cite": ["https://en.wikipedia.org/wiki/Ptolemaic_Kingdom"]
+    },
+    {
+        "id": "alexandria-is-founded",
+        "title": "Alexandria Is Founded",
+        "when": {
+            "at": -330
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Alexander the Great takes Egypt from Persia and founds a Greek city on its coast, named after himself. Alexandria becomes Egypt's capital. Many Jews settle there, and they come to speak Greek.",
+        "basis": "Alexander took Egypt in 332 BC ([Wikipedia](https://en.wikipedia.org/wiki/Ptolemaic_Kingdom)) and founded the city in 331 BC ([Wikipedia](https://en.wikipedia.org/wiki/Alexandria)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Alexandria",
+            "https://en.wikipedia.org/wiki/Ptolemaic_Kingdom"
+        ],
+        "partOf": "greek-egypt"
+    },
+    {
+        "id": "the-septuagint",
+        "title": "The Septuagint",
+        "when": {
+            "at": -249,
+            "rough": true,
+            "earliest": -284,
+            "latest": -200
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Jews in Alexandria translate the Hebrew Scriptures into Greek, starting with the five books of Moses. Most of the New Testament's quotations of the Old come from it.",
+        "basis": "The Torah was likely translated about the middle of the 3rd century BC, and the rest in the 2nd century ([Britannica](https://www.britannica.com/topic/Septuagint)). Tradition ties it to Ptolemy II, 285–247 BC ([Wikipedia](https://en.wikipedia.org/wiki/Septuagint)).",
+        "cite": [
+            "https://www.britannica.com/topic/Septuagint",
+            "https://en.wikipedia.org/wiki/Septuagint"
+        ],
+        "partOf": "greek-egypt"
     },
     {
         "id": "cleopatra-dies",
@@ -171,14 +253,84 @@
         "cite": [
             "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
         ],
-        "partOf": "ancient-egypt"
+        "partOf": "greek-egypt"
+    },
+    {
+        "id": "roman-egypt",
+        "title": "Roman Egypt",
+        "when": {
+            "at": -29,
+            "until": 642
+        },
+        "agreement": "accepted",
+        "collection": true,
+        "rank": 1,
+        "description": "Egypt as a province of the Roman Empire, which depends on its grain. Alexandria is the empire's second-largest city, and its Jewish community is where Christianity in Egypt probably begins. When the empire is divided it goes with the eastern half, and stays Roman long after Rome itself falls.",
+        "basis": "A Roman province from 30 BC until the Arab conquest was complete in 642 ([Wikipedia](https://en.wikipedia.org/wiki/Roman_Egypt)).",
+        "cite": ["https://en.wikipedia.org/wiki/Roman_Egypt"]
+    },
+    {
+        "id": "philo-of-alexandria",
+        "title": "Philo of Alexandria",
+        "when": {
+            "at": -19,
+            "until": 50,
+            "rough": true
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Philo, a Jewish thinker in Alexandria, uses Greek philosophy to explain the books of Moses. He lives at the same time as Jesus and Paul. He writes of God's Logos, or \"Word\", the term John's Gospel later uses for Jesus.",
+        "basis": "Philo's exact dates are unknown. He is usually placed at about 20 BC to AD 50 ([Wikipedia](https://en.wikipedia.org/wiki/Philo)), from the end of the 1st century BC to the middle of the 1st century AD ([Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/philo/)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Philo",
+            "https://plato.stanford.edu/entries/philo/"
+        ],
+        "partOf": "roman-egypt"
+    },
+    {
+        "id": "the-rylands-fragment",
+        "title": "The Rylands Fragment",
+        "when": {
+            "at": 150,
+            "rough": true,
+            "earliest": 100,
+            "latest": 225
+        },
+        "agreement": "disputed",
+        "rank": 1,
+        "description": "Someone copies John's Gospel onto papyrus. A small piece of it survives, with lines from Jesus' trial before Pilate (John 18). It turns up in Egypt in 1920 and is widely held to be the oldest known piece of the New Testament.",
+        "basis": "Dated only by its handwriting. Its first editor proposed AD 100–150 and later scholars AD 125–175, while others allow the early 3rd century ([Wikipedia](https://en.wikipedia.org/wiki/Rylands_Library_Papyrus_P52)).",
+        "cite": ["https://en.wikipedia.org/wiki/Rylands_Library_Papyrus_P52"],
+        "partOf": "roman-egypt"
+    },
+    {
+        "id": "arab-armies-conquer-egypt",
+        "title": "Arab Armies Conquer Egypt",
+        "when": {
+            "at": 639,
+            "until": 642
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "The general Amr ibn al-As leads the caliph Umar's army into Egypt. Alexandria surrenders, and more than 600 years of Roman rule come to an end.",
+        "basis": "The conquest ran from December 639 to September 642 ([Wikipedia](https://en.wikipedia.org/wiki/Arab_conquest_of_Egypt)).",
+        "cite": ["https://en.wikipedia.org/wiki/Arab_conquest_of_Egypt"],
+        "partOf": "roman-egypt"
     },
     {
         "id": "sumer-and-babylon",
         "title": "Sumer and Babylon",
+        "when": {
+            "at": -3199,
+            "until": -1594,
+            "rough": true
+        },
+        "agreement": "conventional",
         "collection": true,
         "rank": 1,
-        "description": "The first cities, kingdoms and empires of Mesopotamia, the land between the Tigris and Euphrates rivers, where Abraham's family came from."
+        "description": "The first cities, kingdoms and empires of Mesopotamia, the land between the Tigris and Euphrates rivers, where Abraham's family came from.",
+        "basis": "From the first writing, in about 3200 BC, to the Hittites' sack of Babylon in about 1595 BC ([Wikipedia](https://en.wikipedia.org/wiki/First_dynasty_of_Babylon)).",
+        "cite": ["https://en.wikipedia.org/wiki/First_dynasty_of_Babylon"]
     },
     {
         "id": "writing-begins",
@@ -190,7 +342,7 @@
             "latest": -3099
         },
         "agreement": "conventional",
-        "rank": 1,
+        "rank": 0,
         "description": "In Sumer, in southern Mesopotamia, scribes begin pressing signs into clay tablets. It grows into cuneiform, the earliest known writing.",
         "basis": "The earliest tablets come from Uruk at the end of the 4th millennium BC, about 3300–3100 BC ([Wikipedia](https://en.wikipedia.org/wiki/Cuneiform)). Placed about 3200 BC.",
         "cite": [
@@ -251,9 +403,16 @@
     {
         "id": "the-assyrian-empire",
         "title": "Assyria",
+        "when": {
+            "at": -910,
+            "until": -608
+        },
+        "agreement": "accepted",
         "collection": true,
         "rank": 1,
-        "description": "The empire of northern Mesopotamia, ruled from Nineveh. It destroys the northern kingdom of Israel and nearly takes Jerusalem."
+        "description": "The empire of northern Mesopotamia, ruled from Nineveh. It destroys the northern kingdom of Israel and nearly takes Jerusalem.",
+        "basis": "The Neo-Assyrian Empire, from the accession of Adad-nirari II in 911 BC to the fall of Harran in 609 BC ([Wikipedia](https://en.wikipedia.org/wiki/Neo-Assyrian_Empire)).",
+        "cite": ["https://en.wikipedia.org/wiki/Neo-Assyrian_Empire"]
     },
     {
         "id": "the-battle-of-qarqar",
@@ -311,7 +470,7 @@
             "latest": -719
         },
         "agreement": "conventional",
-        "rank": 1,
+        "rank": 0,
         "description": "After a siege of several years, Assyria captures Samaria, the capital of northern Israel. Its people are scattered across the empire, and the northern kingdom ends.",
         "basis": "Samaria fell some time in the 720s, to Shalmaneser V or Sargon II ([Wikipedia](https://en.wikipedia.org/wiki/Sargon_II)). Usually dated 722 BC.",
         "cite": [
@@ -355,9 +514,16 @@
     {
         "id": "the-babylonian-empire",
         "title": "Babylon",
+        "when": {
+            "at": -625,
+            "until": -538
+        },
+        "agreement": "accepted",
         "collection": true,
         "rank": 1,
-        "description": "The Chaldean kings of Babylon, who take Assyria's place, destroy Jerusalem and carry Judah into exile."
+        "description": "The Chaldean kings of Babylon, who take Assyria's place, destroy Jerusalem and carry Judah into exile.",
+        "basis": "The Neo-Babylonian Empire, from the crowning of Nabopolassar in 626 BC to the Persian conquest in 539 BC ([Wikipedia](https://en.wikipedia.org/wiki/Neo-Babylonian_Empire)).",
+        "cite": ["https://en.wikipedia.org/wiki/Neo-Babylonian_Empire"]
     },
     {
         "id": "the-battle-of-carchemish",
@@ -397,7 +563,7 @@
             "latest": -585
         },
         "agreement": "accepted",
-        "rank": 1,
+        "rank": 0,
         "description": "After a long siege, the Babylonians burn Jerusalem and its Temple and take most of its people into exile.",
         "basis": "Britannica dates the second conquest 587/6 BC ([Britannica](https://www.britannica.com/event/Babylonian-Captivity)).",
         "cite": ["https://www.britannica.com/event/Babylonian-Captivity"],
@@ -410,7 +576,7 @@
             "at": -538
         },
         "agreement": "accepted",
-        "rank": 1,
+        "rank": 0,
         "description": "Cyrus the Great of Persia conquers Babylon, ending the last Mesopotamian kingdom. The Cyrus Cylinder records how he let the peoples Babylon had taken return to their gods' temples.",
         "basis": "Babylon fell in 539 BC ([Wikipedia](https://en.wikipedia.org/wiki/Fall_of_Babylon); [Wikipedia](https://en.wikipedia.org/wiki/Cyrus_Cylinder)).",
         "cite": [
@@ -422,9 +588,16 @@
     {
         "id": "the-persian-empire",
         "title": "Persia",
+        "when": {
+            "at": -549,
+            "until": -329
+        },
+        "agreement": "accepted",
         "collection": true,
         "rank": 1,
-        "description": "The Achaemenid Empire of Persia, the largest of its time, which lets the Jews go home and rebuild."
+        "description": "The Achaemenid Empire of Persia, the largest of its time, which lets the Jews go home and rebuild.",
+        "basis": "From its founding by Cyrus in 550 BC to Alexander's conquest in 330 BC ([Wikipedia](https://en.wikipedia.org/wiki/Achaemenid_Empire)).",
+        "cite": ["https://en.wikipedia.org/wiki/Achaemenid_Empire"]
     },
     {
         "id": "cyrus-founds-persia",
@@ -474,9 +647,17 @@
     {
         "id": "ancient-greece",
         "title": "Greece",
+        "when": {
+            "at": -775,
+            "until": -29,
+            "rough": true
+        },
+        "agreement": "conventional",
         "collection": true,
         "rank": 1,
-        "description": "The Greek world, from the first Olympics to Alexander the Great and the kings who split his empire. Greek becomes the common language of the east, and of the New Testament."
+        "description": "The Greek world, from the first Olympics to Alexander the Great and the kings who split his empire. Greek becomes the common language of the east, and of the New Testament.",
+        "basis": "From the first Olympic Games, by tradition in 776 BC, to about 30 BC, when Rome takes Egypt, the last of the Greek kingdoms ([Wikipedia](https://en.wikipedia.org/wiki/Ancient_Greece)). The Greek world itself is older and outlasts both.",
+        "cite": ["https://en.wikipedia.org/wiki/Ancient_Greece"]
     },
     {
         "id": "the-first-olympic-games",
@@ -557,29 +738,10 @@
             "at": -322
         },
         "agreement": "accepted",
-        "rank": 1,
+        "rank": 0,
         "description": "Alexander dies in Babylon at 32. His generals split his empire, and Judea passes between the Ptolemies of Egypt and the Seleucids of Syria.",
         "basis": "He died on 13 June 323 BC ([Britannica](https://www.britannica.com/biography/Alexander-the-Great)).",
         "cite": ["https://www.britannica.com/biography/Alexander-the-Great"],
-        "partOf": "ancient-greece"
-    },
-    {
-        "id": "the-septuagint",
-        "title": "The Septuagint",
-        "when": {
-            "at": -249,
-            "rough": true,
-            "earliest": -284,
-            "latest": -200
-        },
-        "agreement": "conventional",
-        "rank": 2,
-        "description": "Jews in Alexandria translate the Hebrew Scriptures into Greek, starting with the five books of Moses. Most of the New Testament's quotations of the Old come from it.",
-        "basis": "The Torah was likely translated about the middle of the 3rd century BC, and the rest in the 2nd century ([Britannica](https://www.britannica.com/topic/Septuagint)). Tradition ties it to Ptolemy II, 285–247 BC ([Wikipedia](https://en.wikipedia.org/wiki/Septuagint)).",
-        "cite": [
-            "https://www.britannica.com/topic/Septuagint",
-            "https://en.wikipedia.org/wiki/Septuagint"
-        ],
         "partOf": "ancient-greece"
     },
     {
@@ -633,9 +795,16 @@
     {
         "id": "ancient-rome",
         "title": "Rome",
+        "when": {
+            "at": -752,
+            "until": 476
+        },
+        "agreement": "conventional",
         "collection": true,
         "rank": 1,
-        "description": "Rome, from its legendary founding to the empire that rules Judea in the time of Jesus and destroys the Temple."
+        "description": "Rome, from its legendary founding to the fall of its empire in the West. It rules Judea in the time of Jesus and destroys the Temple, and later becomes a Christian empire.",
+        "basis": "From its founding, by tradition in 753 BC, to the fall of the Western Empire in AD 476 ([Wikipedia](https://en.wikipedia.org/wiki/Ancient_Rome)). The Eastern Empire lasts much longer.",
+        "cite": ["https://en.wikipedia.org/wiki/Ancient_Rome"]
     },
     {
         "id": "rome-is-founded",
@@ -705,7 +874,7 @@
             "at": -26
         },
         "agreement": "accepted",
-        "rank": 1,
+        "rank": 0,
         "description": "Octavian, now called Augustus, becomes Rome's first emperor. His census later brings Joseph and Mary to Bethlehem.",
         "basis": "He ruled as emperor from 27 BC to AD 14 ([Wikipedia](https://en.wikipedia.org/wiki/Augustus); [Britannica](https://www.britannica.com/biography/Augustus-Roman-emperor)).",
         "cite": [
@@ -795,7 +964,7 @@
             "at": 70
         },
         "agreement": "accepted",
-        "rank": 1,
+        "rank": 0,
         "description": "The Roman army takes Jerusalem and destroys the Temple, as Jesus foretold. It has never been rebuilt.",
         "basis": "In AD 70 ([Britannica](https://www.britannica.com/event/Siege-of-Jerusalem-70)).",
         "cite": ["https://www.britannica.com/event/Siege-of-Jerusalem-70"],
@@ -816,5 +985,203 @@
             "https://www.britannica.com/biography/Bar-Kokhba-Jewish-leader"
         ],
         "partOf": "ancient-rome"
+    },
+    {
+        "id": "marcus-aurelius",
+        "title": "Marcus Aurelius",
+        "when": {
+            "at": 161,
+            "until": 180
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Marcus Aurelius rules Rome through wars on its borders and a plague that kills millions. He is also a philosopher, and his private notes survive as the Meditations. Christians are persecuted more in his reign, though perhaps not on his orders.",
+        "basis": "He reigned from March 161 to March 180 ([Wikipedia](https://en.wikipedia.org/wiki/Marcus_Aurelius)).",
+        "cite": ["https://en.wikipedia.org/wiki/Marcus_Aurelius"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "the-crisis-of-the-third-century",
+        "title": "The Crisis of the Third Century",
+        "when": {
+            "at": 235,
+            "until": 285
+        },
+        "agreement": "conventional",
+        "rank": 2,
+        "description": "Soldiers murder the emperor Severus Alexander, and the empire nearly falls apart. In fifty years at least 26 men claim the throne. For a time Rome splits into three rival states, until the emperor Aurelian reunites them.",
+        "basis": "Usually dated from the murder of Severus Alexander in 235 to Diocletian's rise in 284 or his victory in 285 ([Wikipedia](https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century)).",
+        "cite": ["https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "diocletian-divides-the-empire",
+        "title": "Diocletian Divides the Empire",
+        "when": {
+            "at": 286
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "The emperor Diocletian decides that Rome is too large for one ruler. He takes the East and gives the West to his general Maximian. In 293 he adds a junior emperor under each of them.",
+        "basis": "Maximian became co-emperor in 286, and the two junior emperors were appointed in 293 ([Wikipedia](https://en.wikipedia.org/wiki/Diocletian)).",
+        "cite": ["https://en.wikipedia.org/wiki/Diocletian"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "constantinople-becomes-the-capital",
+        "title": "Constantinople Becomes the Capital",
+        "when": {
+            "at": 330
+        },
+        "agreement": "accepted",
+        "rank": 0,
+        "description": "Constantine, the first emperor to become a Christian, moves his capital east to the old Greek city of Byzantium. It is renamed Constantinople after him. Today it is Istanbul.",
+        "basis": "Constantine founded the city in 324 and dedicated it on 11 May 330 ([Wikipedia](https://en.wikipedia.org/wiki/Constantinople)).",
+        "cite": ["https://en.wikipedia.org/wiki/Constantinople"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "julian-tries-to-rebuild-the-temple",
+        "title": "Julian Tries to Rebuild the Temple",
+        "when": {
+            "at": 363,
+            "rough": true
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "The emperor Julian gives up Christianity and tries to bring back the old gods. He orders the Jewish Temple in Jerusalem rebuilt, probably to weaken the church. Fires break out at the foundations and the work stops. Julian dies in battle against Persia the same year.",
+        "basis": "Julian reigned from 361 to June 363. The work is dated to about 363 and is recorded by the historian Ammianus Marcellinus, who knew him ([Wikipedia](https://en.wikipedia.org/wiki/Julian_%28emperor%29)).",
+        "cite": ["https://en.wikipedia.org/wiki/Julian_%28emperor%29"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "the-empire-is-divided",
+        "title": "The Empire Is Divided",
+        "when": {
+            "at": 395
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "The emperor Theodosius dies and his two sons share the empire. Arcadius rules the East from Constantinople, and Honorius rules the West. No one emperor ever rules both halves again.",
+        "basis": "Theodosius died in January 395 ([Wikipedia](https://en.wikipedia.org/wiki/Theodosius_I)).",
+        "cite": ["https://en.wikipedia.org/wiki/Theodosius_I"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "the-sack-of-rome",
+        "title": "The Sack of Rome",
+        "when": {
+            "at": 410
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "The Visigoths, a Germanic people led by Alaric, capture and loot Rome. No foreign enemy has taken the city for almost 800 years. Some blame Christianity for the disaster, and Augustine writes The City of God in reply.",
+        "basis": "The city fell on 24 August 410 ([Wikipedia](https://en.wikipedia.org/wiki/Sack_of_Rome_%28410%29)).",
+        "cite": ["https://en.wikipedia.org/wiki/Sack_of_Rome_%28410%29"],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "the-western-empire-falls",
+        "title": "The Western Empire Falls",
+        "when": {
+            "at": 476
+        },
+        "agreement": "conventional",
+        "rank": 0,
+        "description": "Odoacer, a Germanic commander, removes Romulus Augustulus, the last emperor in the West, and rules Italy as king. The Eastern Empire carries on from Constantinople for almost a thousand years.",
+        "basis": "Romulus was deposed in September 476, the usual date for the end of the Western Empire ([Wikipedia](https://en.wikipedia.org/wiki/Romulus_Augustulus)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Romulus_Augustulus",
+            "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire"
+        ],
+        "partOf": "ancient-rome"
+    },
+    {
+        "id": "the-eastern-empire",
+        "title": "The Eastern Empire",
+        "when": {
+            "at": 395,
+            "until": 1453
+        },
+        "agreement": "conventional",
+        "collection": true,
+        "rank": 1,
+        "description": "The eastern half of the Roman Empire, ruled from Constantinople. It outlives the West by almost a thousand years. Historians call it the Byzantine Empire, but its people call themselves Romans. It is mostly Greek-speaking and Christian.",
+        "basis": "From the division of the Roman Empire in 395 ([Wikipedia](https://en.wikipedia.org/wiki/Theodosius_I)) to the fall of Constantinople in 1453. Historians agree on no single start, and some count from 330 ([Wikipedia](https://en.wikipedia.org/wiki/Byzantine_Empire)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/Byzantine_Empire",
+            "https://en.wikipedia.org/wiki/Theodosius_I"
+        ]
+    },
+    {
+        "id": "justinian-reigns",
+        "title": "Justinian",
+        "when": {
+            "at": 527,
+            "until": 565
+        },
+        "agreement": "accepted",
+        "rank": 1,
+        "description": "The emperor Justinian wins back North Africa, Italy and part of Spain for the empire. He has centuries of Roman law gathered into one code, which later shapes the law of much of Europe.",
+        "basis": "He reigned from April 527 to November 565 ([Wikipedia](https://en.wikipedia.org/wiki/Justinian_I)).",
+        "cite": ["https://en.wikipedia.org/wiki/Justinian_I"],
+        "partOf": "the-eastern-empire"
+    },
+    {
+        "id": "hagia-sophia-is-completed",
+        "title": "Hagia Sophia Is Completed",
+        "when": {
+            "at": 537
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Justinian builds the great church of Hagia Sophia in Constantinople in about five years. It is the largest church in the world for more than 500 years. Today it is a mosque.",
+        "basis": "Built between 532 and 537 ([Wikipedia](https://en.wikipedia.org/wiki/Hagia_Sophia)).",
+        "cite": ["https://en.wikipedia.org/wiki/Hagia_Sophia"],
+        "partOf": "the-eastern-empire"
+    },
+    {
+        "id": "muslim-armies-take-jerusalem",
+        "title": "Muslim Armies Take Jerusalem",
+        "when": {
+            "at": 637,
+            "rough": true,
+            "earliest": 637,
+            "latest": 638
+        },
+        "agreement": "conventional",
+        "rank": 1,
+        "description": "Muslim armies from Arabia besiege Jerusalem, and its bishop Sophronius surrenders the city to the caliph Umar. Christians and Jews may keep their faith if they pay a tax. The empire never holds the city again.",
+        "basis": "The siege began in late 636, and the city surrendered in 637 or 638 ([Wikipedia](https://en.wikipedia.org/wiki/First_Muslim_conquest_of_Jerusalem)).",
+        "cite": [
+            "https://en.wikipedia.org/wiki/First_Muslim_conquest_of_Jerusalem"
+        ],
+        "partOf": "the-eastern-empire"
+    },
+    {
+        "id": "crusaders-sack-constantinople",
+        "title": "Crusaders Sack Constantinople",
+        "when": {
+            "at": 1204
+        },
+        "agreement": "accepted",
+        "rank": 2,
+        "description": "Crusaders from western Europe and Venice capture Constantinople, a Christian city, and loot it for three days. They set up an empire of their own there. The Byzantines take the city back in 1261, but their empire never recovers its strength.",
+        "basis": "The city fell in April 1204 ([Wikipedia](https://en.wikipedia.org/wiki/Sack_of_Constantinople)).",
+        "cite": ["https://en.wikipedia.org/wiki/Sack_of_Constantinople"],
+        "partOf": "the-eastern-empire"
+    },
+    {
+        "id": "constantinople-falls",
+        "title": "Constantinople Falls",
+        "when": {
+            "at": 1453
+        },
+        "agreement": "accepted",
+        "rank": 0,
+        "description": "The Ottoman sultan Mehmed II captures Constantinople and makes it his capital. The last emperor, Constantine XI, dies in the fighting. The Roman Empire comes to its end.",
+        "basis": "The city fell on 29 May 1453, after a siege of about eight weeks ([Wikipedia](https://en.wikipedia.org/wiki/Fall_of_Constantinople)).",
+        "cite": ["https://en.wikipedia.org/wiki/Fall_of_Constantinople"],
+        "partOf": "the-eastern-empire"
     }
 ]

@@ -339,13 +339,28 @@ body {
 
 /* how two timelines share the line, on the background at its corner. It stays put as the line
    moves, over a veil so the labels passing under it don't tangle with its words */
-.st-pairing {
+.st-corner {
     position: absolute;
-    top: 12px;
+    /* up into the strip's room while it's away */
+    top: calc(12px - var(--st-rise));
     left: 12px;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
     max-width: calc(100% - 24px);
+    pointer-events: none;
+}
+
+.st-corner > * {
+    pointer-events: auto;
+}
+
+.st-pairing,
+.st-sieve {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
     padding: 4px 4px 4px 12px;
     border-radius: var(--st-round-m);
     background: color-mix(in srgb, var(--st-paper) 85%, transparent);
@@ -413,9 +428,23 @@ body {
     cursor: pointer;
 }
 
+/* which events show, above it: a dot for each step of importance still let through */
+.st-sieve {
+    padding: 4px 0;
+}
+
+.st-sieve circle {
+    fill: currentColor;
+    transition: transform var(--st-slow) var(--st-ease);
+}
+
 /* a phone's list isn't a line to share: only the guide's canvas is */
 @media (max-width: 639px) {
-    .st-stage:not(.st-guided) .st-pairing {
+    .st-corner {
+        top: 12px;
+    }
+
+    .st-stage:not(.st-guided) .st-corner {
         display: none;
     }
 }
@@ -1658,6 +1687,169 @@ textarea.st-input {
 .st-chapter:hover {
     background: var(--st-ink);
     opacity: 1;
+}
+
+/* the 66 books or the 73, on the background at the page's corner, over a veil as the books
+   scroll beneath */
+.st-shelving {
+    position: absolute;
+    top: 12px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: var(--st-round-m);
+    background: color-mix(in srgb, var(--st-paper) 85%, transparent);
+    color: var(--st-ink-soft);
+    text-align: left;
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .st-shelving:hover {
+        background: linear-gradient(var(--st-hover), var(--st-hover))
+            var(--st-paper);
+    }
+}
+
+.st-shelving-flip {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+}
+
+.st-shelving path {
+    fill: none;
+    stroke: var(--st-ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
+.st-shelving-count {
+    color: var(--st-ink);
+}
+
+.st-spine-more {
+    opacity: 0.25;
+    transform: translateY(-4px);
+    transition:
+        opacity var(--st-calm) var(--st-ease),
+        transform var(--st-calm) var(--st-ease);
+}
+
+.st-shelving.st-on .st-spine-more {
+    opacity: 1;
+    transform: none;
+}
+
+/* a chapter there's no text for: only its outline */
+.st-chapter.st-chapter-extra,
+.st-sect:hover .st-chapter.st-chapter-extra {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--st-ink-soft);
+    cursor: default;
+}
+
+.st-book-about {
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    line-height: 1.4;
+}
+
+.st-extra-note {
+    margin: 0;
+    padding: 16px 16px 20px;
+    font: var(--st-name);
+    line-height: 1.5;
+}
+
+/* no corner to spare on a phone, so it sits above the books */
+@media (max-width: 639px) {
+    .st-shelving {
+        position: static;
+        order: -1;
+        flex: none;
+        justify-content: space-between;
+        padding: 6px 16px;
+    }
+}
+
+/* clear of the switch at the corner */
+@media (min-width: 640px) {
+    .st-canon > :first-child {
+        padding-right: 260px;
+    }
+}
+
+/* a story thread lit across the books: scarlet where it's quoted, paler where the same events
+   are told, and the books it never touches stepped back */
+.st-chapter.st-lit,
+.st-chapter.st-lit-also,
+.st-sect:hover .st-chapter.st-lit {
+    background: var(--st-scarlet);
+    opacity: 1;
+}
+
+.st-chapter.st-lit-also,
+.st-sect:hover .st-chapter.st-lit-also {
+    opacity: 0.4;
+}
+
+.st-chapter.st-lit:hover,
+.st-chapter.st-lit-also:hover {
+    background: var(--st-ink);
+}
+
+.st-unlit {
+    opacity: 0.45;
+    transition: opacity var(--st-quick) var(--st-ease-out);
+}
+
+.st-unlit:hover {
+    opacity: 1;
+}
+
+.st-book-stop {
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: var(--st-ink);
+    font: var(--st-meta);
+    text-align: left;
+    cursor: pointer;
+}
+
+.st-book-stop:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.st-lit-head {
+    padding: 16px 16px 20px;
+}
+
+.st-lit-title {
+    margin: 0;
+    font: var(--st-feature);
+}
+
+.st-lit-about {
+    margin: 4px 0 0;
+    font: var(--st-reading);
+}
+
+.st-lit-key {
+    margin: 8px 0 0;
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+}
+
+.st-lit-key .st-chapter {
+    display: inline-block;
+    margin: 0 1px 0 6px;
+    cursor: inherit;
 }
 
 /* the timeline and, over its right side, the panel for a picked event */

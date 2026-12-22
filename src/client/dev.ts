@@ -344,9 +344,9 @@ const tagFields = tagViews
         ),
     );
 
-/** for each lens over the text, a section that overrides the one its passages give */
+/** for each lens over the text that tells the story, a section that overrides the one its passages give */
 const overrides = lenses
-    .filter((l) => l.over === 'text')
+    .filter((l) => l.over === 'text' && l.flags?.length)
     .map((l) => {
         const pick = el(
             'select',

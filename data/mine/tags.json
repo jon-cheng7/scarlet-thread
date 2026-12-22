@@ -188,6 +188,26 @@
                 "id": "roman",
                 "title": "Roman Period",
                 "from": "herod-the-great"
+            },
+            {
+                "id": "byzantine",
+                "title": "Byzantine Period",
+                "from": "constantinople-becomes-the-capital"
+            },
+            {
+                "id": "early-islamic",
+                "title": "Early Islamic Period",
+                "from": "muslim-armies-take-jerusalem"
+            },
+            {
+                "id": "crusader",
+                "title": "Crusader Period",
+                "at": 1099
+            },
+            {
+                "id": "mamluk",
+                "title": "Mamluk Period",
+                "at": 1291
             }
         ]
     }

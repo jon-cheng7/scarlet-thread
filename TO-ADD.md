@@ -78,4 +78,4 @@ A timeline of its own, not built yet.
   - Merneptah and Amenhotep III as people of my own, since the Bible dataset doesn't have them;
   - where "New Kingdom → Nineteenth Dynasty → Reign of Merneptah" shows: nested collections, or the planned bands of powers;
   - somewhere for "Current location" (Egyptian Museum, Cairo), which has no field;
-  - cross-listing on an Ancient Near East timeline, later.
+  - cross-listing on The Ancient World, later.

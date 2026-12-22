@@ -385,6 +385,8 @@ export type Timeline = {
     markArc: (a: Arc | undefined) => void;
     /** which of two merged timelines an entry is from, to take its colour; none for no colours */
     tint: (of: ((e: Event) => 0 | 1 | undefined) | undefined) => void;
+    /** the collections to keep shut, their parts filtered out */
+    hold: (ids: Set<string>) => void;
     /** the entries the lens keeps at full strength while the rest fades */
     unfade: (ids: string[]) => void;
     /** follow a story thread: its stops joined in scarlet, drawn out from one of them, and the
@@ -487,7 +489,7 @@ export type Era = {
 const span = (r: View): number => Math.max(1, r.until - r.from);
 
 /** where a collection reaches on the axis: over its parts, to the month where they have one,
- * else to the whole year; over its own date only when it has no parts */
+ * else to the whole year; and over its own date where that runs past them, or it has none */
 const reach = (whole: Event, parts: Event[]): View => {
     const ends = (parts.length ? parts : [whole]).map((e): [number, number] => {
         if (e.back !== undefined) return [spot(e), spot(e)];
@@ -504,6 +506,15 @@ const reach = (whole: Event, parts: Event[]): View => {
             ),
         ];
     });
+    const { at, until = at } = whole.when;
+    // one that takes its date from its parts never runs past them, so their months stand
+    if (parts.length && whole.back === undefined) {
+        const dated = parts.filter((e) => e.back === undefined);
+        if (dated.every((e) => at < e.when.at))
+            ends.push([place(at), place(at)]);
+        if (dated.every((e) => until > (e.when.until ?? e.when.at)))
+            ends.push([place(until + 1), place(until + 1)]);
+    }
     return {
         from: Math.min(...ends.map((p) => p[0])),
         until: Math.max(...ends.map((p) => p[1])),
@@ -564,9 +575,13 @@ const wholes = (s: Slot, e: Event): Event[] => {
 const same = (a: Set<string>, b: Set<string>): boolean =>
     a.size === b.size && [...a].every((id) => b.has(id));
 
+/** how much of the shorter of two collections may overlap the other and still count as end to end:
+ * one power often falls in the year the next rises */
+const hair = 0.02;
+
 /** each open collection's and period's lane, so a shut one takes no room: one inside another
  * shares its lane, while ones side by side in time that don't hold each other go in lanes of
- * their own */
+ * their own, the longest nearest the line */
 const lanesOf = (s: Slot): Map<string, number> => {
     const list = [...s.open]
         .filter((id) => !s.events.find((e) => e.id === id)!.hides)
@@ -574,17 +589,26 @@ const lanesOf = (s: Slot): Map<string, number> => {
             const w = s.events.find((e) => e.id === id)!;
             return { w, r: reach(w, within(s, id)), up: wholes(s, w) };
         })
-        .sort((p, q) => p.up.length - q.up.length || p.r.from - q.r.from);
+        .sort(
+            (p, q) =>
+                p.up.length - q.up.length ||
+                span(q.r) - span(p.r) ||
+                p.r.from - q.r.from,
+        );
     const lanes = new Map<string, number>();
     const placed: { w: Event; r: View; lane: number }[] = [];
     for (const { w, r, up } of list) {
         let lane = Math.max(0, ...up.map((u) => lanes.get(u.id) ?? 0));
         // only one inside another shares a rail with one it overlaps; end to end is fine
-        const beside = (p: { w: Event; r: View; lane: number }): boolean =>
-            p.lane === lane &&
-            !up.includes(p.w) &&
-            Math.min(p.r.until, r.until) > Math.max(p.r.from, r.from);
-        while (placed.some(beside)) lane++;
+        const beside = placed.filter(
+            (p) =>
+                !up.includes(p.w) &&
+                Math.min(p.r.until, r.until) - Math.max(p.r.from, r.from) >
+                    hair * Math.min(span(p.r), span(r)),
+        );
+        // past every longer one it overlaps, even with a nearer lane free
+        if (!up.length) lane = Math.max(lane, ...beside.map((p) => p.lane + 1));
+        while (beside.some((p) => p.lane === lane)) lane++;
         lanes.set(w.id, lane);
         placed.push({ w, r, lane });
     }
@@ -811,6 +835,8 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
 
     const bold = (m: Mark): boolean => (m.e?.rank ?? 2) <= 1;
     let tinted: ((e: Event) => 0 | 1 | undefined) | undefined;
+    /** the collections kept shut */
+    let held = new Set<string>();
     /** the colour an entry takes from its timeline, when two are merged */
     const hue = (e: Event | undefined): string | undefined => {
         const i = e && tinted?.(e);
@@ -1239,6 +1265,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         const perYear = 2 ** (level / 4);
         const wide = new Set(
             [...s.parts.keys()].filter((id) => {
+                if (held.has(id)) return false;
                 const w = s.events.find((e) => e.id === id)!;
                 const r = reach(w, within(s, id));
                 // one open shuts only well below where it opened, so a little zoom doesn't flicker
@@ -2751,8 +2778,7 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
     /** each collection and period in its lane: a period's band a tint, plain while shut, a
      * collection's a line, gone while shut, the ends coming in as it opens; or, drawn last like
      * the years, an open one's title at the left, kept in sight while the band is. Bands nested in bands go paler with
-     * depth; lit when it or anything in it is picked, the nearest in full and those round it
-     * fading. A title gives way to the titles of open collections within it */
+     * depth; lit only when it's pointed at or picked itself, never for its parts. A title gives way to the titles of open collections within it */
     const brackets = (s: Slot, y0: number, titles: boolean): void => {
         const ly = Math.round(y0) + 0.5;
         const alone = sidesOf(s).length > 1;
@@ -2820,10 +2846,6 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 }
             ctx.stroke();
         };
-        /** the open collections an entry is in, itself too if it's one, nearest first */
-        const chain = (e: Event | undefined): Event[] =>
-            e ? [e, ...wholes(s, e)].filter((w) => s.parts.has(w.id)) : [];
-        const lit = [chain(focused), chain(hovered)];
         const shade = (c: string, steps: number): string =>
             blend(c, ink.soft, Math.min(steps * 0.4, 0.8));
         // every one in sight, shut periods as a tint in their lane; how far open each is
@@ -2843,14 +2865,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         ctx.font = headFont;
         ctx.textBaseline = 'middle';
         for (const { whole, r, a, b, k, depth } of open) {
-            const steps = Math.min(
-                ...lit.map((c) =>
-                    c.includes(whole) ? c.indexOf(whole) : Infinity,
-                ),
-            );
-            const on = steps < Infinity;
+            const on = whole === focused || whole === hovered;
             const colour = on
-                ? shade(ink.scarlet, steps)
+                ? ink.scarlet
                 : shade(hue(whole) ?? ink.ink, depth);
             // a shut one has no lane of its own: it tints the lane of what holds it
             const lane =
@@ -2865,17 +2882,18 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
                 // a shut collection leaves no tint, unlike a period
                 if (k || whole.period)
                     band(a, b, r, colour, on, lane, k, !!whole.period);
-                // across its span, the middle third of the screen takes the pointer under
-                // anything drawn later, so the innermost one wins
-                if (s.open.has(whole.id) && !whole.period)
+                // its line takes the pointer, under anything drawn later
+                if (s.open.has(whole.id) && !whole.period) {
+                    const y = ly + shift(lane) + (top + bottom) / 2;
                     hits.push({
                         t: { e: whole },
                         x0: a,
-                        y0: height / 3,
+                        y0: y - 6,
                         x1: b,
-                        y1: (height * 2) / 3,
+                        y1: y + 6,
                         bare: true,
                     });
+                }
                 continue;
             }
             if (!k) continue;
@@ -3313,6 +3331,9 @@ export const timeline = (canvas: HTMLCanvasElement): Timeline => {
         // drawn with the fill that follows
         tint: (of) => {
             tinted = of;
+        },
+        hold: (ids) => {
+            held = ids;
         },
         unfade: (ids) => {
             unfaded = new Set(ids);

@@ -14,7 +14,10 @@ export type Way = 'split' | 'together';
 export type Pair = { first: string; second: string; way: Way };
 
 type Lensed = {
-    options: Option[];
+    /** `by` for one the sentence says as 'by genre' */
+    options: (Option & { by?: string })[];
+    /** what the sentence says with none on, in place of 'through no lens' */
+    none?: string;
     value: () => string;
     pick: (id: string) => void;
     /** whether a lens has anything to show on the timelines chosen; all do if not given */
@@ -248,6 +251,7 @@ const naming = ({
 /** a view's lens, or none */
 const lensing = ({
     options,
+    none = 'no',
     value,
     pick,
     usable = () => true,
@@ -266,7 +270,7 @@ const lensing = ({
     const tell = (): void => {
         const on = options.find((o) => o.id === value());
         list.tell(
-            [on ? `the ${on.title}` : 'no'],
+            [on ? (on.by ?? `the ${on.title}`) : none],
             [on?.id ?? ''],
             options.filter((o) => !usable(o.id)).map((o) => o.id),
         );
@@ -658,17 +662,22 @@ export const bar = (
         const onTimeline = view === 'timeline';
         const ways = onTimeline && p.reading.shown();
         if (ways) reads.say();
+        const lens = p.lenses[view];
+        const on = lens?.options.find((o) => o.id === lens.value());
         const parts = [
             ...(onTimeline ? [word('of'), named.names] : []),
             ...(view === 'knowledge' ? [word('of people and places')] : []),
             ...(lenses[view]
-                ? [word('through'), lenses[view].names, word('lens')]
+                ? on?.by || (!on && lens?.none)
+                    ? [...(on ? [word('by')] : []), lenses[view].names]
+                    : [word('through'), lenses[view].names, word('lens')]
                 : []),
             ...(ways ? [word('in a'), reads.names, word('reading')] : []),
         ];
         tools.replaceChildren(...parts);
         docked.tell(view);
-        needle.hidden = dial.hidden = !onTimeline;
+        dial.hidden = !onTimeline;
+        needle.hidden = view === 'knowledge';
         const known = view === 'knowledge';
         know.setAttribute('aria-pressed', String(known));
         know.title = known

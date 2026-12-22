@@ -1,0 +1,78 @@
+[
+    {
+        "id": "tobit",
+        "name": "Tobit",
+        "after": "Neh",
+        "first": 1,
+        "last": 14,
+        "about": "An angel guides Tobit's son on a journey that brings him a wife and his blind father a cure."
+    },
+    {
+        "id": "judith",
+        "name": "Judith",
+        "after": "Neh",
+        "first": 1,
+        "last": 16,
+        "about": "A widow saves her town by beheading Holofernes, the general besieging it."
+    },
+    {
+        "id": "greek-esther",
+        "name": "Esther",
+        "adds": true,
+        "after": "Esth",
+        "first": 11,
+        "last": 16,
+        "about": "Six added passages, including Mordecai's dream, and prayers by him and Esther. Older Catholic Bibles gather them at the end, as here."
+    },
+    {
+        "id": "1-maccabees",
+        "name": "1 Maccabees",
+        "after": "Esth",
+        "first": 1,
+        "last": 16,
+        "about": "The Maccabee family leads a revolt against Antiochus, wins back the Temple, and goes on to rule."
+    },
+    {
+        "id": "2-maccabees",
+        "name": "2 Maccabees",
+        "after": "Esth",
+        "first": 1,
+        "last": 15,
+        "about": "The persecution under Antiochus and the revolt against him, up to the defeat of his general Nicanor."
+    },
+    {
+        "id": "wisdom-of-solomon",
+        "name": "Wisdom",
+        "after": "Song",
+        "with": "Eccl",
+        "first": 1,
+        "last": 19,
+        "about": "A call to rulers to seek wisdom and do right, looking back to how God rescued Israel from Egypt."
+    },
+    {
+        "id": "sirach",
+        "name": "Sirach",
+        "after": "Song",
+        "with": "Eccl",
+        "first": 1,
+        "last": 51,
+        "about": "The teachings of Ben Sira on how to live, with praise for Israel's ancestors."
+    },
+    {
+        "id": "baruch",
+        "name": "Baruch",
+        "after": "Lam",
+        "first": 1,
+        "last": 6,
+        "about": "A confession of sin from the exile, a poem on wisdom and a message to Jerusalem. Its last chapter is the Letter of Jeremiah."
+    },
+    {
+        "id": "greek-daniel",
+        "name": "Daniel",
+        "adds": true,
+        "after": "Dan",
+        "first": 13,
+        "last": 14,
+        "about": "Daniel clears Susanna of a false charge, then shows the idol Bel for a fraud. Chapter 3 is longer too, with a prayer and a song from the furnace."
+    }
+]

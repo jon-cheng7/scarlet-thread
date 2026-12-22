@@ -5,6 +5,7 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/newsreader/opsz.css';
 import './style.css';
 import type {
+    ExtraBook,
     Book,
     Branch,
     Card,
@@ -21,7 +22,7 @@ import type {
     Thread,
 } from '../shared/data.ts';
 import { defaults, startOf, under } from '../shared/dating.ts';
-import { canon } from './canon.ts';
+import { canon, type Lit } from './canon.ts';
 import { bar, threaded, type Pair, type Way } from './bar.ts';
 import { el } from './dom.ts';
 import { guide, type Tour } from './guide.ts';
@@ -35,7 +36,10 @@ import { reader } from './reader.ts';
 import { spot, story } from './story.ts';
 import { scroll, type Strand } from './scroll.ts';
 import { pairing } from './pairing.ts';
+import { leastOf, sieve, type Depth } from './sieve.ts';
 import { search } from './search.ts';
+import { shelving } from './shelf.ts';
+import { bookFinder, findRefs } from '../shared/refs.ts';
 import { strip } from './strip.ts';
 import { fold, place, today, yearLabel } from './ticks.ts';
 import {
@@ -58,6 +62,7 @@ const [
     inspectable,
     spots,
     threads,
+    extraBooks,
 ] = await Promise.all([
     load<Event[]>('events.json'),
     load<Book[]>('books.json'),
@@ -69,6 +74,7 @@ const [
     load<Card[]>('cards.json'),
     load<Spot[]>('spots.json'),
     load<Thread[]>('threads.json'),
+    load<ExtraBook[]>('extra-books.json'),
     // the canvas can't wait for a font the way text does, so they're loaded first
     document.fonts.load('17px "Newsreader Variable"'),
     document.fonts.load('13px "Inter Variable"'),
@@ -81,7 +87,7 @@ const cards = inspectable.filter((c) => !c.bare);
 type Dataset = { id: string; title: string; source: Source };
 const datasets: Dataset[] = (
     [
-        { id: 'history', title: 'The Ancient Near East', source: 'history' },
+        { id: 'history', title: 'The Ancient World', source: 'history' },
         { id: 'church', title: 'The Church', source: 'church' },
         { id: 'bible', title: 'Bible dataset', source: 'theographic' },
         { id: 'mine', title: 'The Bible', source: 'mine' },
@@ -230,11 +236,16 @@ const chosen = {
     below: params.get('below') ?? '',
     /** how two share the line */
     way: (params.get('way') === 'together' ? 'together' : 'split') as Way,
-    lens: params.get('lens') ?? textLenses[0]?.id ?? '',
+    lens: params.get('lens') ?? '',
+    /** 'catholic' to set the seven more books of a Catholic Bible among the 66 */
+    canon: params.get('canon') ?? '',
     /** the lens whose milestones fly on the timeline */
-    flags: params.get('flags') ?? flagLenses[0]?.id ?? '',
+    flags: params.get('flags') ?? '',
     /** how its promises are read, if it reads them more than one way */
     reading: params.get('reading') ?? '',
+    /** how far down in importance the timeline shows entries */
+    depth: (['key', 'main'].find((d) => d === params.get('depth')) ??
+        '') as Depth,
 };
 // an old address may name none, or the second alone, or one twice
 const there = (id: string): boolean => datasets.some((d) => d.id === id);
@@ -327,9 +338,14 @@ const follow = (p: Path | undefined, e?: Dated): void => {
     if (p === following) return;
     following = p;
     window.dispatchEvent(new CustomEvent(threaded));
-    plant();
-    weave(e);
-    guided.fill(tour());
+    // its stops show whatever the filter
+    if (chosen.depth) pour(e);
+    else {
+        plant();
+        weave(e);
+        guided.fill(tour());
+    }
+    relight();
     if (!e) return;
     card.show(e);
     // where the thread's told
@@ -453,6 +469,8 @@ const pick = (e: Dated | undefined): void => {
     picked = e?.id;
     // letting go of the entry lets go of the thread, and so does picking one that's not on it
     if (!e || !following?.stops.some((s) => s.at === e.id)) follow(undefined);
+    // one the filter hides comes in while it's picked, and goes again after
+    if (e ? !through.has(e.id) || (guest && guest !== e.id) : guest) pour();
     view.mark(undefined);
     view.markArc(undefined);
     card.show(e);
@@ -510,7 +528,7 @@ const step = (way: Arrow): boolean => {
         if (stop) travel(stop);
         return true;
     }
-    const side = shown.above.includes(e) ? shown.above : shown.below;
+    const side = seen(shown.above.includes(e) ? 'above' : 'below');
     const by = (a: Dated, b: Dated): number => spot(a) - spot(b);
     if (way === 'down' || way === 'up') {
         const next =
@@ -552,6 +570,56 @@ const step = (way: Arrow): boolean => {
 
 /** what each slot shows now: the very objects the timeline holds, so a pick can be found again */
 const shown: Record<Side, Dated[]> = { above: [], below: [] };
+/** the ids of those the filter lets through */
+let through = new Set<string>();
+/** the picked entry's id, when only the pick lets it through */
+let guest: string | undefined;
+
+/** what a slot shows past the filter */
+const seen = (side: Side): Dated[] =>
+    shown[side].filter((e) => through.has(e.id));
+
+/** let entries through by importance, and whatever's picked, followed or a milestone. A
+ * collection comes with any part of it */
+const sift = (): void => {
+    const all = [...new Set([...shown.above, ...shown.below])];
+    const byId = new Map(all.map((e) => [e.id, e]));
+    const wanted = new Set(
+        following
+            ? following.stops.map((s) => s.at)
+            : flagLens()?.flags?.map((f) => f.at),
+    );
+    const open = new Set<string>();
+    const admit = (e: Dated | undefined): void => {
+        for (let x = e; x && !open.has(x.id); x = byId.get(x.partOf ?? ''))
+            open.add(x.id);
+    };
+    for (const e of all)
+        if (e.rank <= leastOf[chosen.depth] || wanted.has(e.id)) admit(e);
+    guest = picked && !open.has(picked) ? picked : undefined;
+    if (guest) admit(byId.get(guest));
+    through = open;
+    // a collection with every part of it hidden has nothing to open into
+    const bare = new Set(all.flatMap((e) => e.partOf ?? []));
+    for (const e of all) if (e.partOf && open.has(e.id)) bare.delete(e.partOf);
+    view.hold(bare);
+};
+
+/** show what the filter lets through now, the entries themselves unchanged; a followed thread
+ * is drawn out from one of its stops */
+const pour = (from?: Dated): void => {
+    sift();
+    for (const side of ['above', 'below'] as const)
+        view.fill(side, seen(side), linesOf(side));
+    plant();
+    weave(from);
+    guided.fill(tour());
+    outline(worldOf());
+    const e = picked
+        ? [...shown.above, ...shown.below].find((x) => x.id === picked)
+        : undefined;
+    if (e) view.focus(e);
+};
 
 /** each chosen timeline and what it shows, for the phone's tabs */
 const strandsOf = (): Strand[] => {
@@ -581,7 +649,7 @@ const tour = (): Tour => {
     return {
         title: 'Key moments',
         stops: all
-            .filter((e) => e.rank <= 1 && !e.partOf)
+            .filter((e) => e.rank <= 1 && !e.partOf && through.has(e.id))
             .sort((a, b) => spot(a) - spot(b)),
     };
 };
@@ -637,7 +705,8 @@ const plant = (): void => {
             if (t.reading && t.reading !== reading()) return [];
             const from = all.find((x) => x.id === t.from);
             const to = t.yet ? undefined : all.find((x) => x.id === t.to);
-            return f?.at && from && (t.yet || to)
+            const ends = [from, to].every((x) => !x || through.has(x.id));
+            return f?.at && from && (t.yet || to) && ends
                 ? [
                       [
                           t.id,
@@ -718,7 +787,8 @@ const turned = ({ above, below }: { above: string; below: string }): boolean =>
 
 const show = (side: Side): void => {
     shown[side] = slotted()[side];
-    view.fill(side, shown[side], linesOf(side));
+    sift();
+    view.fill(side, seen(side), linesOf(side));
     // two timelines' eras keep each to its own side
     view.eras(
         erasOf.flatMap((list, i) =>
@@ -749,11 +819,12 @@ const beginning = (): number | undefined => {
     return e ? place(e.when.at) : undefined;
 };
 
-const rebuildWorld = (): void => {
-    const start = beginning();
-    view.begin(start);
-    const world = worldOf();
-    const { above, below } = slotted();
+/** the whole timeline in small, as filtered */
+const outline = (world: View): void => {
+    const slots = slotted();
+    const [above, below] = [slots.above, slots.below].map((list) =>
+        list.filter((e) => through.has(e.id)),
+    ) as [Dated[], Dated[]];
     overview.fill({
         world,
         rows: chosen.below
@@ -776,6 +847,13 @@ const rebuildWorld = (): void => {
               })
             : [{ events: above, eras: erasOf[0] }],
     });
+};
+
+const rebuildWorld = (): void => {
+    const start = beginning();
+    view.begin(start);
+    const world = worldOf();
+    outline(world);
     move.reworld(world, start !== undefined);
 };
 
@@ -810,6 +888,7 @@ const pickPair = ({ first, second, way }: Pair): void => {
     chosen.below = second;
     chosen.way = way;
     corner.tell({ first, second, way });
+    filter.offer(!!first);
     remember();
     refill();
     // a thread with no stops left to follow is let go
@@ -821,13 +900,52 @@ const pickPair = ({ first, second, way }: Pair): void => {
 /** the reader the books view opens a chapter in */
 const leaf = reader(books, card.motion, () => {});
 
-let shelf = canon(
-    books,
-    textLenses.find((l) => l.id === chosen.lens),
-    leaf.read,
-);
+/** a thread to light across the books: each stop's passages, the ones its words quote first */
+const litOf = (p: Path): Lit => {
+    const find = bookFinder(books);
+    return {
+        title: p.title,
+        about: p.about,
+        stops: p.stops.flatMap((stop) => {
+            const e = events.find((x) => x.id === stop.at);
+            if (!e) return [];
+            const told = e.verses ?? [];
+            const quoted = findRefs(stop.says, find).map((f) => f.span);
+            return [
+                {
+                    title: e.title,
+                    says: stop.says,
+                    // with none quoted, where it's mainly told
+                    quoted: quoted.length ? quoted : told.slice(0, 1),
+                    also: told,
+                },
+            ];
+        }),
+    };
+};
+/** the thread the books are lit with */
+let lighted: Path | undefined;
+const shelved = (): HTMLElement =>
+    canon(
+        books,
+        textLenses.find((l) => l.id === chosen.lens),
+        leaf.read,
+        lighted && litOf(lighted),
+        chosen.canon === 'catholic' ? extraBooks : [],
+    );
+let shelf = shelved();
 /** the books and their reader */
-const library = el('div', 'st-library', shelf, leaf.node);
+const library = el(
+    'div',
+    'st-library',
+    shelf,
+    shelving(chosen.canon === 'catholic', (on) => {
+        chosen.canon = on ? 'catholic' : '';
+        remember();
+        restock();
+    }),
+    leaf.node,
+);
 
 /** the people and places */
 const knowledge = lore({
@@ -871,6 +989,10 @@ const lay = (): void => {
     if (!onTimeline && leaf.node.parentElement !== home) home.append(leaf.node);
     if (onTimeline) leaf.shut();
     if (known) knowledge.fill();
+    // one with nowhere to go on the timelines shown was only for the books
+    if (onTimeline && following && stopsOf(following).length < 2)
+        follow(undefined);
+    relight();
 };
 
 const pickAnswer = (question: string, id: string): void => {
@@ -895,7 +1017,8 @@ const flagLens = (): Lens<number> | undefined =>
 const pickFlags = (id: string): void => {
     chosen.flags = id;
     remember();
-    plant();
+    if (chosen.depth) pour();
+    else plant();
 };
 
 /** the ways the milestones' lens reads its promises, and the one chosen: its first unless
@@ -909,7 +1032,8 @@ const reading = (): string => {
 const pickReading = (id: string): void => {
     chosen.reading = id;
     remember();
-    plant();
+    if (chosen.depth) pour();
+    else plant();
 };
 
 /** a step of the browser's history: its key, and whether it's a card's page come to from them all */
@@ -1014,13 +1138,31 @@ const pickView = (id: string): void => {
 const pickLens = (id: string): void => {
     chosen.lens = id;
     remember();
-    const next = canon(
-        books,
-        textLenses.find((l) => l.id === id),
-        leaf.read,
-    );
+    reshelve();
+};
+/** set the books out afresh */
+const reshelve = (): void => {
+    const next = shelved();
     shelf.replaceWith(next);
     shelf = next;
+};
+/** the books set out afresh, scrolled as they were */
+const restock = (): void => {
+    const top = shelf.scrollTop;
+    reshelve();
+    shelf.scrollTop = top;
+};
+/** light the thread followed across the books, once they're out */
+const relight = (): void => {
+    if (chosen.view !== 'books' || lighted === following) return;
+    lighted = following;
+    restock();
+};
+/** on the books, choosing a thread only lights it: no stop is picked */
+const light = (p: Path): void => {
+    view.focus(undefined);
+    pick(undefined);
+    follow(p);
 };
 
 /** how two timelines share the line, on the background at its corner */
@@ -1030,12 +1172,19 @@ const corner = pairing(
     (pair) => toolbar.arrange(pair),
 );
 corner.tell({ first: chosen.above, second: chosen.below, way: chosen.way });
+/** which entries show, above it */
+const filter = sieve(chosen.depth, (d) => {
+    chosen.depth = d;
+    remember();
+    pour();
+});
+filter.offer(!!chosen.above);
 const stage = el(
     'div',
     'st-stage',
     phone.node,
     canvas,
-    corner.node,
+    el('div', 'st-corner', filter.node, corner.node),
     guided.node,
     card.node,
     card.thread,
@@ -1092,13 +1241,14 @@ const toolbar = bar({
     pickPair,
     lenses: {
         timeline: {
-            options: flagLenses,
+            options: flagLenses.map(({ id, title }) => ({ id, title })),
             value: () => flagLens()?.id ?? '',
             usable,
             pick: pickFlags,
         },
         books: {
             options: textLenses,
+            none: 'in order',
             value: () => chosen.lens,
             pick: pickLens,
         },
@@ -1116,7 +1266,9 @@ const toolbar = bar({
     pickAnswer,
     threads: () =>
         paths.flatMap((p) => {
-            const stops = stopsOf(p).length;
+            // the books have every stop, whatever the timeline shows
+            const onBooks = chosen.view === 'books';
+            const stops = onBooks ? p.stops.length : stopsOf(p).length;
             return stops < 2
                 ? []
                 : [
@@ -1125,7 +1277,7 @@ const toolbar = bar({
                           about: p.about,
                           stops,
                           on: p === following,
-                          begin: () => begin(p),
+                          begin: () => (onBooks ? light(p) : begin(p)),
                       },
                   ];
         }),
@@ -1177,7 +1329,8 @@ const lensTo = (id: string, way?: string): void => {
     chosen.flags = id;
     if (way) chosen.reading = way;
     remember();
-    plant();
+    if (chosen.depth) pour();
+    else plant();
     toolbar.retell();
 };
 /** the timelines' own entries, with their years under the chosen answers */
@@ -1347,6 +1500,8 @@ rebuildWorld();
 colour();
 show('above');
 show('below');
+// only now is it known what the filter lets through
+outline(worldOf());
 move.go(asked ?? worldOf(), 'jump');
 if (!knowledge.node.hidden) {
     knowledge.fill();
