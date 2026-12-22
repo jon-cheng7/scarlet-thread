@@ -35,7 +35,7 @@ These draw on well-known design principles: Nielsen's usability heuristics, Appl
 | See it all | double-click the strip | `0`, `Home` | one quiet "All" control |
 | Close the panel | drag it away on a phone, `Escape` | `Escape` | the × |
 | Swap, merge or split two timelines | — | `Tab` to it, `Enter` | the control on the background, only with two |
-| Show key, main or all events | — | `Tab` to it, `Enter` | the filter on the background |
+| Show key, main or all events | — | `Tab` to it, `Enter` | the filter in the toolbar |
 | Search everything | — | `Ctrl+F` / `Cmd+F`, arrows, `Enter`, `Escape` | a quiet glass in the toolbar; Search in the dock |
 
 - A button stays only when there's no natural gesture for its job, or when hiding it would leave the action undiscoverable. Then it's small and quiet, and the gesture still works.

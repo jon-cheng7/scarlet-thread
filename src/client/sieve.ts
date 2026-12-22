@@ -1,5 +1,5 @@
-// Which entries the timeline shows, by importance, set from the background at the timeline's
-// corner: one button, stepping from all of them to the main ones to only the key ones
+// Which entries the timeline shows, by importance, set from the toolbar: one button, stepping
+// from all of them to the main ones to only the key ones
 
 import { button, drawing, el, shape } from './dom.ts';
 
@@ -14,7 +14,12 @@ export const leastOf: Record<Depth, number> = {
 };
 
 /** each step in the order a press takes them, and how many of the dots it keeps */
-const steps: { depth: Depth; word: string; says: string; dots: number }[] = [
+export const steps: {
+    depth: Depth;
+    word: string;
+    says: string;
+    dots: number;
+}[] = [
     { depth: '', word: 'All', says: 'all events', dots: 3 },
     { depth: 'main', word: 'Main', says: 'the main events', dots: 2 },
     { depth: 'key', word: 'Key', says: 'only the key events', dots: 1 },
@@ -22,8 +27,8 @@ const steps: { depth: Depth; word: string; says: string; dots: number }[] = [
 
 /** the dots' sizes, the most important first */
 const sizes = [5, 3.5, 2];
-const gap = 5;
-const width = 56;
+const gap = 4;
+const width = 32;
 
 /** where each dot sits with only the first so many kept, those in the middle of the drawing and
  * the rest shrunk to nothing just past them */
@@ -39,46 +44,44 @@ const placed = (count: number): { x: number; r: number }[] => {
     });
 };
 
-export type Sieve = {
-    node: HTMLElement;
-    /** gone while there's no timeline to filter */
-    offer: (on: boolean) => void;
-};
+/** how far down the timeline goes now, and how to change it */
+export type Sifting = { value: () => Depth; pick: (d: Depth) => void };
 
-export const sieve = (depth: Depth, pick: (d: Depth) => void): Sieve => {
-    let i = steps.findIndex((s) => s.depth === depth);
-    const next = (): number => (i + 1) % steps.length;
+export const sieve = ({
+    value,
+    pick,
+}: Sifting): {
+    node: HTMLButtonElement;
+    /** say again what's chosen, after it's changed from elsewhere */
+    tell: () => void;
+} => {
+    const at = (): number => steps.findIndex((s) => s.depth === value());
+    const next = (): (typeof steps)[number] =>
+        steps[(at() + 1) % steps.length]!;
 
     const svg = drawing(width, 28);
     const dots = sizes.map(() => shape('circle', { r: 1 }));
     svg.append(...dots);
-    const word = el('span', 'st-strand-name');
-    const flip = button(
+    const word = el('span', 'st-sieve-word');
+    const node = button(
         '',
         () => {
-            i = next();
+            pick(next().depth);
             tell();
-            pick(steps[i]!.depth);
         },
-        'st-strand',
+        'st-dial st-sieve',
     );
-    flip.append(svg, word);
-    const node = el('div', 'st-sieve', flip);
+    node.append(svg, word);
 
     const tell = (): void => {
-        const s = steps[i]!;
+        const s = steps[at()]!;
         placed(s.dots).forEach(({ x, r }, n) => {
             dots[n]!.style.transform = `translate(${x}px, 14px) scale(${r})`;
         });
         word.textContent = s.word;
-        flip.title = `Showing ${s.says}. Press for ${steps[next()]!.says}`;
-        flip.setAttribute('aria-label', flip.title);
+        node.title = `Showing ${s.says}. Press for ${next().says}`;
+        node.setAttribute('aria-label', node.title);
     };
     tell();
-    return {
-        node,
-        offer: (on) => {
-            node.hidden = !on;
-        },
-    };
+    return { node, tell };
 };

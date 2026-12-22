@@ -19,7 +19,7 @@ From top to bottom:
 | -------- | -------------------------------------------------------------------------------- |
 | The view | The timeline, the books or the Bank, filling the screen and scrolling on its own |
 | Sheets   | The panel, the threads and the options, rising from the bottom over the view     |
-| The dock | Always there: Timeline, Threads, Bible, Bank, Search and Options                 |
+| The dock | Always there: Timeline, Threads (while there are any), Bible, Bank, Search and Options |
 
 - **The dock** is 56px tall, plus the home bar's safe area. It sits in the page's flow, so the view ends above it and nothing hides behind it.
 - **The toolbar's sentence** is desktop only. On a phone the dock and the options sheet do its work.

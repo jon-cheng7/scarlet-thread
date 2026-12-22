@@ -5,6 +5,7 @@ import type { Choice, Question } from '../shared/data.ts';
 import { dock } from './dock.ts';
 import { button, drawing, el, shape, still, time, token } from './dom.ts';
 import { flip, mode, turned } from './mode.ts';
+import { sieve, type Sifting } from './sieve.ts';
 import { wheel, type Option } from './wheel.ts';
 
 /** how two timelines share the line: one on each side of it, or both on both */
@@ -34,7 +35,7 @@ type Threaded = {
     begin: () => void;
 };
 
-/** told when a story thread is taken up or let go */
+/** told when a story thread is taken up or let go, or there may be others to choose from */
 export const threaded = 'st-threaded';
 
 export type Parts = {
@@ -59,6 +60,8 @@ export type Parts = {
     questions: Question[];
     answers: Choice;
     pickAnswer: (question: string, id: string) => void;
+    /** which entries the timeline shows, by importance */
+    sifting: Sifting;
     /** the story threads to choose from, as they stand now */
     threads: () => Threaded[];
     /** stop following one */
@@ -633,8 +636,16 @@ export const bar = (
         ),
     );
     const { needle, list, shut } = stories(p);
+    const filter = sieve(p.sifting);
     const docked = dock({
         ...p,
+        sifting: {
+            ...p.sifting,
+            pick: (d) => {
+                p.sifting.pick(d);
+                filter.tell();
+            },
+        },
         go: (id) => turn(id),
         pickTimeline: named.pick,
     });
@@ -643,6 +654,7 @@ export const bar = (
         'st-bar-side',
         needle,
         dial,
+        filter.node,
         seeker(p.find),
         know,
         book(p),
@@ -654,8 +666,14 @@ export const bar = (
         for (const l of lists) l.shut();
         shut();
         const parts = words(view);
-        if (rises) rise([...parts, needle, dial]);
+        if (rises) rise([...parts, needle, dial, filter.node]);
     };
+    /** the needle, only where there's a thread to take up */
+    const offer = (): void => {
+        needle.hidden = now === 'knowledge' || !p.threads().length;
+        if (needle.hidden) shut();
+    };
+    window.addEventListener(threaded, offer);
     /** the sentence for a view */
     const words = (view: string): HTMLElement[] => {
         now = view;
@@ -677,7 +695,8 @@ export const bar = (
         tools.replaceChildren(...parts);
         docked.tell(view);
         dial.hidden = !onTimeline;
-        needle.hidden = view === 'knowledge';
+        filter.node.hidden = !onTimeline || !p.pair.first;
+        offer();
         const known = view === 'knowledge';
         know.setAttribute('aria-pressed', String(known));
         know.title = known

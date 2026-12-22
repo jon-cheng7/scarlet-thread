@@ -339,32 +339,24 @@ body {
 
 /* how two timelines share the line, on the background at its corner. It stays put as the line
    moves, over a veil so the labels passing under it don't tangle with its words */
-.st-corner {
+.st-pairing {
     position: absolute;
     /* up into the strip's room while it's away */
     top: calc(12px - var(--st-rise));
-    left: 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    max-width: calc(100% - 24px);
-    pointer-events: none;
-}
-
-.st-corner > * {
-    pointer-events: auto;
-}
-
-.st-pairing,
-.st-sieve {
+    right: 12px;
     display: flex;
     align-items: center;
-    max-width: 100%;
+    max-width: calc(100% - 24px);
     padding: 4px 4px 4px 12px;
     border-radius: var(--st-round-m);
     background: color-mix(in srgb, var(--st-paper) 85%, transparent);
     color: var(--st-ink-soft);
+    transition: right var(--st-slow) var(--st-ease);
+}
+
+/* clear of an open panel */
+.st-stage:has(.st-panel.st-shown) .st-pairing {
+    right: calc(24px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)));
 }
 
 .st-pairing-names {
@@ -428,23 +420,15 @@ body {
     cursor: pointer;
 }
 
-/* which events show, above it: a dot for each step of importance still let through */
-.st-sieve {
-    padding: 4px 0;
-}
-
-.st-sieve circle {
-    fill: currentColor;
-    transition: transform var(--st-slow) var(--st-ease);
-}
-
 /* a phone's list isn't a line to share: only the guide's canvas is */
 @media (max-width: 639px) {
-    .st-corner {
+    .st-stage .st-pairing,
+    .st-stage:has(.st-panel.st-shown) .st-pairing {
         top: 12px;
+        right: 12px;
     }
 
-    .st-stage:not(.st-guided) .st-corner {
+    .st-stage:not(.st-guided) .st-pairing {
         display: none;
     }
 }
@@ -472,6 +456,19 @@ body {
 .st-dial .st-dial-bead {
     fill: var(--st-ink-soft);
     stroke: none;
+}
+
+/* which events show: a dot for each step of importance still let through */
+.st-dial.st-sieve circle {
+    fill: currentColor;
+    stroke: none;
+    transition: transform var(--st-slow) var(--st-ease);
+}
+
+/* room for the longest, so nothing beside it moves */
+.st-sieve-word {
+    min-width: 4.5ch;
+    text-align: left;
 }
 
 .st-dial-ring {

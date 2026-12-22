@@ -2,6 +2,7 @@
 // timeline, the books and the Bank; threads and options rise from it as sheets
 
 import { threaded, type Parts } from './bar.ts';
+import { steps } from './sieve.ts';
 import { button, el } from './dom.ts';
 import { flip, mode, turned } from './mode.ts';
 
@@ -14,6 +15,7 @@ type Docked = Pick<
     | 'answers'
     | 'pickAnswer'
     | 'threads'
+    | 'sifting'
     | 'unthread'
     | 'guided'
     | 'reading'
@@ -192,6 +194,26 @@ export const dock = (
                       ),
                   ]
                 : []),
+            // the list isn't filtered
+            ...(onTimeline && pair.first && d.guided.on()
+                ? [
+                      part(
+                          'Events',
+                          ...steps.map((s) =>
+                              choice(
+                                  s.word,
+                                  s.depth === d.sifting.value(),
+                                  'radio',
+                                  () => {
+                                      if (s.depth !== d.sifting.value())
+                                          d.sifting.pick(s.depth);
+                                      redraw();
+                                  },
+                              ),
+                          ),
+                      ),
+                  ]
+                : []),
             ...(lens
                 ? [
                       part(
@@ -294,18 +316,23 @@ export const dock = (
         if (showing === options) return shut();
         raise('Options', options);
     });
-    window.addEventListener(threaded, () => {
+    /** the threads' tab, only while there's one to take up */
+    const offer = (): void => {
+        const all = d.threads();
+        threads.hidden = !all.length;
         threads.classList.toggle(
             'st-on',
-            d.threads().some((t) => t.on),
+            all.some((t) => t.on),
         );
-    });
+    };
+    window.addEventListener(threaded, offer);
 
     const tell = (id: string): void => {
         view = id;
         for (const [k, b] of Object.entries(places))
             if (k === id) b.setAttribute('aria-current', 'page');
             else b.removeAttribute('aria-current');
+        offer();
         if (showing === options) options();
     };
 
