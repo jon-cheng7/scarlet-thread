@@ -43,9 +43,11 @@ export const namer = (
         [...text.matchAll(pattern)].flatMap((m): Name[] => {
             const all = owners.get(m[0]) ?? [];
             const sure = all.filter((o) => !o.tagged || tags.has(o.card.id));
-            // somewhere with no more than a map isn't guessed at
+            // somewhere with no more than a map isn't guessed at, nor someone only sketched
             const could = (
-                sure.length ? sure : all.filter((o) => !o.card.bare)
+                sure.length
+                    ? sure
+                    : all.filter((o) => !o.card.bare && !o.card.sketch)
             ).map((o) => o.card);
             return could.length
                 ? [{ from: m.index, to: m.index + m[0].length, cards: could }]

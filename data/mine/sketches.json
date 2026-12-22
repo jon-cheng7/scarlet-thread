@@ -1,0 +1,1138 @@
+[
+    {
+        "id": "reuben",
+        "verses": [
+            "Gen 29:1-50:26",
+            "Exod 1:2",
+            "Exod 6:14",
+            "1 Chr 2:1",
+            "1 Chr 5:1-3"
+        ],
+        "common": true
+    },
+    {
+        "id": "simeon-2741",
+        "verses": [
+            "Gen 29:1-50:26",
+            "Exod 1:2",
+            "Exod 6:15",
+            "1 Chr 2:1",
+            "1 Chr 4:24"
+        ],
+        "common": true
+    },
+    {
+        "id": "levi-patriarch",
+        "verses": [
+            "Gen 29:1-50:26",
+            "Exod 1:2",
+            "Exod 6:16",
+            "Num 26:59",
+            "1 Chr 2:1",
+            "Heb 7:9-10"
+        ],
+        "common": true
+    },
+    {
+        "id": "judah-patriarch",
+        "verses": [
+            "Gen 29:1-50:26",
+            "Exod 1:2",
+            "Ruth 4:12",
+            "1 Chr 2:1-4",
+            "Matt 1:2-3",
+            "Luke 3:33"
+        ],
+        "common": true
+    },
+    {
+        "id": "dan",
+        "verses": ["Gen 29:1-50:26", "Exod 1:4", "1 Chr 2:2"],
+        "common": true
+    },
+    {
+        "id": "naphtali",
+        "verses": ["Gen 29:1-50:26", "Exod 1:4", "1 Chr 2:2", "1 Chr 7:13"],
+        "common": true
+    },
+    {
+        "id": "gad-1262",
+        "verses": ["Gen 29:1-50:26", "Exod 1:4", "1 Chr 2:2"],
+        "common": true
+    },
+    {
+        "id": "asher",
+        "verses": ["Gen 29:1-50:26", "Exod 1:4", "1 Chr 2:2", "1 Chr 7:30"],
+        "common": true
+    },
+    {
+        "id": "issachar-645",
+        "verses": ["Gen 29:1-50:26", "Exod 1:3", "1 Chr 2:1", "1 Chr 7:1"],
+        "common": true
+    },
+    {
+        "id": "zebulun",
+        "verses": ["Gen 29:1-50:26", "Exod 1:3", "1 Chr 2:1"],
+        "common": true
+    },
+    {
+        "id": "benjamin-patriarch",
+        "names": ["Benjamin", "Ben-oni"],
+        "verses": [
+            "Gen 29:1-50:26",
+            "Exod 1:3",
+            "1 Chr 2:2",
+            "1 Chr 7:6",
+            "1 Chr 8:1"
+        ],
+        "common": true
+    },
+    {
+        "id": "ephraim",
+        "verses": ["Gen 29:1-50:26", "1 Chr 7:20-22"],
+        "common": true
+    },
+    {
+        "id": "manasseh-son-of-joseph",
+        "verses": ["Gen 29:1-50:26", "1 Chr 7:14"],
+        "common": true
+    },
+    {
+        "id": "amalek",
+        "verses": ["Gen 36:12", "Gen 36:16", "1 Chr 1:36"],
+        "common": true
+    },
+    {
+        "id": "hur-1571",
+        "verses": ["Exod 17:10", "Exod 17:12", "Exod 24:14"],
+        "kin": false,
+        "is": "He holds up Moses’ hands with Aaron"
+    },
+    {
+        "id": "shua",
+        "verses": ["Gen 38:2", "Gen 38:12"],
+        "kin": false,
+        "is": "The father of Judah’s wife"
+    },
+    {
+        "id": "shelah",
+        "verses": ["Gen 38:1-46:12", "Num 26:20", "1 Chr 2:3", "1 Chr 4:21"]
+    },
+    {
+        "id": "pharaoh-of-joseph",
+        "title": "Pharaoh in Joseph’s day",
+        "is": "The king of Egypt Joseph serves"
+    },
+    {
+        "id": "pharaoh-2330",
+        "title": "Pharaoh at Moses’ birth",
+        "verses": ["Exod 1:8-2:15"],
+        "is": "The king of Egypt who enslaves Israel"
+    },
+    {
+        "id": "pharaoh-of-the-exodus",
+        "title": "Pharaoh of the Exodus",
+        "verses": [
+            "Exod 3:10-18:10",
+            "Deut 6:21-22",
+            "Deut 7:8",
+            "Deut 7:18",
+            "Deut 11:3",
+            "Deut 29:2",
+            "Deut 34:11",
+            "1 Sam 6:6",
+            "2 Kgs 17:7",
+            "Neh 9:10",
+            "Ps 135:9",
+            "Ps 136:15",
+            "Rom 9:17"
+        ],
+        "is": "The king of Egypt who refuses to let Israel go"
+    },
+    {
+        "id": "daughter-of-pharaoh-988",
+        "names": ["Pharaoh’s daughter", "daughter of Pharaoh"],
+        "title": "Pharaoh’s daughter",
+        "verses": ["Exod 2:5-10", "Acts 7:21", "Heb 11:24"],
+        "is": "The princess who raises Moses"
+    },
+    {
+        "id": "jethro",
+        "names": ["Jethro", "Reuel"],
+        "verses": ["Exod 2:18-18:27", "Num 10:29"],
+        "without": ["eliasaph-1091"],
+        "is": "Father-in-law of Moses"
+    },
+    {
+        "id": "huz",
+        "names": ["Uz"]
+    },
+    {
+        "id": "thahash",
+        "names": ["Tahash"]
+    },
+    {
+        "id": "isuah",
+        "names": ["Ishvah"]
+    },
+    {
+        "id": "isui",
+        "names": ["Ishvi"]
+    },
+    {
+        "id": "ashriel",
+        "names": ["Asriel"]
+    },
+    {
+        "id": "hammoleketh",
+        "names": ["Hammolecheth"]
+    },
+    {
+        "id": "achsah",
+        "names": ["Acsah"]
+    },
+    {
+        "id": "lapidoth",
+        "names": ["Lappidoth"]
+    },
+    {
+        "id": "zebudah",
+        "names": ["Zebidah"]
+    },
+    {
+        "id": "phaltiel",
+        "names": ["Paltiel"]
+    },
+    {
+        "id": "eliadah",
+        "names": ["Eliada"]
+    },
+    {
+        "id": "shamariah",
+        "names": ["Shemariah"]
+    },
+    {
+        "id": "zachariah",
+        "names": ["Zechariah"]
+    },
+    {
+        "id": "jecamiah",
+        "names": ["Jekamiah"]
+    },
+    {
+        "id": "shenazar",
+        "names": ["Shenazzar"]
+    },
+    {
+        "id": "vajezatha",
+        "names": ["Vaizatha"]
+    },
+    {
+        "id": "hachaliah",
+        "names": ["Hacaliah"]
+    },
+    {
+        "id": "jonas",
+        "names": ["John"]
+    },
+    {
+        "id": "maachah-daughter-of-nahor",
+        "names": ["Maacah"]
+    },
+    {
+        "id": "maachah-wife-of-machir",
+        "names": ["Maacah"]
+    },
+    {
+        "id": "hephzi-bah",
+        "names": ["Hephzibah"]
+    },
+    {
+        "id": "nethaneel-2189",
+        "names": ["Nethanel"]
+    },
+    {
+        "id": "michaiah-2072",
+        "names": ["Micaiah"]
+    },
+    {
+        "id": "pashur-2287",
+        "names": ["Pashhur"]
+    },
+    {
+        "id": "poti-pherah",
+        "names": ["Potiphera"]
+    },
+    {
+        "id": "bezaleel-490",
+        "names": ["Bezalel"]
+    },
+    {
+        "id": "abiah-15",
+        "names": ["Abijah"]
+    },
+    {
+        "id": "malchi-shua",
+        "names": ["Malchishua"]
+    },
+    {
+        "id": "zacharias-3011",
+        "names": ["Zechariah"]
+    },
+    {
+        "id": "zacharias-2971",
+        "names": ["Zechariah"]
+    },
+    {
+        "id": "elisabeth",
+        "names": ["Elizabeth"],
+        "common": true
+    },
+    {
+        "id": "timotheus",
+        "names": ["Timothy"],
+        "is": "A disciple who travels with Paul",
+        "common": true
+    },
+    {
+        "id": "cleophas",
+        "names": ["Cleopas"],
+        "partners": [],
+        "is": "A disciple who meets Jesus after he rises"
+    },
+    {
+        "id": "pharez",
+        "names": ["Perez"]
+    },
+    {
+        "id": "uzziah-375",
+        "names": ["Uzziah", "Azariah"],
+        "is": "A king of Judah"
+    },
+    {
+        "id": "jehoiakim",
+        "names": ["Jehoiakim", "Eliakim"],
+        "is": "A king of Judah"
+    },
+    {
+        "id": "jehoiachin",
+        "names": ["Jehoiachin", "Jeconiah", "Coniah"],
+        "without": ["zedekiah-3030"],
+        "is": "A king of Judah"
+    },
+    {
+        "id": "zedekiah-1950",
+        "names": ["Zedekiah", "Mattaniah"],
+        "is": "The last king of Judah"
+    },
+    {
+        "id": "shadrach",
+        "names": ["Shadrach", "Hananiah"],
+        "is": "A friend of Daniel"
+    },
+    {
+        "id": "meshach",
+        "names": ["Meshach", "Mishael"],
+        "is": "A friend of Daniel"
+    },
+    {
+        "id": "joshua-893",
+        "names": ["Joshua", "Jeshua"],
+        "is": "The high priest after the exile"
+    },
+    {
+        "id": "adoniram",
+        "names": ["Adoniram", "Adoram", "Hadoram"]
+    },
+    {
+        "id": "achan",
+        "names": ["Achan", "Achar"]
+    },
+    {
+        "id": "thomas",
+        "names": ["Thomas", "Didymus"],
+        "is": "One of the twelve disciples",
+        "common": true
+    },
+    {
+        "id": "silas",
+        "names": ["Silas", "Silvanus"],
+        "is": "A church leader who travels with Paul"
+    },
+    {
+        "id": "priscilla",
+        "names": ["Priscilla", "Prisca"]
+    },
+    {
+        "id": "ornan",
+        "names": ["Araunah", "Ornan"],
+        "is": "He sells David his threshing floor"
+    },
+    {
+        "id": "naomi",
+        "names": ["Naomi", "Mara"]
+    },
+    {
+        "id": "joash-1632",
+        "names": ["Joash", "Jehoash"],
+        "is": "A king of Judah",
+        "common": true
+    },
+    {
+        "id": "ahaziah-121",
+        "names": ["Ahaziah", "Jehoahaz"],
+        "is": "A king of Judah"
+    },
+    {
+        "id": "tilgath-pilneser",
+        "names": ["Tiglath-pileser", "Tilgath-pilneser", "Pul"],
+        "is": "A king of Assyria"
+    },
+    {
+        "id": "elymas",
+        "names": ["Elymas", "Bar-Jesus"],
+        "is": "A sorcerer on Cyprus"
+    },
+    {
+        "id": "shammah-2700",
+        "names": ["Shammah", "Shimeah", "Shimea"]
+    },
+    {
+        "id": "pontius",
+        "names": ["Pontius Pilate", "Pilate"],
+        "is": "The Roman governor who hands Jesus over to be crucified"
+    },
+    {
+        "id": "judas-iscariot",
+        "names": ["Judas Iscariot", "Judas"],
+        "is": "The disciple who betrays Jesus"
+    },
+    {
+        "id": "mary-magdalene",
+        "names": ["Mary Magdalene", "Magdalene"],
+        "is": "A follower of Jesus"
+    },
+    {
+        "id": "john-mark",
+        "names": ["John Mark", "Mark", "John"],
+        "is": "A helper of Paul and Barnabas",
+        "common": true
+    },
+    {
+        "id": "claudius-lysias",
+        "names": ["Claudius Lysias", "Lysias"],
+        "is": "The Roman commander in Jerusalem"
+    },
+    {
+        "id": "bathsheba",
+        "names": ["Bathsheba", "Bath-shua"]
+    },
+    {
+        "id": "boaz",
+        "mother": "rahab"
+    },
+    {
+        "id": "samson",
+        "partners": [],
+        "is": "A judge of Israel"
+    },
+    {
+        "id": "delilah",
+        "partners": [],
+        "is": "The woman who betrays Samson"
+    },
+    {
+        "id": "kish-1784",
+        "mother": null
+    },
+    {
+        "id": "hiram-1532",
+        "father": null,
+        "is": "The king of Tyre"
+    },
+    {
+        "id": "belshazzar",
+        "father": null,
+        "is": "A king of Babylon"
+    },
+    {
+        "id": "darius-980",
+        "father": null,
+        "title": "Darius the Mede",
+        "is": "He takes over the kingdom after Belshazzar"
+    },
+    {
+        "id": "zerubbabel",
+        "father": "shealtiel",
+        "is": "Governor of Judah after the exile"
+    },
+    {
+        "id": "maachah-1841",
+        "names": ["Maacah"],
+        "mother": null
+    },
+    {
+        "id": "jehoshabeath",
+        "names": ["Jehosheba", "Jehoshabeath"],
+        "mother": null
+    },
+    {
+        "id": "athaliah-359",
+        "without": ["jehoshabeath"],
+        "is": "Queen of Judah"
+    },
+    {
+        "id": "ahasuerus",
+        "names": ["Xerxes"],
+        "partners": ["vashti", "esther"],
+        "without": ["darius-980"],
+        "is": "A king of Persia"
+    },
+    {
+        "id": "nathan-2153",
+        "children": [],
+        "is": "A prophet in David’s time"
+    },
+    {
+        "id": "hushai",
+        "children": [],
+        "is": "David’s friend"
+    },
+    {
+        "id": "demetrius",
+        "verses": ["Acts 19:24-38"],
+        "is": "A silversmith at Ephesus",
+        "common": true
+    },
+    {
+        "id": "lucius",
+        "verses": ["Acts 13:1"],
+        "is": "A leader in the church at Antioch",
+        "common": true
+    },
+    {
+        "id": "jesse",
+        "without": ["elihu-1129"]
+    },
+    {
+        "id": "sennacherib",
+        "verses": ["2 Kgs 18:13-19:37", "2 Chr 32:1-22", "Isa 36:1-37:38"],
+        "is": "A king of Assyria"
+    },
+    {
+        "id": "james-brother-of-jesus",
+        "title": "James, brother of Jesus",
+        "verses": [
+            "Matt 13:55",
+            "Mark 6:3",
+            "Acts 12:17",
+            "Acts 15:13",
+            "Acts 21:18",
+            "1 Cor 15:7",
+            "Gal 1:19",
+            "Gal 2:9",
+            "Gal 2:12",
+            "James 1:1",
+            "Jude 1:1"
+        ],
+        "is": "A leader of the church in Jerusalem"
+    },
+    {
+        "id": "james-son-of-zebedee",
+        "title": "James, son of Zebedee",
+        "is": "One of the twelve disciples"
+    },
+    {
+        "id": "queen-of-sheba",
+        "names": ["queen of Sheba"],
+        "title": "The queen of Sheba",
+        "is": "She comes to test Solomon’s wisdom"
+    },
+    {
+        "id": "simon-the-tanner",
+        "names": ["Simon"],
+        "title": "Simon the tanner",
+        "verses": ["Acts 9:43", "Acts 10:6", "Acts 10:17", "Acts 10:32"],
+        "is": "Peter’s host in Joppa"
+    },
+    {
+        "id": "herod-antipas",
+        "names": ["Herod Antipas", "Herod"]
+    },
+    {
+        "id": "herod-agrippa-i",
+        "names": ["Herod Agrippa I", "Herod"],
+        "is": "The king who has James killed"
+    },
+    {
+        "id": "philip-the-evangelist",
+        "names": ["Philip"],
+        "title": "Philip the Evangelist",
+        "is": "One of the seven chosen to serve in Jerusalem"
+    },
+    {
+        "id": "philip-the-apostle",
+        "names": ["Philip"],
+        "title": "Philip the Apostle",
+        "is": "One of the twelve disciples"
+    },
+    {
+        "id": "mary-sister-of-lazarus",
+        "title": "Mary of Bethany",
+        "is": "Sister of Martha and Lazarus"
+    },
+    {
+        "id": "mary-mother-of-john-mark",
+        "title": "Mary, mother of John Mark"
+    },
+    {
+        "id": "ananias-disciple-at-damascus",
+        "title": "Ananias of Damascus",
+        "is": "The disciple sent to Paul in Damascus"
+    },
+    {
+        "id": "ananias-high-priest",
+        "title": "Ananias the high priest",
+        "is": "The high priest at Paul’s trial"
+    },
+    {
+        "id": "alexander-jew-of-ephesus",
+        "title": "Alexander",
+        "is": "A Jew of Ephesus"
+    },
+    {
+        "id": "diana",
+        "names": ["Artemis"],
+        "is": "The goddess of Ephesus",
+        "kind": "Goddess"
+    },
+    {
+        "id": "darius-978",
+        "title": "Darius of Persia",
+        "is": "A king of Persia"
+    },
+    {
+        "id": "joshua-1728",
+        "title": "Joshua of Beth-shemesh",
+        "is": "The ark of the covenant returns to his field"
+    },
+    {
+        "id": "azariah-385",
+        "title": "Azariah the priest",
+        "is": "A priest who stands up to King Uzziah"
+    },
+    {
+        "id": "urijah-2903",
+        "names": ["Uriah"],
+        "title": "Uriah the priest",
+        "is": "A priest in the time of Ahaz"
+    },
+    {
+        "id": "jeroboam-873",
+        "title": "Jeroboam II",
+        "is": "A king of Israel"
+    },
+    {
+        "id": "zerah-3046",
+        "title": "Zerah the Cushite",
+        "is": "He leads an army against Asa"
+    },
+    {
+        "id": "simeon-2744",
+        "title": "Simeon called Niger",
+        "is": "A leader in the church at Antioch"
+    },
+    {
+        "id": "gad-1263",
+        "title": "Gad the prophet",
+        "is": "A prophet in David’s time"
+    },
+    {
+        "id": "rabshakeh",
+        "title": "The Rabshakeh",
+        "is": "An officer of the king of Assyria"
+    },
+    {
+        "id": "holy-spirit",
+        "title": "The Holy Spirit",
+        "verses": ["Gen 1:1-Rev 22:21"],
+        "is": "The Spirit of God",
+        "kind": "God"
+    },
+    {
+        "id": "zechariah-3012",
+        "title": "Zechariah, Uzziah’s teacher",
+        "is": "He teaches Uzziah to fear God"
+    },
+    {
+        "id": "eliezer-abrahams-steward",
+        "title": "Eliezer of Damascus",
+        "is": "A member of Abraham’s household"
+    },
+    {
+        "id": "rehoboam",
+        "without": ["abihail-31"],
+        "is": "A king of Judah"
+    },
+    {
+        "id": "hilkiah-1524",
+        "without": ["gemariah-1295"],
+        "is": "The high priest under Josiah"
+    },
+    {
+        "id": "enos",
+        "names": ["Enosh"]
+    },
+    {
+        "id": "phut",
+        "names": ["Put"]
+    },
+    {
+        "id": "bashemath",
+        "names": ["Basemath"]
+    },
+    {
+        "id": "hadar",
+        "names": ["Hadad"]
+    },
+    {
+        "id": "nebajoth",
+        "names": ["Nebaioth"]
+    },
+    {
+        "id": "maachah-1934",
+        "names": ["Maoch"]
+    },
+    {
+        "id": "josedech",
+        "names": ["Jehozadak"]
+    },
+    {
+        "id": "johanan-1675",
+        "names": ["Jehohanan"]
+    },
+    {
+        "id": "satan",
+        "is": "The enemy of God and his people",
+        "kind": "Spirit"
+    },
+    {
+        "id": "eliphaz-1145",
+        "is": "A friend of Job"
+    },
+    {
+        "id": "bildad",
+        "is": "A friend of Job"
+    },
+    {
+        "id": "zophar",
+        "is": "A friend of Job"
+    },
+    {
+        "id": "potiphar",
+        "is": "Captain of Pharaoh’s guard"
+    },
+    {
+        "id": "hirah",
+        "is": "A friend of Judah"
+    },
+    {
+        "id": "adoni-zedek",
+        "is": "A king of Jerusalem"
+    },
+    {
+        "id": "deborah-997",
+        "is": "A prophetess and judge of Israel"
+    },
+    {
+        "id": "jephthah",
+        "is": "A judge of Israel"
+    },
+    {
+        "id": "eli",
+        "is": "The priest at Shiloh",
+        "common": true
+    },
+    {
+        "id": "sisera-army-captain",
+        "is": "Commander of Jabin’s army"
+    },
+    {
+        "id": "jabin-king-of-hazor",
+        "is": "A king of Canaan"
+    },
+    {
+        "id": "zebah",
+        "is": "A king of Midian"
+    },
+    {
+        "id": "zalmunna",
+        "is": "A king of Midian"
+    },
+    {
+        "id": "dagon",
+        "is": "A god of the Philistines",
+        "kind": "God"
+    },
+    {
+        "id": "zebul",
+        "is": "Abimelech’s officer at Shechem"
+    },
+    {
+        "id": "nahash-2136",
+        "is": "A king of the Ammonites"
+    },
+    {
+        "id": "agag-109",
+        "is": "A king of Amalek"
+    },
+    {
+        "id": "goliath",
+        "is": "The Philistine champion David kills"
+    },
+    {
+        "id": "achish",
+        "is": "The king of Gath"
+    },
+    {
+        "id": "doeg",
+        "is": "Saul’s chief shepherd"
+    },
+    {
+        "id": "ahijah-135",
+        "is": "A prophet from Shiloh"
+    },
+    {
+        "id": "hadad-1339",
+        "is": "An Edomite enemy of Solomon"
+    },
+    {
+        "id": "shemaiah-2619",
+        "is": "A prophet in Rehoboam’s time"
+    },
+    {
+        "id": "shishak",
+        "is": "A king of Egypt"
+    },
+    {
+        "id": "elisha",
+        "is": "The prophet who follows Elijah"
+    },
+    {
+        "id": "naaman-2122",
+        "is": "Commander of the army of Aram"
+    },
+    {
+        "id": "gehazi",
+        "is": "Elisha’s servant"
+    },
+    {
+        "id": "jehoiada-793",
+        "is": "A priest who protects the young king Joash"
+    },
+    {
+        "id": "amos-238",
+        "is": "A prophet to Israel"
+    },
+    {
+        "id": "hosea",
+        "is": "A prophet to Israel"
+    },
+    {
+        "id": "jonah",
+        "is": "A prophet sent to Nineveh"
+    },
+    {
+        "id": "amaziah-217",
+        "is": "The priest of Bethel"
+    },
+    {
+        "id": "rezin-2435",
+        "is": "A king of Aram"
+    },
+    {
+        "id": "shalmaneser",
+        "is": "A king of Assyria",
+        "common": true
+    },
+    {
+        "id": "nathan-melech",
+        "is": "An official in Judah"
+    },
+    {
+        "id": "huldah",
+        "is": "A prophetess in Josiah’s time"
+    },
+    {
+        "id": "baruch-410",
+        "is": "Jeremiah’s scribe"
+    },
+    {
+        "id": "ebed-melech",
+        "is": "A Cushite official who rescues Jeremiah"
+    },
+    {
+        "id": "ezekiel",
+        "is": "A priest and prophet among the exiles"
+    },
+    {
+        "id": "cyrus",
+        "is": "A king of Persia"
+    },
+    {
+        "id": "haggai",
+        "is": "A prophet after the exile"
+    },
+    {
+        "id": "zechariah-3016",
+        "is": "A prophet after the exile"
+    },
+    {
+        "id": "haman",
+        "is": "The enemy of the Jews in Esther’s time"
+    },
+    {
+        "id": "nehemiah-2172",
+        "is": "He rebuilds the walls of Jerusalem"
+    },
+    {
+        "id": "artaxerxes-314",
+        "is": "A king of Persia"
+    },
+    {
+        "id": "sanballat",
+        "is": "An opponent of Nehemiah"
+    },
+    {
+        "id": "tobiah-2872",
+        "is": "An opponent of Nehemiah"
+    },
+    {
+        "id": "ezra-1245",
+        "is": "A priest and teacher of the Law"
+    },
+    {
+        "id": "malachi",
+        "is": "A prophet"
+    },
+    {
+        "id": "gabriel",
+        "is": "An angel who brings messages from God",
+        "kind": "Angel"
+    },
+    {
+        "id": "augustus",
+        "is": "The Roman emperor when Jesus is born"
+    },
+    {
+        "id": "tiberius",
+        "is": "The Roman emperor when Jesus begins his ministry"
+    },
+    {
+        "id": "andrew",
+        "is": "One of the twelve disciples",
+        "common": true
+    },
+    {
+        "id": "nicodemus",
+        "is": "A Pharisee who comes to Jesus by night"
+    },
+    {
+        "id": "lazarus-1812",
+        "is": "The man Jesus raises from the dead"
+    },
+    {
+        "id": "martha",
+        "is": "Sister of Mary and Lazarus"
+    },
+    {
+        "id": "caiaphas",
+        "is": "The high priest at Jesus’ trial"
+    },
+    {
+        "id": "malchus",
+        "is": "The high priest’s servant"
+    },
+    {
+        "id": "barabbas",
+        "is": "The prisoner released in place of Jesus"
+    },
+    {
+        "id": "salome",
+        "is": "A follower of Jesus"
+    },
+    {
+        "id": "stephen",
+        "is": "The first Christian killed for his faith",
+        "common": true
+    },
+    {
+        "id": "cornelius",
+        "is": "A Roman centurion at Caesarea",
+        "common": true
+    },
+    {
+        "id": "candace",
+        "is": "Queen of the Ethiopians"
+    },
+    {
+        "id": "luke",
+        "is": "A doctor who works with Paul",
+        "common": true
+    },
+    {
+        "id": "agabus",
+        "is": "A prophet"
+    },
+    {
+        "id": "rhoda",
+        "is": "A servant girl in Mary’s house"
+    },
+    {
+        "id": "blastus",
+        "is": "King Herod’s chamberlain"
+    },
+    {
+        "id": "sergius",
+        "is": "The Roman governor of Cyprus"
+    },
+    {
+        "id": "manaen",
+        "is": "A leader in the church at Antioch"
+    },
+    {
+        "id": "titus",
+        "is": "A fellow worker of Paul",
+        "common": true
+    },
+    {
+        "id": "lydia",
+        "is": "A dealer in purple cloth at Philippi",
+        "common": true
+    },
+    {
+        "id": "gallio",
+        "is": "The Roman governor of Achaia"
+    },
+    {
+        "id": "dionysius",
+        "is": "A believer in Athens",
+        "common": true
+    },
+    {
+        "id": "damaris",
+        "is": "A believer in Athens"
+    },
+    {
+        "id": "crispus",
+        "is": "A synagogue leader in Corinth"
+    },
+    {
+        "id": "aristarchus",
+        "is": "A travelling companion of Paul"
+    },
+    {
+        "id": "gaius-of-macedonia",
+        "is": "A travelling companion of Paul"
+    },
+    {
+        "id": "sopater",
+        "is": "A travelling companion of Paul"
+    },
+    {
+        "id": "tychicus",
+        "is": "A travelling companion of Paul"
+    },
+    {
+        "id": "trophimus",
+        "is": "A travelling companion of Paul"
+    },
+    {
+        "id": "sceva",
+        "is": "A Jewish chief priest"
+    },
+    {
+        "id": "tyrannus",
+        "is": "Paul teaches in his lecture hall"
+    },
+    {
+        "id": "eutychus",
+        "is": "A young man brought back to life"
+    },
+    {
+        "id": "felix",
+        "is": "The Roman governor who holds Paul",
+        "common": true
+    },
+    {
+        "id": "tertullus",
+        "is": "The lawyer who accuses Paul"
+    },
+    {
+        "id": "agrippa",
+        "is": "The king who hears Paul’s defence",
+        "common": true
+    },
+    {
+        "id": "bernice",
+        "is": "She hears Paul’s defence with King Agrippa"
+    },
+    {
+        "id": "julius",
+        "is": "The centurion who takes Paul to Rome",
+        "common": true
+    },
+    {
+        "id": "publius",
+        "is": "The chief official of Malta"
+    },
+    {
+        "id": "asa-318",
+        "is": "A king of Judah"
+    },
+    {
+        "id": "jehoshaphat-808",
+        "is": "A king of Judah",
+        "without": ["azariah-382"]
+    },
+    {
+        "id": "jotham-1735",
+        "is": "A king of Judah"
+    },
+    {
+        "id": "ahaz-118",
+        "is": "A king of Judah"
+    },
+    {
+        "id": "hezekiah-1512",
+        "is": "A king of Judah"
+    },
+    {
+        "id": "manasseh-son-of-hezekiah",
+        "is": "A king of Judah"
+    },
+    {
+        "id": "josiah-1730",
+        "is": "A king of Judah"
+    },
+    {
+        "id": "ahab-113",
+        "is": "A king of Israel"
+    },
+    {
+        "id": "pekah",
+        "is": "A king of Israel"
+    },
+    {
+        "id": "hoshea-1559",
+        "is": "The last king of Israel"
+    },
+    {
+        "id": "jeroboam-872",
+        "is": "The first king of the northern kingdom, Israel"
+    },
+    {
+        "id": "jezebel",
+        "is": "Queen of Israel, wife of Ahab"
+    }
+]

@@ -19,6 +19,7 @@ import { spanLabel } from '../shared/refs.ts';
 import { button, el, time } from './dom.ts';
 import { chart, whereabouts } from './map.ts';
 import { linker } from './prose.ts';
+import { sketched } from './sketch.ts';
 import { reader, type Motion } from './reader.ts';
 import { dateText, type Milestone } from './timeline.ts';
 
@@ -879,6 +880,10 @@ export const panel = (
             (c.place && map?.node) || '',
             c.is ? el('p', 'st-panel-date', c.is) : '',
             ...(c.about ? para(c.about, 'st-panel-description') : []),
+            ...sketched(c, links, (x) => {
+                const o = cards.find((y) => y.id === x);
+                return o && (() => card(o));
+            }),
             (!c.place && map?.node) || '',
             list.length ? section('Events', events) : '',
         );

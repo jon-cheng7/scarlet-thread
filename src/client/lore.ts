@@ -7,6 +7,7 @@ import { chart, whereabouts } from './map.ts';
 import { isIn } from './names.ts';
 import { paragraphs } from './panel.ts';
 import { linker } from './prose.ts';
+import { sketched } from './sketch.ts';
 import { spot } from './story.ts';
 import { dateText } from './timeline.ts';
 
@@ -177,7 +178,7 @@ export const lore = ({
         const b = button('', () => open(c), 'st-lore-tile');
         b.append(
             el('span', 'st-lore-name', c.title),
-            el('span', 'st-lore-is', c.is),
+            c.is ? el('span', 'st-lore-is', c.is) : '',
             of.length ? el('span', 'st-lore-count', count(of.length)) : '',
             line(of),
         );
@@ -307,10 +308,20 @@ export const lore = ({
                 el(
                     'div',
                     'st-lore-about',
-                    el('p', 'st-panel-label', c.place ? 'Place' : 'Person'),
+                    el(
+                        'p',
+                        'st-panel-label',
+                        c.sketch?.kind ?? (c.place ? 'Place' : 'Person'),
+                    ),
                     el('h2', 'st-lore-feature', c.title),
-                    el('p', 'st-lore-tag', c.is),
-                    ...paragraphs(c.about, 'st-lore-text', links),
+                    c.is ? el('p', 'st-lore-tag', c.is) : '',
+                    ...(c.about
+                        ? paragraphs(c.about, 'st-lore-text', links)
+                        : []),
+                    ...sketched(c, links, (id) => {
+                        const o = cards.find((x) => x.id === id);
+                        return o && (() => open(o));
+                    }),
                     others.length
                         ? el(
                               'section',

@@ -37,6 +37,7 @@ import { spot, story } from './story.ts';
 import { scroll, type Strand } from './scroll.ts';
 import { pairing } from './pairing.ts';
 import { leastOf, type Depth } from './sieve.ts';
+import { ways } from './ways.ts';
 import { search } from './search.ts';
 import { shelving } from './shelf.ts';
 import { bookFinder, findRefs } from '../shared/refs.ts';
@@ -728,6 +729,8 @@ const plant = (): void => {
     );
     view.arcs([...kept.values()].map((k) => k.arc));
     view.unfade(following ? [] : (lens?.unfaded ?? []));
+    // a followed thread hides the promises, however they're read
+    readings.tell(following ? [] : readingsOf(), reading());
     overview.mark(
         following
             ? stopsOf(following).map((s) => spot(s.e))
@@ -880,7 +883,8 @@ const refill = (): void => {
     show('above');
     show('below');
     rebuildWorld();
-    window.dispatchEvent(new CustomEvent(threaded));
+    // the lenses and threads to be had follow what's shown
+    toolbar.retell();
 };
 
 const pickPair = ({ first, second, way }: Pair): void => {
@@ -1172,12 +1176,14 @@ const corner = pairing(
     (pair) => toolbar.arrange(pair),
 );
 corner.tell({ first: chosen.above, second: chosen.below, way: chosen.way });
+/** how the lens reads its promises, under it */
+const readings = ways((id) => pickReading(id));
 const stage = el(
     'div',
     'st-stage',
     phone.node,
     canvas,
-    corner.node,
+    el('div', 'st-corner', corner.node, readings.node),
     guided.node,
     card.node,
     card.thread,
@@ -1503,7 +1509,7 @@ show('above');
 show('below');
 // only now is it known what the filter lets through
 outline(worldOf());
-window.dispatchEvent(new CustomEvent(threaded));
+toolbar.retell();
 move.go(asked ?? worldOf(), 'jump');
 if (!knowledge.node.hidden) {
     knowledge.fill();

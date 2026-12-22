@@ -251,6 +251,10 @@ const naming = ({
     return { ...list, pick, set };
 };
 
+/** whether any of a view's lenses has something to show */
+export const offered = ({ options, usable = () => true }: Lensed): boolean =>
+    options.some((o) => usable(o.id));
+
 /** a view's lens, or none */
 const lensing = ({
     options,
@@ -282,22 +286,6 @@ const lensing = ({
     return { ...list, say: tell };
 };
 
-/** how the timeline's lens reads its promises, for a lens that reads them more than one way */
-const reading = ({ reading: r }: Parts): Listed & { say: () => void } => {
-    const all = r.options;
-    const list = listed('Read the promises as', all, 'radio', (id) => {
-        list.shut();
-        if (id === r.value()) return;
-        r.pick(id);
-        say();
-    });
-    const say = (): void => {
-        const on = all.find((o) => o.id === r.value());
-        list.tell([on?.title ?? ''], [on?.id ?? '']);
-    };
-    say();
-    return { ...list, say };
-};
 /** the dating questions: a small dial, a ring to each with a bead at its answer, that opens
  * their wheels */
 const dating = ({
@@ -615,7 +603,7 @@ export const bar = (
             id,
             lensing({
                 ...l,
-                // another lens may read its promises another way, or only one
+                // another lens may be said another way
                 pick: (x) => {
                     l.pick(x);
                     lay(now, false);
@@ -623,8 +611,7 @@ export const bar = (
             }),
         ]),
     );
-    const reads = reading(p);
-    const lists = [named, ...Object.values(lenses), reads];
+    const lists = [named, ...Object.values(lenses)];
     let now = p.view;
 
     const tools = el('div', 'st-bar-tools');
@@ -678,19 +665,16 @@ export const bar = (
     const words = (view: string): HTMLElement[] => {
         now = view;
         const onTimeline = view === 'timeline';
-        const ways = onTimeline && p.reading.shown();
-        if (ways) reads.say();
         const lens = p.lenses[view];
         const on = lens?.options.find((o) => o.id === lens.value());
         const parts = [
             ...(onTimeline ? [word('of'), named.names] : []),
             ...(view === 'knowledge' ? [word('of people and places')] : []),
-            ...(lenses[view]
+            ...(lens && lenses[view] && offered(lens)
                 ? on?.by || (!on && lens?.none)
                     ? [...(on ? [word('by')] : []), lenses[view].names]
                     : [word('through'), lenses[view].names, word('lens')]
                 : []),
-            ...(ways ? [word('in a'), reads.names, word('reading')] : []),
         ];
         tools.replaceChildren(...parts);
         docked.tell(view);

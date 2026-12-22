@@ -288,6 +288,19 @@ export type Land = {
 };
 
 /** what a person or place is, opened from their name in the text; its id is theirs */
+/** what the text and the dataset know of someone nobody's written a card on */
+export type Sketch = {
+    /** what they are, if not a person */
+    kind?: string;
+    /** their other names */
+    also: string[];
+    /** the verse that first names them */
+    first: { says: string; at: string };
+    kin: { how: string; who: { id: string; name: string }[] }[];
+    /** the passages that name them, in order */
+    named: string[];
+};
+
 export type Card = {
     id: string;
     title: string;
@@ -307,6 +320,8 @@ export type Card = {
     /** nothing's written on it yet, so it's only a place to see on the map: worked out by the
      * build */
     bare?: boolean;
+    /** in place of an 'about': worked out by the build */
+    sketch?: Sketch;
 };
 
 export type ThreadKind =

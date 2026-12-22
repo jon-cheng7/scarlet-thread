@@ -339,23 +339,36 @@ body {
 
 /* how two timelines share the line, on the background at its corner. It stays put as the line
    moves, over a veil so the labels passing under it don't tangle with its words */
-.st-pairing {
+.st-corner {
     position: absolute;
     /* up into the strip's room while it's away */
     top: calc(12px - var(--st-rise));
     right: 12px;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
     max-width: calc(100% - 24px);
+    pointer-events: none;
+    transition: right var(--st-slow) var(--st-ease);
+}
+
+.st-corner > * {
+    pointer-events: auto;
+}
+
+.st-pairing {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
     padding: 4px 4px 4px 12px;
     border-radius: var(--st-round-m);
     background: color-mix(in srgb, var(--st-paper) 85%, transparent);
     color: var(--st-ink-soft);
-    transition: right var(--st-slow) var(--st-ease);
 }
 
 /* clear of an open panel */
-.st-stage:has(.st-panel.st-shown) .st-pairing {
+.st-stage:has(.st-panel.st-shown) .st-corner {
     right: calc(24px + min(clamp(320px, 32vw, 400px), calc(100% - 24px)));
 }
 
@@ -420,15 +433,79 @@ body {
     cursor: pointer;
 }
 
+/* how the lens reads its promises, under it: a knob slides to the one chosen */
+.st-ways {
+    --st-ways-row: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: var(--st-round-m);
+    background: color-mix(in srgb, var(--st-paper) 85%, transparent);
+    color: var(--st-ink-soft);
+    font: var(--st-meta);
+    text-align: right;
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .st-ways:hover {
+        background: linear-gradient(var(--st-hover), var(--st-hover))
+            var(--st-paper);
+    }
+}
+
+.st-ways-names {
+    display: grid;
+}
+
+.st-ways-name {
+    height: var(--st-ways-row);
+    line-height: var(--st-ways-row);
+    white-space: nowrap;
+    transition: color var(--st-slow) var(--st-ease);
+}
+
+.st-ways-name.st-on {
+    color: var(--st-ink);
+}
+
+.st-ways-track {
+    flex: none;
+    width: 16px;
+    height: calc(var(--st-ways) * var(--st-ways-row));
+    border-radius: var(--st-round-full);
+    box-shadow: inset 0 0 0 1.5px var(--st-rule);
+}
+
+.st-ways-knob {
+    display: grid;
+    place-items: center;
+    height: var(--st-ways-row);
+    transition: transform var(--st-slow) var(--st-ease);
+}
+
+.st-ways-knob::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: var(--st-round-full);
+    background: var(--st-ink);
+}
+
 /* a phone's list isn't a line to share: only the guide's canvas is */
 @media (max-width: 639px) {
-    .st-stage .st-pairing,
-    .st-stage:has(.st-panel.st-shown) .st-pairing {
+    .st-stage .st-corner,
+    .st-stage:has(.st-panel.st-shown) .st-corner {
         top: 12px;
         right: 12px;
     }
 
-    .st-stage:not(.st-guided) .st-pairing {
+    /* the readings are among a phone's options */
+    .st-corner .st-ways,
+    .st-stage:not(.st-guided) .st-corner {
         display: none;
     }
 }
@@ -3141,6 +3218,32 @@ mark.st-verse {
     margin: 8px 0 0;
     color: var(--st-ink-soft);
     font: var(--st-meta);
+}
+
+.st-sketch-part {
+    margin-top: 24px;
+}
+
+.st-sketch-first {
+    max-width: 60ch;
+    margin: 0;
+    font: var(--st-reading);
+    line-height: 1.6;
+}
+
+.st-sketch-named {
+    max-width: 60ch;
+    margin: 0;
+    line-height: 1.8;
+}
+
+/* a name with a card to open, under the pointer */
+::highlight(st-named) {
+    background-color: color-mix(in srgb, var(--st-ink) 16%, transparent);
+}
+
+.st-naming {
+    cursor: pointer;
 }
 
 /* over a highlighted name: the offer to open its card */

@@ -38,6 +38,7 @@ import { defaults, under, type Unsettled } from '../src/shared/dating.ts';
 import { land } from './land.ts';
 import { regions } from './regions.ts';
 import { bookFinder, loose, parseRef } from '../src/shared/refs.ts';
+import { sketches, type Mend } from './sketches.ts';
 
 const out = 'public/data';
 
@@ -67,6 +68,7 @@ type TEvent = {
 type TPerson = {
     personID: number;
     name: string;
+    gender?: string;
     displayTitle?: string;
     birthYear?: string;
     deathYear?: string;
@@ -901,6 +903,30 @@ for (const m of mends)
     if (!places.some((x) => x.id === m.id))
         fail(`data/mine/spots.json: no place '${m.id}'`);
 
+/** 'Antioch (Pisidia)' is Antioch */
+const plain = (name: string): string => name.replace(/ \(.*\)$/, '');
+const placed = events.filter((e) => !shelved.has(e.source));
+// everyone an entry's tagged with who has no card
+const sketched = sketches({
+    ids: [...new Set(placed.flatMap((e) => e.people))].filter(
+        (id) => !carded.has(id),
+    ),
+    mends: await readOwn<Mend>('data/mine/sketches.json'),
+    people,
+    mentions,
+    female: new Set(
+        tPeople
+            .filter((p) => p.fields.gender === 'Female')
+            .map((p) => ids.people[p.id]!),
+    ),
+    cards,
+    places: new Set(places.map((x) => plain(x.name))),
+    books,
+    versesOf: (b) => text.get(b.aliases[0] ?? b.name) ?? [],
+    spansOf: refVerses,
+    fail,
+});
+
 if (problems.length) {
     console.error(problems.join('\n'));
     console.error(
@@ -946,8 +972,6 @@ events.sort(
 );
 people.sort((a, b) => start(a) - start(b));
 
-const placed = events.filter((e) => !shelved.has(e.source));
-
 // where the places named are
 const named = new Set([
     ...placed.flatMap((e) => e.places),
@@ -971,8 +995,6 @@ const doubtful = (n: string): boolean =>
     people.some((x) => x.name === n) ||
     places.filter((x) => !x.canonical && plain(x.name) === n).length > 1 ||
     cards.some((c) => c.tagged?.includes(n));
-/** 'Antioch (Pisidia)' is Antioch */
-const plain = (name: string): string => name.replace(/ \(.*\)$/, '');
 // the places entries are tagged with that have no card, only somewhere on the map
 const bare = spots
     .filter((s) => !carded.has(s.id))
@@ -1009,7 +1031,10 @@ const write = (name: string, data: unknown): Promise<void> =>
 await Promise.all([
     write('books.json', books),
     write('extra-books.json', extraBooks),
-    write('events.json', placed),
+    write(
+        'events.json',
+        events.filter((e) => !shelved.has(e.source)),
+    ),
     write('people.json', people),
     write('mentions.json', mentions),
     write('places.json', places),
@@ -1026,6 +1051,7 @@ await Promise.all([
             place: places.some((x) => x.id === c.id),
         })),
         ...bare,
+        ...sketched,
     ]),
     write('lenses.json', lenses),
     write('dating.json', questions),

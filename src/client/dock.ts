@@ -1,7 +1,7 @@
 // The dock: the toolbar on a phone, along the bottom in the thumb's reach. Its tabs go to the
 // timeline, the books and the Bank; threads and options rise from it as sheets
 
-import { threaded, type Parts } from './bar.ts';
+import { offered, threaded, type Parts } from './bar.ts';
 import { steps } from './sieve.ts';
 import { button, el } from './dom.ts';
 import { flip, mode, turned } from './mode.ts';
@@ -214,7 +214,7 @@ export const dock = (
                       ),
                   ]
                 : []),
-            ...(lens
+            ...(lens && offered(lens)
                 ? [
                       part(
                           'Lens',
